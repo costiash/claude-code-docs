@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-11-29T00:19:38.970963Z",
+  "generated_at": "2026-11-29T18:15:29.610793Z",
   "pages": [
     {
       "filename": "changelog.md",
@@ -16854,6 +16854,10 @@
           "level": 3
         },
         {
+          "text": "SSH session stops or fails to start",
+          "level": 3
+        },
+        {
           "text": "App won't quit",
           "level": 3
         },
@@ -16871,16 +16875,16 @@
         }
       ],
       "terms": {
-        "claude": 161,
+        "claude": 167,
         "ssh": 115,
-        "session": 76,
-        "host": 64,
+        "session": 77,
+        "host": 71,
         "setting": 45,
         "pane": 43,
+        "code": 42,
         "browser": 42,
         "desktop": 41,
         "json": 41,
-        "code": 39,
         "file": 38,
         "mode": 32,
         "run": 31,
@@ -16895,21 +16899,22 @@
         "click": 25,
         "chang": 25,
         "devbox": 25,
+        "remote": 24,
         "true": 24,
         "auto": 23,
         "fil": 22,
-        "remote": 22,
         "port": 22,
         "app": 21,
         "dev": 21,
         "panel": 21,
         "key": 20,
         "proxycommand": 20,
+        "start": 19,
         "show": 19,
         "command": 19,
         "before": 18,
         "preview": 18,
-        "start": 18,
+        "project": 18,
         "connection": 18,
         "see": 17,
         "external": 17,
@@ -16917,12 +16922,11 @@
         "chat": 16,
         "review": 16,
         "window": 16,
-        "project": 16,
         "check": 16,
         "edit": 16,
         "manag": 16
       },
-      "word_count": 33849
+      "word_count": 34425
     },
     {
       "filename": "claude-code__desktop-ios-simulator.md",
@@ -19003,12 +19007,12 @@
         }
       ],
       "terms": {
-        "claude": 649,
-        "code": 182,
+        "claude": 653,
+        "code": 185,
         "error": 159,
         "json": 139,
         "mcp": 134,
-        "session": 125,
+        "session": 126,
         "anthropic": 122,
         "setting": 118,
         "login": 112,
@@ -19023,7 +19027,7 @@
         "file": 70,
         "tool": 68,
         "fail": 68,
-        "remote": 64,
+        "remote": 66,
         "could": 59,
         "command": 54,
         "permission": 54,
@@ -19033,10 +19037,10 @@
         "token": 50,
         "control": 49,
         "limit": 48,
+        "couldn": 47,
         "agent": 45,
         "manag": 45,
-        "couldn": 45,
-        "start": 43,
+        "start": 44,
         "load": 43,
         "check": 41,
         "cannot": 40,
@@ -19054,7 +19058,7 @@
         "directory": 33,
         "disk": 33
       },
-      "word_count": 89267
+      "word_count": 89453
     },
     {
       "filename": "claude-code__fast-mode.md",
