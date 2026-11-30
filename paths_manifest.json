@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-11-29T18:15:25.431667Z",
+  "generated_at": "2026-11-30T03:15:26.331122Z",
   "sources": [
     "https://platform.claude.com/sitemap.xml",
     "https://code.claude.com/docs/sitemap.xml",
@@ -1049,8 +1049,8 @@
       "md_url": "https://code.claude.com/docs/en/desktop.md",
       "title": "Desktop application",
       "category": "claude_code",
-      "sha256": "f6d4e8c74628f6c465af402431a7a56a6a09daaf0ed0c1a5ab055208d2ef1fb0",
-      "lastmod": "2026-11-29T17:33:33.156Z",
+      "sha256": "9ce0ce1f6ce678af884121489dc216656d3239bb4f9cbbc780183b6627899aae",
+      "lastmod": "2026-11-30T02:40:05.497Z",
       "fetch_status": "ok"
     },
     {
@@ -1093,8 +1093,8 @@
       "md_url": "https://code.claude.com/docs/en/desktop-scheduled-tasks.md",
       "title": "Schedule recurring tasks in Claude Code Desktop",
       "category": "claude_code",
-      "sha256": "3226336bee0d7cbeaadccb4e3dc15f246035b2e3c8c37ba0bd674c0a4d842b85",
-      "lastmod": "2026-11-29T00:04:26.611Z",
+      "sha256": "e1f442a2fdc43492cfd527608ce543fe67f2503270e3fde7124cea72f6279f62",
+      "lastmod": "2026-11-30T02:39:43.174Z",
       "fetch_status": "ok"
     },
     {
@@ -2226,8 +2226,8 @@
       "md_url": "https://code.claude.com/docs/en/settings-reference.md",
       "title": "All settings",
       "category": "claude_code",
-      "sha256": "577acd39fb1acabfb5628f1077eefba95960c2d532607dade5bbd03e13c1e728",
-      "lastmod": "2026-11-29T00:04:26.611Z",
+      "sha256": "ef5992b8d7599048b8a46737180a3095a21dcf5da87ec208ece72b536fc596ca",
+      "lastmod": "2026-11-30T02:40:05.497Z",
       "fetch_status": "ok"
     },
     {
