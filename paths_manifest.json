@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-01T15:16:37.053711Z",
+  "generated_at": "2026-12-01T18:16:15.974393Z",
   "sources": [
     "https://platform.claude.com/sitemap.xml",
     "https://code.claude.com/docs/sitemap.xml",
@@ -378,8 +378,8 @@
       "md_url": "https://code.claude.com/docs/en/agent-sdk/typescript.md",
       "title": "Agent SDK reference - TypeScript",
       "category": "agent_sdk",
-      "sha256": "f4ef50059596a77670a73f9b762975a07840e9d4038abd65f3e927593681bd58",
-      "lastmod": "2026-12-01T01:27:36.630Z",
+      "sha256": "6ea710768d52d45e3258bc9de1be9ce877911872143616bbb5f885d2b9981ce6",
+      "lastmod": "2026-12-01T15:41:32.082Z",
       "fetch_status": "ok"
     },
     {
@@ -422,8 +422,8 @@
       "md_url": "https://code.claude.com/docs/en/agent-view.md",
       "title": "Manage multiple agents with agent view",
       "category": "claude_code",
-      "sha256": "6f55d3d596eb820cf31cd2f61c2bc02bb2d9b2691da541bbc4641dd01a9be12a",
-      "lastmod": "2026-11-30T21:52:23.628Z",
+      "sha256": "f03a8a8194b1491014175c4a99b57c519c68bc4450cd9f691b725d847c118c5e",
+      "lastmod": "2026-12-01T15:41:32.082Z",
       "fetch_status": "ok"
     },
     {
@@ -543,8 +543,8 @@
       "md_url": "https://code.claude.com/docs/en/artifacts.md",
       "title": "Share session output as artifacts",
       "category": "claude_code",
-      "sha256": "7554f9d0378ae65ba884ea4f58905eaf3de374991d197a3d865ca111e957d7d8",
-      "lastmod": "2026-11-28T18:21:05.293Z",
+      "sha256": "ce7efde9511edd7fd7aaefa57e7db5adb40b32eee1635824ecc201dfaf0a56d2",
+      "lastmod": "2026-12-01T15:41:32.082Z",
       "fetch_status": "ok"
     },
     {
@@ -730,8 +730,8 @@
       "md_url": "https://code.claude.com/docs/en/claude-code-on-the-web.md",
       "title": "Use Claude Code in the cloud",
       "category": "claude_code",
-      "sha256": "1f8a8c5ea5417f72e193eb0573f9d85c4f43d49e3d9ba0fb9949421cff83d147",
-      "lastmod": "2026-12-01T01:23:02.094Z",
+      "sha256": "c87981198a81adb84a7fb268dec13dadcdf17710e562dcd0252f2c09ec9a8e0b",
+      "lastmod": "2026-12-01T15:41:32.082Z",
       "fetch_status": "ok"
     },
     {
@@ -774,8 +774,8 @@
       "md_url": "https://code.claude.com/docs/en/claude-projects.md",
       "title": "Let Claude coordinate ongoing work with Projects",
       "category": "claude_code",
-      "sha256": "0c9422185dd334acbbe1a4ccb2b160226033278f6a72d79257f76132b7806259",
-      "lastmod": "2026-12-01T03:58:33.716Z",
+      "sha256": "fbe6b9604ef73dcf35444b3ef2bbae646e307a812bd908eb56c889bef5959b84",
+      "lastmod": "2026-12-01T15:44:46.616Z",
       "fetch_status": "ok"
     },
     {
@@ -840,8 +840,8 @@
       "md_url": "https://code.claude.com/docs/en/code-mode.md",
       "title": "Run tool calls from code with Code Mode",
       "category": "claude_code",
-      "sha256": "a21aa74e97212103b45f074a31fb9c623a8c9e5a0d12b60918d1837b58c59b02",
-      "lastmod": "2026-12-01T14:46:00.982Z",
+      "sha256": "5dffdc3dd6f99b2523131bd9fc6ffb93e0a24e6aa707b8d3ba687fae360c5c05",
+      "lastmod": "2026-12-01T15:25:42.755Z",
       "fetch_status": "ok"
     },
     {
@@ -961,8 +961,8 @@
       "md_url": "https://code.claude.com/docs/en/computer-use.md",
       "title": "Let Claude use your computer from the CLI",
       "category": "claude_code",
-      "sha256": "44455ed3eac31ca19485fba47616e015c13bba62115de1f544e46733c45c2cc3",
-      "lastmod": "2026-12-01T01:23:02.094Z",
+      "sha256": "e0b448c6bdcc54c96fb1ee6acfad1782373622e5bafd4521e5d04af388307a00",
+      "lastmod": "2026-12-01T15:41:32.082Z",
       "fetch_status": "ok"
     },
     {
@@ -1049,8 +1049,8 @@
       "md_url": "https://code.claude.com/docs/en/desktop.md",
       "title": "Desktop application",
       "category": "claude_code",
-      "sha256": "cc995332ac7a2ec613877792a4717bee523404eda05ad0bda03c48a617c14c4a",
-      "lastmod": "2026-11-30T22:54:24.842Z",
+      "sha256": "403b0d799b8d6d19daac245c0dd1e6d04372e599e2250275e8fe2b40ad4ab301",
+      "lastmod": "2026-12-01T17:49:02.353Z",
       "fetch_status": "ok"
     },
     {
@@ -1126,8 +1126,8 @@
       "md_url": "https://code.claude.com/docs/en/env-vars.md",
       "title": "Environment variables",
       "category": "claude_code",
-      "sha256": "78bc721ea89cf94a84af62d70ef78b26fee9815f825beb50d2475b8c0c26f801",
-      "lastmod": "2026-12-01T12:20:51.062Z",
+      "sha256": "5de9f457d0e7dc65a96db7f04c6af08fd298d22b0d2c49c1a6367b710f702c8f",
+      "lastmod": "2026-12-01T17:45:14.930Z",
       "fetch_status": "ok"
     },
     {
@@ -1148,8 +1148,8 @@
       "md_url": "https://code.claude.com/docs/en/fast-mode.md",
       "title": "Speed up responses with fast mode",
       "category": "claude_code",
-      "sha256": "8b3185088fb9084a65f5c60bd4b900fd35173d92c6174ab3f85300a20da2db5a",
-      "lastmod": "2026-11-30T21:52:23.628Z",
+      "sha256": "dee5983e168a408e46f27c6fefca3b12df1a329536ebaa9b9cff794889c266b0",
+      "lastmod": "2026-12-01T15:41:32.082Z",
       "fetch_status": "ok"
     },
     {
@@ -1511,8 +1511,8 @@
       "md_url": "https://code.claude.com/docs/en/model-config.md",
       "title": "Model configuration",
       "category": "claude_code",
-      "sha256": "c3aabe3cf9323b1abc9cf7f742e76351b0ddd4a27496bd7694a7122568df6a2a",
-      "lastmod": "2026-12-01T01:27:36.630Z",
+      "sha256": "787b1d76ad1622e614ec60434cc7f0858273064fbb7e080cca276fd6ae4c1cc8",
+      "lastmod": "2026-12-01T15:44:08.781Z",
       "fetch_status": "ok"
     },
     {
@@ -1522,8 +1522,8 @@
       "md_url": "https://code.claude.com/docs/en/monitoring-usage.md",
       "title": "Monitoring",
       "category": "claude_code",
-      "sha256": "3b86718c7f9dba8ab018ac89712e26bb62bdf57e4fb6bbf9dcd1535f2bb7900b",
-      "lastmod": "2026-11-28T19:20:39.015Z",
+      "sha256": "0a2518ad20cffaedb5c22ad251d9374a6edd5edc70a10066f2723dc53acb75d4",
+      "lastmod": "2026-12-01T15:25:42.755Z",
       "fetch_status": "ok"
     },
     {
@@ -1808,8 +1808,8 @@
       "md_url": "https://code.claude.com/docs/en/plugins/mods/gallery.md",
       "title": "Interface gallery for mods",
       "category": "claude_code",
-      "sha256": "f6c9a1a892ce8304bc3261ed6518050d08af0b8343af33d76159071203074057",
-      "lastmod": "2026-11-30T21:16:08.379Z",
+      "sha256": "d4858b1d7b24ca082a32a1f8be10002926c1a36024d01391d0b538451eb2ba15",
+      "lastmod": "2026-12-01T15:41:32.082Z",
       "fetch_status": "ok"
     },
     {
@@ -1819,8 +1819,8 @@
       "md_url": "https://code.claude.com/docs/en/plugins/mods/interface.md",
       "title": "Draw in the interface with a mod",
       "category": "claude_code",
-      "sha256": "e95f4c4058b408e43216a5231ed2ce5ea57231f5ebb856a4b74ec7ccf6d85936",
-      "lastmod": "2026-11-30T23:59:02.577Z",
+      "sha256": "78a96cfbfa04a1f5fca440e5916b3f308a247d6399584e5df76ea20426955ef5",
+      "lastmod": "2026-12-01T15:41:32.082Z",
       "fetch_status": "ok"
     },
     {
@@ -2072,8 +2072,8 @@
       "md_url": "https://code.claude.com/docs/en/scheduled-tasks.md",
       "title": "Run prompts on a schedule",
       "category": "claude_code",
-      "sha256": "e3a743089ab4b24aebdc24a9ca41a90023f7a794f400bdf1ed4b7686bd90e88f",
-      "lastmod": "2026-12-01T01:23:02.094Z",
+      "sha256": "69f4ddfb38fa6bf318d6b9a121f7a298c9225a2362928cc029515473fd61134b",
+      "lastmod": "2026-12-01T15:41:32.082Z",
       "fetch_status": "ok"
     },
     {
@@ -2182,8 +2182,8 @@
       "md_url": "https://code.claude.com/docs/en/server-managed-settings.md",
       "title": "Configure server-managed settings",
       "category": "claude_code",
-      "sha256": "243c8ea9735915ff25e36f17728a5f7cd3d3461e75aa7161a6f3e4c8ecb32a27",
-      "lastmod": "2026-11-30T20:52:28.279Z",
+      "sha256": "0efae8e2833064894ff7ab24a6f76844656aebce89403fc4661dc2455b2e4b96",
+      "lastmod": "2026-12-01T15:44:08.781Z",
       "fetch_status": "ok"
     },
     {
@@ -2226,8 +2226,8 @@
       "md_url": "https://code.claude.com/docs/en/settings-reference.md",
       "title": "All settings",
       "category": "claude_code",
-      "sha256": "efbc3c301662b85388f5d8cc6893d1d263645102b7d63994428a8b0e4593306e",
-      "lastmod": "2026-11-30T22:53:37.055Z",
+      "sha256": "597033570b1aede393426b69f7231642caa97c569e744b1a7618d1afe2710042",
+      "lastmod": "2026-12-01T17:45:14.930Z",
       "fetch_status": "ok"
     },
     {
@@ -2347,8 +2347,8 @@
       "md_url": "https://code.claude.com/docs/en/tools-reference.md",
       "title": "Tools reference",
       "category": "claude_code",
-      "sha256": "e8216624bd7a393fa63ca4c9108c35f674ce0df88ad81da36561e64e48bcaaba",
-      "lastmod": "2026-12-01T01:27:36.630Z",
+      "sha256": "9017795f39ff9091565ec4570f7f53226310a7cebdfa925baa080ea2074b6ca8",
+      "lastmod": "2026-12-01T15:41:32.082Z",
       "fetch_status": "ok"
     },
     {
@@ -2545,7 +2545,7 @@
       "md_url": "https://platform.claude.com/docs/en/about-claude/pricing.md",
       "title": "Pricing",
       "category": "about_claude",
-      "sha256": "07b5df43b34efa361864324ca5366778060bd6eff36bb5540f3eb33ee856d566",
+      "sha256": "d7d8f6037d8a19fe23a5aa2b568ef3aac642a4bcfde4571a927cb01370d9c84d",
       "lastmod": null,
       "fetch_status": "ok"
     },
@@ -2655,7 +2655,7 @@
       "md_url": "https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview.md",
       "title": "Overview",
       "category": "agents_and_tools",
-      "sha256": "3ec9a62fc12f38a72be28d98cb0ff44c404b168dc39a4b01c20e25ced90bfbfa",
+      "sha256": "29342e76285612e3c962022c23580b0e08981f604703a20aaf21d72ebf15e160",
       "lastmod": null,
       "fetch_status": "ok"
     },
@@ -2666,7 +2666,7 @@
       "md_url": "https://platform.claude.com/docs/en/agents-and-tools/agent-skills/quickstart.md",
       "title": "Quickstart",
       "category": "agents_and_tools",
-      "sha256": "35be7c946033eb4e0e68ea308ea0bea3af55486cbd698f2d9c7511ba8f09a2f2",
+      "sha256": "4a1ee4b401a01bbe6f8b981e26d568c5f931aa3b77c32738acbbc3a284b56d76",
       "lastmod": null,
       "fetch_status": "ok"
     },
@@ -2677,7 +2677,7 @@
       "md_url": "https://platform.claude.com/docs/en/agents-and-tools/mcp-connector.md",
       "title": "MCP connector",
       "category": "agents_and_tools",
-      "sha256": "74e7369be0065e12d373e0c4f61a144735b89d6004ff2ce7b430ecf2eab314c0",
+      "sha256": "9ee5e8b7ba59975898309406ad7588492a25214c11472ca52dc1e7789c53fc6a",
       "lastmod": null,
       "fetch_status": "ok"
     },
@@ -2875,7 +2875,7 @@
       "md_url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools.md",
       "title": "Define tools",
       "category": "agents_and_tools",
-      "sha256": "1c2c0cbf1b974fd6caf07df6e563fe57da5ef97d77bc66b3118d5e697081f4cb",
+      "sha256": "589657c0ed125f3f3a21f2a12d4d3ed65cd774c065e6595bd045d2f43f6f90b8",
       "lastmod": null,
       "fetch_status": "ok"
     },
@@ -2952,7 +2952,7 @@
       "md_url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/parallel-tool-use.md",
       "title": "Parallel tool use",
       "category": "agents_and_tools",
-      "sha256": "5b751633b8b5944750420d19af3743836a8d99c163bc4496018ed66fa9a33224",
+      "sha256": "d5a0dbab8fccacc0f18f82e7f338a83d9c1a5332407336ab8711e9c4fe2f2257",
       "lastmod": null,
       "fetch_status": "ok"
     },
@@ -9838,7 +9838,7 @@
       "md_url": "https://platform.claude.com/docs/en/api/overview.md",
       "title": "Features overview",
       "category": "api_reference",
-      "sha256": "d2b17966802f5081d75d19dead9f3af0ac163a57336645c1439703605f75dae5",
+      "sha256": "3cf518c92cad6fb0cd81c13347850a8a7d0fdbe157e2e34307bd83834ec04c61",
       "lastmod": null,
       "fetch_status": "ok"
     },
@@ -10124,7 +10124,7 @@
       "md_url": "https://platform.claude.com/docs/en/build-with-claude/claude-in-amazon-bedrock.md",
       "title": "Amazon Bedrock (mantle)",
       "category": "core_documentation",
-      "sha256": "85ec9fc5d500c7e4e8140006aa1ff7a316d5b3528fdd25b5271dc4b7d442720e",
+      "sha256": "52c1e78741e39f9560ab346be5a4e55d6c57645a415c922a3e9498c591cba1f2",
       "lastmod": null,
       "fetch_status": "ok"
     },
@@ -10135,7 +10135,7 @@
       "md_url": "https://platform.claude.com/docs/en/build-with-claude/claude-in-microsoft-foundry.md",
       "title": "Microsoft Foundry",
       "category": "core_documentation",
-      "sha256": "5d46623660f2af9c68709f32d27eb5e321884c6f278c48412b00a06e16ecfec1",
+      "sha256": "3097d1cb47352fae1f27ee8c1cf859780724f19c21a1a90382f2155dfa142828",
       "lastmod": null,
       "fetch_status": "ok"
     },
@@ -10146,7 +10146,7 @@
       "md_url": "https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed.md",
       "title": "Anthropic-managed",
       "category": "core_documentation",
-      "sha256": "4d4a3ec626b65b770add0892478a99baa9d44123e61dc5cf9b0faf8ce441188d",
+      "sha256": "98699448bf02bbd3103127a6e5746cbe4f2336776c27134cdf3038396d0bf56c",
       "lastmod": null,
       "fetch_status": "ok"
     },
@@ -10157,7 +10157,7 @@
       "md_url": "https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/google-managed.md",
       "title": "Google-managed",
       "category": "core_documentation",
-      "sha256": "0321ca8479cf8f429a76f19c00db07760390f3ed9e502e17e7cb3514f96aa750",
+      "sha256": "425e2943247fab1081f2154a03c8ac4258d841db6394cb94e70622c036209250",
       "lastmod": null,
       "fetch_status": "ok"
     },
@@ -10190,7 +10190,7 @@
       "md_url": "https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws.md",
       "title": "Claude Platform on AWS",
       "category": "core_documentation",
-      "sha256": "b0057893efcc13035148b3e691db0496939613081395f0efd53675dd2f0d3334",
+      "sha256": "0c9a3885d76b57841c9687681ef4c6441377bcb46ffddbed2580ee8f387a89c4",
       "lastmod": null,
       "fetch_status": "ok"
     },
@@ -10355,7 +10355,7 @@
       "md_url": "https://platform.claude.com/docs/en/build-with-claude/files.md",
       "title": "Files API",
       "category": "core_documentation",
-      "sha256": "705e66efff4082704a0f54033d3b654446ede8f311d1291c240bbef5f8f492f9",
+      "sha256": "83e83f347594ec5c24532a7905881df6aec9820c8f325f9fa7fc36425641f4f6",
       "lastmod": null,
       "fetch_status": "ok"
     },
@@ -10399,7 +10399,7 @@
       "md_url": "https://platform.claude.com/docs/en/build-with-claude/mid-conversation-system-messages.md",
       "title": "Mid-conversation messages",
       "category": "core_documentation",
-      "sha256": "50fde2ecda1d5c7c7c3014cb3f0f05a82e9cd406c22127c0a44d7bf618e0a18b",
+      "sha256": "98802589ab52dffa5d96cb2d7a85af36bdfb2073a91bbf7ee993f912a3c6dd04",
       "lastmod": null,
       "fetch_status": "ok"
     },
@@ -10410,7 +10410,7 @@
       "md_url": "https://platform.claude.com/docs/en/build-with-claude/multilingual-support.md",
       "title": "Multilingual support",
       "category": "core_documentation",
-      "sha256": "edc29464469117f8f9682b91f5fc85074c1b3735d6a02482a065e6c6c8400160",
+      "sha256": "14b1bf6af940dd623231c9359734d86dd349632b3fcd87602ab734159fe16e9d",
       "lastmod": null,
       "fetch_status": "ok"
     },
@@ -10432,7 +10432,7 @@
       "md_url": "https://platform.claude.com/docs/en/build-with-claude/pdf-support.md",
       "title": "PDF support",
       "category": "core_documentation",
-      "sha256": "bbf2bba2674f6c1ba89a60d1be461db1102384aa6ae316ab48ce7c5ef4d8cfa5",
+      "sha256": "20238194ffe644d92728df592566ed4caa105f7ca965145e22b3b13dc1082c28",
       "lastmod": null,
       "fetch_status": "ok"
     },
@@ -10487,7 +10487,7 @@
       "md_url": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching.md",
       "title": "Prompt caching",
       "category": "core_documentation",
-      "sha256": "2ade8f3e7cf2ede51023f206530caf31fba64c15c0da92be55e6796504e3145d",
+      "sha256": "183c35d1765fd4799419385d6c738a0c5a300e86a10f0ae672391f6e06cb529e",
       "lastmod": null,
       "fetch_status": "ok"
     },
@@ -10630,7 +10630,7 @@
       "md_url": "https://platform.claude.com/docs/en/build-with-claude/search-results.md",
       "title": "Search results",
       "category": "core_documentation",
-      "sha256": "ff0ec7944a72bb9a738f3e4da1a7f34e7687a1021175295374ae35a7fb062e21",
+      "sha256": "f842783a5c7750978eede138d3838d15da9107591f6106e9e4c7b7f3011375c7",
       "lastmod": null,
       "fetch_status": "ok"
     },
@@ -10696,7 +10696,7 @@
       "md_url": "https://platform.claude.com/docs/en/build-with-claude/thinking.md",
       "title": "Overview",
       "category": "core_documentation",
-      "sha256": "557640f145c6d78ef18eb897b1057c6c327ca3f4e4a5382a59049f0523c095dc",
+      "sha256": "2779e873061697542b1b6dc80dea48489d5b8e0bc0b6e89467721f77af6deee1",
       "lastmod": null,
       "fetch_status": "ok"
     },
@@ -10751,7 +10751,7 @@
       "md_url": "https://platform.claude.com/docs/en/build-with-claude/vision.md",
       "title": "Overview",
       "category": "core_documentation",
-      "sha256": "0c65067253121187c2534336c7e12699534e7a2ff66545046f9f71c36e2bd9c7",
+      "sha256": "ec7b3b0885559efc12d901872490ad2ae6a70b7b26ceb959fb49440ad5cfd062",
       "lastmod": null,
       "fetch_status": "ok"
     },
@@ -10795,7 +10795,7 @@
       "md_url": "https://platform.claude.com/docs/en/cli-sdks-libraries/cli/apply.md",
       "title": "Manage resources as code",
       "category": "core_documentation",
-      "sha256": "bd49b552a2deaf18b307b86d0678ea5fa750a51b44be574531e3527e2fbed650",
+      "sha256": "691d4e460f6fd4686f9ffb7e61f5eca78c9c268cec62aa004765f7fc235e0efb",
       "lastmod": null,
       "fetch_status": "ok"
     },
@@ -10817,7 +10817,7 @@
       "md_url": "https://platform.claude.com/docs/en/cli-sdks-libraries/cli/quickstart.md",
       "title": "Quickstart",
       "category": "core_documentation",
-      "sha256": "5e2c55a40b30c72eddbc41a0caefef6710a45f865623d52713c65b042a9215cc",
+      "sha256": "0876cf553a8ce7f71af96b31c18a46cbd36181406a0bf37a9bcda342496f8590",
       "lastmod": null,
       "fetch_status": "ok"
     },
@@ -10883,7 +10883,7 @@
       "md_url": "https://platform.claude.com/docs/en/cli-sdks-libraries/middleware.md",
       "title": "Middleware",
       "category": "core_documentation",
-      "sha256": "88b0684e629ef2ac6e395519a73749982246b9da89c3647f0adff98f1a31effd",
+      "sha256": "4372fcc6eb58f2994ab5b66b3c2f581091261c43b84bf3a6a76718f0af1f4fde",
       "lastmod": null,
       "fetch_status": "ok"
     },
@@ -10894,7 +10894,7 @@
       "md_url": "https://platform.claude.com/docs/en/cli-sdks-libraries/overview.md",
       "title": "Overview",
       "category": "core_documentation",
-      "sha256": "fc2bdbd433cc3b39856c1c792b90f402d2fcbc825096f59c3afd4d8ce80cb9cb",
+      "sha256": "1244329c7029218629f9bb2bd237ca36bf636259206901cb6a4ce37a969fb83c",
       "lastmod": null,
       "fetch_status": "ok"
     },
@@ -10927,7 +10927,7 @@
       "md_url": "https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/java.md",
       "title": "Java",
       "category": "core_documentation",
-      "sha256": "0388c2afe96c3b4c11d8ae3a77400f87ad9a89cca29070f9e726f09d762dc4ee",
+      "sha256": "ef11944a0f86712c4ceb6b0ce3fccc8fcbb42aba30e1e59ea5f89b2927e71fef",
       "lastmod": null,
       "fetch_status": "ok"
     },
@@ -10993,7 +10993,7 @@
       "md_url": "https://platform.claude.com/docs/en/get-started.md",
       "title": "Quickstart",
       "category": "get_started",
-      "sha256": "d92f3a7d9c3442eb139963a7338af82b568234d2f4119ba54a014bffbfb1d371",
+      "sha256": "4864449857f99d28e98d6c8c6df2fd4fde63002df69303662f663b2b3d7c1f4a",
       "lastmod": null,
       "fetch_status": "ok"
     },
@@ -11059,7 +11059,7 @@
       "md_url": "https://platform.claude.com/docs/en/manage-claude/admin-api-keys.md",
       "title": "Overview",
       "category": "core_documentation",
-      "sha256": "ee6faf744a3c15817df9d40171f086c9ad6ca5e2700f7b9fd0c61606ed6b7145",
+      "sha256": "e8de70ecc798755eff25acbe359d81d034c8d888d2405e752fdebf566128c11f",
       "lastmod": null,
       "fetch_status": "ok"
     },
@@ -11125,7 +11125,7 @@
       "md_url": "https://platform.claude.com/docs/en/manage-claude/authentication.md",
       "title": "Overview",
       "category": "core_documentation",
-      "sha256": "91c881bc5289dd7b7f1ae4d39a55a7eace5eaee782244835b454ef4613e02abb",
+      "sha256": "f07d883683fba2e8f143d74764e3bfcf13f9161c9f5536b94266cc07d4c93b54",
       "lastmod": null,
       "fetch_status": "ok"
     },
@@ -11851,7 +11851,7 @@
       "md_url": "https://platform.claude.com/docs/en/manage-claude/opentelemetry/sdk.md",
       "title": "Get Anthropic SDK spans",
       "category": "core_documentation",
-      "sha256": "9accf4a93c99a1e1193c79e5fe7262e93f88780160e59f937cba680f82e32eda",
+      "sha256": "d4ad3834e074e714edae106ab359c87a2a3341ad56a28072aaef5be1da6816f3",
       "lastmod": null,
       "fetch_status": "ok"
     },
@@ -12126,7 +12126,7 @@
       "md_url": "https://platform.claude.com/docs/en/managed-agents/agent-setup.md",
       "title": "Agent setup",
       "category": "core_documentation",
-      "sha256": "dec3522433123f8e8426270f946e6c374c81f78329cebc749011bb1d8b66b361",
+      "sha256": "b3dcf26c2268885bf625b9f53bd2ba404ef716e5aaf2e1aad52bda8c177ecdde",
       "lastmod": null,
       "fetch_status": "ok"
     },
@@ -12137,7 +12137,7 @@
       "md_url": "https://platform.claude.com/docs/en/managed-agents/budgets.md",
       "title": "Session budgets",
       "category": "core_documentation",
-      "sha256": "c282a9bbaed24b4543f21e9bc9f36a48ad3c5225b979c4576297b4def5964ffe",
+      "sha256": "b05e98978384a929db6f76cbd719934c3d4f58558c97bbd9ba08b1eb51545ff6",
       "lastmod": null,
       "fetch_status": "ok"
     },
@@ -12148,7 +12148,7 @@
       "md_url": "https://platform.claude.com/docs/en/managed-agents/choosing-an-environment.md",
       "title": "Choose an environment",
       "category": "core_documentation",
-      "sha256": "8b64998ac7f0bf056e36f66466c8264a0c602b9366c8d054afee101c9062f834",
+      "sha256": "adf624e9e2e59ae09b343320e4cbcce23d622d5fae34208ba65656e5714b4e32",
       "lastmod": null,
       "fetch_status": "ok"
     },
@@ -12170,7 +12170,7 @@
       "md_url": "https://platform.claude.com/docs/en/managed-agents/define-outcomes.md",
       "title": "Define outcomes",
       "category": "core_documentation",
-      "sha256": "4f595b681271b302efac8e9caa9b7452dabca1f0d50287809e65392c8ceacefe",
+      "sha256": "a6b3cabe299f53080800f604df795c779d6b7752327eb17063cd2ee15c9f0660",
       "lastmod": null,
       "fetch_status": "ok"
     },
@@ -12203,7 +12203,7 @@
       "md_url": "https://platform.claude.com/docs/en/managed-agents/event-deltas.md",
       "title": "Event deltas",
       "category": "core_documentation",
-      "sha256": "f594ae2b6d005ae85f422723bbff15a938766f6e437c49ee85b4bec257121db1",
+      "sha256": "3c112092f175d46b9c73c8138ace67dd0b99a4d04b652f02b627f7a19a963771",
       "lastmod": null,
       "fetch_status": "ok"
     },
@@ -12214,7 +12214,7 @@
       "md_url": "https://platform.claude.com/docs/en/managed-agents/events-and-streaming.md",
       "title": "Session event stream",
       "category": "core_documentation",
-      "sha256": "a575c1b49bb3c242316d6e3d771aac8ada0cd0336cdc9a117a4f6512a740e52a",
+      "sha256": "30d9b4c0c60ac273688062b8c18843ddb29a7c68c70c4f91856b7d9477ac5a55",
       "lastmod": null,
       "fetch_status": "ok"
     },
@@ -12225,7 +12225,7 @@
       "md_url": "https://platform.claude.com/docs/en/managed-agents/files.md",
       "title": "Attach and download files",
       "category": "core_documentation",
-      "sha256": "da44c14c96ae5779f5595eeb321a50170cba005d51b5b921cc1f9a57b5c0b1ee",
+      "sha256": "e44217bfd6614abb70fc03f6626731edee119e723ee8d5202fec949e282317db",
       "lastmod": null,
       "fetch_status": "ok"
     },
@@ -12236,7 +12236,7 @@
       "md_url": "https://platform.claude.com/docs/en/managed-agents/github.md",
       "title": "Access GitHub",
       "category": "core_documentation",
-      "sha256": "0c3694b1b5cb2670765c6cccb71d96a9d0a07a753d89d4705543486dbbae8ac0",
+      "sha256": "a356e2ba41bc490c9c1201ff97ca7ca6cde5cde25fe63b07846004de8aa559e7",
       "lastmod": null,
       "fetch_status": "ok"
     },
@@ -12247,7 +12247,7 @@
       "md_url": "https://platform.claude.com/docs/en/managed-agents/mcp-connector.md",
       "title": "MCP connector",
       "category": "core_documentation",
-      "sha256": "b629561c1937b123782b281c15b3f68c67069edf4e4156af087ce5bbcc7ef643",
+      "sha256": "b68e69008c89d684a17ff88453a43b445d18e40673674be8bdbedcccb6693508",
       "lastmod": null,
       "fetch_status": "ok"
     },
@@ -12269,7 +12269,7 @@
       "md_url": "https://platform.claude.com/docs/en/managed-agents/migration.md",
       "title": "Migration",
       "category": "core_documentation",
-      "sha256": "7b4e4578319e44e245ef07cca986bee226fd52f1baf057710251628553389fc4",
+      "sha256": "65678d638bd91faaecffaf36570afa95096d6094c770cd72daa20d708f2db4d5",
       "lastmod": null,
       "fetch_status": "ok"
     },
@@ -12280,7 +12280,7 @@
       "md_url": "https://platform.claude.com/docs/en/managed-agents/multiagent-orchestration.md",
       "title": "Multiagent orchestration",
       "category": "core_documentation",
-      "sha256": "a94b7f00101293f93aa21d595d85756e1127f58f847232c5bbc884d4b7bccb6e",
+      "sha256": "7aba5f3b290827f51c80dcfb8d2c80357867f68fc77ecda22d6b1c81c70f54f5",
       "lastmod": null,
       "fetch_status": "ok"
     },
@@ -12302,7 +12302,7 @@
       "md_url": "https://platform.claude.com/docs/en/managed-agents/overview.md",
       "title": "Overview",
       "category": "core_documentation",
-      "sha256": "92804ea6467ca3ec7781f38eec266418e155910db9ef3e6fbc21b58d3bf9ea42",
+      "sha256": "bb7a2bb6e4f5697cb51f87775266364eb7f49fb087cf2e8630748d048a79e887",
       "lastmod": null,
       "fetch_status": "ok"
     },
@@ -12313,7 +12313,7 @@
       "md_url": "https://platform.claude.com/docs/en/managed-agents/permission-policies.md",
       "title": "Permission policies",
       "category": "core_documentation",
-      "sha256": "8e54ef2fd8013c24995b909ec6ac317448f7d8d79a81286fe2257a7e40fb4bd3",
+      "sha256": "a33a3c395a134553ac8b87ca734a2fc750370e06746ac81970f039664537072e",
       "lastmod": null,
       "fetch_status": "ok"
     },
@@ -12324,7 +12324,7 @@
       "md_url": "https://platform.claude.com/docs/en/managed-agents/quickstart.md",
       "title": "Quickstart",
       "category": "core_documentation",
-      "sha256": "be4cf9b7531f68db5f47b80a695df1ee4295ab66b4c5bd2abaebedb104282bd1",
+      "sha256": "5940ff5eaa0aec8a2590cc814ecf9013d7acda470d530eb8feb47235fc4ded07",
       "lastmod": null,
       "fetch_status": "ok"
     },
@@ -12335,7 +12335,7 @@
       "md_url": "https://platform.claude.com/docs/en/managed-agents/reference.md",
       "title": "Managed Agents reference",
       "category": "core_documentation",
-      "sha256": "a2ac6b66b5005992db66b165dd4c80df97d5048aa7d44e3346630e5358e98d05",
+      "sha256": "ed3b9595eff5ed8f13c652c5b3fd04b2aa93abb5d37d9752b3553d01d5db7913",
       "lastmod": null,
       "fetch_status": "ok"
     },
@@ -12357,7 +12357,7 @@
       "md_url": "https://platform.claude.com/docs/en/managed-agents/secure-deployment.md",
       "title": "Secure your deployment",
       "category": "core_documentation",
-      "sha256": "aa64fab5a4a2c36fcd3c6b20c4e00cb3a7db27ed40772997135a549cc189f6aa",
+      "sha256": "4f245365a85e7a0e859e8c7aa16e849acc252f6aced29600448afb9c85530e62",
       "lastmod": null,
       "fetch_status": "ok"
     },
@@ -12368,7 +12368,7 @@
       "md_url": "https://platform.claude.com/docs/en/managed-agents/secure-deployment-monitoring.md",
       "title": "Review and monitor sessions",
       "category": "core_documentation",
-      "sha256": "f61d5bad5b612dc9f7ae24bd9d6e2a303df3a6fe4907f53093d911eecb2541ae",
+      "sha256": "1a36a542fca64aba1b390944af14e93098d9a938068085154b6e71e2d79282af",
       "lastmod": null,
       "fetch_status": "ok"
     },
@@ -12379,7 +12379,7 @@
       "md_url": "https://platform.claude.com/docs/en/managed-agents/secure-deployment-risks.md",
       "title": "Risks and boundaries",
       "category": "core_documentation",
-      "sha256": "436ae18cd36a0b6039227c82adb1be105ecb44bef27ee8ad03868512807f48de",
+      "sha256": "c82f94df440b47895e521cf41c2a9c09733d8829738af2fb4a37233008664a5a",
       "lastmod": null,
       "fetch_status": "ok"
     },
@@ -12412,7 +12412,7 @@
       "md_url": "https://platform.claude.com/docs/en/managed-agents/self-hosted-sandboxes.md",
       "title": "Overview and quickstart",
       "category": "core_documentation",
-      "sha256": "4a04c85d03a734f12a1f4df71531599f50341c68063e5a7b97d0a3fd914600c0",
+      "sha256": "69adcae500376c7f20363471a89ca04f01898041395d8c503e35e3eab6d0baa6",
       "lastmod": null,
       "fetch_status": "ok"
     },
@@ -12456,7 +12456,7 @@
       "md_url": "https://platform.claude.com/docs/en/managed-agents/self-hosted-sandboxes-per-session.md",
       "title": "Sandbox per session",
       "category": "core_documentation",
-      "sha256": "544832283d4fafdc59c7ac9255e0bd91e1d3ec7cf6c438c699bd825f5590797c",
+      "sha256": "51f7996b82d468e827bc1fac838d162c870eb2487aaa2e6bbd25c07f11a7fdb6",
       "lastmod": null,
       "fetch_status": "ok"
     },
@@ -12621,7 +12621,7 @@
       "md_url": "https://platform.claude.com/docs/en/managed-agents/session-operations.md",
       "title": "Session operations",
       "category": "core_documentation",
-      "sha256": "8e5f2bff473383d551d76944718d368e96b6b4cff50571882d789b7c28503edb",
+      "sha256": "a6697d890dde7b9ec31110d16c4e74b9825db247d9694c0b27939eeb4320260e",
       "lastmod": null,
       "fetch_status": "ok"
     },
@@ -12632,7 +12632,7 @@
       "md_url": "https://platform.claude.com/docs/en/managed-agents/session-threads.md",
       "title": "Session threads",
       "category": "core_documentation",
-      "sha256": "69bc5b9b3f20ccf93cbc84b152e87a5d00cb0a660179eacff5cd91e2165bed84",
+      "sha256": "073b01cf5e6c9195716e3ded5673d0f8299a0a5f5426e4ce959380df8d69ca04",
       "lastmod": null,
       "fetch_status": "ok"
     },
@@ -12643,7 +12643,7 @@
       "md_url": "https://platform.claude.com/docs/en/managed-agents/sessions.md",
       "title": "Start a session",
       "category": "core_documentation",
-      "sha256": "7c4e216146435e95c6ef5012b332495d6a07a1c699f8d2c285f0525bc6c55d0f",
+      "sha256": "6fbdd8c37174b040628556d527a472f40f2c8d767632ea3f6c7fa1a358d85b58",
       "lastmod": null,
       "fetch_status": "ok"
     },
@@ -12654,7 +12654,7 @@
       "md_url": "https://platform.claude.com/docs/en/managed-agents/skills.md",
       "title": "Agent Skills",
       "category": "core_documentation",
-      "sha256": "175c9313275cfcbed31486e1a066a2813a3692738b38d20b5ff442c2c5b1c96b",
+      "sha256": "a3ac7bb0997903fd1c624a3e8e06812b41fa58aebbaebb21aa59772219b4d6b7",
       "lastmod": null,
       "fetch_status": "ok"
     },
@@ -12665,7 +12665,7 @@
       "md_url": "https://platform.claude.com/docs/en/managed-agents/tools.md",
       "title": "Tools",
       "category": "core_documentation",
-      "sha256": "f03e7167a90f488cfb0f1325e0b847081292f54cb5c1aa7cb040a04c360cda18",
+      "sha256": "61d38d6c992faeb8065796b5173ae058661ba98b2bba2a134bca6cce48cff72e",
       "lastmod": null,
       "fetch_status": "ok"
     },
@@ -12676,7 +12676,7 @@
       "md_url": "https://platform.claude.com/docs/en/managed-agents/tools-web-restrictions.md",
       "title": "Web tool restrictions",
       "category": "core_documentation",
-      "sha256": "32f2e7f318443b03b8d35021207c7928868a3908b9f71b3920cf727e5e7f5d8c",
+      "sha256": "776efc1c7fbcc0ad7c1fb8d8b3dc67c965784576a9aded9e45c63bafef0a3b87",
       "lastmod": null,
       "fetch_status": "ok"
     },
@@ -12709,7 +12709,7 @@
       "md_url": "https://platform.claude.com/docs/en/managed-agents/workflow-runs.md",
       "title": "Workflow runs",
       "category": "core_documentation",
-      "sha256": "fdf5fc5646048b179a6964b4a2f604dc4da93f6057259c033a22d5abcf5c6948",
+      "sha256": "5f9b282c41ce4f04586bd2f2501802f4bb1d46a9aad3453bc1582abe192a5c24",
       "lastmod": null,
       "fetch_status": "ok"
     },
@@ -13006,7 +13006,7 @@
       "md_url": "https://platform.claude.com/docs/en/release-notes/overview.md",
       "title": "Overview",
       "category": "release_notes",
-      "sha256": "5b3d00ae11b2623b06e0477e89a2ba88c07698732f6d6e203058ed595e7a746c",
+      "sha256": "f2c81e66712b40e76ffaf975121e4b629fbdc68298fba1bfd590b54118c32a0a",
       "lastmod": null,
       "fetch_status": "ok"
     },
