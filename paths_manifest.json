@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-01T06:19:43.926108Z",
+  "generated_at": "2026-12-01T15:16:37.053711Z",
   "sources": [
     "https://platform.claude.com/sitemap.xml",
     "https://code.claude.com/docs/sitemap.xml",
@@ -818,8 +818,8 @@
       "md_url": "https://code.claude.com/docs/en/cli-reference.md",
       "title": "CLI reference",
       "category": "claude_code",
-      "sha256": "da4c034c874ed3f5f36fb007749ef82c586f6c7e04bf9ec3c3d8849fff45a77d",
-      "lastmod": "2026-11-28T19:04:46.283Z",
+      "sha256": "3d69f8deb7b61573a40af6a191e1f14a337c68fd7ce2f13e33c2f5032031fdee",
+      "lastmod": "2026-12-01T12:20:51.062Z",
       "fetch_status": "ok"
     },
     {
@@ -840,8 +840,8 @@
       "md_url": "https://code.claude.com/docs/en/code-mode.md",
       "title": "Run tool calls from code with Code Mode",
       "category": "claude_code",
-      "sha256": "b8d08ce7ef96ef8d1df00fb316d1db01700a72419fdcd9c918f760be090b12ae",
-      "lastmod": "2026-12-01T01:23:23.439Z",
+      "sha256": "a21aa74e97212103b45f074a31fb9c623a8c9e5a0d12b60918d1837b58c59b02",
+      "lastmod": "2026-12-01T14:46:00.982Z",
       "fetch_status": "ok"
     },
     {
@@ -1126,8 +1126,8 @@
       "md_url": "https://code.claude.com/docs/en/env-vars.md",
       "title": "Environment variables",
       "category": "claude_code",
-      "sha256": "f93e8a3abd3cbd5c535fafc8c9e04f9dd9d43b6e138cc0b8c6beedd709a0f573",
-      "lastmod": "2026-12-01T01:27:36.630Z",
+      "sha256": "78bc721ea89cf94a84af62d70ef78b26fee9815f825beb50d2475b8c0c26f801",
+      "lastmod": "2026-12-01T12:20:51.062Z",
       "fetch_status": "ok"
     },
     {
@@ -1456,8 +1456,8 @@
       "md_url": "https://code.claude.com/docs/en/mcp.md",
       "title": "Connect Claude Code to tools via MCP",
       "category": "claude_code",
-      "sha256": "5cb69a8c51e0503348cc22b017262567c284392409196b27ba6f3d3503087446",
-      "lastmod": "2026-11-28T19:22:50.167Z",
+      "sha256": "06e368e39fcafb65a69cf034e66b6cd1ccb1fc4125af584fb85f53b1f205ad01",
+      "lastmod": "2026-12-01T12:20:51.062Z",
       "fetch_status": "ok"
     },
     {
@@ -10795,7 +10795,7 @@
       "md_url": "https://platform.claude.com/docs/en/cli-sdks-libraries/cli/apply.md",
       "title": "Manage resources as code",
       "category": "core_documentation",
-      "sha256": "277c39c61099c4dfc9dd67768fcb5cd24df6a1d88c7f198b656a9316757461ed",
+      "sha256": "bd49b552a2deaf18b307b86d0678ea5fa750a51b44be574531e3527e2fbed650",
       "lastmod": null,
       "fetch_status": "ok"
     },
@@ -11224,7 +11224,7 @@
       "md_url": "https://platform.claude.com/docs/en/manage-claude/cmek-coverage-claude-enterprise.md",
       "title": "Coverage: Claude Enterprise",
       "category": "core_documentation",
-      "sha256": "bd616832f6312830722b77e6bdbdbd3ead9cfb642dcf3ca609c85da1862e27ca",
+      "sha256": "98ca3b82eb0d212fcd3b4bd3bb3540ca02cc3e37c01a586b2ed2897bcdea5fdf",
       "lastmod": null,
       "fetch_status": "ok"
     },
