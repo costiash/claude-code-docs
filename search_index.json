@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-01T03:16:42.778571Z",
+  "generated_at": "2026-12-01T06:19:49.781711Z",
   "pages": [
     {
       "filename": "changelog.md",
@@ -13189,7 +13189,7 @@
         }
       ],
       "terms": {
-        "project": 331,
+        "project": 333,
         "thread": 295,
         "claude": 189,
         "work": 100,
@@ -13202,10 +13202,10 @@
         "code": 56,
         "new": 54,
         "run": 53,
-        "turn": 50,
+        "turn": 51,
         "repository": 50,
+        "setting": 47,
         "github": 46,
-        "setting": 46,
         "open": 45,
         "ask": 44,
         "need": 44,
@@ -13218,8 +13218,8 @@
         "folder": 36,
         "app": 35,
         "fil": 34,
+        "organization": 30,
         "computer": 30,
-        "organization": 29,
         "request": 28,
         "instruction": 26,
         "memory": 26,
@@ -13240,7 +13240,7 @@
         "usage": 21,
         "message": 21
       },
-      "word_count": 9828
+      "word_count": 9846
     },
     {
       "filename": "claude-code__claude-security.md",
