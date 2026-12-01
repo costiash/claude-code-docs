@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-11-30T21:16:34.395170Z",
+  "generated_at": "2026-12-01T00:21:06.242822Z",
   "pages": [
     {
       "filename": "changelog.md",
@@ -12,6 +12,10 @@
         {
           "text": "Changelog",
           "level": 1
+        },
+        {
+          "text": "2.1.333",
+          "level": 2
         },
         {
           "text": "2.1.332",
@@ -1807,58 +1811,58 @@
         }
       ],
       "terms": {
-        "fix": 6362,
-        "session": 2939,
-        "claude": 2410,
-        "now": 2194,
-        "after": 1330,
-        "add": 1213,
-        "improv": 1140,
-        "chang": 1106,
-        "code": 1097,
-        "tool": 1089,
-        "prompt": 1029,
-        "command": 1013,
-        "mode": 991,
-        "show": 979,
-        "instead": 962,
-        "being": 946,
-        "agent": 858,
-        "fail": 845,
-        "model": 770,
-        "background": 747,
-        "plugin": 742,
-        "error": 740,
-        "server": 717,
-        "file": 701,
-        "vscode": 696,
-        "mcp": 656,
-        "start": 631,
-        "hook": 613,
-        "setting": 606,
-        "list": 576,
-        "turn": 569,
-        "read": 551,
-        "permission": 551,
-        "terminal": 549,
-        "while": 532,
-        "run": 525,
-        "runn": 520,
-        "message": 513,
-        "cloud": 512,
-        "one": 488,
-        "window": 482,
-        "open": 479,
-        "remote": 468,
-        "auto": 467,
-        "only": 460,
-        "text": 438,
-        "request": 435,
-        "say": 413,
-        "call": 408,
-        "longer": 407
+        "fix": 6526,
+        "session": 3006,
+        "claude": 2467,
+        "now": 2223,
+        "after": 1386,
+        "add": 1273,
+        "improv": 1172,
+        "chang": 1137,
+        "code": 1134,
+        "tool": 1112,
+        "prompt": 1056,
+        "command": 1046,
+        "mode": 1008,
+        "show": 1003,
+        "being": 971,
+        "instead": 967,
+        "agent": 875,
+        "fail": 860,
+        "model": 788,
+        "vscode": 774,
+        "plugin": 771,
+        "background": 764,
+        "error": 755,
+        "server": 738,
+        "file": 729,
+        "mcp": 670,
+        "start": 657,
+        "hook": 638,
+        "setting": 613,
+        "list": 592,
+        "turn": 591,
+        "read": 569,
+        "terminal": 567,
+        "permission": 562,
+        "while": 559,
+        "runn": 545,
+        "run": 537,
+        "message": 529,
+        "cloud": 526,
+        "open": 509,
+        "window": 506,
+        "one": 505,
+        "remote": 477,
+        "only": 474,
+        "auto": 473,
+        "text": 447,
+        "request": 447,
+        "call": 433,
+        "say": 422,
+        "fil": 417
       },
-      "word_count": 225813
+      "word_count": 231890
     },
     {
       "filename": "claude-code__accessibility.md",
@@ -7609,7 +7613,7 @@
         }
       ],
       "terms": {
-        "claude": 479,
+        "claude": 478,
         "code": 407,
         "tool": 306,
         "session": 299,
@@ -7635,8 +7639,8 @@
         "only": 109,
         "see": 106,
         "subagent": 99,
-        "read": 95,
         "type": 94,
+        "read": 94,
         "each": 91,
         "user": 90,
         "prompt": 90,
@@ -7660,7 +7664,7 @@
         "nam": 64,
         "entry": 63
       },
-      "word_count": 43455
+      "word_count": 43452
     },
     {
       "filename": "claude-code__agent-sdk__typescript-v2-preview.md",
@@ -8425,13 +8429,13 @@
         }
       ],
       "terms": {
-        "session": 722,
+        "session": 721,
         "background": 227,
         "claude": 207,
         "agent": 170,
         "code": 145,
         "view": 143,
-        "start": 141,
+        "start": 140,
         "open": 120,
         "row": 117,
         "run": 115,
@@ -8466,8 +8470,8 @@
         "copy": 57,
         "request": 55,
         "name": 52,
-        "mode": 52,
         "subagent": 51,
+        "mode": 50,
         "new": 49,
         "only": 49,
         "again": 49,
@@ -8476,7 +8480,7 @@
         "without": 45,
         "reply": 45
       },
-      "word_count": 21419
+      "word_count": 21400
     },
     {
       "filename": "claude-code__agents.md",
@@ -10719,58 +10723,58 @@
         }
       ],
       "terms": {
-        "fix": 6553,
-        "session": 2939,
-        "claude": 2413,
-        "now": 2193,
-        "add": 1391,
-        "after": 1330,
-        "chang": 1286,
-        "improv": 1236,
-        "code": 1100,
-        "tool": 1089,
-        "prompt": 1029,
-        "command": 1012,
-        "mode": 991,
-        "show": 979,
-        "instead": 962,
-        "being": 946,
-        "agent": 857,
-        "fail": 845,
-        "model": 769,
-        "background": 747,
-        "plugin": 742,
-        "error": 740,
-        "server": 716,
-        "file": 702,
-        "vscode": 696,
-        "mcp": 656,
-        "start": 631,
-        "hook": 613,
-        "setting": 606,
-        "list": 577,
-        "turn": 569,
-        "read": 551,
-        "permission": 551,
-        "terminal": 549,
-        "while": 532,
-        "run": 525,
-        "runn": 520,
-        "message": 513,
-        "cloud": 512,
-        "one": 488,
-        "window": 482,
-        "open": 479,
-        "remote": 468,
-        "auto": 466,
-        "only": 460,
-        "text": 438,
-        "request": 435,
-        "say": 413,
-        "longer": 408,
-        "call": 408
+        "fix": 6718,
+        "session": 3006,
+        "claude": 2470,
+        "now": 2222,
+        "add": 1452,
+        "after": 1386,
+        "chang": 1318,
+        "improv": 1268,
+        "code": 1137,
+        "tool": 1112,
+        "prompt": 1056,
+        "command": 1045,
+        "mode": 1008,
+        "show": 1003,
+        "being": 971,
+        "instead": 967,
+        "agent": 874,
+        "fail": 860,
+        "model": 787,
+        "vscode": 774,
+        "plugin": 771,
+        "background": 764,
+        "error": 755,
+        "server": 737,
+        "file": 730,
+        "mcp": 670,
+        "start": 657,
+        "hook": 638,
+        "setting": 613,
+        "list": 593,
+        "turn": 591,
+        "read": 569,
+        "terminal": 567,
+        "permission": 562,
+        "while": 559,
+        "runn": 545,
+        "run": 537,
+        "message": 529,
+        "cloud": 526,
+        "open": 509,
+        "window": 506,
+        "one": 505,
+        "remote": 477,
+        "only": 474,
+        "auto": 472,
+        "text": 447,
+        "request": 447,
+        "call": 433,
+        "say": 422,
+        "fil": 417
       },
-      "word_count": 227951
+      "word_count": 234037
     },
     {
       "filename": "claude-code__channels.md",
@@ -10872,7 +10876,7 @@
         "list": 8,
         "chat": 7
       },
-      "word_count": 3248
+      "word_count": 3240
     },
     {
       "filename": "claude-code__channels-reference.md",
@@ -12541,32 +12545,32 @@
         }
       ],
       "terms": {
-        "session": 194,
+        "session": 191,
         "claude": 131,
-        "cloud": 103,
+        "cloud": 102,
         "code": 54,
-        "github": 46,
-        "repository": 43,
-        "run": 42,
-        "environment": 38,
+        "github": 45,
+        "repository": 42,
+        "run": 40,
+        "environment": 37,
         "terminal": 28,
-        "fix": 27,
-        "start": 27,
-        "app": 26,
-        "auto": 24,
+        "start": 26,
+        "app": 25,
+        "fix": 25,
         "see": 24,
         "work": 23,
-        "one": 21,
-        "chang": 21,
+        "auto": 22,
         "branch": 20,
-        "send": 20,
+        "chang": 20,
         "message": 20,
         "open": 20,
+        "one": 19,
+        "send": 19,
         "command": 19,
-        "push": 18,
         "git": 18,
         "organization": 17,
         "host": 17,
+        "push": 16,
         "local": 16,
         "checkout": 16,
         "acces": 15,
@@ -12575,24 +12579,24 @@
         "request": 14,
         "any": 14,
         "account": 14,
-        "check": 13,
         "select": 13,
         "task": 13,
         "remote": 13,
         "install": 13,
-        "instead": 13,
         "upload": 13,
-        "such": 13,
         "fil": 13,
-        "error": 13,
-        "comment": 13,
+        "such": 13,
         "file": 12,
         "setting": 12,
+        "check": 12,
         "without": 12,
-        "doesn": 12,
-        "ask": 11
+        "instead": 12,
+        "error": 12,
+        "comment": 12,
+        "ask": 11,
+        "default": 11
       },
-      "word_count": 6491
+      "word_count": 6372
     },
     {
       "filename": "claude-code__claude-directory.md",
@@ -13185,9 +13189,9 @@
         }
       ],
       "terms": {
-        "project": 327,
+        "project": 331,
         "thread": 295,
-        "claude": 187,
+        "claude": 189,
         "work": 100,
         "cloud": 89,
         "start": 80,
@@ -13195,25 +13199,25 @@
         "one": 72,
         "conversation": 62,
         "task": 60,
-        "code": 54,
+        "code": 56,
         "new": 54,
         "run": 53,
         "turn": 50,
         "repository": 50,
         "github": 46,
         "setting": 46,
+        "open": 45,
         "ask": 44,
         "need": 44,
-        "open": 44,
         "environment": 43,
         "add": 42,
+        "see": 41,
         "repositori": 39,
         "each": 39,
         "own": 36,
         "folder": 36,
-        "app": 34,
+        "app": 35,
         "fil": 34,
-        "see": 32,
         "computer": 30,
         "organization": 29,
         "request": 28,
@@ -13225,18 +13229,18 @@
         "context": 25,
         "pull": 25,
         "connect": 25,
-        "plan": 23,
-        "set": 23,
+        "plan": 24,
+        "don": 24,
         "acces": 23,
         "reach": 22,
+        "desktop": 21,
         "send": 21,
         "once": 21,
         "such": 21,
         "usage": 21,
-        "message": 21,
-        "desktop": 20
+        "message": 21
       },
-      "word_count": 9746
+      "word_count": 9828
     },
     {
       "filename": "claude-code__claude-security.md",
@@ -14437,9 +14441,9 @@
         }
       ],
       "terms": {
-        "review": 67,
+        "review": 66,
         "claude": 41,
-        "run": 29,
+        "run": 28,
         "finding": 26,
         "code": 22,
         "branch": 18,
@@ -14458,13 +14462,13 @@
         "own": 8,
         "ask": 8,
         "text": 8,
-        "one": 8,
         "cloud": 8,
         "skill": 8,
         "file": 7,
         "type": 7,
         "through": 7,
         "post": 7,
+        "one": 7,
         "later": 7,
         "pas": 7,
         "find": 6,
@@ -14488,7 +14492,7 @@
         "see": 5,
         "manag": 5
       },
-      "word_count": 1945
+      "word_count": 1933
     },
     {
       "filename": "claude-code__code-review-pull-requests.md",
@@ -15681,7 +15685,7 @@
         }
       ],
       "terms": {
-        "claude": 138,
+        "claude": 139,
         "code": 83,
         "usage": 76,
         "token": 53,
@@ -15691,14 +15695,14 @@
         "per": 44,
         "request": 36,
         "cost": 33,
+        "context": 33,
         "user": 33,
         "team": 32,
-        "context": 32,
         "run": 32,
+        "each": 31,
         "row": 31,
-        "each": 30,
         "plan": 29,
-        "see": 27,
+        "see": 28,
         "organization": 25,
         "prompt": 25,
         "report": 24,
@@ -15712,27 +15716,27 @@
         "work": 19,
         "developer": 18,
         "cache": 18,
+        "turn": 18,
         "before": 17,
         "set": 17,
+        "start": 17,
         "tool": 17,
-        "turn": 17,
+        "command": 17,
+        "check": 17,
         "setting": 16,
-        "start": 16,
         "bill": 16,
         "line": 16,
+        "conversation": 16,
         "task": 16,
         "console": 16,
-        "conversation": 15,
         "subagent": 15,
+        "output": 15,
+        "send": 15,
         "own": 14,
-        "also": 14,
-        "output": 14,
-        "only": 13,
-        "command": 13,
-        "while": 13,
-        "server": 13
+        "while": 14,
+        "also": 14
       },
-      "word_count": 6198
+      "word_count": 6269
     },
     {
       "filename": "claude-code__cross-session-messaging.md",
@@ -16039,20 +16043,20 @@
         }
       ],
       "terms": {
-        "hook": 37,
-        "claude": 34,
+        "hook": 36,
+        "claude": 33,
         "server": 30,
         "file": 22,
         "setting": 22,
         "see": 22,
-        "load": 21,
-        "session": 20,
+        "load": 20,
+        "session": 19,
         "run": 19,
         "mcp": 18,
         "project": 18,
-        "code": 17,
         "configuration": 17,
         "check": 17,
+        "code": 16,
         "skill": 16,
         "start": 15,
         "doesn": 14,
@@ -16068,7 +16072,6 @@
         "user": 9,
         "still": 9,
         "instead": 8,
-        "list": 8,
         "manag": 8,
         "key": 8,
         "before": 7,
@@ -16077,6 +16080,7 @@
         "show": 7,
         "command": 7,
         "prompt": 7,
+        "list": 7,
         "same": 7,
         "one": 7,
         "environment": 7,
@@ -16090,7 +16094,7 @@
         "ignor": 5,
         "installation": 5
       },
-      "word_count": 2522
+      "word_count": 2507
     },
     {
       "filename": "claude-code__deep-links.md",
@@ -16446,10 +16450,6 @@
           "level": 4
         },
         {
-          "text": "Set up Dispatch",
-          "level": 4
-        },
-        {
           "text": "Extend Claude Code",
           "level": 2
         },
@@ -16602,7 +16602,15 @@
           "level": 5
         },
         {
+          "text": "Sign in with Kerberos",
+          "level": 5
+        },
+        {
           "text": "Forwarding settings that Desktop leaves off",
+          "level": 5
+        },
+        {
+          "text": "Forwarding that Desktop doesn't turn off",
           "level": 5
         },
         {
@@ -16627,6 +16635,10 @@
         },
         {
           "text": "Handle requests that arrive while you are away",
+          "level": 5
+        },
+        {
+          "text": "Why a task waits in Auto mode or Bypass permissions",
           "level": 5
         },
         {
@@ -16692,6 +16704,22 @@
         {
           "text": "Use MCP servers set up on the remote machine",
           "level": 4
+        },
+        {
+          "text": "Plugin hooks that don't run in an SSH session",
+          "level": 4
+        },
+        {
+          "text": "Define a plugin's hook on the remote machine",
+          "level": 5
+        },
+        {
+          "text": "Install a plugin on the remote machine",
+          "level": 5
+        },
+        {
+          "text": "Fix a hook that gave no usable answer",
+          "level": 5
         },
         {
           "text": "Open an SSH session from a link",
@@ -16927,24 +16955,25 @@
         }
       ],
       "terms": {
-        "claude": 177,
-        "ssh": 116,
+        "claude": 189,
+        "ssh": 125,
         "session": 77,
-        "host": 71,
+        "host": 72,
+        "json": 55,
         "pane": 54,
-        "json": 50,
+        "setting": 50,
         "desktop": 49,
-        "setting": 47,
         "file": 46,
         "browser": 46,
-        "code": 43,
-        "config": 35,
+        "code": 44,
+        "config": 39,
         "run": 33,
         "open": 33,
         "mode": 32,
+        "devbox": 31,
+        "permission": 30,
+        "user": 29,
         "server": 29,
-        "permission": 28,
-        "user": 28,
         "cmd": 27,
         "prompt": 26,
         "com": 25,
@@ -16952,33 +16981,32 @@
         "chang": 25,
         "fil": 25,
         "true": 25,
-        "devbox": 25,
         "remote": 24,
+        "key": 23,
         "auto": 23,
         "preview": 22,
         "port": 22,
         "app": 21,
         "show": 21,
-        "key": 21,
         "dev": 21,
         "panel": 21,
+        "command": 20,
+        "script": 20,
         "proxycommand": 20,
         "before": 19,
-        "command": 19,
         "see": 18,
         "start": 18,
         "project": 18,
-        "script": 18,
+        "check": 18,
         "connection": 18,
         "external": 17,
-        "check": 17,
         "manag": 17,
         "sshhostallowlist": 17,
         "chat": 16,
         "review": 16,
         "window": 16
       },
-      "word_count": 35177
+      "word_count": 37412
     },
     {
       "filename": "claude-code__desktop-ios-simulator.md",
@@ -17663,7 +17691,7 @@
       "terms": {
         "claude": 503,
         "set": 429,
-        "code": 398,
+        "code": 399,
         "session": 168,
         "default": 165,
         "model": 152,
@@ -19106,11 +19134,11 @@
         "network": 35,
         "com": 34,
         "organization": 34,
+        "directory": 34,
         "again": 33,
-        "directory": 33,
         "disk": 33
       },
-      "word_count": 89472
+      "word_count": 89459
     },
     {
       "filename": "claude-code__fast-mode.md",
@@ -19126,6 +19154,10 @@
         {
           "text": "Toggle fast mode",
           "level": 2
+        },
+        {
+          "text": "Toggle fast mode while Claude is working",
+          "level": 3
         },
         {
           "text": "Switch models while fast mode is on",
@@ -19197,37 +19229,37 @@
         }
       ],
       "terms": {
-        "mode": 156,
-        "fast": 149,
-        "claude": 58,
-        "model": 41,
+        "mode": 157,
+        "fast": 150,
+        "claude": 54,
+        "model": 40,
         "session": 39,
-        "organization": 38,
-        "opu": 37,
-        "turn": 37,
-        "code": 36,
+        "organization": 39,
+        "opu": 36,
+        "turn": 35,
+        "code": 34,
         "usage": 30,
+        "switch": 24,
         "spe": 23,
-        "switch": 23,
-        "api": 21,
-        "run": 21,
+        "api": 23,
+        "run": 22,
         "fable": 20,
         "check": 19,
         "credit": 18,
         "interactive": 16,
+        "anthropic": 16,
         "see": 16,
-        "support": 15,
+        "standard": 16,
         "off": 15,
-        "anthropic": 15,
-        "standard": 15,
+        "request": 15,
         "set": 15,
+        "support": 14,
         "cost": 14,
         "platform": 14,
-        "request": 14,
         "console": 14,
         "setting": 14,
+        "work": 13,
         "agent": 13,
-        "work": 12,
         "plan": 11,
         "team": 11,
         "enterprise": 11,
@@ -19235,20 +19267,20 @@
         "disabl": 11,
         "available": 10,
         "per": 10,
+        "toggle": 10,
         "user": 10,
         "only": 10,
+        "while": 10,
         "message": 10,
-        "toggle": 9,
         "cloud": 9,
         "requir": 9,
-        "doesn": 9,
         "enable": 9,
-        "while": 9,
         "default": 9,
         "where": 9,
-        "configuration": 8
+        "configuration": 8,
+        "stay": 8
       },
-      "word_count": 3431
+      "word_count": 3419
     },
     {
       "filename": "claude-code__feature-availability.md",
@@ -19303,7 +19335,7 @@
         }
       ],
       "terms": {
-        "claude": 78,
+        "claude": 77,
         "sup": 58,
         "cloud": 39,
         "google": 36,
@@ -19313,7 +19345,7 @@
         "manag": 27,
         "session": 27,
         "anthropic": 25,
-        "available": 21,
+        "available": 23,
         "enterprise": 20,
         "model": 20,
         "featur": 19,
@@ -19335,10 +19367,10 @@
         "console": 11,
         "tab": 11,
         "account": 11,
-        "opu": 11,
         "gateway": 11,
         "aws": 10,
         "setting": 10,
+        "opu": 10,
         "same": 10,
         "note": 9,
         "admin": 9,
@@ -19354,7 +19386,7 @@
         "fable": 8,
         "requir": 8
       },
-      "word_count": 2609
+      "word_count": 2611
     },
     {
       "filename": "claude-code__features-overview.md",
@@ -19564,19 +19596,19 @@
         "conversation": 26,
         "selection": 24,
         "tmux": 22,
-        "sett": 21,
         "open": 21,
         "mode": 20,
         "screen": 20,
+        "sett": 20,
         "wheel": 20,
         "key": 20,
+        "classic": 19,
         "work": 19,
-        "classic": 18,
-        "renderer": 17,
-        "run": 17,
+        "renderer": 18,
+        "run": 18,
+        "set": 17,
         "select": 17,
         "while": 16,
-        "set": 16,
         "keep": 15,
         "doesn": 14,
         "after": 14,
@@ -19589,20 +19621,20 @@
         "list": 13,
         "show": 13,
         "file": 12,
-        "relaunch": 12,
         "instead": 12,
         "row": 12,
         "turn": 12,
         "such": 11,
         "jump": 11,
         "output": 11,
+        "relaunch": 11,
         "transcript": 11,
         "also": 11,
         "text": 11,
         "keyboard": 11,
         "one": 11
       },
-      "word_count": 4585
+      "word_count": 4589
     },
     {
       "filename": "claude-code__gateways.md",
@@ -20610,7 +20642,7 @@
         "terminal": 8,
         "same": 8
       },
-      "word_count": 3686
+      "word_count": 3689
     },
     {
       "filename": "claude-code__goal.md",
@@ -21485,13 +21517,13 @@
         }
       ],
       "terms": {
-        "hook": 531,
+        "hook": 530,
         "claude": 271,
         "code": 199,
         "json": 158,
-        "command": 153,
+        "command": 152,
         "event": 148,
-        "run": 148,
+        "run": 147,
         "tool": 143,
         "session": 140,
         "block": 127,
@@ -21505,12 +21537,12 @@
         "theme": 80,
         "bash": 76,
         "file": 70,
-        "call": 69,
         "prompt": 68,
+        "call": 68,
         "input": 66,
-        "match": 62,
-        "only": 61,
-        "see": 60,
+        "see": 61,
+        "match": 61,
+        "only": 60,
         "matcher": 59,
         "start": 58,
         "set": 56,
@@ -21536,7 +21568,7 @@
         "doesn": 42,
         "read": 41
       },
-      "word_count": 41210
+      "word_count": 41194
     },
     {
       "filename": "claude-code__hooks-guide.md",
@@ -21683,58 +21715,58 @@
         }
       ],
       "terms": {
-        "hook": 226,
+        "hook": 227,
         "claude": 139,
         "code": 100,
-        "tool": 71,
+        "tool": 74,
         "command": 68,
         "see": 55,
         "event": 52,
         "run": 48,
-        "file": 43,
+        "file": 44,
         "json": 42,
         "exit": 40,
         "session": 39,
         "block": 38,
-        "call": 36,
-        "permission": 32,
+        "call": 37,
+        "permission": 31,
         "prompt": 29,
-        "field": 28,
-        "add": 27,
+        "add": 28,
+        "input": 27,
         "mode": 27,
-        "input": 26,
+        "field": 27,
         "output": 26,
         "fir": 26,
+        "script": 25,
         "before": 24,
         "agent": 24,
-        "example": 24,
-        "script": 24,
         "notification": 23,
         "setting": 23,
         "instead": 23,
+        "example": 23,
         "matcher": 23,
-        "after": 21,
-        "only": 21,
+        "match": 23,
+        "after": 22,
         "shell": 20,
         "return": 20,
-        "match": 20,
+        "only": 20,
+        "such": 20,
         "edit": 19,
         "mcp": 19,
         "each": 19,
-        "such": 19,
         "start": 18,
         "reference": 18,
         "set": 18,
+        "check": 18,
         "every": 18,
         "model": 17,
         "appear": 17,
-        "check": 17,
         "server": 17,
         "fil": 16,
         "show": 16,
         "turn": 16
       },
-      "word_count": 8879
+      "word_count": 8922
     },
     {
       "filename": "claude-code__how-claude-code-works.md",
@@ -22174,8 +22206,8 @@
         "wait": 31,
         "see": 29,
         "only": 29,
-        "doesn": 29,
         "next": 28,
+        "doesn": 28,
         "back": 27,
         "shell": 27,
         "answer": 27,
@@ -22187,10 +22219,10 @@
         "clear": 25,
         "runn": 25,
         "off": 25,
-        "current": 25,
-        "type": 25
+        "type": 25,
+        "first": 24
       },
-      "word_count": 11651
+      "word_count": 11644
     },
     {
       "filename": "claude-code__jetbrains.md",
@@ -23689,13 +23721,13 @@
       "terms": {
         "claude": 179,
         "code": 152,
-        "manag": 144,
-        "setting": 124,
+        "manag": 143,
         "source": 124,
+        "setting": 122,
         "key": 111,
         "policy": 82,
         "value": 70,
-        "file": 66,
+        "file": 64,
         "read": 55,
         "one": 52,
         "session": 52,
@@ -23704,11 +23736,11 @@
         "list": 49,
         "set": 48,
         "every": 46,
-        "entry": 45,
-        "only": 43,
-        "appli": 39,
+        "entry": 44,
+        "only": 42,
         "each": 38,
         "invalid": 38,
+        "appli": 37,
         "later": 33,
         "sourc": 32,
         "mdm": 32,
@@ -23716,10 +23748,10 @@
         "see": 30,
         "machine": 29,
         "any": 29,
-        "user": 28,
         "run": 28,
-        "such": 26,
+        "user": 27,
         "developer": 25,
+        "such": 25,
         "enforc": 25,
         "registry": 24,
         "parent": 23,
@@ -23738,7 +23770,7 @@
         "other": 18,
         "same": 18
       },
-      "word_count": 7971
+      "word_count": 7916
     },
     {
       "filename": "claude-code__mcp.md",
@@ -24652,7 +24684,7 @@
         "let": 4,
         "writ": 4
       },
-      "word_count": 7563
+      "word_count": 7553
     },
     {
       "filename": "claude-code__microsoft-foundry.md",
@@ -24824,9 +24856,9 @@
         "cloud": 22,
         "remote": 14,
         "control": 14,
-        "dispatch": 14,
         "task": 12,
         "phone": 12,
+        "dispatch": 12,
         "see": 12,
         "run": 11,
         "work": 10,
@@ -24834,7 +24866,6 @@
         "runn": 7,
         "machine": 7,
         "open": 7,
-        "plan": 7,
         "mobile": 6,
         "need": 6,
         "local": 6,
@@ -24842,16 +24873,17 @@
         "message": 5,
         "same": 5,
         "computer": 5,
-        "available": 4,
         "ios": 4,
         "project": 4,
         "desktop": 4,
         "one": 4,
         "new": 4,
+        "plan": 4,
         "connect": 4,
         "terminal": 4,
         "notification": 4,
         "file": 3,
+        "available": 3,
         "android": 3,
         "where": 3,
         "reach": 3,
@@ -24868,7 +24900,7 @@
         "environment": 3,
         "photo": 3
       },
-      "word_count": 1194
+      "word_count": 1171
     },
     {
       "filename": "claude-code__model-config.md",
@@ -25135,9 +25167,9 @@
         }
       ],
       "terms": {
-        "model": 613,
-        "claude": 310,
-        "code": 243,
+        "model": 616,
+        "claude": 314,
+        "code": 244,
         "session": 198,
         "set": 178,
         "default": 173,
@@ -25154,15 +25186,15 @@
         "organization": 70,
         "list": 67,
         "switch": 66,
+        "manag": 66,
         "fable": 64,
-        "manag": 64,
+        "platform": 62,
         "provider": 62,
+        "anthropic": 61,
         "fallback": 61,
         "start": 60,
-        "anthropic": 59,
-        "platform": 59,
         "later": 57,
-        "agent": 55,
+        "agent": 56,
         "resolv": 54,
         "appli": 53,
         "picker": 53,
@@ -25174,19 +25206,19 @@
         "before": 45,
         "doesn": 45,
         "sett": 44,
+        "cloud": 44,
         "also": 44,
         "turn": 44,
         "api": 43,
         "only": 43,
         "subagent": 43,
-        "cloud": 42,
-        "user": 41,
         "show": 41,
         "block": 41,
         "bedrock": 40,
+        "user": 40,
         "allowlist": 40
       },
-      "word_count": 18356
+      "word_count": 18386
     },
     {
       "filename": "claude-code__monitoring-usage.md",
@@ -26060,6 +26092,10 @@
           "level": 4
         },
         {
+          "text": "Countdown after three blocks in a row",
+          "level": 4
+        },
+        {
           "text": "How auto mode evaluates actions",
           "level": 3
         },
@@ -26158,32 +26194,32 @@
       ],
       "terms": {
         "mode": 273,
-        "claude": 239,
-        "code": 198,
-        "session": 196,
-        "prompt": 149,
-        "permission": 127,
-        "start": 119,
+        "claude": 243,
+        "code": 200,
+        "session": 197,
+        "prompt": 151,
+        "permission": 126,
+        "start": 118,
         "auto": 117,
-        "command": 109,
+        "command": 110,
+        "run": 105,
         "path": 105,
-        "run": 102,
         "classifier": 94,
         "set": 80,
-        "read": 77,
+        "read": 78,
         "check": 73,
         "such": 68,
         "setting": 65,
-        "action": 58,
-        "allow": 58,
-        "block": 57,
-        "work": 55,
+        "block": 63,
+        "action": 60,
+        "allow": 59,
+        "work": 56,
         "file": 52,
-        "plan": 52,
         "removal": 52,
         "mod": 51,
         "review": 51,
-        "see": 50,
+        "plan": 51,
+        "see": 51,
         "model": 49,
         "ask": 48,
         "critical": 47,
@@ -26193,22 +26229,22 @@
         "own": 41,
         "doesn": 41,
         "tool": 40,
-        "approve": 39,
-        "rul": 39,
+        "approve": 40,
+        "rul": 40,
+        "terminal": 39,
         "one": 39,
-        "terminal": 38,
         "deni": 38,
-        "only": 37,
         "rule": 37,
         "target": 37,
         "before": 36,
         "shell": 36,
+        "only": 36,
         "server": 36,
         "variable": 36,
         "instead": 35,
         "each": 35
       },
-      "word_count": 15636
+      "word_count": 15733
     },
     {
       "filename": "claude-code__permissions.md",
@@ -26537,20 +26573,19 @@
         }
       ],
       "terms": {
-        "claude": 22,
+        "claude": 21,
         "code": 17,
         "run": 17,
-        "session": 17,
-        "desktop": 14,
-        "work": 14,
+        "session": 16,
+        "work": 13,
         "cli": 12,
+        "desktop": 11,
         "terminal": 10,
         "review": 10,
-        "app": 10,
         "cloud": 10,
-        "task": 9,
+        "app": 8,
         "integration": 7,
-        "mobile": 7,
+        "task": 7,
         "platform": 6,
         "where": 6,
         "jetbrain": 6,
@@ -26559,12 +26594,12 @@
         "computer": 6,
         "control": 6,
         "web": 5,
+        "mobile": 5,
         "like": 5,
         "project": 5,
         "server": 5,
         "ide": 5,
         "shar": 5,
-        "dispatch": 5,
         "gitlab": 5,
         "connect": 4,
         "provider": 4,
@@ -26572,7 +26607,6 @@
         "inside": 4,
         "runn": 4,
         "start": 4,
-        "away": 4,
         "enterprise": 4,
         "extension": 4,
         "browser": 4,
@@ -26584,11 +26618,13 @@
         "set": 3,
         "agent": 3,
         "visual": 3,
-        "setup": 3,
         "disconnect": 3,
-        "while": 3
+        "away": 3,
+        "local": 3,
+        "dispatch": 3,
+        "let": 3
       },
-      "word_count": 1066
+      "word_count": 1024
     },
     {
       "filename": "claude-code__plugin-evals.md",
@@ -27369,11 +27405,11 @@
         "language": 30,
         "code": 28,
         "install": 27,
-        "dialog": 17,
         "file": 16,
-        "start": 15,
+        "dialog": 16,
         "lsp": 14,
         "recommendation": 14,
+        "start": 14,
         "see": 13,
         "diagnostic": 12,
         "official": 12,
@@ -27381,19 +27417,18 @@
         "error": 11,
         "intelligence": 10,
         "edit": 10,
-        "session": 10,
-        "appear": 10,
         "after": 9,
         "marketplace": 9,
+        "appear": 9,
+        "session": 8,
         "table": 7,
         "offer": 7,
-        "one": 6,
         "extension": 6,
         "find": 5,
+        "one": 5,
         "list": 5,
         "tool": 5,
         "troubleshoot": 5,
-        "never": 5,
         "type": 4,
         "instead": 4,
         "get": 4,
@@ -27405,6 +27440,7 @@
         "shell": 4,
         "read": 4,
         "report": 4,
+        "never": 4,
         "stop": 4,
         "index": 3,
         "symbol": 3,
@@ -27414,7 +27450,7 @@
         "run": 3,
         "each": 3
       },
-      "word_count": 1531
+      "word_count": 1505
     },
     {
       "filename": "claude-code__plugins__components.md",
@@ -29409,34 +29445,34 @@
         }
       ],
       "terms": {
-        "mod": 112,
+        "mod": 113,
         "claude": 78,
-        "code": 56,
-        "load": 39,
-        "session": 35,
+        "code": 59,
+        "load": 38,
+        "session": 37,
         "hook": 33,
         "call": 30,
         "run": 26,
         "each": 24,
         "event": 22,
         "ask": 21,
-        "directory": 21,
         "plugin": 20,
+        "directory": 20,
         "one": 17,
-        "file": 16,
         "tool": 16,
+        "reload": 15,
         "check": 15,
+        "file": 14,
         "write": 14,
         "count": 14,
-        "reload": 14,
-        "fil": 13,
+        "module": 13,
+        "change": 13,
         "test": 13,
-        "module": 12,
         "function": 12,
         "nam": 12,
         "start": 12,
-        "change": 12,
         "add": 11,
+        "fil": 11,
         "read": 11,
         "method": 11,
         "list": 11,
@@ -29447,7 +29483,6 @@
         "without": 10,
         "writ": 9,
         "own": 9,
-        "turn": 9,
         "name": 9,
         "line": 9,
         "such": 9,
@@ -29455,12 +29490,13 @@
         "first": 8,
         "version": 8,
         "path": 8,
+        "turn": 8,
         "keep": 8,
         "every": 8,
         "fail": 8,
         "next": 7
       },
-      "word_count": 3732
+      "word_count": 3720
     },
     {
       "filename": "claude-code__plugins__mods__events.md",
@@ -29750,13 +29786,13 @@
       ],
       "terms": {
         "draw": 42,
-        "code": 33,
+        "code": 32,
         "pane": 26,
         "tmux": 24,
         "text": 23,
         "line": 22,
-        "claude": 20,
         "one": 20,
+        "claude": 19,
         "terminal": 19,
         "show": 17,
         "inside": 16,
@@ -29776,16 +29812,16 @@
         "open": 9,
         "word": 9,
         "button": 8,
-        "each": 8,
         "hold": 8,
         "later": 8,
         "picture": 8,
-        "save": 7,
+        "each": 7,
         "number": 7,
         "set": 7,
         "diff": 6,
         "list": 6,
         "add": 6,
+        "save": 6,
         "three": 6,
         "lin": 6,
         "bold": 6,
@@ -29800,7 +29836,7 @@
         "placeholder": 5,
         "other": 5
       },
-      "word_count": 2741
+      "word_count": 2731
     },
     {
       "filename": "claude-code__plugins__mods__interface.md",
@@ -30019,20 +30055,20 @@
         }
       ],
       "terms": {
-        "mod": 158,
+        "mod": 156,
         "code": 117,
-        "claude": 101,
+        "claude": 100,
         "draw": 96,
         "pane": 86,
         "call": 80,
-        "one": 69,
         "session": 68,
+        "one": 68,
         "hook": 64,
         "tab": 59,
         "row": 55,
         "color": 55,
         "each": 52,
-        "show": 46,
+        "show": 45,
         "user": 45,
         "button": 44,
         "terminal": 43,
@@ -30041,20 +30077,20 @@
         "text": 40,
         "start": 40,
         "run": 40,
-        "change": 38,
         "open": 38,
-        "prompt": 36,
+        "change": 36,
+        "prompt": 35,
         "own": 33,
         "backdrop": 33,
-        "add": 31,
+        "add": 32,
         "write": 31,
+        "such": 30,
         "key": 30,
         "other": 30,
         "again": 30,
         "keep": 29,
         "desktop": 29,
         "theme": 29,
-        "such": 28,
         "doesn": 28,
         "message": 28,
         "band": 27,
@@ -30070,7 +30106,7 @@
         "example": 24,
         "new": 24
       },
-      "word_count": 13513
+      "word_count": 13483
     },
     {
       "filename": "claude-code__plugins__mods__overview.md",
@@ -30157,9 +30193,9 @@
         }
       ],
       "terms": {
-        "mod": 123,
-        "claude": 78,
-        "code": 68,
+        "mod": 122,
+        "claude": 77,
+        "code": 67,
         "run": 38,
         "hook": 36,
         "call": 32,
@@ -30171,7 +30207,7 @@
         "see": 22,
         "load": 21,
         "event": 20,
-        "prompt": 20,
+        "prompt": 18,
         "draw": 18,
         "command": 17,
         "setting": 16,
@@ -30181,11 +30217,11 @@
         "built": 13,
         "add": 12,
         "each": 12,
-        "show": 12,
         "doe": 12,
         "list": 12,
         "own": 11,
         "fil": 11,
+        "show": 11,
         "file": 10,
         "before": 10,
         "request": 10,
@@ -30194,8 +30230,6 @@
         "spinner": 10,
         "app": 10,
         "yes": 10,
-        "interface": 9,
-        "change": 9,
         "mcp": 9,
         "count": 9,
         "desktop": 9,
@@ -30203,12 +30237,14 @@
         "stop": 9,
         "terminal": 9,
         "where": 8,
+        "interface": 8,
+        "change": 8,
         "server": 8,
         "tab": 8,
         "while": 8,
         "start": 8
       },
-      "word_count": 3497
+      "word_count": 3475
     },
     {
       "filename": "claude-code__plugins__mods__reference.md",
@@ -30724,7 +30760,6 @@
         "change": 15,
         "fix": 15,
         "row": 15,
-        "reload": 14,
         "install": 14,
         "own": 14,
         "setting": 14,
@@ -30732,9 +30767,10 @@
         "each": 14,
         "time": 14,
         "band": 14,
-        "noth": 13
+        "noth": 13,
+        "transcript": 13
       },
-      "word_count": 6011
+      "word_count": 6006
     },
     {
       "filename": "claude-code__plugins__org.md",
@@ -32548,7 +32584,7 @@
         "request": 81,
         "code": 76,
         "conversation": 67,
-        "model": 59,
+        "model": 58,
         "cach": 53,
         "session": 49,
         "tool": 47,
@@ -32571,8 +32607,8 @@
         "new": 20,
         "api": 19,
         "first": 19,
-        "mode": 19,
         "definition": 18,
+        "mode": 18,
         "mid": 18,
         "run": 17,
         "later": 16,
@@ -32594,7 +32630,7 @@
         "default": 12,
         "also": 12
       },
-      "word_count": 5677
+      "word_count": 5670
     },
     {
       "filename": "claude-code__prompt-library.md",
@@ -32969,58 +33005,58 @@
         }
       ],
       "terms": {
-        "session": 237,
-        "claude": 206,
-        "code": 156,
-        "remote": 142,
-        "control": 134,
+        "session": 233,
+        "claude": 201,
+        "code": 154,
+        "remote": 141,
+        "control": 133,
         "run": 88,
-        "server": 62,
+        "server": 61,
         "start": 57,
-        "connect": 53,
-        "device": 50,
-        "app": 44,
+        "connect": 52,
+        "device": 49,
         "organization": 44,
         "set": 42,
-        "terminal": 41,
-        "machine": 36,
+        "app": 41,
+        "terminal": 39,
         "one": 36,
+        "machine": 35,
         "conversation": 34,
-        "message": 32,
         "sign": 32,
         "turn": 31,
         "see": 30,
+        "message": 30,
         "setting": 30,
-        "requir": 30,
+        "requir": 29,
         "after": 29,
         "show": 28,
         "command": 28,
         "instead": 28,
-        "mobile": 27,
         "only": 27,
         "open": 26,
+        "mobile": 25,
         "runn": 25,
-        "mode": 25,
         "devic": 24,
+        "mode": 24,
         "new": 24,
         "local": 23,
-        "while": 23,
         "file": 22,
-        "work": 22,
+        "while": 22,
         "again": 22,
+        "work": 21,
         "reconnect": 21,
         "cloud": 21,
         "trust": 21,
         "default": 21,
         "own": 21,
         "check": 20,
-        "interactive": 20,
         "off": 20,
-        "another": 19,
         "keep": 19,
-        "without": 19
+        "without": 19,
+        "such": 19,
+        "available": 18
       },
-      "word_count": 9348
+      "word_count": 9241
     },
     {
       "filename": "claude-code__routines.md",
@@ -34041,22 +34077,22 @@
         }
       ],
       "terms": {
-        "plugin": 57,
-        "review": 56,
-        "claude": 40,
+        "plugin": 61,
+        "review": 58,
+        "claude": 41,
         "code": 24,
-        "check": 22,
+        "check": 23,
+        "session": 21,
         "turn": 21,
         "commit": 20,
-        "session": 19,
         "model": 19,
         "pattern": 19,
+        "install": 18,
         "per": 18,
         "file": 17,
+        "run": 17,
         "edit": 17,
         "security": 16,
-        "install": 16,
-        "run": 16,
         "match": 14,
         "each": 13,
         "same": 12,
@@ -34072,9 +34108,11 @@
         "one": 9,
         "disable": 9,
         "guidance": 8,
+        "hook": 8,
         "issu": 7,
         "find": 7,
         "doe": 7,
+        "see": 7,
         "tool": 7,
         "python": 7,
         "agent": 7,
@@ -34087,12 +34125,10 @@
         "push": 7,
         "rul": 7,
         "str": 7,
-        "see": 6,
         "local": 6,
-        "setting": 6,
-        "scope": 6
+        "setting": 6
       },
-      "word_count": 2626
+      "word_count": 2693
     },
     {
       "filename": "claude-code__self-hosted-environments.md",
@@ -35661,17 +35697,17 @@
         }
       ],
       "terms": {
-        "claude": 131,
+        "claude": 130,
         "setting": 128,
-        "code": 117,
-        "file": 117,
+        "code": 116,
+        "file": 116,
         "manag": 82,
-        "key": 76,
+        "key": 75,
         "session": 70,
         "project": 58,
-        "set": 56,
+        "set": 55,
         "one": 37,
-        "value": 34,
+        "value": 33,
         "fil": 30,
         "appli": 28,
         "change": 27,
@@ -35695,8 +35731,8 @@
         "model": 17,
         "cloud": 17,
         "any": 17,
-        "doesn": 17,
         "same": 16,
+        "doesn": 16,
         "apply": 16,
         "scope": 15,
         "environment": 15,
@@ -35712,7 +35748,7 @@
         "keep": 13,
         "say": 13
       },
-      "word_count": 5842
+      "word_count": 5820
     },
     {
       "filename": "claude-code__settings-example.md",
@@ -36567,23 +36603,23 @@
         "file": 322,
         "manag": 268,
         "sandbox": 256,
-        "session": 253,
+        "session": 254,
         "default": 237,
         "set": 221,
         "json": 219,
         "command": 219,
-        "model": 218,
+        "model": 217,
         "any": 208,
         "key": 199,
-        "turn": 166,
+        "turn": 165,
         "type": 164,
         "one": 158,
         "scope": 158,
         "only": 140,
         "run": 133,
-        "mode": 133,
+        "mode": 132,
         "such": 127,
-        "off": 122,
+        "off": 121,
         "theme": 121,
         "user": 120,
         "unset": 118,
@@ -36612,7 +36648,7 @@
         "boolean": 73,
         "start": 72
       },
-      "word_count": 55970
+      "word_count": 55966
     },
     {
       "filename": "claude-code__setup.md",
@@ -37422,10 +37458,6 @@
           "level": 2
         },
         {
-          "text": "Generate visual output",
-          "level": 3
-        },
-        {
           "text": "Troubleshooting",
           "level": 2
         },
@@ -37459,58 +37491,58 @@
         }
       ],
       "terms": {
-        "skill": 222,
-        "claude": 171,
-        "name": 58,
-        "code": 55,
+        "skill": 195,
+        "claude": 150,
+        "name": 59,
         "command": 41,
-        "run": 33,
-        "plugin": 28,
-        "description": 26,
-        "tool": 25,
-        "context": 23,
-        "file": 22,
+        "code": 38,
+        "plugin": 30,
+        "tool": 27,
+        "run": 24,
         "agent": 22,
-        "add": 20,
-        "project": 20,
-        "later": 19,
+        "context": 21,
         "anthropic": 19,
+        "add": 18,
+        "project": 18,
+        "description": 18,
         "dir": 18,
         "deploy": 18,
-        "bundl": 17,
-        "one": 17,
-        "model": 17,
+        "bundl": 16,
+        "later": 16,
+        "model": 16,
+        "one": 15,
         "allow": 15,
-        "instruction": 14,
-        "load": 14,
-        "fil": 14,
-        "work": 14,
+        "true": 15,
         "invocation": 14,
-        "session": 14,
         "chang": 14,
         "sync": 14,
-        "true": 14,
-        "only": 13,
-        "list": 13,
-        "check": 13,
+        "instruction": 13,
+        "session": 13,
         "app": 13,
         "commit": 13,
+        "disable": 13,
         "fork": 13,
+        "argument": 13,
         "bash": 13,
-        "disable": 12,
-        "such": 11,
-        "follow": 11,
-        "test": 11,
-        "git": 11,
-        "api": 11,
-        "review": 11,
-        "user": 11,
-        "before": 10,
-        "script": 10,
-        "off": 10,
-        "directory": 10
+        "file": 11,
+        "load": 11,
+        "only": 11,
+        "json": 11,
+        "fil": 10,
+        "work": 10,
+        "git": 10,
+        "eval": 10,
+        "false": 10,
+        "skilloverrid": 10,
+        "theme": 10,
+        "null": 10,
+        "off": 9,
+        "build": 9,
+        "api": 9,
+        "yaml": 9,
+        "doctor": 9
       },
-      "word_count": 15998
+      "word_count": 15007
     },
     {
       "filename": "claude-code__slack.md",
@@ -38105,7 +38137,7 @@
         "also": 28,
         "without": 28
       },
-      "word_count": 15143
+      "word_count": 15139
     },
     {
       "filename": "claude-code__terminal-config.md",
@@ -38617,43 +38649,43 @@
       ],
       "terms": {
         "claude": 223,
-        "tool": 178,
+        "tool": 177,
         "code": 117,
         "command": 93,
         "session": 86,
         "file": 62,
         "run": 54,
-        "subagent": 52,
+        "subagent": 50,
         "set": 45,
         "read": 43,
-        "agent": 40,
         "bash": 40,
-        "list": 39,
-        "permission": 37,
-        "see": 37,
-        "match": 37,
+        "see": 39,
+        "agent": 39,
+        "match": 39,
+        "list": 37,
         "background": 37,
-        "only": 34,
+        "permission": 36,
+        "only": 33,
         "powershell": 33,
         "rule": 33,
-        "prompt": 31,
+        "prompt": 30,
         "default": 30,
         "one": 30,
         "task": 29,
-        "start": 29,
         "behavior": 28,
-        "instead": 28,
-        "fil": 28,
         "call": 28,
         "such": 28,
+        "start": 28,
         "available": 27,
         "hook": 27,
-        "rul": 25,
+        "instead": 27,
+        "fil": 27,
+        "rul": 26,
+        "ask": 24,
         "end": 24,
         "same": 24,
         "result": 24,
-        "ask": 23,
-        "deny": 23,
+        "deny": 24,
         "limit": 23,
         "watch": 23,
         "before": 22,
@@ -38667,7 +38699,7 @@
         "also": 21,
         "doesn": 21
       },
-      "word_count": 13370
+      "word_count": 13333
     },
     {
       "filename": "claude-code__troubleshoot-install.md",
@@ -40140,14 +40172,14 @@
         }
       ],
       "terms": {
-        "worktree": 210,
+        "worktree": 209,
         "claude": 144,
         "code": 104,
         "session": 86,
         "directory": 67,
         "git": 59,
         "checkout": 44,
-        "run": 43,
+        "run": 42,
         "fil": 42,
         "branch": 42,
         "repository": 40,
@@ -40169,8 +40201,8 @@
         "message": 21,
         "resume": 20,
         "before": 18,
-        "own": 18,
         "default": 18,
+        "own": 17,
         "new": 17,
         "file": 16,
         "other": 16,
@@ -40191,7 +40223,7 @@
         "see": 13,
         "only": 13
       },
-      "word_count": 6436
+      "word_count": 6428
     },
     {
       "filename": "claude-code__zero-data-retention.md",
@@ -40238,12 +40270,12 @@
         }
       ],
       "terms": {
-        "claude": 49,
+        "claude": 52,
         "zdr": 46,
         "code": 27,
         "organization": 23,
         "data": 15,
-        "anthropic": 15,
+        "anthropic": 14,
         "account": 13,
         "enterprise": 13,
         "model": 12,
@@ -40252,14 +40284,15 @@
         "session": 10,
         "available": 9,
         "enabl": 9,
-        "requir": 8,
         "featur": 7,
+        "requir": 7,
         "under": 7,
+        "includ": 6,
         "disabl": 6,
         "request": 6,
         "prompt": 6,
-        "stor": 6,
         "team": 6,
+        "stor": 5,
         "where": 5,
         "cowork": 5,
         "see": 5,
@@ -40269,7 +40302,6 @@
         "retain": 5,
         "conversation": 5,
         "zero": 4,
-        "includ": 4,
         "standard": 4,
         "contact": 4,
         "hipaa": 4,
@@ -40279,6 +40311,7 @@
         "artifact": 4,
         "fable": 4,
         "policy": 4,
+        "doc": 3,
         "qualifi": 3,
         "enablement": 3,
         "respons": 3,
@@ -40286,8 +40319,7 @@
         "configuration": 3,
         "local": 3,
         "mode": 3,
-        "administrative": 3,
-        "analytic": 3
+        "administrative": 3
       },
       "word_count": 1181
     },
@@ -41296,28 +41328,28 @@
         }
       ],
       "terms": {
-        "claude": 193,
+        "claude": 195,
         "mtok": 168,
         "token": 133,
         "pric": 97,
         "model": 81,
         "tool": 67,
-        "usd": 46,
+        "usd": 47,
         "prompt": 39,
-        "opu": 37,
         "google": 37,
         "ccu": 36,
         "cache": 35,
+        "opu": 35,
         "input": 34,
         "cloud": 33,
         "per": 30,
         "request": 30,
+        "api": 29,
         "platform": 28,
+        "see": 28,
         "standard": 28,
-        "see": 27,
+        "bill": 28,
         "manag": 27,
-        "bill": 27,
-        "api": 26,
         "sup": 24,
         "sonnet": 24,
         "usage": 24,
@@ -41325,11 +41357,11 @@
         "aws": 21,
         "bedrock": 20,
         "discount": 20,
-        "available": 19,
         "anthropic": 18,
         "mytho": 18,
         "limit": 18,
         "multiplier": 18,
+        "available": 18,
         "appli": 17,
         "mode": 17,
         "additional": 17,
@@ -41347,7 +41379,7 @@
         "search": 14,
         "except": 13
       },
-      "word_count": 5702
+      "word_count": 5752
     },
     {
       "filename": "docs__en__about-claude__use-case-guides__commerce-agents.md",
@@ -44693,11 +44725,11 @@
       ],
       "terms": {
         "claude": 167,
-        "result": 95,
+        "result": 96,
         "tool": 83,
         "member": 82,
         "tab": 72,
-        "block": 69,
+        "block": 70,
         "text": 58,
         "browser": 57,
         "call": 57,
@@ -44705,7 +44737,7 @@
         "return": 49,
         "page": 42,
         "each": 40,
-        "api": 36,
+        "api": 37,
         "toolset": 33,
         "read": 30,
         "entry": 27,
@@ -44743,7 +44775,7 @@
         "reference": 15,
         "default": 15
       },
-      "word_count": 11158
+      "word_count": 11161
     },
     {
       "filename": "docs__en__agents-and-tools__tool-use__build-a-tool-using-agent.md",
@@ -45187,57 +45219,57 @@
       ],
       "terms": {
         "claude": 243,
-        "tool": 124,
+        "tool": 127,
         "computer": 70,
         "action": 61,
-        "screenshot": 59,
+        "screenshot": 60,
         "opu": 49,
+        "block": 45,
         "model": 44,
-        "block": 44,
-        "toolset": 41,
+        "toolset": 42,
         "member": 39,
-        "return": 37,
-        "each": 35,
-        "request": 35,
+        "return": 38,
+        "each": 36,
+        "request": 36,
         "api": 31,
         "prompt": 31,
         "sonnet": 30,
         "environment": 29,
         "loop": 27,
+        "result": 26,
         "step": 26,
         "one": 25,
         "batch": 25,
-        "result": 25,
         "call": 24,
         "text": 24,
         "fable": 23,
         "mytho": 23,
-        "such": 23,
         "every": 23,
         "agent": 22,
+        "such": 22,
+        "see": 22,
         "limit": 22,
         "before": 22,
-        "see": 21,
         "run": 21,
-        "image": 21,
         "click": 21,
         "example": 20,
+        "image": 20,
         "title": 19,
+        "beta": 19,
+        "header": 19,
         "application": 19,
-        "beta": 18,
         "only": 17,
+        "turn": 17,
         "task": 17,
+        "display": 17,
         "platform": 16,
         "version": 16,
-        "header": 16,
-        "turn": 16,
+        "need": 16,
         "codegroup": 16,
-        "display": 16,
         "keep": 16,
-        "token": 16,
-        "haiku": 15
+        "token": 16
       },
-      "word_count": 12488
+      "word_count": 12536
     },
     {
       "filename": "docs__en__agents-and-tools__tool-use__define-tools.md",
@@ -47803,6 +47835,10 @@
           "level": 3
         },
         {
+          "text": "Beta CMEK Not Approved Error Details",
+          "level": 3
+        },
+        {
           "text": "Beta Currency",
           "level": 3
         },
@@ -47815,7 +47851,23 @@
           "level": 3
         },
         {
+          "text": "Beta External Key Not Found Error Details",
+          "level": 3
+        },
+        {
+          "text": "Beta External Key Provider Mismatch Error Details",
+          "level": 3
+        },
+        {
           "text": "Beta Gateway Timeout Error Object",
+          "level": 3
+        },
+        {
+          "text": "Beta GCP Project Controlled By Another Organization Error Details",
+          "level": 3
+        },
+        {
+          "text": "Beta GCP Project Not Verified Error Details",
           "level": 3
         },
         {
@@ -47847,7 +47899,19 @@
           "level": 3
         },
         {
+          "text": "Beta Region Not Supported Error Details",
+          "level": 3
+        },
+        {
           "text": "Beta Request Body Timeout Error Details",
+          "level": 3
+        },
+        {
+          "text": "Beta Storage In Use Error Details",
+          "level": 3
+        },
+        {
+          "text": "Beta Storage Not Approved Error Details",
           "level": 3
         },
         {
@@ -47859,7 +47923,27 @@
           "level": 2
         },
         {
+          "text": "cmek_not_approved",
+          "level": 3
+        },
+        {
+          "text": "external_key_not_found",
+          "level": 3
+        },
+        {
+          "text": "external_key_provider_mismatch",
+          "level": 3
+        },
+        {
+          "text": "gcp_project_not_verified",
+          "level": 3
+        },
+        {
           "text": "organization_not_enrolled_in_beta",
+          "level": 3
+        },
+        {
+          "text": "region_not_supported",
           "level": 3
         },
         {
@@ -47867,7 +47951,19 @@
           "level": 3
         },
         {
+          "text": "storage_not_approved",
+          "level": 3
+        },
+        {
           "text": "unsupported_charset",
+          "level": 3
+        },
+        {
+          "text": "gcp_project_controlled_by_another_organization",
+          "level": 3
+        },
+        {
+          "text": "storage_in_use",
           "level": 3
         },
         {
@@ -50803,6 +50899,62 @@
           "level": 5
         },
         {
+          "text": "Beta \u203a User Profiles \u203a Providers \u203a Google \u203a Data Controls",
+          "level": 2
+        },
+        {
+          "text": "Get Google-Managed Data Controls",
+          "level": 3
+        },
+        {
+          "text": "Path parameters",
+          "level": 4
+        },
+        {
+          "text": "Headers",
+          "level": 4
+        },
+        {
+          "text": "Returns",
+          "level": 4
+        },
+        {
+          "text": "Example",
+          "level": 4
+        },
+        {
+          "text": "Response (200)",
+          "level": 5
+        },
+        {
+          "text": "Update Google-Managed Data Controls",
+          "level": 3
+        },
+        {
+          "text": "Path parameters",
+          "level": 4
+        },
+        {
+          "text": "Headers",
+          "level": 4
+        },
+        {
+          "text": "Body parameters",
+          "level": 4
+        },
+        {
+          "text": "Returns",
+          "level": 4
+        },
+        {
+          "text": "Example",
+          "level": 4
+        },
+        {
+          "text": "Response (200)",
+          "level": 5
+        },
+        {
           "text": "Beta \u203a Dreams",
           "level": 2
         },
@@ -51164,6 +51316,142 @@
         },
         {
           "text": "Archive Tunnel Certificate",
+          "level": 3
+        },
+        {
+          "text": "Path parameters",
+          "level": 4
+        },
+        {
+          "text": "Headers",
+          "level": 4
+        },
+        {
+          "text": "Returns",
+          "level": 4
+        },
+        {
+          "text": "Example",
+          "level": 4
+        },
+        {
+          "text": "Response (200)",
+          "level": 5
+        },
+        {
+          "text": "Beta \u203a Compliance \u203a Review \u203a Cases",
+          "level": 2
+        },
+        {
+          "text": "List Review Cases",
+          "level": 3
+        },
+        {
+          "text": "Query parameters",
+          "level": 4
+        },
+        {
+          "text": "Headers",
+          "level": 4
+        },
+        {
+          "text": "Returns",
+          "level": 4
+        },
+        {
+          "text": "Example",
+          "level": 4
+        },
+        {
+          "text": "Response (200)",
+          "level": 5
+        },
+        {
+          "text": "Get Review Case",
+          "level": 3
+        },
+        {
+          "text": "Path parameters",
+          "level": 4
+        },
+        {
+          "text": "Headers",
+          "level": 4
+        },
+        {
+          "text": "Returns",
+          "level": 4
+        },
+        {
+          "text": "Example",
+          "level": 4
+        },
+        {
+          "text": "Response (200)",
+          "level": 5
+        },
+        {
+          "text": "Respond to Review Case",
+          "level": 3
+        },
+        {
+          "text": "Path parameters",
+          "level": 4
+        },
+        {
+          "text": "Headers",
+          "level": 4
+        },
+        {
+          "text": "Body parameters",
+          "level": 4
+        },
+        {
+          "text": "Returns",
+          "level": 4
+        },
+        {
+          "text": "Example",
+          "level": 4
+        },
+        {
+          "text": "Response (200)",
+          "level": 5
+        },
+        {
+          "text": "Beta \u203a Compliance \u203a Review \u203a Notices",
+          "level": 2
+        },
+        {
+          "text": "List Review Notices",
+          "level": 3
+        },
+        {
+          "text": "Query parameters",
+          "level": 4
+        },
+        {
+          "text": "Headers",
+          "level": 4
+        },
+        {
+          "text": "Returns",
+          "level": 4
+        },
+        {
+          "text": "Example",
+          "level": 4
+        },
+        {
+          "text": "Response (200)",
+          "level": 5
+        },
+        {
+          "text": "Beta \u203a Compliance \u203a Review \u203a Items",
+          "level": 2
+        },
+        {
+          "text": "Get Review Item",
           "level": 3
         },
         {
@@ -52347,6 +52635,66 @@
           "level": 5
         },
         {
+          "text": "Beta \u203a Organization \u203a Providers \u203a Google \u203a Projects \u203a Data Controls",
+          "level": 2
+        },
+        {
+          "text": "Get Google-Managed Project Data Controls",
+          "level": 3
+        },
+        {
+          "text": "Path parameters",
+          "level": 4
+        },
+        {
+          "text": "Headers",
+          "level": 4
+        },
+        {
+          "text": "Returns",
+          "level": 4
+        },
+        {
+          "text": "Example",
+          "level": 4
+        },
+        {
+          "text": "Response (200)",
+          "level": 5
+        },
+        {
+          "text": "Update Google-Managed Project Data Controls",
+          "level": 3
+        },
+        {
+          "text": "Path parameters",
+          "level": 4
+        },
+        {
+          "text": "Headers",
+          "level": 4
+        },
+        {
+          "text": "Body parameters",
+          "level": 4
+        },
+        {
+          "text": "Returns",
+          "level": 4
+        },
+        {
+          "text": "Errors",
+          "level": 4
+        },
+        {
+          "text": "Example",
+          "level": 4
+        },
+        {
+          "text": "Response (200)",
+          "level": 5
+        },
+        {
           "text": "Beta \u203a Organization \u203a Users",
           "level": 2
         },
@@ -53136,6 +53484,10 @@
         },
         {
           "text": "Returns",
+          "level": 4
+        },
+        {
+          "text": "Errors",
           "level": 4
         },
         {
@@ -55968,58 +56320,58 @@
         }
       ],
       "terms": {
-        "tool": 3883,
-        "request": 3564,
-        "value": 3411,
-        "deprecat": 2485,
-        "claude": 2408,
-        "need": 2043,
-        "longer": 2042,
-        "remove": 1916,
-        "default": 1818,
-        "model": 1744,
-        "member": 1729,
-        "organization": 1653,
-        "call": 1588,
-        "workspace": 1578,
-        "user": 1496,
-        "api": 1417,
-        "agent": 1414,
-        "version": 1402,
+        "tool": 4201,
+        "request": 3768,
+        "value": 3575,
+        "deprecat": 2580,
+        "claude": 2471,
+        "need": 2121,
+        "longer": 2117,
+        "default": 2018,
+        "remove": 1990,
+        "member": 1983,
+        "model": 1920,
+        "organization": 1714,
+        "call": 1646,
+        "workspace": 1606,
+        "user": 1558,
+        "api": 1493,
+        "version": 1439,
+        "format": 1430,
+        "agent": 1427,
+        "time": 1384,
+        "return": 1372,
+        "response": 1351,
         "session": 1349,
-        "format": 1338,
-        "time": 1297,
-        "return": 1287,
-        "response": 1268,
-        "only": 1210,
-        "http": 1183,
-        "server": 1182,
-        "content": 1179,
-        "result": 998,
-        "send": 980,
-        "whether": 965,
-        "beta": 961,
-        "per": 961,
-        "error": 951,
-        "shap": 950,
-        "one": 945,
-        "date": 941,
-        "must": 927,
-        "key": 914,
-        "block": 897,
-        "name": 848,
-        "null": 842,
-        "example": 836,
-        "skill": 827,
-        "header": 809,
-        "token": 799,
-        "each": 799,
-        "input": 790,
-        "enabl": 779,
-        "list": 769,
-        "set": 758
+        "only": 1277,
+        "content": 1247,
+        "http": 1234,
+        "server": 1225,
+        "key": 1203,
+        "result": 1072,
+        "per": 1066,
+        "send": 1045,
+        "block": 1038,
+        "whether": 1024,
+        "one": 1021,
+        "beta": 1004,
+        "date": 996,
+        "must": 994,
+        "shap": 988,
+        "error": 980,
+        "name": 921,
+        "enabl": 881,
+        "token": 878,
+        "null": 878,
+        "input": 857,
+        "each": 856,
+        "example": 854,
+        "skill": 850,
+        "header": 833,
+        "set": 803,
+        "list": 799
       },
-      "word_count": 466744
+      "word_count": 498524
     },
     {
       "filename": "docs__en__api__beta-headers.md",
@@ -56775,7 +57127,7 @@
         "name": 162,
         "must": 157
       },
-      "word_count": 56016
+      "word_count": 56028
     },
     {
       "filename": "docs__en__api__beta__agents__archive.md",
@@ -56861,7 +57213,7 @@
         "organization": 11,
         "credit": 11
       },
-      "word_count": 3423
+      "word_count": 3425
     },
     {
       "filename": "docs__en__api__beta__agents__create.md",
@@ -56947,7 +57299,7 @@
         "ask": 22,
         "some": 22
       },
-      "word_count": 7932
+      "word_count": 7934
     },
     {
       "filename": "docs__en__api__beta__agents__list.md",
@@ -57033,7 +57385,7 @@
         "some": 11,
         "caus": 11
       },
-      "word_count": 3502
+      "word_count": 3504
     },
     {
       "filename": "docs__en__api__beta__agents__retrieve.md",
@@ -57123,7 +57475,7 @@
         "caus": 11,
         "organization": 11
       },
-      "word_count": 3444
+      "word_count": 3446
     },
     {
       "filename": "docs__en__api__beta__agents__update.md",
@@ -57213,7 +57565,7 @@
         "ask": 22,
         "some": 22
       },
-      "word_count": 8064
+      "word_count": 8066
     },
     {
       "filename": "docs__en__api__beta__agents__versions.md",
@@ -57307,7 +57659,7 @@
         "ask": 11,
         "some": 11
       },
-      "word_count": 3470
+      "word_count": 3472
     },
     {
       "filename": "docs__en__api__beta__agents__versions__list.md",
@@ -57397,7 +57749,1303 @@
         "ask": 11,
         "some": 11
       },
-      "word_count": 3470
+      "word_count": 3472
+    },
+    {
+      "filename": "docs__en__api__beta__compliance.md",
+      "id": "docs/en/api/beta/compliance",
+      "title": "Compliance (Beta)",
+      "category": "api_reference",
+      "url": "https://platform.claude.com/docs/en/api/beta/compliance",
+      "headings": [
+        {
+          "text": "Compliance",
+          "level": 1
+        },
+        {
+          "text": "Compliance \u203a Review \u203a Cases",
+          "level": 2
+        },
+        {
+          "text": "List Review Cases",
+          "level": 3
+        },
+        {
+          "text": "Query parameters",
+          "level": 4
+        },
+        {
+          "text": "Headers",
+          "level": 4
+        },
+        {
+          "text": "Returns",
+          "level": 4
+        },
+        {
+          "text": "Example",
+          "level": 4
+        },
+        {
+          "text": "Response (200)",
+          "level": 5
+        },
+        {
+          "text": "Get Review Case",
+          "level": 3
+        },
+        {
+          "text": "Path parameters",
+          "level": 4
+        },
+        {
+          "text": "Headers",
+          "level": 4
+        },
+        {
+          "text": "Returns",
+          "level": 4
+        },
+        {
+          "text": "Example",
+          "level": 4
+        },
+        {
+          "text": "Response (200)",
+          "level": 5
+        },
+        {
+          "text": "Respond to Review Case",
+          "level": 3
+        },
+        {
+          "text": "Path parameters",
+          "level": 4
+        },
+        {
+          "text": "Headers",
+          "level": 4
+        },
+        {
+          "text": "Body parameters",
+          "level": 4
+        },
+        {
+          "text": "Returns",
+          "level": 4
+        },
+        {
+          "text": "Example",
+          "level": 4
+        },
+        {
+          "text": "Response (200)",
+          "level": 5
+        },
+        {
+          "text": "Compliance \u203a Review \u203a Notices",
+          "level": 2
+        },
+        {
+          "text": "List Review Notices",
+          "level": 3
+        },
+        {
+          "text": "Query parameters",
+          "level": 4
+        },
+        {
+          "text": "Headers",
+          "level": 4
+        },
+        {
+          "text": "Returns",
+          "level": 4
+        },
+        {
+          "text": "Example",
+          "level": 4
+        },
+        {
+          "text": "Response (200)",
+          "level": 5
+        },
+        {
+          "text": "Compliance \u203a Review \u203a Items",
+          "level": 2
+        },
+        {
+          "text": "Get Review Item",
+          "level": 3
+        },
+        {
+          "text": "Path parameters",
+          "level": 4
+        },
+        {
+          "text": "Headers",
+          "level": 4
+        },
+        {
+          "text": "Returns",
+          "level": 4
+        },
+        {
+          "text": "Example",
+          "level": 4
+        },
+        {
+          "text": "Response (200)",
+          "level": 5
+        }
+      ],
+      "terms": {
+        "tool": 310,
+        "member": 251,
+        "model": 168,
+        "default": 162,
+        "block": 141,
+        "request": 134,
+        "value": 118,
+        "toolset": 109,
+        "per": 105,
+        "enabl": 98,
+        "schema": 79,
+        "return": 78,
+        "token": 78,
+        "load": 75,
+        "result": 74,
+        "whose": 72,
+        "same": 69,
+        "content": 68,
+        "every": 67,
+        "input": 67,
+        "response": 66,
+        "case": 64,
+        "only": 62,
+        "minimum": 60,
+        "whether": 59,
+        "cache": 58,
+        "serv": 57,
+        "deprecat": 55,
+        "false": 55,
+        "time": 54,
+        "anthropic": 54,
+        "number": 53,
+        "api": 52,
+        "must": 52,
+        "overrid": 52,
+        "true": 51,
+        "resolv": 49,
+        "defer": 49,
+        "config": 48,
+        "resolve": 48,
+        "offer": 48,
+        "documentation": 48,
+        "withheld": 48,
+        "call": 46,
+        "used": 46,
+        "message": 44,
+        "need": 44,
+        "longer": 43,
+        "server": 43,
+        "entry": 43
+      },
+      "word_count": 20176
+    },
+    {
+      "filename": "docs__en__api__beta__compliance__review.md",
+      "id": "docs/en/api/beta/compliance/review",
+      "title": "Review (Beta)",
+      "category": "api_reference",
+      "url": "https://platform.claude.com/docs/en/api/beta/compliance/review",
+      "headings": [
+        {
+          "text": "Review",
+          "level": 1
+        },
+        {
+          "text": "Domain types",
+          "level": 2
+        },
+        {
+          "text": "Beta Compliance Review Order",
+          "level": 3
+        },
+        {
+          "text": "Review \u203a Cases",
+          "level": 2
+        },
+        {
+          "text": "List Review Cases",
+          "level": 3
+        },
+        {
+          "text": "Query parameters",
+          "level": 4
+        },
+        {
+          "text": "Headers",
+          "level": 4
+        },
+        {
+          "text": "Returns",
+          "level": 4
+        },
+        {
+          "text": "Example",
+          "level": 4
+        },
+        {
+          "text": "Response (200)",
+          "level": 5
+        },
+        {
+          "text": "Get Review Case",
+          "level": 3
+        },
+        {
+          "text": "Path parameters",
+          "level": 4
+        },
+        {
+          "text": "Headers",
+          "level": 4
+        },
+        {
+          "text": "Returns",
+          "level": 4
+        },
+        {
+          "text": "Example",
+          "level": 4
+        },
+        {
+          "text": "Response (200)",
+          "level": 5
+        },
+        {
+          "text": "Respond to Review Case",
+          "level": 3
+        },
+        {
+          "text": "Path parameters",
+          "level": 4
+        },
+        {
+          "text": "Headers",
+          "level": 4
+        },
+        {
+          "text": "Body parameters",
+          "level": 4
+        },
+        {
+          "text": "Returns",
+          "level": 4
+        },
+        {
+          "text": "Example",
+          "level": 4
+        },
+        {
+          "text": "Response (200)",
+          "level": 5
+        },
+        {
+          "text": "Review \u203a Notices",
+          "level": 2
+        },
+        {
+          "text": "List Review Notices",
+          "level": 3
+        },
+        {
+          "text": "Query parameters",
+          "level": 4
+        },
+        {
+          "text": "Headers",
+          "level": 4
+        },
+        {
+          "text": "Returns",
+          "level": 4
+        },
+        {
+          "text": "Example",
+          "level": 4
+        },
+        {
+          "text": "Response (200)",
+          "level": 5
+        },
+        {
+          "text": "Review \u203a Items",
+          "level": 2
+        },
+        {
+          "text": "Get Review Item",
+          "level": 3
+        },
+        {
+          "text": "Path parameters",
+          "level": 4
+        },
+        {
+          "text": "Headers",
+          "level": 4
+        },
+        {
+          "text": "Returns",
+          "level": 4
+        },
+        {
+          "text": "Example",
+          "level": 4
+        },
+        {
+          "text": "Response (200)",
+          "level": 5
+        }
+      ],
+      "terms": {
+        "tool": 310,
+        "member": 251,
+        "model": 168,
+        "default": 162,
+        "block": 141,
+        "request": 134,
+        "value": 118,
+        "toolset": 109,
+        "per": 105,
+        "enabl": 98,
+        "schema": 79,
+        "return": 78,
+        "token": 78,
+        "load": 75,
+        "result": 74,
+        "whose": 72,
+        "same": 69,
+        "content": 68,
+        "every": 67,
+        "input": 67,
+        "response": 66,
+        "case": 64,
+        "only": 62,
+        "minimum": 60,
+        "whether": 59,
+        "cache": 58,
+        "serv": 57,
+        "deprecat": 55,
+        "false": 55,
+        "time": 54,
+        "anthropic": 54,
+        "number": 53,
+        "api": 52,
+        "must": 52,
+        "overrid": 52,
+        "true": 51,
+        "resolv": 49,
+        "defer": 49,
+        "config": 48,
+        "resolve": 48,
+        "offer": 48,
+        "documentation": 48,
+        "withheld": 48,
+        "call": 46,
+        "used": 46,
+        "message": 44,
+        "need": 44,
+        "longer": 43,
+        "server": 43,
+        "entry": 43
+      },
+      "word_count": 20198
+    },
+    {
+      "filename": "docs__en__api__beta__compliance__review__cases.md",
+      "id": "docs/en/api/beta/compliance/review/cases",
+      "title": "Cases (Beta)",
+      "category": "api_reference",
+      "url": "https://platform.claude.com/docs/en/api/beta/compliance/review/cases",
+      "headings": [
+        {
+          "text": "Cases",
+          "level": 1
+        },
+        {
+          "text": "List Review Cases",
+          "level": 2
+        },
+        {
+          "text": "Query parameters",
+          "level": 3
+        },
+        {
+          "text": "Headers",
+          "level": 3
+        },
+        {
+          "text": "Returns",
+          "level": 3
+        },
+        {
+          "text": "Example",
+          "level": 3
+        },
+        {
+          "text": "Response (200)",
+          "level": 4
+        },
+        {
+          "text": "Get Review Case",
+          "level": 2
+        },
+        {
+          "text": "Path parameters",
+          "level": 3
+        },
+        {
+          "text": "Headers",
+          "level": 3
+        },
+        {
+          "text": "Returns",
+          "level": 3
+        },
+        {
+          "text": "Example",
+          "level": 3
+        },
+        {
+          "text": "Response (200)",
+          "level": 4
+        },
+        {
+          "text": "Respond to Review Case",
+          "level": 2
+        },
+        {
+          "text": "Path parameters",
+          "level": 3
+        },
+        {
+          "text": "Headers",
+          "level": 3
+        },
+        {
+          "text": "Body parameters",
+          "level": 3
+        },
+        {
+          "text": "Returns",
+          "level": 3
+        },
+        {
+          "text": "Example",
+          "level": 3
+        },
+        {
+          "text": "Response (200)",
+          "level": 4
+        },
+        {
+          "text": "Domain types",
+          "level": 2
+        },
+        {
+          "text": "Beta Compliance Review Case",
+          "level": 3
+        },
+        {
+          "text": "Beta Compliance Review Case Close Reason",
+          "level": 3
+        },
+        {
+          "text": "Beta Compliance Review Case Closed",
+          "level": 3
+        },
+        {
+          "text": "Beta Compliance Review Case Open",
+          "level": 3
+        },
+        {
+          "text": "Beta Compliance Review Case Order By",
+          "level": 3
+        },
+        {
+          "text": "Beta Compliance Review Case Status",
+          "level": 3
+        },
+        {
+          "text": "Beta Compliance Review Case Status Filter",
+          "level": 3
+        },
+        {
+          "text": "Beta Compliance Review Determination",
+          "level": 3
+        },
+        {
+          "text": "Beta Compliance Review Enforcement Action",
+          "level": 3
+        },
+        {
+          "text": "Beta Compliance Review Policy Category",
+          "level": 3
+        },
+        {
+          "text": "Beta Compliance Review Transcript",
+          "level": 3
+        },
+        {
+          "text": "Beta Compliance Review Verdict Param",
+          "level": 3
+        },
+        {
+          "text": "Beta Compliance Review Violated Policy Category",
+          "level": 3
+        }
+      ],
+      "terms": {
+        "case": 93,
+        "anthropic": 62,
+        "value": 48,
+        "response": 46,
+        "time": 43,
+        "messag": 36,
+        "clos": 31,
+        "cas": 30,
+        "review": 30,
+        "request": 30,
+        "deprecat": 30,
+        "longer": 29,
+        "flagg": 27,
+        "need": 26,
+        "return": 24,
+        "remove": 24,
+        "beta": 23,
+        "message": 23,
+        "sent": 22,
+        "mean": 21,
+        "wait": 20,
+        "send": 19,
+        "new": 19,
+        "null": 19,
+        "valu": 19,
+        "appear": 18,
+        "accept": 18,
+        "format": 17,
+        "claude": 16,
+        "date": 16,
+        "don": 16,
+        "know": 16,
+        "api": 15,
+        "before": 15,
+        "one": 15,
+        "end": 15,
+        "compliance": 14,
+        "belong": 14,
+        "version": 12,
+        "shap": 12,
+        "respond": 12,
+        "workspace": 12,
+        "list": 11,
+        "organization": 11,
+        "only": 11,
+        "chang": 11,
+        "action": 11,
+        "none": 11,
+        "why": 11,
+        "doesn": 11
+      },
+      "word_count": 4483
+    },
+    {
+      "filename": "docs__en__api__beta__compliance__review__cases__list.md",
+      "id": "docs/en/api/beta/compliance/review/cases/list",
+      "title": "List Review Cases (Beta)",
+      "category": "api_reference",
+      "url": "https://platform.claude.com/docs/en/api/beta/compliance/review/cases/list",
+      "headings": [
+        {
+          "text": "List Review Cases",
+          "level": 1
+        },
+        {
+          "text": "Query parameters",
+          "level": 2
+        },
+        {
+          "text": "Headers",
+          "level": 2
+        },
+        {
+          "text": "Returns",
+          "level": 2
+        },
+        {
+          "text": "Example",
+          "level": 2
+        },
+        {
+          "text": "Response (200)",
+          "level": 3
+        }
+      ],
+      "terms": {
+        "cas": 26,
+        "time": 22,
+        "return": 18,
+        "case": 16,
+        "value": 14,
+        "anthropic": 13,
+        "request": 11,
+        "format": 11,
+        "only": 10,
+        "date": 10,
+        "response": 10,
+        "deprecat": 10,
+        "longer": 9,
+        "page": 8,
+        "whose": 8,
+        "need": 8,
+        "remove": 8,
+        "clos": 7,
+        "messag": 7,
+        "claude": 6,
+        "send": 6,
+        "after": 6,
+        "sort": 6,
+        "new": 6,
+        "before": 6,
+        "null": 6,
+        "list": 5,
+        "api": 5,
+        "default": 5,
+        "sent": 5,
+        "wait": 5,
+        "flagg": 5,
+        "review": 4,
+        "beta": 4,
+        "first": 4,
+        "last": 4,
+        "header": 4,
+        "message": 4,
+        "version": 4,
+        "shap": 4,
+        "http": 3,
+        "platform": 3,
+        "com": 3,
+        "doc": 3,
+        "get": 3,
+        "read": 3,
+        "match": 3,
+        "parameter": 3,
+        "chang": 3,
+        "cursor": 3
+      },
+      "word_count": 1278
+    },
+    {
+      "filename": "docs__en__api__beta__compliance__review__cases__respond.md",
+      "id": "docs/en/api/beta/compliance/review/cases/respond",
+      "title": "Respond to Review Case (Beta)",
+      "category": "api_reference",
+      "url": "https://platform.claude.com/docs/en/api/beta/compliance/review/cases/respond",
+      "headings": [
+        {
+          "text": "Respond to Review Case",
+          "level": 1
+        },
+        {
+          "text": "Path parameters",
+          "level": 2
+        },
+        {
+          "text": "Headers",
+          "level": 2
+        },
+        {
+          "text": "Body parameters",
+          "level": 2
+        },
+        {
+          "text": "Returns",
+          "level": 2
+        },
+        {
+          "text": "Example",
+          "level": 2
+        },
+        {
+          "text": "Response (200)",
+          "level": 3
+        }
+      ],
+      "terms": {
+        "case": 25,
+        "value": 14,
+        "response": 12,
+        "anthropic": 12,
+        "request": 10,
+        "deprecat": 10,
+        "need": 10,
+        "messag": 10,
+        "longer": 9,
+        "clos": 8,
+        "remove": 8,
+        "api": 7,
+        "send": 7,
+        "review": 6,
+        "claude": 6,
+        "message": 6,
+        "flagg": 6,
+        "respond": 5,
+        "valu": 5,
+        "one": 5,
+        "appear": 5,
+        "sent": 5,
+        "time": 5,
+        "beta": 4,
+        "conclusion": 4,
+        "return": 4,
+        "none": 4,
+        "version": 4,
+        "shap": 4,
+        "violat": 4,
+        "policy": 4,
+        "accept": 4,
+        "null": 4,
+        "http": 3,
+        "platform": 3,
+        "com": 3,
+        "doc": 3,
+        "list": 3,
+        "chang": 3,
+        "end": 3,
+        "doesn": 3,
+        "weapon": 3,
+        "organization": 3,
+        "new": 3,
+        "don": 3,
+        "know": 3,
+        "belong": 3,
+        "wait": 3,
+        "mean": 3,
+        "workspace": 3
+      },
+      "word_count": 1194
+    },
+    {
+      "filename": "docs__en__api__beta__compliance__review__cases__retrieve.md",
+      "id": "docs/en/api/beta/compliance/review/cases/retrieve",
+      "title": "Get Review Case (Beta)",
+      "category": "api_reference",
+      "url": "https://platform.claude.com/docs/en/api/beta/compliance/review/cases/retrieve",
+      "headings": [
+        {
+          "text": "Get Review Case",
+          "level": 1
+        },
+        {
+          "text": "Path parameters",
+          "level": 2
+        },
+        {
+          "text": "Headers",
+          "level": 2
+        },
+        {
+          "text": "Returns",
+          "level": 2
+        },
+        {
+          "text": "Example",
+          "level": 2
+        },
+        {
+          "text": "Response (200)",
+          "level": 3
+        }
+      ],
+      "terms": {
+        "case": 18,
+        "value": 13,
+        "anthropic": 12,
+        "deprecat": 10,
+        "longer": 9,
+        "need": 8,
+        "remove": 8,
+        "request": 8,
+        "response": 8,
+        "messag": 7,
+        "claude": 6,
+        "sent": 6,
+        "flagg": 6,
+        "review": 5,
+        "api": 5,
+        "time": 5,
+        "beta": 4,
+        "version": 4,
+        "send": 4,
+        "shap": 4,
+        "null": 4,
+        "clos": 4,
+        "get": 3,
+        "http": 3,
+        "platform": 3,
+        "com": 3,
+        "doc": 3,
+        "one": 3,
+        "doesn": 3,
+        "organization": 3,
+        "new": 3,
+        "valu": 3,
+        "appear": 3,
+        "accept": 3,
+        "don": 3,
+        "know": 3,
+        "belong": 3,
+        "wait": 3,
+        "mean": 3,
+        "message": 3,
+        "workspace": 3,
+        "read": 2,
+        "key": 2,
+        "return": 2,
+        "header": 2,
+        "want": 2,
+        "about": 2,
+        "here": 2,
+        "select": 2,
+        "remov": 2
+      },
+      "word_count": 858
+    },
+    {
+      "filename": "docs__en__api__beta__compliance__review__items.md",
+      "id": "docs/en/api/beta/compliance/review/items",
+      "title": "Items (Beta)",
+      "category": "api_reference",
+      "url": "https://platform.claude.com/docs/en/api/beta/compliance/review/items",
+      "headings": [
+        {
+          "text": "Items",
+          "level": 1
+        },
+        {
+          "text": "Get Review Item",
+          "level": 2
+        },
+        {
+          "text": "Path parameters",
+          "level": 3
+        },
+        {
+          "text": "Headers",
+          "level": 3
+        },
+        {
+          "text": "Returns",
+          "level": 3
+        },
+        {
+          "text": "Example",
+          "level": 3
+        },
+        {
+          "text": "Response (200)",
+          "level": 4
+        },
+        {
+          "text": "Domain types",
+          "level": 2
+        },
+        {
+          "text": "Beta Compliance Review Actor",
+          "level": 3
+        },
+        {
+          "text": "Beta Compliance Review API Actor",
+          "level": 3
+        },
+        {
+          "text": "Beta Compliance Review Content Not Captured",
+          "level": 3
+        },
+        {
+          "text": "Beta Compliance Review Content Unavailable Reason",
+          "level": 3
+        },
+        {
+          "text": "Beta Compliance Review Create Message Content",
+          "level": 3
+        },
+        {
+          "text": "Beta Compliance Review Item",
+          "level": 3
+        },
+        {
+          "text": "Beta Compliance Review Item Details",
+          "level": 3
+        },
+        {
+          "text": "Beta Compliance Review Message Content",
+          "level": 3
+        },
+        {
+          "text": "Beta Compliance Review Message Details",
+          "level": 3
+        },
+        {
+          "text": "Beta Compliance Review Read Reason",
+          "level": 3
+        },
+        {
+          "text": "Beta Compliance Review Safeguards Reason",
+          "level": 3
+        },
+        {
+          "text": "Beta Compliance Review Service Account Actor",
+          "level": 3
+        },
+        {
+          "text": "Beta Compliance Review Stored Copy Unavailable",
+          "level": 3
+        },
+        {
+          "text": "Beta Compliance Review User Actor",
+          "level": 3
+        }
+      ],
+      "terms": {
+        "tool": 1860,
+        "member": 1504,
+        "model": 1000,
+        "default": 912,
+        "block": 846,
+        "toolset": 654,
+        "per": 618,
+        "enabl": 588,
+        "request": 529,
+        "schema": 474,
+        "token": 468,
+        "load": 450,
+        "result": 432,
+        "input": 402,
+        "content": 401,
+        "same": 397,
+        "every": 372,
+        "minimum": 360,
+        "whose": 354,
+        "cache": 348,
+        "serv": 342,
+        "value": 340,
+        "whether": 336,
+        "false": 330,
+        "overrid": 312,
+        "true": 306,
+        "number": 306,
+        "must": 302,
+        "resolv": 294,
+        "defer": 294,
+        "config": 288,
+        "resolve": 288,
+        "offer": 288,
+        "documentation": 288,
+        "withheld": 288,
+        "used": 276,
+        "only": 268,
+        "server": 258,
+        "entry": 258,
+        "search": 252,
+        "call": 247,
+        "includ": 240,
+        "return": 239,
+        "reference": 228,
+        "prompt": 228,
+        "nam": 226,
+        "name": 222,
+        "create": 217,
+        "output": 186,
+        "code": 180
+      },
+      "word_count": 91448
+    },
+    {
+      "filename": "docs__en__api__beta__compliance__review__items__retrieve.md",
+      "id": "docs/en/api/beta/compliance/review/items/retrieve",
+      "title": "Get Review Item (Beta)",
+      "category": "api_reference",
+      "url": "https://platform.claude.com/docs/en/api/beta/compliance/review/items/retrieve",
+      "headings": [
+        {
+          "text": "Get Review Item",
+          "level": 1
+        },
+        {
+          "text": "Path parameters",
+          "level": 2
+        },
+        {
+          "text": "Headers",
+          "level": 2
+        },
+        {
+          "text": "Returns",
+          "level": 2
+        },
+        {
+          "text": "Example",
+          "level": 2
+        },
+        {
+          "text": "Response (200)",
+          "level": 3
+        }
+      ],
+      "terms": {
+        "tool": 310,
+        "member": 251,
+        "model": 167,
+        "default": 152,
+        "block": 141,
+        "toolset": 109,
+        "per": 103,
+        "enabl": 98,
+        "request": 96,
+        "schema": 79,
+        "token": 78,
+        "load": 75,
+        "result": 72,
+        "same": 67,
+        "input": 67,
+        "content": 66,
+        "value": 65,
+        "every": 62,
+        "minimum": 60,
+        "whose": 59,
+        "cache": 58,
+        "serv": 57,
+        "whether": 56,
+        "false": 55,
+        "must": 52,
+        "overrid": 52,
+        "true": 51,
+        "number": 51,
+        "resolv": 49,
+        "defer": 49,
+        "config": 48,
+        "resolve": 48,
+        "offer": 48,
+        "documentation": 48,
+        "withheld": 48,
+        "used": 46,
+        "only": 45,
+        "return": 43,
+        "server": 43,
+        "entry": 43,
+        "call": 42,
+        "search": 42,
+        "includ": 40,
+        "reference": 38,
+        "nam": 38,
+        "prompt": 38,
+        "name": 37,
+        "create": 36,
+        "api": 32,
+        "response": 32
+      },
+      "word_count": 16027
+    },
+    {
+      "filename": "docs__en__api__beta__compliance__review__notices.md",
+      "id": "docs/en/api/beta/compliance/review/notices",
+      "title": "Notices (Beta)",
+      "category": "api_reference",
+      "url": "https://platform.claude.com/docs/en/api/beta/compliance/review/notices",
+      "headings": [
+        {
+          "text": "Notices",
+          "level": 1
+        },
+        {
+          "text": "List Review Notices",
+          "level": 2
+        },
+        {
+          "text": "Query parameters",
+          "level": 3
+        },
+        {
+          "text": "Headers",
+          "level": 3
+        },
+        {
+          "text": "Returns",
+          "level": 3
+        },
+        {
+          "text": "Example",
+          "level": 3
+        },
+        {
+          "text": "Response (200)",
+          "level": 4
+        },
+        {
+          "text": "Domain types",
+          "level": 2
+        },
+        {
+          "text": "Beta Compliance Review Notice",
+          "level": 3
+        },
+        {
+          "text": "Beta Compliance Review Notice Kind",
+          "level": 3
+        }
+      ],
+      "terms": {
+        "notice": 20,
+        "time": 17,
+        "value": 14,
+        "notic": 13,
+        "return": 11,
+        "need": 11,
+        "request": 10,
+        "deprecat": 10,
+        "format": 9,
+        "date": 9,
+        "longer": 8,
+        "remove": 8,
+        "answer": 8,
+        "api": 7,
+        "anthropic": 7,
+        "organization": 7,
+        "case": 7,
+        "page": 7,
+        "about": 7,
+        "claude": 6,
+        "beta": 6,
+        "review": 6,
+        "only": 6,
+        "cas": 6,
+        "respond": 6,
+        "read": 5,
+        "after": 5,
+        "whose": 5,
+        "ask": 5,
+        "key": 4,
+        "first": 4,
+        "send": 4,
+        "new": 4,
+        "before": 4,
+        "response": 4,
+        "version": 4,
+        "shap": 4,
+        "kind": 4,
+        "http": 3,
+        "platform": 3,
+        "com": 3,
+        "doc": 3,
+        "compliance": 3,
+        "list": 3,
+        "default": 3,
+        "empty": 3,
+        "miss": 3,
+        "cursor": 3,
+        "whole": 3,
+        "explain": 3
+      },
+      "word_count": 1122
+    },
+    {
+      "filename": "docs__en__api__beta__compliance__review__notices__list.md",
+      "id": "docs/en/api/beta/compliance/review/notices/list",
+      "title": "List Review Notices (Beta)",
+      "category": "api_reference",
+      "url": "https://platform.claude.com/docs/en/api/beta/compliance/review/notices/list",
+      "headings": [
+        {
+          "text": "List Review Notices",
+          "level": 1
+        },
+        {
+          "text": "Query parameters",
+          "level": 2
+        },
+        {
+          "text": "Headers",
+          "level": 2
+        },
+        {
+          "text": "Returns",
+          "level": 2
+        },
+        {
+          "text": "Example",
+          "level": 2
+        },
+        {
+          "text": "Response (200)",
+          "level": 3
+        }
+      ],
+      "terms": {
+        "time": 13,
+        "notic": 12,
+        "value": 12,
+        "return": 11,
+        "deprecat": 10,
+        "notice": 9,
+        "request": 9,
+        "need": 9,
+        "longer": 8,
+        "remove": 8,
+        "api": 7,
+        "page": 7,
+        "format": 7,
+        "claude": 6,
+        "only": 6,
+        "date": 6,
+        "list": 5,
+        "read": 5,
+        "case": 5,
+        "whose": 5,
+        "beta": 4,
+        "key": 4,
+        "first": 4,
+        "after": 4,
+        "response": 4,
+        "version": 4,
+        "shap": 4,
+        "review": 3,
+        "http": 3,
+        "platform": 3,
+        "com": 3,
+        "doc": 3,
+        "anthropic": 3,
+        "organization": 3,
+        "default": 3,
+        "send": 3,
+        "before": 3,
+        "cursor": 3,
+        "about": 3,
+        "answer": 3,
+        "get": 2,
+        "newest": 2,
+        "every": 2,
+        "poll": 2,
+        "store": 2,
+        "largest": 2,
+        "filter": 2,
+        "new": 2,
+        "last": 2,
+        "empty": 2
+      },
+      "word_count": 834
     },
     {
       "filename": "docs__en__api__beta__deployment_runs.md",
@@ -57599,7 +59247,7 @@
         "before": 7,
         "specific": 7
       },
-      "word_count": 3509
+      "word_count": 3513
     },
     {
       "filename": "docs__en__api__beta__deployment_runs__list.md",
@@ -57685,7 +59333,7 @@
         "send": 3,
         "select": 3
       },
-      "word_count": 1197
+      "word_count": 1199
     },
     {
       "filename": "docs__en__api__beta__deployment_runs__retrieve.md",
@@ -57771,7 +59419,7 @@
         "mov": 2,
         "current": 2
       },
-      "word_count": 1016
+      "word_count": 1018
     },
     {
       "filename": "docs__en__api__beta__deployments.md",
@@ -58169,7 +59817,7 @@
         "check": 46,
         "version": 43
       },
-      "word_count": 23953
+      "word_count": 23969
     },
     {
       "filename": "docs__en__api__beta__deployments__archive.md",
@@ -58255,7 +59903,7 @@
         "rubric": 4,
         "system": 4
       },
-      "word_count": 2085
+      "word_count": 2087
     },
     {
       "filename": "docs__en__api__beta__deployments__create.md",
@@ -58341,7 +59989,7 @@
         "api": 6,
         "fil": 6
       },
-      "word_count": 3443
+      "word_count": 3445
     },
     {
       "filename": "docs__en__api__beta__deployments__list.md",
@@ -58427,7 +60075,7 @@
         "shap": 4,
         "credential": 4
       },
-      "word_count": 2204
+      "word_count": 2206
     },
     {
       "filename": "docs__en__api__beta__deployments__pause.md",
@@ -58513,7 +60161,7 @@
         "rubric": 4,
         "system": 4
       },
-      "word_count": 2085
+      "word_count": 2087
     },
     {
       "filename": "docs__en__api__beta__deployments__retrieve.md",
@@ -58599,7 +60247,7 @@
         "rubric": 4,
         "system": 4
       },
-      "word_count": 2080
+      "word_count": 2082
     },
     {
       "filename": "docs__en__api__beta__deployments__run.md",
@@ -58685,7 +60333,7 @@
         "mov": 2,
         "current": 2
       },
-      "word_count": 1020
+      "word_count": 1022
     },
     {
       "filename": "docs__en__api__beta__deployments__unpause.md",
@@ -58771,7 +60419,7 @@
         "rubric": 4,
         "system": 4
       },
-      "word_count": 2085
+      "word_count": 2087
     },
     {
       "filename": "docs__en__api__beta__deployments__update.md",
@@ -58861,7 +60509,7 @@
         "via": 7,
         "repository": 7
       },
-      "word_count": 3460
+      "word_count": 3462
     },
     {
       "filename": "docs__en__api__beta__dreams.md",
@@ -59115,7 +60763,7 @@
         "ids": 27,
         "claude": 26
       },
-      "word_count": 11557
+      "word_count": 11567
     },
     {
       "filename": "docs__en__api__beta__dreams__archive.md",
@@ -59201,7 +60849,7 @@
         "cache": 4,
         "int": 4
       },
-      "word_count": 1611
+      "word_count": 1613
     },
     {
       "filename": "docs__en__api__beta__dreams__cancel.md",
@@ -59287,7 +60935,7 @@
         "int": 4,
         "http": 3
       },
-      "word_count": 1608
+      "word_count": 1610
     },
     {
       "filename": "docs__en__api__beta__dreams__create.md",
@@ -59373,7 +61021,7 @@
         "token": 5,
         "api": 4
       },
-      "word_count": 2119
+      "word_count": 2121
     },
     {
       "filename": "docs__en__api__beta__dreams__list.md",
@@ -59459,7 +61107,7 @@
         "hold": 4,
         "referenc": 4
       },
-      "word_count": 1763
+      "word_count": 1765
     },
     {
       "filename": "docs__en__api__beta__dreams__retrieve.md",
@@ -59545,7 +61193,7 @@
         "cache": 4,
         "int": 4
       },
-      "word_count": 1586
+      "word_count": 1588
     },
     {
       "filename": "docs__en__api__beta__environments.md",
@@ -60119,7 +61767,7 @@
         "want": 28,
         "send": 28
       },
-      "word_count": 13134
+      "word_count": 13162
     },
     {
       "filename": "docs__en__api__beta__environments__archive.md",
@@ -60209,7 +61857,7 @@
         "fil": 2,
         "migrate": 2
       },
-      "word_count": 887
+      "word_count": 889
     },
     {
       "filename": "docs__en__api__beta__environments__create.md",
@@ -60299,7 +61947,7 @@
         "provid": 3,
         "key": 3
       },
-      "word_count": 1304
+      "word_count": 1306
     },
     {
       "filename": "docs__en__api__beta__environments__delete.md",
@@ -60389,7 +62037,7 @@
         "confirmation": 1,
         "deletion": 1
       },
-      "word_count": 536
+      "word_count": 538
     },
     {
       "filename": "docs__en__api__beta__environments__list.md",
@@ -60479,7 +62127,7 @@
         "mov": 2,
         "current": 2
       },
-      "word_count": 954
+      "word_count": 956
     },
     {
       "filename": "docs__en__api__beta__environments__retrieve.md",
@@ -60569,7 +62217,7 @@
         "build": 2,
         "fil": 2
       },
-      "word_count": 876
+      "word_count": 878
     },
     {
       "filename": "docs__en__api__beta__environments__update.md",
@@ -60663,7 +62311,7 @@
         "specifi": 3,
         "empty": 3
       },
-      "word_count": 1331
+      "word_count": 1333
     },
     {
       "filename": "docs__en__api__beta__environments__work.md",
@@ -61009,7 +62657,7 @@
         "build": 16,
         "fil": 16
       },
-      "word_count": 6910
+      "word_count": 6926
     },
     {
       "filename": "docs__en__api__beta__environments__work__ack.md",
@@ -61095,7 +62743,7 @@
         "poll": 2,
         "execute": 2
       },
-      "word_count": 687
+      "word_count": 689
     },
     {
       "filename": "docs__en__api__beta__environments__work__heartbeat.md",
@@ -61189,7 +62837,7 @@
         "url": 1,
         "post": 1
       },
-      "word_count": 618
+      "word_count": 620
     },
     {
       "filename": "docs__en__api__beta__environments__work__list.md",
@@ -61279,7 +62927,7 @@
         "session": 2,
         "execution": 2
       },
-      "word_count": 697
+      "word_count": 699
     },
     {
       "filename": "docs__en__api__beta__environments__work__poll.md",
@@ -61369,7 +63017,7 @@
         "fil": 2,
         "migrate": 2
       },
-      "word_count": 748
+      "word_count": 750
     },
     {
       "filename": "docs__en__api__beta__environments__work__retrieve.md",
@@ -61459,7 +63107,7 @@
         "step": 2,
         "build": 2
       },
-      "word_count": 818
+      "word_count": 820
     },
     {
       "filename": "docs__en__api__beta__environments__work__stats.md",
@@ -90684,6 +92332,814 @@
       "word_count": 1328
     },
     {
+      "filename": "docs__en__api__beta__organization__providers.md",
+      "id": "docs/en/api/beta/organization/providers",
+      "title": "Providers (Beta)",
+      "category": "api_reference",
+      "url": "https://platform.claude.com/docs/en/api/beta/organization/providers",
+      "headings": [
+        {
+          "text": "Providers",
+          "level": 1
+        },
+        {
+          "text": "Providers \u203a Google \u203a Projects \u203a Data Controls",
+          "level": 2
+        },
+        {
+          "text": "Get Google-Managed Project Data Controls",
+          "level": 3
+        },
+        {
+          "text": "Path parameters",
+          "level": 4
+        },
+        {
+          "text": "Headers",
+          "level": 4
+        },
+        {
+          "text": "Returns",
+          "level": 4
+        },
+        {
+          "text": "Example",
+          "level": 4
+        },
+        {
+          "text": "Response (200)",
+          "level": 5
+        },
+        {
+          "text": "Update Google-Managed Project Data Controls",
+          "level": 3
+        },
+        {
+          "text": "Path parameters",
+          "level": 4
+        },
+        {
+          "text": "Headers",
+          "level": 4
+        },
+        {
+          "text": "Body parameters",
+          "level": 4
+        },
+        {
+          "text": "Returns",
+          "level": 4
+        },
+        {
+          "text": "Errors",
+          "level": 4
+        },
+        {
+          "text": "Example",
+          "level": 4
+        },
+        {
+          "text": "Response (200)",
+          "level": 5
+        }
+      ],
+      "terms": {
+        "region": 163,
+        "key": 127,
+        "bucket": 127,
+        "project": 46,
+        "appli": 46,
+        "control": 45,
+        "cloud": 44,
+        "google": 38,
+        "anthropic": 34,
+        "default": 34,
+        "request": 32,
+        "format": 32,
+        "fail": 28,
+        "while": 24,
+        "check": 24,
+        "statu": 23,
+        "storage": 22,
+        "retir": 22,
+        "configur": 22,
+        "organization": 21,
+        "value": 21,
+        "external": 21,
+        "now": 21,
+        "each": 20,
+        "deprecat": 20,
+        "name": 20,
+        "code": 20,
+        "replacement": 20,
+        "previou": 20,
+        "http": 18,
+        "add": 18,
+        "endpoint": 17,
+        "one": 17,
+        "time": 17,
+        "such": 16,
+        "longer": 16,
+        "need": 16,
+        "remove": 16,
+        "remov": 16,
+        "rfc": 16,
+        "date": 16,
+        "claude": 15,
+        "own": 15,
+        "account": 15,
+        "user": 14,
+        "entry": 14,
+        "number": 13,
+        "send": 13,
+        "set": 13,
+        "customer": 12
+      },
+      "word_count": 5310
+    },
+    {
+      "filename": "docs__en__api__beta__organization__providers__google.md",
+      "id": "docs/en/api/beta/organization/providers/google",
+      "title": "Google (Beta)",
+      "category": "api_reference",
+      "url": "https://platform.claude.com/docs/en/api/beta/organization/providers/google",
+      "headings": [
+        {
+          "text": "Google",
+          "level": 1
+        },
+        {
+          "text": "Google \u203a Projects \u203a Data Controls",
+          "level": 2
+        },
+        {
+          "text": "Get Google-Managed Project Data Controls",
+          "level": 3
+        },
+        {
+          "text": "Path parameters",
+          "level": 4
+        },
+        {
+          "text": "Headers",
+          "level": 4
+        },
+        {
+          "text": "Returns",
+          "level": 4
+        },
+        {
+          "text": "Example",
+          "level": 4
+        },
+        {
+          "text": "Response (200)",
+          "level": 5
+        },
+        {
+          "text": "Update Google-Managed Project Data Controls",
+          "level": 3
+        },
+        {
+          "text": "Path parameters",
+          "level": 4
+        },
+        {
+          "text": "Headers",
+          "level": 4
+        },
+        {
+          "text": "Body parameters",
+          "level": 4
+        },
+        {
+          "text": "Returns",
+          "level": 4
+        },
+        {
+          "text": "Errors",
+          "level": 4
+        },
+        {
+          "text": "Example",
+          "level": 4
+        },
+        {
+          "text": "Response (200)",
+          "level": 5
+        }
+      ],
+      "terms": {
+        "region": 163,
+        "key": 127,
+        "bucket": 127,
+        "project": 46,
+        "appli": 46,
+        "control": 45,
+        "cloud": 44,
+        "google": 41,
+        "anthropic": 34,
+        "default": 34,
+        "request": 32,
+        "format": 32,
+        "fail": 28,
+        "while": 24,
+        "check": 24,
+        "statu": 23,
+        "storage": 22,
+        "retir": 22,
+        "configur": 22,
+        "organization": 21,
+        "value": 21,
+        "external": 21,
+        "now": 21,
+        "each": 20,
+        "deprecat": 20,
+        "name": 20,
+        "code": 20,
+        "replacement": 20,
+        "previou": 20,
+        "http": 18,
+        "add": 18,
+        "endpoint": 17,
+        "one": 17,
+        "time": 17,
+        "such": 16,
+        "longer": 16,
+        "need": 16,
+        "remove": 16,
+        "remov": 16,
+        "rfc": 16,
+        "date": 16,
+        "claude": 15,
+        "own": 15,
+        "account": 15,
+        "user": 14,
+        "entry": 14,
+        "number": 13,
+        "send": 13,
+        "set": 13,
+        "customer": 12
+      },
+      "word_count": 5308
+    },
+    {
+      "filename": "docs__en__api__beta__organization__providers__google__projects.md",
+      "id": "docs/en/api/beta/organization/providers/google/projects",
+      "title": "Projects (Beta)",
+      "category": "api_reference",
+      "url": "https://platform.claude.com/docs/en/api/beta/organization/providers/google/projects",
+      "headings": [
+        {
+          "text": "Projects",
+          "level": 1
+        },
+        {
+          "text": "Projects \u203a Data Controls",
+          "level": 2
+        },
+        {
+          "text": "Get Google-Managed Project Data Controls",
+          "level": 3
+        },
+        {
+          "text": "Path parameters",
+          "level": 4
+        },
+        {
+          "text": "Headers",
+          "level": 4
+        },
+        {
+          "text": "Returns",
+          "level": 4
+        },
+        {
+          "text": "Example",
+          "level": 4
+        },
+        {
+          "text": "Response (200)",
+          "level": 5
+        },
+        {
+          "text": "Update Google-Managed Project Data Controls",
+          "level": 3
+        },
+        {
+          "text": "Path parameters",
+          "level": 4
+        },
+        {
+          "text": "Headers",
+          "level": 4
+        },
+        {
+          "text": "Body parameters",
+          "level": 4
+        },
+        {
+          "text": "Returns",
+          "level": 4
+        },
+        {
+          "text": "Errors",
+          "level": 4
+        },
+        {
+          "text": "Example",
+          "level": 4
+        },
+        {
+          "text": "Response (200)",
+          "level": 5
+        }
+      ],
+      "terms": {
+        "region": 163,
+        "key": 127,
+        "bucket": 127,
+        "project": 49,
+        "appli": 46,
+        "control": 45,
+        "cloud": 44,
+        "google": 38,
+        "anthropic": 34,
+        "default": 34,
+        "request": 32,
+        "format": 32,
+        "fail": 28,
+        "while": 24,
+        "check": 24,
+        "statu": 23,
+        "storage": 22,
+        "retir": 22,
+        "configur": 22,
+        "organization": 21,
+        "value": 21,
+        "external": 21,
+        "now": 21,
+        "each": 20,
+        "deprecat": 20,
+        "name": 20,
+        "code": 20,
+        "replacement": 20,
+        "previou": 20,
+        "http": 18,
+        "add": 18,
+        "endpoint": 17,
+        "one": 17,
+        "time": 17,
+        "such": 16,
+        "longer": 16,
+        "need": 16,
+        "remove": 16,
+        "remov": 16,
+        "rfc": 16,
+        "date": 16,
+        "claude": 15,
+        "own": 15,
+        "account": 15,
+        "user": 14,
+        "entry": 14,
+        "number": 13,
+        "send": 13,
+        "set": 13,
+        "customer": 12
+      },
+      "word_count": 5306
+    },
+    {
+      "filename": "docs__en__api__beta__organization__providers__google__projects__data_controls.md",
+      "id": "docs/en/api/beta/organization/providers/google/projects/data_controls",
+      "title": "Data Controls (Beta)",
+      "category": "api_reference",
+      "url": "https://platform.claude.com/docs/en/api/beta/organization/providers/google/projects/data_controls",
+      "headings": [
+        {
+          "text": "Data Controls",
+          "level": 1
+        },
+        {
+          "text": "Get Google-Managed Project Data Controls",
+          "level": 2
+        },
+        {
+          "text": "Path parameters",
+          "level": 3
+        },
+        {
+          "text": "Headers",
+          "level": 3
+        },
+        {
+          "text": "Returns",
+          "level": 3
+        },
+        {
+          "text": "Example",
+          "level": 3
+        },
+        {
+          "text": "Response (200)",
+          "level": 4
+        },
+        {
+          "text": "Update Google-Managed Project Data Controls",
+          "level": 2
+        },
+        {
+          "text": "Path parameters",
+          "level": 3
+        },
+        {
+          "text": "Headers",
+          "level": 3
+        },
+        {
+          "text": "Body parameters",
+          "level": 3
+        },
+        {
+          "text": "Returns",
+          "level": 3
+        },
+        {
+          "text": "Errors",
+          "level": 3
+        },
+        {
+          "text": "Example",
+          "level": 3
+        },
+        {
+          "text": "Response (200)",
+          "level": 4
+        },
+        {
+          "text": "Domain types",
+          "level": 2
+        },
+        {
+          "text": "Beta Google Managed Project Bucket Reference",
+          "level": 3
+        },
+        {
+          "text": "Beta Google Managed Project CMEK Control",
+          "level": 3
+        },
+        {
+          "text": "Beta Google Managed Project CMEK Control Params",
+          "level": 3
+        },
+        {
+          "text": "Beta Google Managed Project CMEK Disabled",
+          "level": 3
+        },
+        {
+          "text": "Beta Google Managed Project CMEK Disabled Params",
+          "level": 3
+        },
+        {
+          "text": "Beta Google Managed Project CMEK Enabled",
+          "level": 3
+        },
+        {
+          "text": "Beta Google Managed Project CMEK Enabled Params",
+          "level": 3
+        },
+        {
+          "text": "Beta Google Managed Project CMEK Region Active",
+          "level": 3
+        },
+        {
+          "text": "Beta Google Managed Project CMEK Region Failed",
+          "level": 3
+        },
+        {
+          "text": "Beta Google Managed Project CMEK Region Not Configured",
+          "level": 3
+        },
+        {
+          "text": "Beta Google Managed Project CMEK Region Pending",
+          "level": 3
+        },
+        {
+          "text": "Beta Google Managed Project CMEK Region Status",
+          "level": 3
+        },
+        {
+          "text": "Beta Google Managed Project CMEK Region Suspended",
+          "level": 3
+        },
+        {
+          "text": "Beta Google Managed Project Data Controls",
+          "level": 3
+        },
+        {
+          "text": "Beta Google Managed Project Effective Bucket",
+          "level": 3
+        },
+        {
+          "text": "Beta Google Managed Project Retired Bucket",
+          "level": 3
+        },
+        {
+          "text": "Beta Google Managed Project Retired Key",
+          "level": 3
+        },
+        {
+          "text": "Beta Google Managed Project Storage Bucket",
+          "level": 3
+        },
+        {
+          "text": "Beta Google Managed Project Storage Control",
+          "level": 3
+        },
+        {
+          "text": "Beta Google Managed Project Storage Control Params",
+          "level": 3
+        },
+        {
+          "text": "Beta Google Managed Project Storage Disabled",
+          "level": 3
+        },
+        {
+          "text": "Beta Google Managed Project Storage Disabled Params",
+          "level": 3
+        },
+        {
+          "text": "Beta Google Managed Project Storage Enabled",
+          "level": 3
+        },
+        {
+          "text": "Beta Google Managed Project Storage Enabled Params",
+          "level": 3
+        },
+        {
+          "text": "Beta Google Managed Project Storage Failed Check",
+          "level": 3
+        },
+        {
+          "text": "Beta Google Managed Project Storage Region Active",
+          "level": 3
+        },
+        {
+          "text": "Beta Google Managed Project Storage Region Failed",
+          "level": 3
+        },
+        {
+          "text": "Beta Google Managed Project Storage Region Not Configured",
+          "level": 3
+        },
+        {
+          "text": "Beta Google Managed Project Storage Region Pending",
+          "level": 3
+        },
+        {
+          "text": "Beta Google Managed Project Storage Region Status",
+          "level": 3
+        },
+        {
+          "text": "Beta Google Managed Project Storage Region Suspended",
+          "level": 3
+        }
+      ],
+      "terms": {
+        "region": 486,
+        "bucket": 404,
+        "key": 369,
+        "appli": 156,
+        "project": 129,
+        "cloud": 120,
+        "google": 112,
+        "default": 105,
+        "fail": 104,
+        "control": 103,
+        "anthropic": 100,
+        "format": 92,
+        "check": 89,
+        "while": 82,
+        "storage": 77,
+        "configur": 76,
+        "now": 71,
+        "replacement": 70,
+        "previou": 70,
+        "retir": 60,
+        "external": 60,
+        "add": 57,
+        "name": 56,
+        "such": 52,
+        "manag": 50,
+        "code": 50,
+        "one": 47,
+        "time": 47,
+        "account": 47,
+        "rfc": 46,
+        "date": 46,
+        "verification": 44,
+        "valu": 44,
+        "pass": 43,
+        "each": 42,
+        "statu": 42,
+        "hold": 42,
+        "report": 41,
+        "beta": 38,
+        "number": 38,
+        "request": 38,
+        "remov": 38,
+        "decimal": 36,
+        "entry": 35,
+        "validation": 35,
+        "last": 34,
+        "set": 32,
+        "own": 30,
+        "attempt": 29,
+        "organization": 28
+      },
+      "word_count": 13829
+    },
+    {
+      "filename": "docs__en__api__beta__organization__providers__google__projects__data_controls__retrieve.md",
+      "id": "docs/en/api/beta/organization/providers/google/projects/data_controls/retrieve",
+      "title": "Get Google-Managed Project Data Controls (Beta)",
+      "category": "api_reference",
+      "url": "https://platform.claude.com/docs/en/api/beta/organization/providers/google/projects/data_controls/retrieve",
+      "headings": [
+        {
+          "text": "Get Google-Managed Project Data Controls",
+          "level": 1
+        },
+        {
+          "text": "Path parameters",
+          "level": 2
+        },
+        {
+          "text": "Headers",
+          "level": 2
+        },
+        {
+          "text": "Returns",
+          "level": 2
+        },
+        {
+          "text": "Example",
+          "level": 2
+        },
+        {
+          "text": "Response (200)",
+          "level": 3
+        }
+      ],
+      "terms": {
+        "region": 74,
+        "bucket": 57,
+        "key": 54,
+        "project": 22,
+        "appli": 22,
+        "cloud": 21,
+        "google": 20,
+        "default": 17,
+        "control": 16,
+        "format": 16,
+        "anthropic": 14,
+        "fail": 14,
+        "request": 13,
+        "check": 12,
+        "retir": 11,
+        "configur": 11,
+        "storage": 10,
+        "deprecat": 10,
+        "value": 10,
+        "now": 10,
+        "while": 10,
+        "replacement": 10,
+        "previou": 10,
+        "each": 9,
+        "name": 9,
+        "add": 9,
+        "claude": 8,
+        "endpoint": 8,
+        "longer": 8,
+        "need": 8,
+        "remove": 8,
+        "rfc": 8,
+        "date": 8,
+        "time": 8,
+        "external": 8,
+        "code": 8,
+        "such": 7,
+        "entry": 7,
+        "statu": 6,
+        "own": 6,
+        "number": 6,
+        "remov": 6,
+        "one": 6,
+        "pass": 6,
+        "report": 6,
+        "last": 6,
+        "verification": 6,
+        "valu": 6,
+        "account": 6,
+        "manag": 5
+      },
+      "word_count": 2293
+    },
+    {
+      "filename": "docs__en__api__beta__organization__providers__google__projects__data_controls__update.md",
+      "id": "docs/en/api/beta/organization/providers/google/projects/data_controls/update",
+      "title": "Update Google-Managed Project Data Controls (Beta)",
+      "category": "api_reference",
+      "url": "https://platform.claude.com/docs/en/api/beta/organization/providers/google/projects/data_controls/update",
+      "headings": [
+        {
+          "text": "Update Google-Managed Project Data Controls",
+          "level": 1
+        },
+        {
+          "text": "Path parameters",
+          "level": 2
+        },
+        {
+          "text": "Headers",
+          "level": 2
+        },
+        {
+          "text": "Body parameters",
+          "level": 2
+        },
+        {
+          "text": "Returns",
+          "level": 2
+        },
+        {
+          "text": "Errors",
+          "level": 2
+        },
+        {
+          "text": "Example",
+          "level": 2
+        },
+        {
+          "text": "Response (200)",
+          "level": 3
+        }
+      ],
+      "terms": {
+        "region": 89,
+        "key": 73,
+        "bucket": 70,
+        "control": 32,
+        "project": 27,
+        "appli": 24,
+        "cloud": 23,
+        "google": 21,
+        "anthropic": 20,
+        "request": 19,
+        "organization": 17,
+        "default": 17,
+        "statu": 17,
+        "http": 16,
+        "format": 16,
+        "while": 14,
+        "fail": 14,
+        "external": 13,
+        "code": 12,
+        "storage": 12,
+        "check": 12,
+        "one": 11,
+        "value": 11,
+        "each": 11,
+        "name": 11,
+        "retir": 11,
+        "configur": 11,
+        "now": 11,
+        "user": 10,
+        "deprecat": 10,
+        "remov": 10,
+        "replacement": 10,
+        "previou": 10,
+        "own": 9,
+        "time": 9,
+        "account": 9,
+        "such": 9,
+        "endpoint": 9,
+        "add": 9,
+        "claude": 8,
+        "turn": 8,
+        "set": 8,
+        "send": 8,
+        "longer": 8,
+        "need": 8,
+        "remove": 8,
+        "customer": 8,
+        "profile": 8,
+        "rfc": 8,
+        "date": 8
+      },
+      "word_count": 3020
+    },
+    {
       "filename": "docs__en__api__beta__organization__rate_limits.md",
       "id": "docs/en/api/beta/organization/rate_limits",
       "title": "Rate Limits (Beta)",
@@ -108565,6 +111021,668 @@
       "word_count": 1289
     },
     {
+      "filename": "docs__en__api__beta__user_profiles__providers.md",
+      "id": "docs/en/api/beta/user_profiles/providers",
+      "title": "Providers (Beta)",
+      "category": "api_reference",
+      "url": "https://platform.claude.com/docs/en/api/beta/user_profiles/providers",
+      "headings": [
+        {
+          "text": "Providers",
+          "level": 1
+        },
+        {
+          "text": "Providers \u203a Google \u203a Data Controls",
+          "level": 2
+        },
+        {
+          "text": "Get Google-Managed Data Controls",
+          "level": 3
+        },
+        {
+          "text": "Path parameters",
+          "level": 4
+        },
+        {
+          "text": "Headers",
+          "level": 4
+        },
+        {
+          "text": "Returns",
+          "level": 4
+        },
+        {
+          "text": "Example",
+          "level": 4
+        },
+        {
+          "text": "Response (200)",
+          "level": 5
+        },
+        {
+          "text": "Update Google-Managed Data Controls",
+          "level": 3
+        },
+        {
+          "text": "Path parameters",
+          "level": 4
+        },
+        {
+          "text": "Headers",
+          "level": 4
+        },
+        {
+          "text": "Body parameters",
+          "level": 4
+        },
+        {
+          "text": "Returns",
+          "level": 4
+        },
+        {
+          "text": "Example",
+          "level": 4
+        },
+        {
+          "text": "Response (200)",
+          "level": 5
+        }
+      ],
+      "terms": {
+        "region": 162,
+        "bucket": 123,
+        "key": 116,
+        "appli": 44,
+        "control": 41,
+        "cloud": 33,
+        "format": 32,
+        "anthropic": 28,
+        "google": 27,
+        "request": 24,
+        "value": 24,
+        "while": 24,
+        "fail": 24,
+        "check": 24,
+        "retir": 22,
+        "storage": 21,
+        "deprecat": 20,
+        "customer": 20,
+        "now": 20,
+        "replacement": 20,
+        "previou": 20,
+        "need": 18,
+        "add": 18,
+        "external": 18,
+        "code": 18,
+        "configur": 18,
+        "each": 17,
+        "one": 17,
+        "endpoint": 16,
+        "longer": 16,
+        "remove": 16,
+        "remov": 16,
+        "rfc": 16,
+        "date": 16,
+        "time": 16,
+        "profile": 15,
+        "set": 15,
+        "name": 15,
+        "claude": 14,
+        "entry": 14,
+        "such": 14,
+        "send": 12,
+        "pass": 12,
+        "report": 12,
+        "last": 12,
+        "verification": 12,
+        "valu": 12,
+        "account": 12,
+        "statu": 11,
+        "project": 11
+      },
+      "word_count": 4806
+    },
+    {
+      "filename": "docs__en__api__beta__user_profiles__providers__google.md",
+      "id": "docs/en/api/beta/user_profiles/providers/google",
+      "title": "Google (Beta)",
+      "category": "api_reference",
+      "url": "https://platform.claude.com/docs/en/api/beta/user_profiles/providers/google",
+      "headings": [
+        {
+          "text": "Google",
+          "level": 1
+        },
+        {
+          "text": "Google \u203a Data Controls",
+          "level": 2
+        },
+        {
+          "text": "Get Google-Managed Data Controls",
+          "level": 3
+        },
+        {
+          "text": "Path parameters",
+          "level": 4
+        },
+        {
+          "text": "Headers",
+          "level": 4
+        },
+        {
+          "text": "Returns",
+          "level": 4
+        },
+        {
+          "text": "Example",
+          "level": 4
+        },
+        {
+          "text": "Response (200)",
+          "level": 5
+        },
+        {
+          "text": "Update Google-Managed Data Controls",
+          "level": 3
+        },
+        {
+          "text": "Path parameters",
+          "level": 4
+        },
+        {
+          "text": "Headers",
+          "level": 4
+        },
+        {
+          "text": "Body parameters",
+          "level": 4
+        },
+        {
+          "text": "Returns",
+          "level": 4
+        },
+        {
+          "text": "Example",
+          "level": 4
+        },
+        {
+          "text": "Response (200)",
+          "level": 5
+        }
+      ],
+      "terms": {
+        "region": 162,
+        "bucket": 123,
+        "key": 116,
+        "appli": 44,
+        "control": 41,
+        "cloud": 33,
+        "format": 32,
+        "google": 30,
+        "anthropic": 28,
+        "request": 24,
+        "value": 24,
+        "while": 24,
+        "fail": 24,
+        "check": 24,
+        "retir": 22,
+        "storage": 21,
+        "deprecat": 20,
+        "customer": 20,
+        "now": 20,
+        "replacement": 20,
+        "previou": 20,
+        "need": 18,
+        "add": 18,
+        "external": 18,
+        "code": 18,
+        "configur": 18,
+        "each": 17,
+        "one": 17,
+        "endpoint": 16,
+        "longer": 16,
+        "remove": 16,
+        "remov": 16,
+        "rfc": 16,
+        "date": 16,
+        "time": 16,
+        "profile": 15,
+        "set": 15,
+        "name": 15,
+        "claude": 14,
+        "entry": 14,
+        "such": 14,
+        "send": 12,
+        "pass": 12,
+        "report": 12,
+        "last": 12,
+        "verification": 12,
+        "valu": 12,
+        "account": 12,
+        "statu": 11,
+        "project": 11
+      },
+      "word_count": 4804
+    },
+    {
+      "filename": "docs__en__api__beta__user_profiles__providers__google__data_controls.md",
+      "id": "docs/en/api/beta/user_profiles/providers/google/data_controls",
+      "title": "Data Controls (Beta)",
+      "category": "api_reference",
+      "url": "https://platform.claude.com/docs/en/api/beta/user_profiles/providers/google/data_controls",
+      "headings": [
+        {
+          "text": "Data Controls",
+          "level": 1
+        },
+        {
+          "text": "Get Google-Managed Data Controls",
+          "level": 2
+        },
+        {
+          "text": "Path parameters",
+          "level": 3
+        },
+        {
+          "text": "Headers",
+          "level": 3
+        },
+        {
+          "text": "Returns",
+          "level": 3
+        },
+        {
+          "text": "Example",
+          "level": 3
+        },
+        {
+          "text": "Response (200)",
+          "level": 4
+        },
+        {
+          "text": "Update Google-Managed Data Controls",
+          "level": 2
+        },
+        {
+          "text": "Path parameters",
+          "level": 3
+        },
+        {
+          "text": "Headers",
+          "level": 3
+        },
+        {
+          "text": "Body parameters",
+          "level": 3
+        },
+        {
+          "text": "Returns",
+          "level": 3
+        },
+        {
+          "text": "Example",
+          "level": 3
+        },
+        {
+          "text": "Response (200)",
+          "level": 4
+        },
+        {
+          "text": "Domain types",
+          "level": 2
+        },
+        {
+          "text": "Beta Google Managed Bucket Reference",
+          "level": 3
+        },
+        {
+          "text": "Beta Google Managed CMEK Control",
+          "level": 3
+        },
+        {
+          "text": "Beta Google Managed CMEK Control Params",
+          "level": 3
+        },
+        {
+          "text": "Beta Google Managed CMEK Disabled",
+          "level": 3
+        },
+        {
+          "text": "Beta Google Managed CMEK Disabled Params",
+          "level": 3
+        },
+        {
+          "text": "Beta Google Managed CMEK Enabled",
+          "level": 3
+        },
+        {
+          "text": "Beta Google Managed CMEK Enabled Params",
+          "level": 3
+        },
+        {
+          "text": "Beta Google Managed CMEK Region Active",
+          "level": 3
+        },
+        {
+          "text": "Beta Google Managed CMEK Region Failed",
+          "level": 3
+        },
+        {
+          "text": "Beta Google Managed CMEK Region Not Configured",
+          "level": 3
+        },
+        {
+          "text": "Beta Google Managed CMEK Region Pending",
+          "level": 3
+        },
+        {
+          "text": "Beta Google Managed CMEK Region Status",
+          "level": 3
+        },
+        {
+          "text": "Beta Google Managed CMEK Region Suspended",
+          "level": 3
+        },
+        {
+          "text": "Beta Google Managed Data Controls",
+          "level": 3
+        },
+        {
+          "text": "Beta Google Managed Retired Bucket",
+          "level": 3
+        },
+        {
+          "text": "Beta Google Managed Retired Key",
+          "level": 3
+        },
+        {
+          "text": "Beta Google Managed Storage Bucket",
+          "level": 3
+        },
+        {
+          "text": "Beta Google Managed Storage Control",
+          "level": 3
+        },
+        {
+          "text": "Beta Google Managed Storage Control Params",
+          "level": 3
+        },
+        {
+          "text": "Beta Google Managed Storage Disabled",
+          "level": 3
+        },
+        {
+          "text": "Beta Google Managed Storage Disabled Params",
+          "level": 3
+        },
+        {
+          "text": "Beta Google Managed Storage Enabled",
+          "level": 3
+        },
+        {
+          "text": "Beta Google Managed Storage Enabled Params",
+          "level": 3
+        },
+        {
+          "text": "Beta Google Managed Storage Failed Check",
+          "level": 3
+        },
+        {
+          "text": "Beta Google Managed Storage Region Active",
+          "level": 3
+        },
+        {
+          "text": "Beta Google Managed Storage Region Failed",
+          "level": 3
+        },
+        {
+          "text": "Beta Google Managed Storage Region Not Configured",
+          "level": 3
+        },
+        {
+          "text": "Beta Google Managed Storage Region Pending",
+          "level": 3
+        },
+        {
+          "text": "Beta Google Managed Storage Region Status",
+          "level": 3
+        },
+        {
+          "text": "Beta Google Managed Storage Region Suspended",
+          "level": 3
+        }
+      ],
+      "terms": {
+        "region": 485,
+        "bucket": 394,
+        "key": 354,
+        "appli": 154,
+        "cloud": 101,
+        "control": 98,
+        "google": 94,
+        "anthropic": 94,
+        "format": 92,
+        "fail": 90,
+        "check": 89,
+        "while": 82,
+        "storage": 72,
+        "now": 70,
+        "replacement": 70,
+        "previou": 70,
+        "configur": 62,
+        "retir": 60,
+        "add": 57,
+        "external": 57,
+        "customer": 52,
+        "such": 50,
+        "one": 49,
+        "code": 48,
+        "manag": 46,
+        "rfc": 46,
+        "date": 46,
+        "time": 46,
+        "name": 45,
+        "verification": 44,
+        "valu": 44,
+        "account": 44,
+        "pass": 43,
+        "report": 41,
+        "project": 39,
+        "hold": 39,
+        "remov": 38,
+        "beta": 37,
+        "each": 36,
+        "set": 35,
+        "entry": 35,
+        "validation": 35,
+        "last": 34,
+        "statu": 32,
+        "number": 32,
+        "decimal": 32,
+        "profile": 29,
+        "attempt": 29,
+        "end": 28,
+        "latest": 28
+      },
+      "word_count": 13053
+    },
+    {
+      "filename": "docs__en__api__beta__user_profiles__providers__google__data_controls__retrieve.md",
+      "id": "docs/en/api/beta/user_profiles/providers/google/data_controls/retrieve",
+      "title": "Get Google-Managed Data Controls (Beta)",
+      "category": "api_reference",
+      "url": "https://platform.claude.com/docs/en/api/beta/user_profiles/providers/google/data_controls/retrieve",
+      "headings": [
+        {
+          "text": "Get Google-Managed Data Controls",
+          "level": 1
+        },
+        {
+          "text": "Path parameters",
+          "level": 2
+        },
+        {
+          "text": "Headers",
+          "level": 2
+        },
+        {
+          "text": "Returns",
+          "level": 2
+        },
+        {
+          "text": "Example",
+          "level": 2
+        },
+        {
+          "text": "Response (200)",
+          "level": 3
+        }
+      ],
+      "terms": {
+        "region": 74,
+        "bucket": 57,
+        "key": 53,
+        "appli": 22,
+        "control": 16,
+        "cloud": 16,
+        "format": 16,
+        "google": 15,
+        "anthropic": 14,
+        "request": 12,
+        "value": 12,
+        "fail": 12,
+        "check": 12,
+        "retir": 11,
+        "storage": 10,
+        "deprecat": 10,
+        "now": 10,
+        "while": 10,
+        "replacement": 10,
+        "previou": 10,
+        "need": 9,
+        "add": 9,
+        "customer": 9,
+        "configur": 9,
+        "claude": 8,
+        "profile": 8,
+        "each": 8,
+        "endpoint": 8,
+        "longer": 8,
+        "remove": 8,
+        "rfc": 8,
+        "date": 8,
+        "time": 8,
+        "external": 8,
+        "code": 8,
+        "one": 7,
+        "name": 7,
+        "entry": 7,
+        "statu": 6,
+        "remov": 6,
+        "set": 6,
+        "pass": 6,
+        "report": 6,
+        "last": 6,
+        "verification": 6,
+        "such": 6,
+        "valu": 6,
+        "account": 6,
+        "manag": 5,
+        "platform": 5
+      },
+      "word_count": 2262
+    },
+    {
+      "filename": "docs__en__api__beta__user_profiles__providers__google__data_controls__update.md",
+      "id": "docs/en/api/beta/user_profiles/providers/google/data_controls/update",
+      "title": "Update Google-Managed Data Controls (Beta)",
+      "category": "api_reference",
+      "url": "https://platform.claude.com/docs/en/api/beta/user_profiles/providers/google/data_controls/update",
+      "headings": [
+        {
+          "text": "Update Google-Managed Data Controls",
+          "level": 1
+        },
+        {
+          "text": "Path parameters",
+          "level": 2
+        },
+        {
+          "text": "Headers",
+          "level": 2
+        },
+        {
+          "text": "Body parameters",
+          "level": 2
+        },
+        {
+          "text": "Returns",
+          "level": 2
+        },
+        {
+          "text": "Example",
+          "level": 2
+        },
+        {
+          "text": "Response (200)",
+          "level": 3
+        }
+      ],
+      "terms": {
+        "region": 88,
+        "bucket": 66,
+        "key": 63,
+        "control": 28,
+        "appli": 22,
+        "cloud": 17,
+        "format": 16,
+        "google": 15,
+        "while": 14,
+        "anthropic": 14,
+        "request": 12,
+        "value": 12,
+        "fail": 12,
+        "check": 12,
+        "customer": 11,
+        "storage": 11,
+        "retir": 11,
+        "deprecat": 10,
+        "remov": 10,
+        "one": 10,
+        "external": 10,
+        "code": 10,
+        "now": 10,
+        "replacement": 10,
+        "previou": 10,
+        "set": 9,
+        "need": 9,
+        "each": 9,
+        "add": 9,
+        "configur": 9,
+        "endpoint": 8,
+        "longer": 8,
+        "remove": 8,
+        "such": 8,
+        "name": 8,
+        "rfc": 8,
+        "date": 8,
+        "time": 8,
+        "claude": 7,
+        "profile": 7,
+        "send": 7,
+        "entry": 7,
+        "update": 6,
+        "manag": 6,
+        "every": 6,
+        "project": 6,
+        "hold": 6,
+        "pass": 6,
+        "report": 6,
+        "last": 6
+      },
+      "word_count": 2547
+    },
+    {
       "filename": "docs__en__api__beta__user_profiles__retrieve.md",
       "id": "docs/en/api/beta/user_profiles/retrieve",
       "title": "Get User Profile (Beta)",
@@ -124276,8 +127394,8 @@
         "sdk": 28,
         "now": 28,
         "such": 27,
-        "send": 27,
         "field": 27,
+        "send": 26,
         "message": 26,
         "client": 26,
         "clas": 26,
@@ -124286,8 +127404,8 @@
         "option": 23,
         "header": 22,
         "same": 22,
+        "change": 21,
         "set": 20,
-        "change": 20,
         "union": 20,
         "enum": 20,
         "still": 19,
@@ -124313,7 +127431,7 @@
         "authtoken": 15,
         "claude": 14
       },
-      "word_count": 9592
+      "word_count": 9581
     },
     {
       "filename": "docs__en__api__models.md",
@@ -141432,9 +144550,9 @@
         }
       ],
       "terms": {
-        "limit": 195,
-        "rate": 102,
-        "claude": 94,
+        "limit": 194,
+        "rate": 101,
+        "claude": 92,
         "token": 66,
         "request": 56,
         "tier": 44,
@@ -141446,11 +144564,10 @@
         "organization": 29,
         "spend": 29,
         "usage": 29,
-        "sup": 24,
         "model": 23,
         "workspace": 22,
-        "opu": 22,
         "see": 21,
+        "opu": 21,
         "tab": 20,
         "higher": 18,
         "number": 18,
@@ -141459,31 +144576,32 @@
         "page": 17,
         "cap": 16,
         "itpm": 16,
+        "sup": 16,
         "platform": 15,
         "aws": 15,
         "header": 15,
         "fable": 15,
-        "fast": 14,
         "set": 14,
         "console": 14,
         "cache": 14,
         "count": 14,
         "note": 13,
         "start": 13,
-        "mode": 13,
+        "fast": 13,
         "each": 13,
         "step": 13,
         "title": 12,
+        "mode": 12,
         "ramp": 12,
         "priority": 12,
         "time": 11,
-        "sonnet": 11,
         "anthropic": 10,
         "rpm": 10,
         "only": 10,
-        "cach": 10
+        "cach": 10,
+        "current": 9
       },
-      "word_count": 3986
+      "word_count": 3964
     },
     {
       "filename": "docs__en__api__service-tiers.md",
@@ -145429,58 +148547,58 @@
         }
       ],
       "terms": {
-        "aws": 247,
-        "claude": 227,
-        "api": 103,
-        "platform": 101,
-        "see": 78,
-        "console": 78,
-        "limit": 70,
+        "aws": 248,
+        "claude": 229,
+        "api": 105,
+        "platform": 103,
+        "see": 81,
+        "console": 79,
+        "limit": 69,
         "request": 68,
-        "workspace": 67,
-        "key": 64,
+        "workspace": 64,
         "anthropic": 63,
-        "organization": 62,
-        "iam": 53,
+        "key": 61,
+        "organization": 61,
+        "iam": 54,
         "bedrock": 46,
-        "through": 44,
+        "through": 42,
         "sign": 42,
         "account": 40,
-        "manag": 39,
+        "manag": 38,
         "model": 38,
-        "action": 34,
-        "page": 32,
-        "usage": 32,
+        "action": 35,
+        "page": 33,
         "amazon": 31,
         "first": 31,
-        "acces": 30,
+        "usage": 30,
+        "acces": 29,
         "workspac": 29,
-        "available": 29,
+        "yes": 29,
         "data": 28,
-        "endpoint": 28,
-        "yes": 28,
         "authentication": 27,
         "sigv": 27,
+        "set": 27,
         "region": 27,
         "support": 26,
+        "available": 26,
         "agent": 25,
-        "set": 25,
         "service": 25,
         "sdk": 24,
         "spend": 24,
+        "credential": 24,
         "tab": 24,
         "inference": 23,
         "bill": 23,
-        "credential": 23,
+        "endpoint": 22,
+        "need": 21,
         "view": 21,
         "title": 20,
         "note": 20,
         "follow": 20,
         "party": 20,
-        "header": 20,
-        "client": 20
+        "header": 20
       },
-      "word_count": 9568
+      "word_count": 9578
     },
     {
       "filename": "docs__en__build-with-claude__compaction.md",
@@ -147045,15 +150163,14 @@
         }
       ],
       "terms": {
-        "claude": 81,
-        "fast": 62,
-        "mode": 59,
+        "claude": 64,
+        "fast": 59,
+        "mode": 56,
         "model": 43,
-        "opu": 34,
-        "request": 27,
-        "api": 23,
+        "request": 24,
+        "api": 21,
         "limit": 20,
-        "error": 16,
+        "opu": 19,
         "token": 15,
         "google": 15,
         "pric": 15,
@@ -147062,11 +150179,10 @@
         "available": 14,
         "rate": 14,
         "header": 13,
+        "error": 13,
         "manag": 12,
         "standard": 11,
         "output": 10,
-        "return": 10,
-        "see": 10,
         "set": 10,
         "platform": 8,
         "support": 8,
@@ -147074,29 +150190,31 @@
         "usage": 8,
         "usd": 8,
         "mtok": 8,
-        "sup": 8,
         "card": 8,
         "fable": 7,
         "mytho": 7,
-        "availability": 7,
         "anthropic": 7,
         "microsoft": 7,
         "foundry": 7,
         "deployment": 7,
         "beta": 7,
+        "see": 7,
+        "return": 7,
         "build": 6,
         "per": 6,
-        "removal": 6,
+        "availability": 6,
         "codegroup": 6,
         "title": 5,
         "http": 5,
         "com": 5,
         "doc": 5,
-        "note": 5,
-        "after": 5,
-        "statu": 5
+        "statu": 5,
+        "agent": 5,
+        "includ": 5,
+        "capacity": 5,
+        "tier": 5
       },
-      "word_count": 3160
+      "word_count": 3008
     },
     {
       "filename": "docs__en__build-with-claude__files.md",
@@ -148861,8 +151979,8 @@
       "terms": {
         "cache": 239,
         "cach": 177,
-        "claude": 117,
         "block": 117,
+        "claude": 116,
         "prompt": 112,
         "mtok": 110,
         "request": 104,
@@ -148899,18 +152017,18 @@
         "ttl": 22,
         "note": 22,
         "follow": 22,
-        "sonnet": 21,
         "context": 21,
         "new": 21,
         "different": 21,
         "explicit": 20,
+        "sonnet": 20,
         "lifetime": 20,
         "response": 20,
         "platform": 19,
         "after": 19,
         "same": 19
       },
-      "word_count": 17163
+      "word_count": 17154
     },
     {
       "filename": "docs__en__build-with-claude__prompt-engineering__claude-prompting-best-practices.md",
@@ -152884,6 +156002,10 @@
           "level": 3
         },
         {
+          "text": "Custom headers",
+          "level": 2
+        },
+        {
           "text": "Debugging",
           "level": 2
         },
@@ -152897,58 +156019,58 @@
         }
       ],
       "terms": {
-        "flag": 17,
-        "cli": 16,
-        "command": 13,
-        "api": 12,
-        "request": 9,
+        "cli": 21,
+        "flag": 18,
+        "api": 15,
+        "command": 14,
+        "header": 12,
+        "request": 10,
+        "claude": 8,
+        "send": 8,
+        "key": 8,
         "print": 8,
         "json": 8,
         "document": 8,
         "field": 8,
+        "http": 7,
         "list": 7,
         "default": 7,
+        "read": 7,
+        "each": 7,
         "stdin": 7,
         "file": 7,
-        "http": 6,
-        "claude": 6,
         "output": 6,
         "input": 6,
+        "see": 6,
         "resourc": 6,
-        "read": 6,
-        "key": 6,
         "body": 6,
         "card": 6,
         "gjson": 5,
         "endpoint": 5,
-        "see": 5,
+        "run": 5,
         "any": 5,
         "response": 5,
         "path": 5,
         "str": 5,
         "quot": 5,
-        "each": 5,
+        "same": 5,
         "title": 4,
         "platform": 4,
         "com": 4,
         "doc": 4,
+        "sdk": 4,
         "format": 4,
         "transform": 4,
+        "version": 4,
         "script": 4,
         "resource": 4,
-        "send": 4,
         "pas": 4,
         "nam": 4,
         "standard": 4,
-        "same": 4,
-        "yaml": 4,
-        "scalar": 4,
-        "sdk": 3,
-        "librari": 3,
-        "bodi": 3,
-        "version": 3
+        "one": 4,
+        "line": 4
       },
-      "word_count": 1324
+      "word_count": 1489
     },
     {
       "filename": "docs__en__cli-sdks-libraries__libraries__apple-foundation-models.md",
@@ -155160,9 +158282,9 @@
         "transparency": 68,
         "event": 62,
         "content": 47,
+        "claude": 45,
+        "anthropic": 44,
         "api": 43,
-        "claude": 42,
-        "anthropic": 41,
         "organization": 34,
         "cover": 32,
         "feed": 27,
@@ -155177,22 +158299,25 @@
         "human": 17,
         "doe": 17,
         "platform": 15,
+        "manag": 15,
         "log": 15,
         "title": 14,
         "data": 14,
         "customer": 14,
         "enabl": 13,
         "safety": 12,
-        "manag": 12,
         "automat": 12,
         "only": 11,
         "str": 11,
         "view": 10,
+        "google": 10,
+        "cloud": 10,
         "enterprise": 10,
         "turn": 10,
         "process": 10,
         "read": 9,
         "through": 8,
+        "model": 8,
         "visible": 8,
         "generate": 8,
         "after": 8,
@@ -155202,12 +158327,9 @@
         "written": 8,
         "code": 7,
         "own": 7,
-        "google": 7,
-        "cloud": 7,
-        "example": 7,
-        "time": 7
+        "example": 7
       },
-      "word_count": 3080
+      "word_count": 3104
     },
     {
       "filename": "docs__en__manage-claude__access-transparency-log.md",
@@ -155323,28 +158445,28 @@
       ],
       "terms": {
         "event": 147,
-        "key": 122,
+        "key": 127,
         "checkpoint": 118,
         "log": 117,
         "leaf": 67,
         "organization": 65,
         "serv": 63,
+        "one": 60,
         "proof": 59,
-        "one": 58,
-        "version": 54,
+        "version": 55,
         "transparency": 51,
         "run": 48,
         "new": 44,
         "release": 44,
         "feed": 41,
         "field": 41,
+        "acces": 40,
         "hash": 40,
-        "acces": 39,
         "before": 39,
         "sign": 38,
         "verify": 37,
         "every": 37,
-        "each": 36,
+        "each": 37,
         "only": 34,
         "read": 31,
         "doe": 31,
@@ -155358,22 +158480,22 @@
         "str": 24,
         "hold": 24,
         "verifi": 24,
-        "endpoint": 23,
         "anthropic": 23,
         "index": 23,
-        "cover": 22,
+        "endpoint": 22,
         "verifier": 22,
         "signature": 22,
         "whose": 22,
         "api": 21,
         "after": 21,
+        "cover": 21,
         "rebuild": 21,
         "return": 20,
-        "tree": 20,
+        "own": 20,
         "inclusion": 20,
         "start": 20
       },
-      "word_count": 8338
+      "word_count": 8392
     },
     {
       "filename": "docs__en__manage-claude__admin-api.md",
@@ -156700,28 +159822,29 @@
         }
       ],
       "terms": {
-        "claude": 45,
+        "claude": 46,
         "key": 23,
         "platform": 22,
         "cmek": 19,
         "card": 16,
         "data": 12,
-        "anthropic": 11,
+        "anthropic": 12,
         "title": 9,
         "http": 9,
         "com": 9,
         "doc": 9,
         "manage": 9,
+        "cloud": 9,
         "aws": 9,
-        "cloud": 8,
         "kms": 8,
+        "google": 8,
         "href": 8,
         "enterprise": 8,
-        "google": 7,
-        "manag": 6,
+        "manag": 7,
         "organization": 6,
         "acces": 5,
         "encryption": 4,
+        "model": 4,
         "cardgroup": 4,
         "admin": 4,
         "own": 3,
@@ -156730,7 +159853,6 @@
         "azure": 3,
         "vault": 3,
         "use": 3,
-        "model": 3,
         "attach": 3,
         "turn": 3,
         "protect": 3,
@@ -156751,7 +159873,7 @@
         "col": 2,
         "account": 2
       },
-      "word_count": 525
+      "word_count": 533
     },
     {
       "filename": "docs__en__manage-claude__cmek-admin-api.md",
@@ -157876,9 +160998,9 @@
         "session": 25,
         "card": 20,
         "platform": 16,
+        "endpoint": 16,
         "doc": 13,
         "activity": 13,
-        "endpoint": 13,
         "project": 12,
         "title": 11,
         "http": 11,
@@ -157886,24 +161008,26 @@
         "manage": 11,
         "acces": 11,
         "feed": 11,
+        "request": 11,
         "chat": 10,
-        "request": 10,
+        "return": 10,
         "href": 10,
         "user": 9,
+        "every": 9,
         "see": 9,
         "fil": 8,
         "google": 8,
         "content": 8,
-        "return": 8,
         "enterprise": 7,
-        "every": 7,
+        "code": 7,
         "security": 7,
         "each": 6,
         "cowork": 6,
-        "code": 6,
         "retrieve": 6,
         "admin": 6,
         "create": 6,
+        "header": 6,
+        "version": 6,
         "anthropic": 6,
         "data": 6,
         "transcript": 6,
@@ -157912,14 +161036,12 @@
         "also": 5,
         "setting": 5,
         "event": 5,
+        "available": 5,
         "scope": 5,
         "run": 5,
-        "audit": 4,
-        "rol": 4,
-        "group": 4,
-        "link": 4
+        "audit": 4
       },
-      "word_count": 1355
+      "word_count": 1416
     },
     {
       "filename": "docs__en__manage-claude__compliance-api-access.md",
@@ -158125,6 +161247,10 @@
           "level": 3
         },
         {
+          "text": "Missing or invalid version header",
+          "level": 3
+        },
+        {
           "text": "Unknown query parameter",
           "level": 3
         },
@@ -158258,58 +161384,58 @@
         }
       ],
       "terms": {
-        "key": 116,
+        "key": 118,
+        "endpoint": 101,
         "session": 98,
-        "endpoint": 96,
-        "api": 74,
+        "api": 76,
         "organization": 70,
-        "return": 63,
+        "return": 65,
         "compliance": 60,
-        "request": 56,
-        "error": 41,
-        "type": 40,
-        "fix": 35,
-        "cause": 33,
-        "message": 32,
+        "request": 58,
+        "error": 43,
+        "type": 41,
+        "fix": 36,
+        "message": 36,
+        "cause": 34,
+        "see": 32,
         "project": 32,
-        "see": 30,
         "chat": 30,
+        "claude": 28,
+        "list": 28,
         "one": 28,
-        "claude": 27,
-        "list": 27,
         "body": 27,
         "delet": 27,
         "doe": 26,
         "activity": 26,
         "limit": 26,
         "page": 25,
+        "value": 25,
         "local": 25,
         "retry": 25,
-        "value": 23,
+        "header": 24,
         "messag": 23,
         "scope": 23,
+        "read": 22,
+        "second": 22,
         "admin": 22,
-        "header": 21,
-        "read": 21,
-        "second": 21,
         "acces": 21,
         "response": 20,
         "without": 20,
         "transcript": 19,
         "same": 19,
+        "mean": 19,
+        "security": 19,
+        "posture": 19,
         "parameter": 19,
-        "security": 18,
-        "posture": 18,
         "parent": 18,
+        "only": 18,
         "call": 17,
+        "every": 17,
         "cursor": 17,
-        "only": 17,
         "console": 17,
-        "mean": 16,
-        "each": 15,
-        "carri": 15
+        "each": 15
       },
-      "word_count": 7038
+      "word_count": 7171
     },
     {
       "filename": "docs__en__manage-claude__compliance-faq.md",
@@ -160366,9 +163492,9 @@
         }
       ],
       "terms": {
-        "anthropic": 36,
+        "anthropic": 37,
         "acces": 26,
-        "claude": 24,
+        "claude": 25,
         "review": 22,
         "data": 19,
         "transparency": 17,
@@ -160388,12 +163514,12 @@
         "safeguard": 10,
         "check": 9,
         "automat": 8,
+        "manag": 8,
         "see": 8,
         "workspace": 8,
         "step": 8,
         "activity": 8,
         "monitor": 7,
-        "manag": 7,
         "feed": 7,
         "team": 6,
         "storage": 6,
@@ -160413,11 +163539,11 @@
         "new": 4,
         "get": 4,
         "page": 4,
-        "customer": 4,
         "card": 4,
-        "com": 3
+        "com": 3,
+        "doc": 3
       },
-      "word_count": 1171
+      "word_count": 1180
     },
     {
       "filename": "docs__en__manage-claude__enterprise-frontier-safeguards__overview.md",
@@ -161349,19 +164475,11 @@
           "level": 2
         },
         {
-          "text": "Platform tools",
+          "text": "What `tool_info` tells you",
           "level": 3
         },
         {
-          "text": "Application tools",
-          "level": 3
-        },
-        {
-          "text": "Third-party tools",
-          "level": 3
-        },
-        {
-          "text": "Client tools",
+          "text": "Write rules that keep working",
           "level": 3
         },
         {
@@ -161410,58 +164528,58 @@
         }
       ],
       "terms": {
-        "tool": 70,
-        "server": 53,
-        "request": 50,
-        "call": 36,
-        "claude": 28,
-        "anthropic": 27,
-        "block": 27,
-        "inference": 26,
-        "hook": 24,
-        "field": 24,
-        "verdict": 23,
-        "frame": 23,
-        "one": 18,
-        "only": 16,
-        "name": 15,
-        "see": 14,
-        "any": 14,
-        "same": 14,
-        "security": 13,
+        "tool": 57,
+        "request": 45,
+        "server": 42,
+        "call": 32,
+        "inference": 27,
+        "hook": 25,
+        "verdict": 25,
+        "frame": 25,
+        "anthropic": 23,
+        "block": 23,
+        "field": 21,
+        "one": 19,
+        "only": 18,
+        "valu": 17,
+        "claude": 16,
+        "any": 15,
         "each": 13,
-        "run": 13,
-        "before": 13,
-        "such": 13,
+        "same": 13,
         "failure": 13,
+        "security": 12,
+        "allow": 12,
+        "see": 12,
+        "every": 12,
+        "before": 12,
         "secret": 12,
         "body": 12,
-        "don": 12,
         "sign": 11,
-        "allow": 11,
+        "run": 11,
         "header": 11,
         "prompt": 11,
         "str": 11,
-        "other": 11,
-        "user": 11,
+        "content": 11,
+        "don": 11,
         "webhook": 11,
         "url": 10,
+        "return": 10,
         "deny": 10,
         "organization": 10,
         "trip": 10,
         "test": 10,
+        "value": 10,
         "sent": 10,
         "response": 10,
+        "other": 10,
         "identifier": 10,
-        "content": 10,
-        "code": 10,
         "never": 10,
         "breaker": 10,
-        "return": 9,
         "signature": 9,
-        "host": 9
+        "host": 9,
+        "administrator": 9
       },
-      "word_count": 5795
+      "word_count": 5398
     },
     {
       "filename": "docs__en__manage-claude__ip-allowlist.md",
@@ -166348,7 +169466,7 @@
       "terms": {
         "agent": 83,
         "csharp": 82,
-        "claude": 37,
+        "claude": 36,
         "version": 23,
         "model": 23,
         "session": 19,
@@ -166374,12 +169492,12 @@
         "updat": 9,
         "omit": 9,
         "default": 9,
-        "opu": 8,
         "example": 8,
         "level": 8,
         "codegroupitem": 8,
         "clear": 8,
         "card": 8,
+        "opu": 7,
         "api": 7,
         "ruby": 7,
         "value": 7,
@@ -166397,7 +169515,7 @@
         "supply": 6,
         "workflow": 6
       },
-      "word_count": 3991
+      "word_count": 3983
     },
     {
       "filename": "docs__en__managed-agents__budgets.md",
@@ -169594,58 +172712,58 @@
         }
       ],
       "terms": {
-        "sandbox": 45,
+        "sandbox": 47,
         "session": 36,
         "work": 31,
         "codegroupitem": 24,
         "claude": 23,
+        "run": 22,
         "sdk": 21,
-        "run": 20,
+        "cluster": 21,
         "script": 20,
         "environment": 19,
         "worker": 19,
         "claim": 18,
         "own": 17,
+        "install": 17,
         "host": 15,
         "chart": 15,
-        "install": 15,
         "agent": 13,
         "item": 13,
         "each": 12,
         "spawn": 12,
+        "gke": 12,
         "secret": 12,
         "language": 12,
+        "default": 11,
+        "step": 11,
         "poller": 10,
         "set": 10,
         "launch": 10,
         "poll": 10,
-        "step": 10,
         "typescript": 10,
-        "cluster": 9,
+        "pod": 9,
         "only": 9,
         "key": 9,
+        "file": 9,
+        "dns": 9,
         "read": 9,
         "doe": 9,
+        "one": 8,
         "network": 8,
-        "pod": 8,
         "call": 8,
-        "default": 8,
         "setting": 8,
         "tool": 8,
-        "file": 8,
-        "one": 7,
+        "guide": 8,
         "cli": 7,
         "code": 7,
-        "guide": 7,
-        "title": 6,
-        "manag": 6,
-        "self": 6,
-        "kubernet": 6,
-        "opu": 6,
-        "gke": 6,
-        "memory": 6
+        "standard": 7,
+        "version": 7,
+        "without": 7,
+        "need": 7,
+        "list": 7
       },
-      "word_count": 3187
+      "word_count": 3408
     },
     {
       "filename": "docs__en__managed-agents__self-hosted-sandboxes-reference.md",
@@ -172316,41 +175434,41 @@
         }
       ],
       "terms": {
-        "claude": 420,
-        "fable": 209,
+        "claude": 426,
+        "fable": 212,
         "model": 107,
         "block": 91,
         "tool": 80,
         "mytho": 78,
+        "opu": 71,
         "see": 70,
-        "opu": 68,
+        "request": 70,
         "think": 67,
-        "request": 64,
         "advisor": 59,
-        "api": 51,
+        "api": 52,
+        "fast": 51,
+        "mode": 51,
         "token": 50,
         "usd": 50,
-        "fast": 43,
-        "mode": 43,
-        "error": 42,
+        "error": 43,
         "conversation": 42,
         "code": 41,
         "manag": 41,
+        "return": 41,
         "output": 41,
         "account": 41,
         "earlier": 40,
-        "return": 40,
         "prompt": 38,
         "read": 38,
+        "set": 35,
         "executor": 35,
-        "run": 34,
-        "set": 33,
+        "run": 35,
+        "chang": 33,
         "keep": 33,
+        "platform": 32,
         "only": 32,
         "google": 32,
         "per": 32,
-        "platform": 31,
-        "chang": 31,
         "effort": 30,
         "cloud": 29,
         "organization": 29,
@@ -172358,16 +175476,16 @@
         "beta": 28,
         "turn": 28,
         "million": 27,
+        "messag": 26,
+        "change": 26,
         "one": 26,
-        "messag": 25,
-        "change": 25,
         "through": 25,
         "every": 25,
         "agent": 24,
         "support": 24,
-        "anthropic": 23
+        "instead": 24
       },
-      "word_count": 8472
+      "word_count": 8609
     },
     {
       "filename": "docs__en__models__fable-5-2__overview.md",
@@ -172850,30 +175968,30 @@
         }
       ],
       "terms": {
-        "claude": 100,
-        "haiku": 82,
+        "claude": 101,
+        "haiku": 83,
         "model": 49,
-        "think": 29,
-        "see": 27,
-        "block": 23,
-        "token": 19,
-        "tool": 18,
-        "request": 16,
+        "think": 31,
+        "see": 28,
+        "block": 21,
+        "token": 20,
+        "tool": 19,
+        "request": 18,
         "prompt": 15,
         "earlier": 14,
-        "code": 13,
-        "turn": 12,
+        "code": 14,
+        "replace": 11,
+        "turn": 11,
         "google": 11,
-        "replace": 10,
         "account": 10,
         "keep": 10,
+        "error": 9,
         "chang": 9,
         "only": 9,
         "move": 9,
         "text": 9,
         "count": 9,
         "conversation": 9,
-        "error": 8,
         "api": 8,
         "manag": 8,
         "one": 8,
@@ -172889,19 +176007,19 @@
         "migration": 6,
         "guide": 6,
         "call": 6,
+        "long": 6,
+        "cost": 6,
         "same": 6,
-        "remove": 6,
+        "send": 6,
         "replay": 6,
         "produc": 6,
         "start": 5,
         "migrat": 5,
         "field": 5,
-        "instead": 5,
-        "long": 5,
-        "stop": 5,
-        "cost": 5
+        "also": 5,
+        "instead": 5
       },
-      "word_count": 2240
+      "word_count": 2279
     },
     {
       "filename": "docs__en__models__haiku-5-5__overview.md",
@@ -173910,58 +177028,58 @@
         }
       ],
       "terms": {
-        "claude": 231,
-        "opu": 181,
-        "think": 97,
-        "model": 91,
+        "claude": 211,
+        "opu": 176,
+        "think": 94,
+        "model": 85,
         "tool": 64,
         "block": 50,
         "see": 46,
         "request": 43,
         "prompt": 40,
         "chang": 39,
+        "token": 36,
         "every": 35,
         "effort": 35,
-        "token": 34,
-        "earlier": 32,
+        "earlier": 31,
         "beta": 31,
-        "return": 30,
-        "text": 26,
+        "return": 28,
+        "code": 26,
         "codegroup": 26,
-        "code": 24,
-        "header": 23,
-        "remove": 23,
-        "error": 22,
+        "text": 25,
+        "error": 24,
+        "header": 22,
         "handle": 21,
         "support": 21,
         "default": 21,
         "migrat": 20,
         "parameter": 20,
+        "remove": 20,
         "response": 19,
-        "run": 19,
         "accept": 19,
+        "change": 18,
         "field": 18,
         "after": 18,
-        "call": 18,
         "work": 18,
-        "change": 17,
+        "run": 18,
         "before": 17,
+        "call": 17,
         "break": 17,
         "update": 17,
-        "conversation": 16,
+        "stop": 16,
         "platform": 15,
         "start": 15,
-        "api": 15,
         "first": 15,
-        "stop": 15,
-        "between": 14,
+        "conversation": 15,
+        "each": 14,
         "output": 14,
         "level": 14,
         "computer": 14,
         "reason": 14,
-        "sonnet": 13
+        "api": 13,
+        "between": 13
       },
-      "word_count": 9389
+      "word_count": 9317
     },
     {
       "filename": "docs__en__models__opus-5-5__overview.md",
@@ -174138,12 +177256,12 @@
         }
       ],
       "terms": {
-        "claude": 94,
+        "claude": 93,
         "opu": 51,
         "model": 47,
-        "tool": 35,
         "think": 34,
-        "block": 24,
+        "tool": 34,
+        "block": 25,
         "see": 23,
         "api": 15,
         "effort": 14,
@@ -174153,19 +177271,17 @@
         "conversation": 11,
         "request": 11,
         "platform": 10,
-        "text": 10,
         "google": 10,
         "refusal": 10,
         "com": 9,
-        "return": 9,
-        "call": 9,
         "earlier": 9,
         "beta": 9,
         "http": 8,
         "usd": 8,
         "per": 8,
-        "between": 8,
-        "set": 8,
+        "return": 8,
+        "text": 8,
+        "call": 8,
         "migration": 8,
         "guide": 8,
         "cloud": 8,
@@ -174176,7 +177292,9 @@
         "token": 7,
         "computer": 7,
         "change": 7,
+        "between": 7,
         "default": 7,
+        "set": 7,
         "run": 7,
         "fallback": 7,
         "work": 6,
@@ -174184,12 +177302,12 @@
         "code": 6,
         "disabl": 6,
         "any": 6,
+        "read": 6,
+        "only": 6,
         "before": 6,
-        "keep": 6,
-        "switch": 6,
-        "manag": 6
+        "keep": 6
       },
-      "word_count": 2245
+      "word_count": 2220
     },
     {
       "filename": "docs__en__models__opus-5__overview.md",
@@ -174374,100 +177492,6 @@
         "support": 5
       },
       "word_count": 2270
-    },
-    {
-      "filename": "docs__en__models__sonnet-4-5__overview.md",
-      "id": "docs/en/models/sonnet-4-5/overview",
-      "title": "Claude Sonnet 4.5",
-      "category": "core_documentation",
-      "url": "https://platform.claude.com/docs/en/models/sonnet-4-5/overview",
-      "headings": [
-        {
-          "text": "How it compares to the current lineup",
-          "level": 2
-        },
-        {
-          "text": "Specifications",
-          "level": 2
-        },
-        {
-          "text": "Model IDs",
-          "level": 3
-        },
-        {
-          "text": "Pricing",
-          "level": 3
-        },
-        {
-          "text": "Capabilities",
-          "level": 3
-        },
-        {
-          "text": "Availability",
-          "level": 3
-        },
-        {
-          "text": "Resources",
-          "level": 2
-        },
-        {
-          "text": "Reference",
-          "level": 2
-        }
-      ],
-      "terms": {
-        "claude": 65,
-        "sonnet": 30,
-        "model": 30,
-        "card": 18,
-        "platform": 13,
-        "output": 12,
-        "token": 10,
-        "title": 9,
-        "http": 9,
-        "com": 9,
-        "mtok": 9,
-        "api": 9,
-        "doc": 8,
-        "opu": 8,
-        "bedrock": 8,
-        "icon": 8,
-        "href": 8,
-        "pric": 7,
-        "ids": 6,
-        "input": 6,
-        "price": 6,
-        "think": 6,
-        "google": 6,
-        "context": 5,
-        "deprecat": 5,
-        "effort": 5,
-        "knowledge": 5,
-        "cutoff": 5,
-        "adaptive": 5,
-        "prompt": 5,
-        "cloud": 5,
-        "system": 5,
-        "overview": 4,
-        "current": 4,
-        "max": 4,
-        "default": 4,
-        "jun": 4,
-        "about": 4,
-        "batch": 4,
-        "value": 4,
-        "amazon": 4,
-        "manag": 4,
-        "cardgroup": 4,
-        "statu": 3,
-        "window": 3,
-        "resourc": 3,
-        "september": 3,
-        "fable": 3,
-        "extend": 3,
-        "word": 3
-      },
-      "word_count": 889
     },
     {
       "filename": "docs__en__models__sonnet-4-6__overview.md",
@@ -174673,57 +177697,57 @@
       ],
       "terms": {
         "claude": 155,
-        "sonnet": 108,
-        "think": 51,
-        "tool": 44,
-        "model": 40,
+        "sonnet": 109,
+        "think": 52,
+        "tool": 45,
+        "model": 39,
         "see": 32,
         "block": 25,
-        "haiku": 20,
-        "token": 19,
+        "token": 20,
+        "haiku": 19,
+        "error": 19,
         "return": 18,
-        "error": 18,
+        "request": 18,
         "effort": 18,
         "prompt": 17,
-        "earlier": 16,
         "chang": 16,
-        "text": 16,
-        "request": 15,
+        "earlier": 15,
         "level": 14,
         "codegroup": 14,
         "run": 14,
         "read": 13,
+        "text": 13,
         "every": 12,
-        "without": 12,
-        "default": 11,
+        "beta": 12,
+        "code": 11,
+        "send": 11,
+        "without": 11,
         "accept": 11,
-        "beta": 11,
+        "need": 11,
+        "replace": 11,
         "header": 11,
-        "back": 10,
+        "default": 10,
         "call": 10,
-        "replace": 10,
         "remove": 10,
         "start": 9,
-        "code": 9,
         "api": 9,
         "cost": 9,
         "set": 9,
         "turn": 9,
         "off": 9,
+        "back": 9,
         "conversation": 9,
+        "each": 8,
         "section": 8,
         "migrat": 8,
-        "only": 8,
         "work": 8,
         "front": 8,
-        "need": 8,
         "stop": 8,
         "computer": 8,
         "toolset": 8,
-        "opu": 8,
-        "change": 7
+        "user": 8
       },
-      "word_count": 5344
+      "word_count": 5421
     },
     {
       "filename": "docs__en__models__sonnet-5-5__overview.md",
@@ -174904,58 +177928,58 @@
         }
       ],
       "terms": {
-        "claude": 118,
-        "sonnet": 61,
-        "model": 46,
-        "tool": 41,
-        "think": 37,
-        "block": 36,
-        "see": 22,
-        "request": 18,
-        "return": 16,
-        "text": 16,
+        "claude": 109,
+        "sonnet": 55,
+        "model": 45,
+        "tool": 34,
+        "block": 33,
+        "think": 30,
+        "see": 20,
+        "request": 16,
         "api": 16,
-        "conversation": 14,
         "support": 13,
-        "effort": 13,
+        "return": 13,
         "platform": 12,
+        "conversation": 12,
+        "effort": 12,
         "prompt": 12,
         "beta": 12,
         "card": 12,
-        "com": 11,
-        "turn": 11,
-        "advisor": 11,
         "google": 11,
-        "opu": 10,
-        "call": 10,
         "message": 10,
-        "error": 9,
-        "between": 9,
-        "back": 9,
-        "earlier": 9,
         "cloud": 9,
         "refusal": 9,
         "http": 8,
-        "send": 8,
-        "only": 8,
+        "com": 8,
+        "chang": 8,
+        "turn": 8,
+        "error": 8,
+        "advisor": 8,
+        "opu": 8,
         "mid": 8,
         "fallback": 8,
         "title": 7,
         "doc": 7,
-        "chang": 7,
-        "move": 7,
         "pric": 7,
-        "off": 7,
+        "only": 7,
         "same": 7,
-        "accept": 7,
+        "text": 7,
         "migration": 7,
         "guide": 7,
-        "check": 7,
-        "keep": 7,
-        "switch": 7,
-        "code": 6
+        "earlier": 7,
+        "move": 6,
+        "change": 6,
+        "any": 6,
+        "call": 6,
+        "back": 6,
+        "produc": 6,
+        "token": 6,
+        "send": 6,
+        "accept": 6,
+        "check": 6,
+        "keep": 6
       },
-      "word_count": 2469
+      "word_count": 2241
     },
     {
       "filename": "docs__en__models__sonnet-5__overview.md",
@@ -175756,29 +178780,29 @@
         }
       ],
       "terms": {
-        "claude": 633,
+        "claude": 641,
         "api": 251,
-        "model": 197,
+        "model": 201,
         "beta": 168,
-        "see": 149,
-        "now": 144,
+        "see": 151,
+        "now": 145,
         "tool": 144,
-        "opu": 130,
-        "request": 109,
+        "opu": 137,
+        "request": 113,
+        "agent": 98,
         "header": 96,
-        "agent": 95,
         "session": 82,
         "sonnet": 80,
         "support": 79,
         "token": 76,
-        "return": 73,
+        "return": 74,
+        "manag": 69,
         "launch": 69,
-        "manag": 68,
+        "sdk": 64,
         "think": 64,
-        "sdk": 63,
-        "available": 61,
+        "available": 62,
         "organization": 60,
-        "error": 59,
+        "error": 60,
         "fable": 56,
         "add": 55,
         "messag": 48,
@@ -175787,27 +178811,27 @@
         "code": 45,
         "block": 45,
         "platform": 44,
+        "new": 44,
         "read": 44,
-        "new": 43,
         "output": 43,
         "endpoint": 42,
         "console": 41,
         "usage": 41,
+        "mode": 41,
         "anthropic": 40,
         "web": 39,
+        "fast": 38,
         "acces": 38,
         "event": 38,
-        "mode": 36,
-        "set": 35,
+        "set": 37,
+        "each": 36,
         "our": 35,
-        "each": 35,
         "mytho": 35,
-        "search": 34,
-        "user": 34,
-        "context": 34,
-        "limit": 34
+        "send": 34,
+        "same": 34,
+        "search": 34
       },
-      "word_count": 17226
+      "word_count": 17392
     },
     {
       "filename": "docs__en__release-notes__system-prompts__claude-fable-5.md",
