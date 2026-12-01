@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-01T18:16:15.974393Z",
+  "generated_at": "2026-12-01T21:16:54.000573Z",
   "sources": [
     "https://platform.claude.com/sitemap.xml",
     "https://code.claude.com/docs/sitemap.xml",
@@ -1522,8 +1522,8 @@
       "md_url": "https://code.claude.com/docs/en/monitoring-usage.md",
       "title": "Monitoring",
       "category": "claude_code",
-      "sha256": "0a2518ad20cffaedb5c22ad251d9374a6edd5edc70a10066f2723dc53acb75d4",
-      "lastmod": "2026-12-01T15:25:42.755Z",
+      "sha256": "77f24dd953399a90b8ba6d4e4d498ffbf9fac8b2fb430b60a65181590b13f938",
+      "lastmod": "2026-12-01T18:16:59.542Z",
       "fetch_status": "ok"
     },
     {
@@ -8507,7 +8507,7 @@
       "md_url": "https://platform.claude.com/docs/en/api/migration-2026-10-21.md",
       "title": "Migrating to API version 2026-10-21",
       "category": "api_reference",
-      "sha256": "ec665e13cc31279dc2d1d385ef37efc85b5ea44db91b3384ea40d91e249a8260",
+      "sha256": "5c25bbf5a65e3ecd9d48800871613a6253c8c2eca17a6411d2af3fe578504286",
       "lastmod": null,
       "fetch_status": "ok"
     },
@@ -11224,7 +11224,7 @@
       "md_url": "https://platform.claude.com/docs/en/manage-claude/cmek-coverage-claude-enterprise.md",
       "title": "Coverage: Claude Enterprise",
       "category": "core_documentation",
-      "sha256": "98ca3b82eb0d212fcd3b4bd3bb3540ca02cc3e37c01a586b2ed2897bcdea5fdf",
+      "sha256": "b2da2a6493bc9e5ae70061bd9b1d7fc620125c692357b5672741bebc9e2a12af",
       "lastmod": null,
       "fetch_status": "ok"
     },
@@ -11246,7 +11246,7 @@
       "md_url": "https://platform.claude.com/docs/en/manage-claude/cmek-data-retention.md",
       "title": "Data retention and ZDR",
       "category": "core_documentation",
-      "sha256": "a9f9c4374150a338aab6729093609a9877e3efa7fbb47cffc52256b92bdb3fb7",
+      "sha256": "0cb9a67f2936a93817f1ccff26c015ddd501962b15f50c56f9090f3e6383f35d",
       "lastmod": null,
       "fetch_status": "ok"
     },
@@ -11510,7 +11510,7 @@
       "md_url": "https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/customer-owned-storage.md",
       "title": "Overview",
       "category": "core_documentation",
-      "sha256": "e179308167c6f37d4e028ab25d132b6020ad977bb36ff52f096856f1ec2de731",
+      "sha256": "f1949a369c0ab133bcb3d3def148a6dd14642ec72acecd53f81811d9beaea5b8",
       "lastmod": null,
       "fetch_status": "ok"
     },
@@ -11521,7 +11521,7 @@
       "md_url": "https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/external-storage.md",
       "title": "Setup guide",
       "category": "core_documentation",
-      "sha256": "c03281c9a920434bde38410b2b598b400795d5c1292258c479e471e1e0e9adc2",
+      "sha256": "f9cf7879a0c14f3c240a97f7ec4e100dc4dac22e5b381776eca42390a745c6c9",
       "lastmod": null,
       "fetch_status": "ok"
     },
@@ -11532,7 +11532,7 @@
       "md_url": "https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/external-storage-manage.md",
       "title": "Manage",
       "category": "core_documentation",
-      "sha256": "fe82e2eb4c9da001504db30c340c65ac2827e474849dc02d7cfc9b71ffba8e5b",
+      "sha256": "3d411a140147f439575eb8c61b70967e588228bdbff7d4a64093d9cf834f9781",
       "lastmod": null,
       "fetch_status": "ok"
     },
@@ -11554,7 +11554,7 @@
       "md_url": "https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/flagged-cases.md",
       "title": "Overview",
       "category": "core_documentation",
-      "sha256": "1eb10643a1e0553443f8c0d2a31dec4f39e85179bc87b44c9765f4d98ace19b7",
+      "sha256": "884e9864b7b6ceccba09bb25f0390eec7d51ceb0430e238ed084fd0be9e1f62a",
       "lastmod": null,
       "fetch_status": "ok"
     },
@@ -11587,7 +11587,7 @@
       "md_url": "https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/safety-case-files.md",
       "title": "Safety Case files",
       "category": "core_documentation",
-      "sha256": "104ea336292dfb5f21dda72c5970540ebd1d454e627654f8a0ab768fe71b7e8e",
+      "sha256": "72af12f616862753b4da1b531454c2b43f21f88f90196c7384f670789d7a09fd",
       "lastmod": null,
       "fetch_status": "ok"
     },
@@ -11862,7 +11862,7 @@
       "md_url": "https://platform.claude.com/docs/en/manage-claude/organization-webhooks.md",
       "title": "Organization webhooks (beta)",
       "category": "core_documentation",
-      "sha256": "92160f8e4da355cc04e1553ad11cb763aa6cb8adc0bdcff396d7f5cede180587",
+      "sha256": "d9e6bf3008393e4642e682e34a2ce74e359a8bfd98030cb65da74149b9d5c956",
       "lastmod": null,
       "fetch_status": "ok"
     },
@@ -12258,7 +12258,7 @@
       "md_url": "https://platform.claude.com/docs/en/managed-agents/memory.md",
       "title": "Memory stores",
       "category": "core_documentation",
-      "sha256": "03f189299c03dc1baa8d3d30dc663ac8ed2c5dd028643833e827ffdd98995069",
+      "sha256": "12374db3a99a87dd27a2965cb6b93363b9a6a5ebd6ed35e4c5c5f4b6db011d84",
       "lastmod": null,
       "fetch_status": "ok"
     },
@@ -12269,7 +12269,7 @@
       "md_url": "https://platform.claude.com/docs/en/managed-agents/migration.md",
       "title": "Migration",
       "category": "core_documentation",
-      "sha256": "65678d638bd91faaecffaf36570afa95096d6094c770cd72daa20d708f2db4d5",
+      "sha256": "66e3cf052dcb4e5d76361b801bc242d9902159a45515ca78b2c008d3e4fbac11",
       "lastmod": null,
       "fetch_status": "ok"
     },
@@ -12280,7 +12280,7 @@
       "md_url": "https://platform.claude.com/docs/en/managed-agents/multiagent-orchestration.md",
       "title": "Multiagent orchestration",
       "category": "core_documentation",
-      "sha256": "7aba5f3b290827f51c80dcfb8d2c80357867f68fc77ecda22d6b1c81c70f54f5",
+      "sha256": "9c4a6e8028cae87d5e23e2dc72e66939282467cda093445ed3dda099f36c12cc",
       "lastmod": null,
       "fetch_status": "ok"
     },
@@ -12632,7 +12632,7 @@
       "md_url": "https://platform.claude.com/docs/en/managed-agents/session-threads.md",
       "title": "Session threads",
       "category": "core_documentation",
-      "sha256": "073b01cf5e6c9195716e3ded5673d0f8299a0a5f5426e4ce959380df8d69ca04",
+      "sha256": "e4c1d8fdb0bb1859cdcb73e235a862400cd3bfbc210fce6d7af0d9c256ff9fbb",
       "lastmod": null,
       "fetch_status": "ok"
     },
@@ -12643,7 +12643,7 @@
       "md_url": "https://platform.claude.com/docs/en/managed-agents/sessions.md",
       "title": "Start a session",
       "category": "core_documentation",
-      "sha256": "6fbdd8c37174b040628556d527a472f40f2c8d767632ea3f6c7fa1a358d85b58",
+      "sha256": "5b2ee5215f1c52f8e175c8d0e0fa08c0f8a078d3c51ee043d14515290cdef046",
       "lastmod": null,
       "fetch_status": "ok"
     },
@@ -13006,7 +13006,7 @@
       "md_url": "https://platform.claude.com/docs/en/release-notes/overview.md",
       "title": "Overview",
       "category": "release_notes",
-      "sha256": "f2c81e66712b40e76ffaf975121e4b629fbdc68298fba1bfd590b54118c32a0a",
+      "sha256": "ab643ccb529a5d213c7d9c78494add6c7c959bc517b781e27b675a38a59fb648",
       "lastmod": null,
       "fetch_status": "ok"
     },
