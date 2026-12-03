@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-03T15:16:53.705247Z",
+  "generated_at": "2026-12-03T18:17:15.114196Z",
   "pages": [
     {
       "filename": "changelog.md",
@@ -24357,12 +24357,12 @@
         "claude": 219,
         "server": 122,
         "code": 70,
+        "tool": 63,
         "json": 62,
-        "tool": 61,
         "name": 44,
         "task": 42,
         "add": 36,
-        "list": 35,
+        "list": 36,
         "http": 34,
         "url": 33,
         "plugin": 30,
@@ -24404,7 +24404,7 @@
         "block": 11,
         "authorization": 11
       },
-      "word_count": 26141
+      "word_count": 26203
     },
     {
       "filename": "claude-code__mcp-quickstart.md",
@@ -29326,6 +29326,10 @@
           "level": 4
         },
         {
+          "text": "Set the exit code of a non-interactive run",
+          "level": 4
+        },
+        {
           "text": "Add a tool",
           "level": 3
         },
@@ -29411,20 +29415,20 @@
         }
       ],
       "terms": {
-        "call": 84,
-        "claude": 57,
+        "call": 85,
+        "claude": 58,
         "mod": 57,
-        "run": 47,
-        "hook": 40,
+        "run": 49,
+        "hook": 42,
         "start": 39,
         "user": 36,
+        "prompt": 35,
         "one": 35,
-        "prompt": 34,
-        "command": 33,
+        "command": 34,
         "session": 32,
+        "code": 31,
         "turn": 30,
         "refus": 30,
-        "code": 28,
         "message": 27,
         "read": 24,
         "such": 23,
@@ -29433,36 +29437,36 @@
         "resolv": 22,
         "tool": 21,
         "work": 20,
+        "return": 20,
         "api": 19,
         "text": 19,
         "before": 18,
-        "return": 18,
         "send": 18,
         "input": 17,
         "model": 16,
+        "set": 15,
+        "pas": 15,
         "request": 15,
         "runn": 15,
         "next": 15,
         "add": 14,
         "event": 14,
-        "pas": 14,
         "limit": 14,
         "breakpoint": 14,
-        "set": 13,
         "end": 13,
         "keep": 13,
+        "other": 12,
         "see": 12,
         "show": 12,
+        "field": 12,
         "setting": 12,
-        "other": 11,
         "noth": 11,
         "doesn": 11,
+        "without": 11,
         "answer": 11,
-        "later": 11,
-        "own": 11,
-        "cache": 11
+        "later": 11
       },
-      "word_count": 5998
+      "word_count": 6082
     },
     {
       "filename": "claude-code__plugins__mods__create.md",
@@ -29770,7 +29774,7 @@
         "resolv": 10,
         "any": 10
       },
-      "word_count": 5748
+      "word_count": 5755
     },
     {
       "filename": "claude-code__plugins__mods__gallery.md",
@@ -30508,6 +30512,10 @@
           "level": 3
         },
         {
+          "text": "Pass options to a test",
+          "level": 3
+        },
+        {
           "text": "Test a timer",
           "level": 2
         },
@@ -30529,58 +30537,58 @@
         }
       ],
       "terms": {
-        "test": 73,
-        "mod": 63,
+        "test": 81,
+        "mod": 68,
         "stub": 44,
         "call": 34,
         "hook": 33,
         "return": 27,
-        "check": 21,
-        "run": 19,
+        "check": 22,
+        "run": 20,
         "answer": 16,
         "each": 16,
         "draw": 15,
         "claude": 14,
+        "fail": 14,
         "code": 13,
         "first": 13,
         "one": 13,
-        "fail": 13,
+        "second": 13,
         "file": 12,
+        "such": 12,
         "pass": 12,
-        "second": 12,
         "load": 11,
-        "such": 11,
         "start": 11,
         "event": 10,
         "without": 10,
         "register": 10,
+        "name": 9,
         "method": 9,
         "after": 9,
         "before": 8,
         "fire": 8,
         "session": 8,
-        "name": 8,
         "tool": 8,
         "doesn": 8,
+        "set": 8,
+        "pas": 8,
         "kit": 7,
+        "command": 7,
         "add": 7,
+        "object": 7,
         "result": 7,
         "hold": 7,
         "doe": 7,
+        "value": 7,
         "timer": 7,
         "list": 7,
         "element": 7,
+        "time": 7,
         "app": 7,
         "shell": 6,
-        "module": 6,
-        "command": 6,
-        "count": 6,
-        "line": 6,
-        "nam": 6,
-        "resolv": 6,
-        "show": 6
+        "module": 6
       },
-      "word_count": 4230
+      "word_count": 4433
     },
     {
       "filename": "claude-code__plugins__mods__troubleshoot.md",

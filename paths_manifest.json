@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-03T15:16:49.270927Z",
+  "generated_at": "2026-12-03T18:17:11.145784Z",
   "sources": [
     "https://platform.claude.com/sitemap.xml",
     "https://code.claude.com/docs/sitemap.xml",
@@ -1456,8 +1456,8 @@
       "md_url": "https://code.claude.com/docs/en/mcp.md",
       "title": "Connect Claude Code to tools via MCP",
       "category": "claude_code",
-      "sha256": "51bafc2c49a8ded904fb4701dcf4e970856e981a9a8a64396ab4ecc74d05eae4",
-      "lastmod": "2026-12-03T06:12:22.722Z",
+      "sha256": "00bda767939f57efa21198511f8dc2de94e24eeae2f9c30b2d0041a885df70d6",
+      "lastmod": "2026-12-03T16:29:01.798Z",
       "fetch_status": "ok"
     },
     {
@@ -1775,8 +1775,8 @@
       "md_url": "https://code.claude.com/docs/en/plugins/mods/api.md",
       "title": "Use the mods API",
       "category": "claude_code",
-      "sha256": "cdc0a667f3a1ceaf7b7006c2469afcd7694f06fe9d3a25cf242f3f2046f515ff",
-      "lastmod": "2026-12-02T20:51:02.894Z",
+      "sha256": "ffb967ad22bccdf77d44cf3d80382d137fe4241f57af1c557467cfdcdd3e3a50",
+      "lastmod": "2026-12-03T17:07:20.722Z",
       "fetch_status": "ok"
     },
     {
@@ -1797,8 +1797,8 @@
       "md_url": "https://code.claude.com/docs/en/plugins/mods/events.md",
       "title": "React to events with a mod",
       "category": "claude_code",
-      "sha256": "6a3c75a5f30451b7288dbf8bedd7d5f8f8a4ced5f3dce337e8c1a8a175f5ae7a",
-      "lastmod": "2026-12-02T12:10:19.599Z",
+      "sha256": "142786c13e76e566d038e024cc728375a3684858a13aafe0f6f6d0ced1bb2d16",
+      "lastmod": "2026-12-03T17:07:20.722Z",
       "fetch_status": "ok"
     },
     {
@@ -1852,8 +1852,8 @@
       "md_url": "https://code.claude.com/docs/en/plugins/mods/test.md",
       "title": "Test a mod",
       "category": "claude_code",
-      "sha256": "0f99e2b6bc11147c8e646bdd25058f0aa9038fccd350db3475ffceb0c0e53dce",
-      "lastmod": "2026-11-30T17:58:12.221Z",
+      "sha256": "ac7bf7a30dd62639cb3d53b4313793b121920f9b8f77ec1e76b0f335540c450f",
+      "lastmod": "2026-12-03T17:07:20.722Z",
       "fetch_status": "ok"
     },
     {
@@ -3084,7 +3084,7 @@
       "md_url": "https://platform.claude.com/docs/en/api/beta.md",
       "title": "Beta (Beta)",
       "category": "api_reference",
-      "sha256": "c7d1992edf5f441cdedfabe0b03a1a6e7e2521d07196c10ef33b8f1bb496a55d",
+      "sha256": "0e9c1329696bee672cd97ad3974d40afe08f2d3249e9329ea2605523a279ca01",
       "lastmod": null,
       "fetch_status": "ok"
     },
