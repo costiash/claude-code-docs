@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-03T09:15:45.137539Z",
+  "generated_at": "2026-12-03T12:16:37.549306Z",
   "sources": [
     "https://platform.claude.com/sitemap.xml",
     "https://code.claude.com/docs/sitemap.xml",
@@ -653,8 +653,8 @@
       "md_url": "https://code.claude.com/docs/en/chrome.md",
       "title": "Use Claude Code with Chrome",
       "category": "claude_code",
-      "sha256": "7f8f2538d799ff9de78c2219888ba846b0858eb697c7e2494f535d4a7ebbea57",
-      "lastmod": "2026-11-29T00:04:26.611Z",
+      "sha256": "f6e0e179713d8bdebf1eaa07317a452a6d3847f4b43b04934f4a010e3efa3eee",
+      "lastmod": "2026-12-03T10:26:49.986Z",
       "fetch_status": "ok"
     },
     {
@@ -1566,8 +1566,8 @@
       "md_url": "https://code.claude.com/docs/en/permission-modes.md",
       "title": "Choose a permission mode",
       "category": "claude_code",
-      "sha256": "be7eb7852cd7477fb24fbda925aa787520024fa5efd765781a861787ad860656",
-      "lastmod": "2026-12-03T06:12:22.722Z",
+      "sha256": "62ab71fd96850a41e3823f3f6cf03e2f735c5f63bae3836da5b1e2cf369c859b",
+      "lastmod": "2026-12-03T10:26:49.986Z",
       "fetch_status": "ok"
     },
     {
@@ -2391,8 +2391,8 @@
       "md_url": "https://code.claude.com/docs/en/vs-code.md",
       "title": "Use Claude Code in VS Code",
       "category": "claude_code",
-      "sha256": "28cf085a91432d4675b769f7044d842e11c01e4c23be5d93279b9ed51c0ac0a1",
-      "lastmod": "2026-12-03T06:12:22.722Z",
+      "sha256": "f5aa8cef48c400748a2ddf6918aac32df3e2550b5725321156e6deb7f6935711",
+      "lastmod": "2026-12-03T10:26:49.986Z",
       "fetch_status": "ok"
     },
     {

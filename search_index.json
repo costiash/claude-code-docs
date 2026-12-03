@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-03T09:15:50.336564Z",
+  "generated_at": "2026-12-03T12:16:42.036439Z",
   "pages": [
     {
       "filename": "changelog.md",
@@ -39434,6 +39434,10 @@
           "level": 3
         },
         {
+          "text": "Mermaid diagrams in responses",
+          "level": 3
+        },
+        {
           "text": "Resume past conversations",
           "level": 3
         },
@@ -39463,6 +39467,10 @@
         },
         {
           "text": "Change the font",
+          "level": 3
+        },
+        {
+          "text": "Turn the new look on or off",
           "level": 3
         },
         {
@@ -39574,6 +39582,10 @@
           "level": 2
         },
         {
+          "text": "Toggle focus and open tabs on Windows",
+          "level": 3
+        },
+        {
           "text": "Launch a VS Code tab from other tools",
           "level": 3
         },
@@ -39675,58 +39687,58 @@
         }
       ],
       "terms": {
-        "claude": 359,
-        "code": 269,
-        "open": 148,
-        "session": 134,
-        "later": 99,
-        "extension": 88,
+        "claude": 366,
+        "code": 282,
+        "open": 153,
+        "session": 135,
+        "later": 103,
+        "extension": 94,
+        "requir": 88,
         "conversation": 86,
-        "requir": 86,
         "prompt": 78,
-        "click": 69,
+        "click": 70,
         "plugin": 69,
-        "window": 59,
-        "show": 57,
-        "tab": 56,
+        "window": 68,
+        "show": 61,
+        "tab": 61,
         "file": 55,
-        "command": 54,
-        "panel": 52,
-        "select": 51,
-        "see": 48,
-        "box": 47,
-        "setting": 43,
-        "run": 42,
+        "command": 55,
+        "panel": 54,
+        "select": 53,
+        "see": 50,
+        "box": 48,
+        "setting": 44,
+        "run": 43,
         "text": 41,
         "install": 38,
+        "new": 38,
+        "turn": 38,
+        "such": 37,
         "also": 36,
-        "such": 36,
         "start": 35,
+        "list": 35,
         "add": 35,
-        "turn": 35,
         "group": 35,
-        "list": 34,
         "editor": 33,
+        "mode": 33,
         "sign": 32,
-        "mode": 32,
-        "chat": 30,
+        "chat": 32,
         "while": 30,
         "terminal": 29,
-        "new": 29,
+        "reload": 29,
+        "off": 29,
         "subagent": 29,
+        "before": 28,
         "instead": 28,
         "only": 28,
         "permission": 28,
-        "before": 27,
+        "change": 28,
         "cli": 27,
         "after": 27,
         "chang": 27,
-        "change": 27,
-        "plan": 26,
-        "work": 26,
-        "icon": 26
+        "plan": 26
       },
-      "word_count": 15565
+      "word_count": 15909
     },
     {
       "filename": "claude-code__web-quickstart.md",
