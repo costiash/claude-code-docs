@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-03T00:22:42.715696Z",
+  "generated_at": "2026-12-03T03:16:20.812793Z",
   "sources": [
     "https://platform.claude.com/sitemap.xml",
     "https://code.claude.com/docs/sitemap.xml",
@@ -422,8 +422,8 @@
       "md_url": "https://code.claude.com/docs/en/agent-view.md",
       "title": "Manage multiple agents with agent view",
       "category": "claude_code",
-      "sha256": "f84a39395972d0c181f252cf43c3efff9ad483997df336172a21f392cfe2145e",
-      "lastmod": "2026-12-02T19:32:03.139Z",
+      "sha256": "ca19f83bd90a8ab737ccd37acc5e372bfe5f2ce4392627a6cac2272680834158",
+      "lastmod": "2026-12-03T02:23:32.954Z",
       "fetch_status": "ok"
     },
     {
@@ -609,8 +609,8 @@
       "md_url": "https://code.claude.com/docs/en/changelog.md",
       "title": "Claude Code changelog",
       "category": "claude_code",
-      "sha256": "521d803a7245369863e97aed14ca8cd75c4a5725e25f4843706e7e60c4e9bb46",
-      "lastmod": "2026-12-01T22:19:05.079Z",
+      "sha256": "17da9e8a805f5a3b8be1061b2f4f0945e05ac2aa65af6d99a7b204bfeb98c9d1",
+      "lastmod": "2026-12-03T00:23:56.635Z",
       "fetch_status": "ok"
     },
     {
@@ -818,8 +818,8 @@
       "md_url": "https://code.claude.com/docs/en/cli-reference.md",
       "title": "CLI reference",
       "category": "claude_code",
-      "sha256": "d4a1b2ff5858af6b29c5eef9ea673168fb08b6556270c2b672a521d6e9ae1c27",
-      "lastmod": "2026-12-02T20:49:51.680Z",
+      "sha256": "b11b3e460a5674fb9f85aaa3c15de3c331b0820e779422425cfc327c34b63f67",
+      "lastmod": "2026-12-03T02:23:32.954Z",
       "fetch_status": "ok"
     },
     {
@@ -928,8 +928,8 @@
       "md_url": "https://code.claude.com/docs/en/commands.md",
       "title": "Commands",
       "category": "claude_code",
-      "sha256": "f6f3a75629fc6a5a94a991bf20971da5ef9657b5425b089f9a33af2089ff90bd",
-      "lastmod": "2026-12-02T20:54:34.782Z",
+      "sha256": "fbde922137c47ea09e3d18ed02370a8f5073d50ba9fa524bcc6fcce30c6dbe24",
+      "lastmod": "2026-12-03T02:23:32.954Z",
       "fetch_status": "ok"
     },
     {
@@ -1049,8 +1049,8 @@
       "md_url": "https://code.claude.com/docs/en/desktop.md",
       "title": "Desktop application",
       "category": "claude_code",
-      "sha256": "8f3c93902f5a5ba4e97c68b24f62bda3897699d5699377d227f3c64e2a2d3653",
-      "lastmod": "2026-12-02T22:49:53.101Z",
+      "sha256": "2306289d0352d2f4641195412f323c874cc198d8b250711276455f7b2785a35d",
+      "lastmod": "2026-12-03T02:23:32.954Z",
       "fetch_status": "ok"
     },
     {
@@ -1555,8 +1555,8 @@
       "md_url": "https://code.claude.com/docs/en/overview.md",
       "title": "Overview",
       "category": "claude_code",
-      "sha256": "c7a21c8546eabeca62c8650a6029aaaed7e60b749bdb9ce408a9898f5269ce2c",
-      "lastmod": "2026-11-25T00:35:16.561Z",
+      "sha256": "d2160902b6c55f5efed8a85e30b6ab68d072e2f93498f0a66e908bbe4b24f6fc",
+      "lastmod": "2026-12-03T02:23:32.954Z",
       "fetch_status": "ok"
     },
     {
@@ -11510,7 +11510,7 @@
       "md_url": "https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/external-storage.md",
       "title": "Setup guide",
       "category": "core_documentation",
-      "sha256": "f9cf7879a0c14f3c240a97f7ec4e100dc4dac22e5b381776eca42390a745c6c9",
+      "sha256": "6e1135f44f6816f982b990a84100d3596bb68e8f3c132e0e511017fe96dd280d",
       "lastmod": null,
       "fetch_status": "ok"
     },
@@ -11521,7 +11521,7 @@
       "md_url": "https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/external-storage-manage.md",
       "title": "Manage",
       "category": "core_documentation",
-      "sha256": "3d411a140147f439575eb8c61b70967e588228bdbff7d4a64093d9cf834f9781",
+      "sha256": "df2ee5186f2658bd9c2da158a47b1771fca75c3fb022ef823353854920a4bc78",
       "lastmod": null,
       "fetch_status": "ok"
     },
@@ -11631,7 +11631,7 @@
       "md_url": "https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/setup-console.md",
       "title": "Claude Platform",
       "category": "core_documentation",
-      "sha256": "0753270320fd94e90d355df956486090f41f5918c78ba36831e3406872d03442",
+      "sha256": "817653f6fd5ac8a3f2028ebc3ef809ac5dd6817755b805e074f76b1670a4eec0",
       "lastmod": null,
       "fetch_status": "ok"
     },
