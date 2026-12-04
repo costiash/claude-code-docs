@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-03T21:16:21.120898Z",
+  "generated_at": "2026-12-04T00:21:17.539726Z",
   "sources": [
     "https://platform.claude.com/sitemap.xml",
     "https://code.claude.com/docs/sitemap.xml",
@@ -11686,7 +11686,7 @@
       "md_url": "https://platform.claude.com/docs/en/manage-claude/inference-hooks.md",
       "title": "Overview",
       "category": "core_documentation",
-      "sha256": "b0fe42a4935a44df0dfb193daf2471c16258b0bba78226c8dc111d3a99755c9b",
+      "sha256": "4ec7cd20a4ac94538e7c939fe7f69e198b54b7220171f9d050ffacb8f10a7c31",
       "lastmod": null,
       "fetch_status": "ok"
     },
@@ -11697,7 +11697,7 @@
       "md_url": "https://platform.claude.com/docs/en/manage-claude/inference-hooks-configuration.md",
       "title": "Configure Inference hooks",
       "category": "core_documentation",
-      "sha256": "814e7870362e403bca4e3156be9e109d4edf9a09892c4690a8ee45d72bc8e47b",
+      "sha256": "4aff633efe868adfab2efc69a5041c2d567346a8591c6ba1e80540a348f74ee8",
       "lastmod": null,
       "fetch_status": "ok"
     },
@@ -11708,7 +11708,7 @@
       "md_url": "https://platform.claude.com/docs/en/manage-claude/inference-hooks-endpoint.md",
       "title": "Build an integration",
       "category": "core_documentation",
-      "sha256": "4f6c43725d9d57063f8a91c94fe97a616a6af34227342e9908446ec902368293",
+      "sha256": "895b2799297e907057214470bf81d9635f3eb990797db835801cfbf5391a9278",
       "lastmod": null,
       "fetch_status": "ok"
     },

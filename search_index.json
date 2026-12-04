@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-03T21:16:25.608993Z",
+  "generated_at": "2026-12-04T00:21:22.051435Z",
   "pages": [
     {
       "filename": "changelog.md",
@@ -164832,8 +164832,8 @@
         "security": 21,
         "user": 21,
         "organization": 20,
+        "server": 20,
         "call": 20,
-        "server": 19,
         "tool": 17,
         "prompt": 16,
         "verdict": 16,
@@ -164848,7 +164848,7 @@
         "before": 9,
         "transcript": 9,
         "one": 9,
-        "only": 7,
+        "only": 8,
         "model": 7,
         "return": 7,
         "own": 7,
@@ -164876,7 +164876,7 @@
         "every": 4,
         "never": 4
       },
-      "word_count": 1744
+      "word_count": 1751
     },
     {
       "filename": "docs__en__manage-claude__inference-hooks-configuration.md",
@@ -164935,32 +164935,32 @@
         }
       ],
       "terms": {
-        "server": 53,
+        "server": 52,
         "request": 52,
         "verdict": 44,
-        "security": 39,
+        "security": 38,
         "inference": 33,
         "hook": 33,
         "turn": 25,
         "step": 25,
+        "rol": 23,
+        "set": 23,
         "mode": 23,
-        "rol": 22,
-        "set": 22,
         "inspect": 22,
         "organization": 20,
-        "only": 19,
+        "only": 20,
         "endpoint": 19,
         "secret": 19,
         "breaker": 19,
+        "role": 18,
         "block": 18,
         "off": 18,
         "enforce": 18,
-        "prompt": 17,
-        "role": 17,
         "header": 17,
         "select": 17,
         "url": 16,
         "claude": 16,
+        "prompt": 16,
         "failure": 15,
         "shadow": 15,
         "allow": 14,
@@ -164969,6 +164969,7 @@
         "under": 13,
         "record": 13,
         "setting": 12,
+        "custom": 12,
         "every": 12,
         "error": 12,
         "title": 11,
@@ -164977,16 +164978,15 @@
         "see": 11,
         "anthropic": 11,
         "test": 11,
-        "custom": 11,
         "while": 11,
         "circuit": 11,
         "page": 10,
         "each": 9,
         "back": 9,
         "connection": 9,
-        "sent": 9
+        "also": 9
       },
-      "word_count": 3254
+      "word_count": 3264
     },
     {
       "filename": "docs__en__manage-claude__inference-hooks-endpoint.md",
@@ -165082,9 +165082,9 @@
         "server": 42,
         "call": 32,
         "inference": 27,
-        "hook": 25,
-        "verdict": 25,
-        "frame": 25,
+        "verdict": 26,
+        "frame": 26,
+        "hook": 24,
         "anthropic": 23,
         "block": 23,
         "field": 21,
@@ -165120,15 +165120,15 @@
         "value": 10,
         "sent": 10,
         "response": 10,
-        "other": 10,
         "identifier": 10,
         "never": 10,
-        "breaker": 10,
         "signature": 9,
         "host": 9,
-        "administrator": 9
+        "match": 9,
+        "reject": 9,
+        "breaker": 9
       },
-      "word_count": 5398
+      "word_count": 5383
     },
     {
       "filename": "docs__en__manage-claude__ip-allowlist.md",
