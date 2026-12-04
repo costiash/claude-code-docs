@@ -7,8 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-Work in progress on the 2.2 "Specialists" release: the first of four plugin
-subagents. Nothing here is released yet.
+Work in progress on the 2.2 "Specialists" release: two of the four plugin
+subagents so far. Nothing here is released yet.
 
 ### Added
 - **`docs-researcher` agent and a delegation rule.** When a question needs
@@ -17,6 +17,18 @@ subagents. Nothing here is released yet.
   the `claude-docs:docs-researcher` subagent, which reads the pages in its
   own context and returns one cited synthesis with a "what the docs don't
   say" section. Single-page lookups stay inline (at most three pages).
+- **`/docs audit` and the `config-auditor` agent.** A new
+  `claude-docs-audit` skill lists which Claude Code config files exist
+  (settings, memory, `.mcp.json`, project agents and skills) without opening
+  them, then hands the list to the `claude-docs:config-auditor`
+  subagent. It checks each entry against the current docs and reports it as
+  Invalid, Deprecated/superseded, Security, Missing recommended, or Fine:
+  each problem with a citation and a suggested diff, each Fine entry with
+  its citation, and anything the docs don't cover in its own section. The
+  agent has no Write or Edit tool and is instructed never to change a file;
+  every fix is a diff for the user to apply.
+- **Shellcheck in CI.** The test workflow now lints the plugin and installer
+  scripts at `--severity=warning`, the same gate contributors run locally.
 - **Contract tests for plugin agents and the `/docs` router.** Every agent
   under `plugin/agents/` must parse, use only the frontmatter fields Claude
   Code supports for plugin agents, pin `model: opus`, be read-only, and

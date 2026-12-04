@@ -51,7 +51,7 @@ CLAUDE_DOCS_CACHE_DIR=/tmp/ccd-cache ./plugin/scripts/fetch-docs.sh sync
 ./plugin/skills/claude-docs-validate/scripts/validate-paths.sh --quick
 
 # Lint every shell script (must be clean at this severity)
-uv run shellcheck --severity=warning plugin/scripts/*.sh plugin/skills/*/scripts/*.sh plugin/hooks/*.sh
+uv run shellcheck --severity=warning plugin/scripts/*.sh plugin/skills/*/scripts/*.sh plugin/hooks/*.sh install.sh uninstall.sh
 ```
 
 **Files to work on:**
@@ -60,6 +60,8 @@ uv run shellcheck --severity=warning plugin/scripts/*.sh plugin/skills/*/scripts
 - `plugin/skills/claude-docs/` — search skill + `content-search.sh` / `fuzzy-search.sh`
 - `plugin/skills/claude-docs-validate/` — health / freshness checks
 - `plugin/skills/claude-docs-course/`, `plugin/skills/claude-docs-changelog/` — self-contained HTML generators
+- `plugin/skills/claude-docs-audit/` — `/docs audit` + `discover-config.sh` (hands off to the `config-auditor` agent)
+- `plugin/agents/` — plugin subagents (`docs-researcher`, `config-auditor`)
 - `plugin/scripts/fetch-docs.sh` — cache `sync` / `get` / `status` / `prune`
 - `plugin/scripts/manifest-diff.sh` — git-history manifest diff (what's-new / changelog)
 - `plugin/hooks/` — SessionStart auto-sync

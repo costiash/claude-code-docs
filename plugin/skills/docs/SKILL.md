@@ -1,6 +1,6 @@
 ---
 name: docs
-description: Router for the /docs command. Look up Claude documentation, ask plain-English questions, generate interactive courses and HTML changelog reports, check freshness, show cache status, and sync the local cache. Dispatches to the claude-docs, claude-docs-validate, claude-docs-course, and claude-docs-changelog skills.
+description: Router for the /docs command. Look up Claude documentation, ask plain-English questions, generate interactive courses and HTML changelog reports, check freshness, show cache status, sync the local cache, and audit your Claude Code config. Dispatches to the claude-docs, claude-docs-validate, claude-docs-course, claude-docs-changelog, and claude-docs-audit skills.
 disable-model-invocation: true
 ---
 
@@ -44,6 +44,7 @@ Analyze `$ARGUMENTS` and route:
 > `/docs what's new` — Show recent documentation changes
 > `/docs --stats` — Page counts by category
 > `/docs uninstall` — Show how to remove the plugin and local docs
+> `/docs audit [path]` — Audit your Claude Code config against the current docs
 > `/docs <question>` — Ask a question about Claude (e.g., `/docs how do I configure MCP?`)
 
 **Freshness check** (`-t`, `--check`, `--freshness`, or user asks about freshness/health/validation):
@@ -76,6 +77,9 @@ Analyze `$ARGUMENTS` and route:
 
 **Course generation** (`--course <topic>`, `course <topic>`):
 → Use the `claude-docs-course` skill to generate an interactive HTML course on the given topic.
+
+**Audit** (`audit`, `check my config`, `settings doctor`):
+→ Use the `claude-docs-audit` skill to audit the user's Claude Code config against the current docs. The report suggests edits as diffs; the auditor has no Write or Edit tool and is instructed never to change a file. A path after `audit` (`/docs audit ../my-repo`) names the project directory to audit; a path is anything that starts with `/`, `.`, or `~`, or contains a `/`. Words naming a config area (`hooks`, `permissions`, `mcp`, `plugins`, `memory`, `settings`) set the audit's focus and pass to the skill; a path and an area may come in either order (`/docs audit hooks ../repo`). With nothing after `audit`, audit the current directory with no focus. Other words after `audit` (for example `audit logs`) are a docs topic: route the request to **Everything else**. Only the full phrases `check my config` and `settings doctor` trigger this route; `/docs settings` or `/docs check …` alone is a topic lookup.
 
 **Everything else** (topic lookups, questions, searches):
 → Use the `claude-docs` skill to find and present documentation.

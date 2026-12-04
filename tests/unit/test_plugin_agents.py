@@ -43,6 +43,32 @@ REQUIRED_PHRASES = {
         "3 to 15 pages",
         "both hosts",
     ],
+    "config-auditor": [
+        # The five report categories, named exactly, as report headings.
+        "### Invalid",
+        "### Deprecated/superseded",
+        "### Security",
+        "### Missing recommended",
+        "### Fine",
+        "This section is never empty",
+        "file:path",
+        "```diff",
+        "You never apply edits.",
+        "must not change any of the user's files through Bash",
+        "`<redacted>`",
+        "If the list is empty",
+        "If the caller gave no path list at all",
+        "If the caller names a focus area",
+        "## Findings",
+        "## Not covered by the docs",
+    ],
+}
+
+# Per-agent turn budget from the spec (§2.2-2.5). Same two-way rule as
+# REQUIRED_PHRASES: every shipped agent needs a row and every row an agent.
+MAX_TURNS = {
+    "docs-researcher": 25,
+    "config-auditor": 30,
 }
 
 
@@ -77,6 +103,9 @@ def test_every_agent_is_registered():
     assert not unregistered, f"agents without a REQUIRED_PHRASES row: {unregistered}"
     orphaned = set(REQUIRED_PHRASES) - shipped
     assert not orphaned, f"REQUIRED_PHRASES rows without an agent file: {orphaned}"
+    assert set(MAX_TURNS) == shipped, (
+        f"MAX_TURNS rows {sorted(MAX_TURNS)} differ from shipped agents {sorted(shipped)}"
+    )
 
 
 @pytest.mark.parametrize("path", _params)
@@ -94,10 +123,17 @@ class TestAgentContract:
         assert set(meta) <= ALLOWED_FIELDS, f"unknown fields: {set(meta) - ALLOWED_FIELDS}"
         # type() not isinstance(): bool is an int subclass and must not pass.
         assert type(meta.get("maxTurns")) is int and meta["maxTurns"] > 0
+        assert meta["maxTurns"] == MAX_TURNS.get(path.stem), (
+            f"{path.name}: maxTurns {meta['maxTurns']} != spec {MAX_TURNS.get(path.stem)}"
+        )
         raw = meta.get("disallowedTools", "")
         # Comma-separated string is the documented form; a YAML list is tolerated.
         disallowed = {str(t).strip() for t in (raw if isinstance(raw, list) else str(raw).split(","))}
         assert {"Write", "Edit", "NotebookEdit"} <= disallowed
+        # A specifier entry such as Bash(rm *) removes the whole tool, and every
+        # agent needs Bash for the docs primitives.
+        assert "Bash" not in disallowed, disallowed
+        assert not any("(" in t for t in disallowed), disallowed
 
     def test_docs_access_contract(self, path):
         _, body = load_agent(path)
@@ -131,3 +167,63 @@ class TestDelegationRule:
         assert "claude-docs:docs-researcher" in rule
         for trigger in ("3 pages", "API", "comparison", "everything about"):
             assert trigger in rule, f"delegation rule lacks trigger {trigger!r}"
+
+
+class TestConfigAuditorReport:
+    """Where the config-auditor's report parts sit, not only that they exist."""
+
+    @pytest.fixture()
+    def body(self):
+        # Loaded per test, not at class definition, so a malformed agent file
+        # fails these tests instead of interrupting collection of the module.
+        path = AGENTS_DIR / "config-auditor.md"
+        assert path.exists(), "config-auditor.md missing"
+        return load_agent(path)[1]
+
+    @staticmethod
+    def section(body, heading):
+        start = body.index(f"\n{heading}\n")
+        nxt = body.find("\n## ", start + len(heading) + 2)
+        return body[start: nxt if nxt != -1 else len(body)]
+
+    def test_categories_are_in_spec_order(self, body):
+        order = ["### Invalid", "### Deprecated/superseded", "### Security", "### Missing recommended", "### Fine"]
+        positions = [body.index(h) for h in order]
+        assert positions == sorted(positions), dict(zip(order, positions))
+
+    def test_output_section_lays_out_the_report(self, body):
+        output = self.section(body, "## Output")
+        parts = ("`## Findings`", "`## Not covered by the docs`", "`## Sources` last")
+        for part in parts:
+            assert part in output, part
+        positions = [output.index(p) for p in parts]
+        assert positions == sorted(positions), dict(zip(parts, positions))
+
+
+SHARED_SECTIONS = ("## Docs access", "## Citations", "## Locality")
+
+
+def _section(body, heading):
+    start = body.index(f"\n{heading}\n")
+    nxt = body.find("\n## ", start + len(heading) + 2)
+    return body[start: nxt if nxt != -1 else len(body)].strip()
+
+
+@pytest.mark.skipif(len(AGENTS) < 2, reason="needs two agents to compare")
+@pytest.mark.parametrize("heading", SHARED_SECTIONS)
+def test_shared_contract_sections_are_identical(heading):
+    """The common prompt contract (spec 2.1) is one block reused verbatim."""
+    texts = {p.stem: _section(load_agent(p)[1], heading) for p in AGENTS}
+    first = next(iter(texts.values()))
+    differing = sorted(name for name, text in texts.items() if text != first)
+    assert not differing, f"{heading} differs in {differing}"
+
+
+@pytest.mark.skipif(len(AGENTS) < 2, reason="needs two agents to compare")
+def test_failure_honesty_core_is_shared():
+    """Agents may add to Failure honesty, but its first paragraph is shared."""
+    firsts = {p.stem: _section(load_agent(p)[1], "## Failure honesty").split("\n\n")[1].strip()
+              for p in AGENTS}
+    first = next(iter(firsts.values()))
+    differing = sorted(name for name, text in firsts.items() if text != first)
+    assert not differing, f"Failure honesty core differs in {differing}"
