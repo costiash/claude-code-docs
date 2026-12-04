@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-04T18:16:02.563171Z",
+  "generated_at": "2026-12-04T21:14:49.174009Z",
   "sources": [
     "https://platform.claude.com/sitemap.xml",
     "https://code.claude.com/docs/sitemap.xml",
@@ -15,7 +15,7 @@
       "md_url": "https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md",
       "title": "Claude Code Changelog",
       "category": "release_notes",
-      "sha256": "c166cf5b1ede9e5a8e5a88619732d5efc84a6b34726665b54285a4b5f61b17e3",
+      "sha256": "b53dd33432cc36ffd84b568a1af9599dd989cc485c507c255121b369b02396c4",
       "lastmod": null,
       "fetch_status": "ok"
     },
@@ -609,8 +609,8 @@
       "md_url": "https://code.claude.com/docs/en/changelog.md",
       "title": "Claude Code changelog",
       "category": "claude_code",
-      "sha256": "9b8463e8c853817c52df0ac3c913894658bca0482d0ac4d931b4367d60ff334f",
-      "lastmod": "2026-12-03T20:22:18.707Z",
+      "sha256": "d12974e20ea3cfa783aefd661f253e217b12ab06e13865988edc92ce8a23104b",
+      "lastmod": "2026-12-04T19:30:17.042Z",
       "fetch_status": "ok"
     },
     {
@@ -1456,8 +1456,8 @@
       "md_url": "https://code.claude.com/docs/en/mcp.md",
       "title": "Connect Claude Code to tools via MCP",
       "category": "claude_code",
-      "sha256": "a34b7577e185d2f250863c41d80318b3018e47e3c98f1768df95b878880ccc38",
-      "lastmod": "2026-12-04T15:49:17.288Z",
+      "sha256": "6c49c6d48f5e5e07051968231c9526958f75428cca8d217b4a4fb5279d90ae1f",
+      "lastmod": "2026-12-04T19:02:43.465Z",
       "fetch_status": "ok"
     },
     {
@@ -2666,7 +2666,7 @@
       "md_url": "https://platform.claude.com/docs/en/agents-and-tools/mcp-connector.md",
       "title": "MCP connector",
       "category": "agents_and_tools",
-      "sha256": "29f6e395b37b933305d4da4d90192e523396db15c695f843a9f774f72d3503b6",
+      "sha256": "5e9cd25665bcce0abc3f5034aa035562c5e9e6d6706afa0669b5797d0f212e41",
       "lastmod": null,
       "fetch_status": "ok"
     },
@@ -2721,7 +2721,7 @@
       "md_url": "https://platform.claude.com/docs/en/agents-and-tools/mcp-tunnels/overview.md",
       "title": "Overview",
       "category": "agents_and_tools",
-      "sha256": "5355731bf189fe74d48d01bbbb3f9d79c175850f146f16fc765c5691b2df8008",
+      "sha256": "4bb6a5991fd59ddf08cd9f4b5e390bd3f6d8740076c532c595cc737030e75692",
       "lastmod": null,
       "fetch_status": "ok"
     },
@@ -3018,7 +3018,7 @@
       "md_url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-runner.md",
       "title": "Tool runner (SDK)",
       "category": "agents_and_tools",
-      "sha256": "8ad801abaf24aee00650bfe05a31f42027d7c440c93a5a53ef48e964bc24fd7a",
+      "sha256": "3f841d7ac3b45f4877d5290c3898c1c94b218e93b47d7eb7b40fd85160ef3248",
       "lastmod": null,
       "fetch_status": "ok"
     },
@@ -10344,7 +10344,7 @@
       "md_url": "https://platform.claude.com/docs/en/build-with-claude/fallback-credit.md",
       "title": "Fallback credit",
       "category": "core_documentation",
-      "sha256": "efd4facd77eab66725bfda068b219f88a393cbdd6d6846da0b2570d37bb4f3ff",
+      "sha256": "a5987b3e7830c8bd0ff47f103d8afdacb559f74eadce5aaa92a5049c2d2d4dc7",
       "lastmod": null,
       "fetch_status": "ok"
     },
@@ -10399,7 +10399,7 @@
       "md_url": "https://platform.claude.com/docs/en/build-with-claude/mid-conversation-effort-example.md",
       "title": "Build an orchestration mode",
       "category": "core_documentation",
-      "sha256": "7d6c2bc6e6fe76d4d7509da1380c307a3ebfce36a160da89c13ecff0f7e4bdb9",
+      "sha256": "df2dbe825e40ef5ee7938ad690122adc5bf87c5f3a61970d9542bf4a9bff8c30",
       "lastmod": null,
       "fetch_status": "ok"
     },
@@ -11730,7 +11730,7 @@
       "md_url": "https://platform.claude.com/docs/en/manage-claude/inference-hooks-endpoint.md",
       "title": "Build an integration",
       "category": "core_documentation",
-      "sha256": "4bdf39f4d14eb6e3a1cc68127c5279005ec060c2bb8e27aaeae083484ba9aa44",
+      "sha256": "8460125e6f9824cadc5b96d639ef62789f385eece56808fc105d90267134fbb4",
       "lastmod": null,
       "fetch_status": "ok"
     },
@@ -12016,7 +12016,7 @@
       "md_url": "https://platform.claude.com/docs/en/manage-claude/user-profiles/attribute-requests.md",
       "title": "Create and use user profiles",
       "category": "core_documentation",
-      "sha256": "80d39227dbfc7646dd9b049bf9d3e4b0d7ad938e59285fc93b53a5ae694611cc",
+      "sha256": "be0aad66f1e0cfa9ce7a30b42cb562e99facd8122e190c8ca12f5bd4e5290978",
       "lastmod": null,
       "fetch_status": "ok"
     },
@@ -12038,7 +12038,7 @@
       "md_url": "https://platform.claude.com/docs/en/manage-claude/user-profiles/manage-profiles.md",
       "title": "Manage user profiles",
       "category": "core_documentation",
-      "sha256": "cc68cfb93e0a7789d9b30d4f524054a893f6164938bee5e2bd96a0c4aa801f10",
+      "sha256": "524e61b6384e6a1eb0b36b959836f9d984b727b95af3a1c14a972630224ccee5",
       "lastmod": null,
       "fetch_status": "ok"
     },
