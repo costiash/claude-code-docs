@@ -177,7 +177,7 @@ class TestAgentContract:
         assert meta["name"] == path.stem
         assert meta.get("description", "").strip()
         assert meta.get("model") == PINNED_MODEL
-        # Forbidden first, so a field Claude Code rejects for plugin agents gets
+        # Forbidden first, so a field Claude Code ignores for plugin agents gets
         # its own message; anything else outside the supported set fails next.
         assert not (set(meta) & FORBIDDEN_FIELDS), (
             f"unsupported for plugin agents: {set(meta) & FORBIDDEN_FIELDS}"
@@ -376,7 +376,7 @@ def test_failure_honesty_core_is_shared():
 
 # Plugin identity. Claude Code namespaces every skill and agent under the
 # plugin name, and users type it in `/plugin install <name>@<marketplace>`.
-# The name changed from `claude-docs` to `live-docs` in 2.2 because
+# The name changed from `claude-docs` to `live-docs` in 3.0 because
 # `claude plugin validate` rejects names that start with `claude-`.
 REPO_ROOT = PLUGIN_DIR.parent
 MARKETPLACE_JSON = REPO_ROOT / ".claude-plugin" / "marketplace.json"

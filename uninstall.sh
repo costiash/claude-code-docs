@@ -1,9 +1,9 @@
 #!/bin/bash
 set -euo pipefail
 
-# Claude Code Docs — Uninstaller v2.1.0
+# Claude Code Docs — Uninstaller v3.0.0
 
-echo "Claude Code Docs — Uninstaller v2.1.0"
+echo "Claude Code Docs — Uninstaller v3.0.0"
 echo "====================================="
 echo ""
 
@@ -16,7 +16,7 @@ echo "To uninstall the plugin, run inside Claude Code:"
 echo ""
 echo "  /plugin uninstall live-docs@claude-code-docs"
 echo ""
-echo "Installed it before 2.2, when it was called claude-docs? See"
+echo "Installed it before 3.0, when it was called claude-docs? See"
 echo "https://github.com/costiash/claude-code-docs/blob/main/UNINSTALL.md"
 echo ""
 

@@ -8,7 +8,7 @@
   <meta name="keywords" content="Claude Code, Claude API, Anthropic, documentation, Claude Code plugin, auto-discovery, Agent SDK, developer tools, CLI, /docs">
   <link rel="canonical" href="https://costiash.github.io/claude-code-docs/">
   <meta property="og:title" content="Claude Code Docs — Every official Claude doc page, always live">
-  <meta property="og:description" content="A 3 MB map of the entire Claude documentation set. Your Claude reads the real, current page from Anthropic — never a stale copy. Two commands to install.">
+  <meta property="og:description" content="A map of the entire Claude documentation set. Your Claude reads the real, current page from Anthropic — never a stale copy. Two commands to install.">
   <meta property="og:url" content="https://costiash.github.io/claude-code-docs/">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://costiash.github.io/claude-code-docs/og-image.png">
@@ -17,7 +17,7 @@
   <meta property="og:image:alt" content="Claude Code Docs: the Claude Code plugin for every official Claude doc page, always live, never redistributed.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Claude Code Docs — Every official Claude doc page, always live">
-  <meta name="twitter:description" content="Community Claude Code plugin. A 3 MB map of the whole Claude documentation set; your Claude reads the real, current page from Anthropic. Two commands to install.">
+  <meta name="twitter:description" content="Community Claude Code plugin. A map of the whole Claude documentation set; your Claude reads the real, current page from Anthropic. Two commands to install.">
   <meta name="twitter:image" content="https://costiash.github.io/claude-code-docs/og-image.png">
   <meta name="theme-color" content="#0b0b0e">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0b0e'/%3E%3Cpath d='M20 18h24M20 32h24M20 46h14' stroke='%23f5a623' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E">
@@ -195,13 +195,14 @@
     .sub { margin: 18px 0 0; color: var(--muted); font-size: 14px; }
     .sub code { font-size: 13px; }
 
-    .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; margin: 56px auto 0; max-width: 900px; }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; margin: 56px auto 0; max-width: 900px; }
     .stat { background: var(--bg-2); padding: 20px 16px; text-align: center; }
     .stat b { display: block; font-family: var(--serif); font-weight: 400; font-size: clamp(28px, 4vw, 40px); line-height: 1; color: var(--text); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
     .stat span { display: block; margin-top: 8px; font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; font-family: var(--mono); }
     .stat .live { color: var(--green); }
     @media (max-width: 640px) {
       .stats { grid-template-columns: repeat(2, 1fr); }
+      .stat:last-child { grid-column: 1 / -1; }
       .cmd code { white-space: pre-wrap; word-break: break-all; font-size: 13px; }
       .eyebrow { font-size: 11px; }
     }
@@ -454,7 +455,7 @@
       <div class="wrap">
         <span class="eyebrow rv"><i class="dot" aria-hidden="true"></i> Community plugin · re-indexed every 3 hours</span>
         <h1 id="hero-title" class="rv d1">The Claude Code plugin for <em>every</em> official Claude doc page.</h1>
-        <p class="lede rv d2"><strong>Always live, never redistributed.</strong> A 3 MB map of the whole Claude documentation set, installed in seconds. Your Claude reads the <strong>real, current page</strong> straight from Anthropic before it answers, instead of guessing from training data.</p>
+        <p class="lede rv d2"><strong>Always live, never redistributed.</strong> A map of the whole Claude documentation set, installed in seconds. Your Claude reads the <strong>real, current page</strong> straight from Anthropic before it answers, instead of guessing from training data.</p>
 
         <div class="install rv d3" role="group" aria-label="Install commands">
           <div class="bar"><i></i><i></i><i></i><span>claude code · two commands</span></div>
@@ -467,7 +468,6 @@
           <div class="stat"><b id="st-pages">839</b><span>pages indexed</span></div>
           <div class="stat"><b id="st-ok">100%</b><span>fetched ok</span></div>
           <div class="stat"><b id="st-updated">today</b><span id="st-updated-lbl">last re-index</span></div>
-          <div class="stat"><b>~3 MB</b><span>clone size</span></div>
         </div>
       </div>
     </section>
@@ -490,7 +490,7 @@
           <div class="node rv d1">
             <div class="n">02 · each session</div>
             <h3>Your machine syncs the map</h3>
-            <p>A SessionStart hook hard-syncs the ~3 MB metadata repo and re-fetches only the pages that changed, in the background.</p>
+            <p>A SessionStart hook hard-syncs the metadata repo and re-fetches only the pages that changed, in the background.</p>
             <div class="where">lives in: ~/.claude-code-docs/</div>
           </div>
           <div class="arrow rv d2" aria-hidden="true"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 14h20"/><path d="M17 8l6 6-6 6" stroke-dasharray="0"/></svg></div>
@@ -518,7 +518,6 @@
               <tr><td>Runtime dependencies</td><td>None</td><td>git + disk</td><td>MCP server + config</td><td class="us">bash, curl, jq</td></tr>
               <tr><td>Context cost per answer</td><td>Whole pages of noise</td><td>Full file reads</td><td>Large tool payloads</td><td class="us">Index hit → one targeted page</td></tr>
               <tr><td>Redistributes Anthropic's docs</td><td>No</td><td class="bad">Yes, wholesale</td><td>Varies</td><td class="us">Never. You fetch from the source.</td></tr>
-              <tr><td>Clone size</td><td>—</td><td>~100 MB</td><td>—</td><td class="us">~3 MB</td></tr>
             </tbody>
           </table>
         </div>
@@ -927,7 +926,7 @@ I read 1, left 0 unread, and found 1 affected place.</span>
     <section aria-labelledby="cta-title" style="text-align:center">
       <div class="wrap">
         <h2 id="cta-title" class="rv" style="margin-inline:auto">Two commands. <em>Correct answers.</em></h2>
-        <p class="intro rv d1" style="margin-inline:auto">Install takes seconds. Uninstall is one command too: <code>/plugin uninstall live-docs@claude-code-docs</code> (installed before 2.2? see <a href="https://github.com/costiash/claude-code-docs/blob/main/UNINSTALL.md">UNINSTALL.md</a>).</p>
+        <p class="intro rv d1" style="margin-inline:auto">Install takes seconds. Uninstall is one command too: <code>/plugin uninstall live-docs@claude-code-docs</code> (installed before 3.0? see <a href="https://github.com/costiash/claude-code-docs/blob/main/UNINSTALL.md">UNINSTALL.md</a>).</p>
         <div class="rv d2" style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
           <a class="btn primary" href="#top">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 19V5"/><path d="M6 11l6-6 6 6"/></svg>
@@ -1085,7 +1084,7 @@ I read 1, left 0 unread, and found 1 affected place.</span>
         pages.forEach(function (p) { cats[p.category] = (cats[p.category] || 0) + 1; if (p.fetch_status === "ok") ok++; });
         renderStats({ generated_at: m.generated_at, total: pages.length, ok: ok });
         renderCoverage(cats);
-        $$(".stat b").forEach(function (b, i) { if (i < 3) b.classList.add("live"); });
+        $$(".stat b").forEach(function (b) { b.classList.add("live"); });
         var v = $("#nav-version"); v.textContent = "live · " + pages.length + " pages";
       }).catch(function () { /* keep the snapshot */ });
 

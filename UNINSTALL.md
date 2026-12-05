@@ -8,7 +8,7 @@ If you installed via the Claude Code plugin:
 /plugin uninstall live-docs@claude-code-docs
 ```
 
-Releases before 2.2 called the plugin `claude-docs`. If you installed it before 2.2,
+Releases before 3.0 called the plugin `claude-docs`. If you installed it before 3.0,
 or are not sure when, run these commands instead (the first refreshes the
 marketplace so it knows the new name):
 

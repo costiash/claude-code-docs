@@ -1,11 +1,11 @@
 #!/bin/bash
 set -euo pipefail
 
-# Claude Code Docs Installer v2.1.0
+# Claude Code Docs Installer v3.0.0
 # Migration wrapper: routes to plugin install when possible,
 # falls back to git clone for environments without plugin support.
 
-echo "Claude Code Docs v2.1.0"
+echo "Claude Code Docs v3.0.0"
 echo "======================="
 echo ""
 
@@ -27,6 +27,7 @@ if [ -d "$HOME/.claude" ]; then
     echo "  - Auto-discovery Skill (Claude reads docs automatically)"
     echo "  - Session-start auto-updates"
     echo "  - Content search and fuzzy matching"
+    echo "  - Specialist agents: /docs audit, /docs unlock, /docs upgrade-check"
     echo ""
 
     # Check for legacy script-install artifacts

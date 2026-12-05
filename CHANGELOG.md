@@ -5,33 +5,42 @@ All notable changes to claude-code-docs will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [3.0.0] - 2026-12-05
 
-Work in progress on the 2.2 "Specialists" release: all four plugin
-subagents are in, and the plugin is renamed from `claude-docs` to
-`live-docs`. Nothing here is released yet.
+The specialists release. Four plugin subagents take on jobs bigger than one
+lookup: a docs researcher that Claude hands multi-page questions to, a
+config auditor behind `/docs audit`, a feature scout behind `/docs unlock`,
+and a migration guide behind `/docs upgrade-check`. The plugin is also
+renamed from `claude-docs` to `live-docs`, which changes its install string
+and every namespaced name, so existing installs need the one-time migration
+described under Breaking Changes. That break is why this release is 3.0.0
+rather than the 2.2 the 2.1.0 entry announced.
 
 ### Breaking Changes
 - **The plugin is now called `live-docs`.** `claude plugin validate` refuses
-  plugin names that start with `claude-`, so the plugin is renamed. The install string is `live-docs@claude-code-docs`, agents are
-  addressed as `live-docs:<agent>`, and the router's full name is
-  `/live-docs:docs`; skill names, the marketplace name, and
-  `~/.claude-code-docs` are unchanged. Entries for earlier releases keep
-  the old `claude-docs:` and `claude-docs@` names. `marketplace.json` gains
-  a `renames` map from the old name to the new one, so Claude Code v2.1.193
-  or later carries an enabled `claude-docs@claude-code-docs` setting in
-  user, project, or local settings over to the new name. The install
-  itself does not move: because the marketplace comes from a git
-  repository, existing users run `/plugin marketplace update
-  claude-code-docs` and then `/plugin install live-docs@claude-code-docs`
-  once, and `UNINSTALL.md` gives them the same commands before the
-  uninstall. A test pins the name in both manifests, the map, and the
-  absence of the old namespace and install string from the text files
-  under `plugin/`, from `README.md`, `UNINSTALL.md`, `install.sh`,
-  `uninstall.sh`, and `index.html`, and from `CONTRIBUTING.md`,
-  `ARCHITECTURE.md`, `CLAUDE.md`, and the workflows under `.github/`. The
-  social card (`og-image.png`) and the reinstall hint `uninstall.sh` prints
-  show the new install command.
+  plugin names that start with `claude-`, so the plugin is renamed. The
+  install string is `live-docs@claude-code-docs`, agents are addressed as
+  `live-docs:<agent>`, and the router's full name is `/live-docs:docs`;
+  skill names, the marketplace name, and `~/.claude-code-docs` are
+  unchanged. Entries for earlier releases keep the old `claude-docs:` and
+  `claude-docs@` names. `marketplace.json` gains a `renames` map from the
+  old name to the new one, so Claude Code v2.1.193 or later carries an
+  enabled `claude-docs@claude-code-docs` setting in user, project, or local
+  settings over to the new name. The install itself does not move: because
+  the marketplace comes from a git repository, existing users run
+  `/plugin marketplace update claude-code-docs` and then
+  `/plugin install live-docs@claude-code-docs` once, and `UNINSTALL.md`
+  gives them the same commands before the uninstall. On a Claude Code older
+  than v2.1.193, users also delete the old name's entry from
+  `enabledPlugins` themselves, or update Claude Code. A project whose
+  committed `.claude/settings.json` enables the plugin under its old name
+  changes that key to `live-docs@claude-code-docs` and commits it. A test
+  pins the name in both manifests, the map, and the absence of the old
+  namespace and install string from the text files under `plugin/`, from
+  `README.md`, `UNINSTALL.md`, `install.sh`, `uninstall.sh`, and
+  `index.html`, and from `CONTRIBUTING.md`, `ARCHITECTURE.md`, `CLAUDE.md`,
+  and the workflows under `.github/`. The social card (`og-image.png`) and
+  the reinstall hint `uninstall.sh` prints show the new install command.
 
 ### Added
 - **`docs-researcher` agent and a delegation rule.** When a question needs
@@ -39,7 +48,8 @@ subagents are in, and the plugin is renamed from `claude-docs` to
   asks for "everything about" a topic, the `claude-docs` skill hands it to
   the `live-docs:docs-researcher` subagent, which reads the pages in its
   own context and returns one cited synthesis with a "what the docs don't
-  say" section. Single-page lookups stay inline (at most three pages).
+  say" section. Lookups that need at most three pages and hit no other
+  trigger stay inline.
 - **`/docs audit` and the `config-auditor` agent.** A new
   `claude-docs-audit` skill lists which Claude Code config files exist
   (settings, memory, `.mcp.json`, project agents and skills) without opening
@@ -71,22 +81,57 @@ subagents are in, and the plugin is renamed from `claude-docs` to
   what changed, a citation, and a suggested edit; when nothing is affected
   it says so and lists the changes it considered. The agent has no Write or
   Edit tool and is instructed never to change a file.
-- **Agents cannot start subagents.** All four plugin agents now list
-  `Agent` in `disallowedTools`, so none of them can hand work to a nested
-  subagent that has editing tools.
-- **Shellcheck in CI.** The test workflow now lints the plugin and installer
-  scripts at `--severity=warning`, the same gate contributors run locally.
+- **Agents cannot start subagents.** All four plugin agents list `Agent`
+  in `disallowedTools`, so none of them can hand work to a nested subagent
+  that has editing tools.
+- **A landing page for the project.** `index.html`, which in 2.1.0 showed
+  the install commands and redirected to the GitHub repository, is now the
+  project's landing page, with an `og-image.png` social card for link
+  previews. It shows live index statistics read from `paths_manifest.json`,
+  searches `search_index.json` in the browser, and gives each specialist
+  agent a card: what it is for, how to call it, and a short sample of its
+  report, labelled illustrative. Its "Watch it work" hook demo was
+  rewritten around an original guard script, in our own words, and cites
+  the hooks guide. A test pins the agent cards, their call forms, the
+  sample headings, and the citations.
+- **Shellcheck in CI, and more shell tests on macOS.** The test workflow
+  now lints the plugin and installer scripts at `--severity=warning`, the
+  same gate contributors run locally. The macOS job, which runs the
+  shell-script tests against BSD userland, now also runs the tests for the
+  audit's config discovery and for the commands the upgrade check quotes.
 - **Contract tests for plugin agents and the `/docs` router.** Every agent
   under `plugin/agents/` must parse, use only the frontmatter fields Claude
-  Code supports for plugin agents, pin `model: opus`, be read-only, and
-  carry the docs-access, citation, and locality contract; the router's help
-  block and its routes are checked for one-to-one parity. Cross-checks
-  confirm that every agent a skill delegates to exists and every agent is
-  reached from some skill, and that every skill a route hands off to exists
-  and the router's description lists exactly those skills. A six-page
-  invented fixture runs every command the researcher prompt quotes, and an
-  invented docs clone and project run the diff, page-filter, and
-  project-search commands the upgrade check quotes.
+  Code supports for plugin agents, pin `model: opus`, deny itself the Write,
+  Edit, NotebookEdit, and Agent tools while keeping Bash for the docs
+  scripts, and carry the docs-access, citation, and locality contract; the
+  router's help block and its routes are checked for one-to-one parity.
+  Cross-checks confirm that every agent a skill delegates to exists and
+  every agent is reached from some skill, and that every skill a route
+  hands off to exists and the router's description lists exactly those
+  skills. A six-page invented fixture runs every command the researcher
+  prompt quotes, and an invented docs clone and project run the diff,
+  page-filter, and project-search commands the upgrade check quotes.
+
+### Changed
+- **The README documents the specialist agents.** A new Specialist Agents
+  section above Interactive Courses gives each agent a paragraph and its
+  call forms, and says what the agents can change and where the files they
+  read go; `What You Get` gains a bullet for them and the usage block lists
+  the three new routes.
+- **The README's architecture section no longer quotes a metadata size.**
+  The manifest and search index grow with the documentation set, so a fixed
+  size goes stale; the figures in that section's prose and comparison table
+  are gone. The clean-machine measurements further down keep their ranges
+  and the page count they were taken at.
+- **`CLAUDE.md` covers the agents.** The maintainer notes list the three
+  new skills, the four agents, and the delegation rule.
+- **`plugin/agents/` holds the agents.** The `.gitkeep` placeholder that
+  kept the empty directory in 2.1.0 is removed now that the four agent
+  files live there.
+- **Plugin metadata mentions the agents.** The `plugin.json` and
+  `marketplace.json` descriptions say the plugin ships specialist agents,
+  and the `/docs` router's description lists the skills behind the new
+  routes.
 
 ### Fixed
 - **The SessionStart hook works when the plugin path has a space.**

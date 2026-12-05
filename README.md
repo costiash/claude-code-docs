@@ -23,7 +23,7 @@ Two commands. No Python, no MCP server, no API keys — the client is pure `bash
 
 Most documentation tools pick one of two designs: **mirror the docs** into a repo (instantly stale between syncs, redistributes content that isn't theirs, ~100 MB clones) or **serve them through an MCP server** (another process to run, network round-trips per query, answers that flood your context window).
 
-This tool does neither. The repository commits **only metadata** — a page manifest and a prose-free search index, about 3 MB total. Your machine fetches each `.md` page **directly from Anthropic's servers, on demand**, into a local cache. Claude searches the index first and reads only the pages it needs.
+This tool does neither. The repository commits **only metadata** — a page manifest and a prose-free search index. Your machine fetches each `.md` page **directly from Anthropic's servers, on demand**, into a local cache. Claude searches the index first and reads only the pages it needs.
 
 | | Web search | Docs mirrors | MCP docs servers | **This tool** |
 |---|---|---|---|---|
@@ -32,7 +32,6 @@ This tool does neither. The repository commits **only metadata** — a page mani
 | Runtime dependencies | None | git + disk | MCP server + config | **bash, curl, jq** |
 | Context cost per answer | Whole pages of noise | Full file reads | Large tool payloads | **Index hit → one targeted page** |
 | Redistributes Anthropic's docs | No | **Yes, wholesale** | Varies | **Never — you fetch from the source** |
-| Clone size | — | ~100 MB | — | **~4 MB** |
 
 The compliance point is not a footnote: this repo contains **zero documentation prose — not at the tip, not anywhere in its history**. What you install is a map; the territory always comes fresh from Anthropic.
 
@@ -239,7 +238,7 @@ If Claude Code is detected, the script will guide you to install the plugin inst
 /plugin uninstall live-docs@claude-code-docs
 ```
 
-Installed it before 2.2, when it was called `claude-docs`? [UNINSTALL.md](UNINSTALL.md) covers that case.
+Installed it before 3.0, when it was called `claude-docs`? [UNINSTALL.md](UNINSTALL.md) covers that case.
 
 **Script install:**
 ```bash
