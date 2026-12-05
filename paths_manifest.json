@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-05T18:16:14.144521Z",
+  "generated_at": "2026-12-05T21:14:59.671726Z",
   "sources": [
     "https://platform.claude.com/sitemap.xml",
     "https://code.claude.com/docs/sitemap.xml",
@@ -3084,7 +3084,7 @@
       "md_url": "https://platform.claude.com/docs/en/api/beta.md",
       "title": "Beta (Beta)",
       "category": "api_reference",
-      "sha256": "60896551b4575206a9696a58f52862c8f84a5ea2916a643ac10a54e4b5faa491",
+      "sha256": "937650a8da77666188fa65a5699aa037ee594f71cdd4f14da9c853b538dea61d",
       "lastmod": null,
       "fetch_status": "ok"
     },
@@ -3502,7 +3502,7 @@
       "md_url": "https://platform.claude.com/docs/en/api/beta/environments.md",
       "title": "Environments (Beta)",
       "category": "api_reference",
-      "sha256": "80cd5ce9cb0740b24f7c9eeba443a1ef312d47a3e0b6417d7ae41fbf5d531d5a",
+      "sha256": "3033543c72b4c4664e46a8d36f6e1097275bf81585a44b06842c2b673d7b46ac",
       "lastmod": null,
       "fetch_status": "ok"
     },
@@ -3579,7 +3579,7 @@
       "md_url": "https://platform.claude.com/docs/en/api/beta/environments/work.md",
       "title": "Work (Beta)",
       "category": "api_reference",
-      "sha256": "b245451b42b548c83c8cc2851786512ece6015e33b8b9bd8dfb2449ce49da94c",
+      "sha256": "27d17793c19f3661d8b39767c70a14d31a84630f071788d3dc758fb4900a7486",
       "lastmod": null,
       "fetch_status": "ok"
     },
@@ -4074,7 +4074,7 @@
       "md_url": "https://platform.claude.com/docs/en/api/beta/organization.md",
       "title": "Organization (Beta)",
       "category": "api_reference",
-      "sha256": "1bc89be3b243180f11e50a991cc75c0f15fa55839653d36882dbb735d0d411b1",
+      "sha256": "4bb2a9294dd2feab07ed9857992a6a5a23972d76bbdb1a7721fac29c7bd4ba32",
       "lastmod": null,
       "fetch_status": "ok"
     },
@@ -4481,7 +4481,7 @@
       "md_url": "https://platform.claude.com/docs/en/api/beta/organization/claude_code/managed_settings.md",
       "title": "Managed Settings (Beta)",
       "category": "api_reference",
-      "sha256": "efd3b8833a66e6ed43cf492ac8b8f349ad4a1e58a714a68cf0a1d7b8f9cbec00",
+      "sha256": "a92b66ee2d6771aa14124299b0ceeb5d480d8ebbebe1c9386c994a5b2bb7c814",
       "lastmod": null,
       "fetch_status": "ok"
     },
@@ -4613,7 +4613,7 @@
       "md_url": "https://platform.claude.com/docs/en/api/beta/organization/claude_tag.md",
       "title": "Claude Tag (Beta)",
       "category": "api_reference",
-      "sha256": "7a17134bc93bee8af5113da728d9b78bc4f4d6b4fdce752c46969662076cd07c",
+      "sha256": "da1d9775dd46f9c86d0bf8f61826be4283b022a90efe4a94abfaee2b2c4fac09",
       "lastmod": null,
       "fetch_status": "ok"
     },
@@ -4965,7 +4965,7 @@
       "md_url": "https://platform.claude.com/docs/en/api/beta/organization/external_storage.md",
       "title": "External Storage (Beta)",
       "category": "api_reference",
-      "sha256": "de13f30ae35130aa22126ef2bf16da425849d447c66a948418989eea3dd17943",
+      "sha256": "a3aa7a0bd265b4fc95727a66cf8a869613b36148029e01504e5bfe7565685ecf",
       "lastmod": null,
       "fetch_status": "ok"
     },
@@ -5471,7 +5471,7 @@
       "md_url": "https://platform.claude.com/docs/en/api/beta/organization/plugins.md",
       "title": "Plugins (Beta)",
       "category": "api_reference",
-      "sha256": "de4064d7bcd8925bfb15d30422ba44fcd49fcd2397ca5ea31a71088082a4b643",
+      "sha256": "9dc699a7deada076953d2e5199c6362e94285b3f17d792e286acd0ca18ba66ba",
       "lastmod": null,
       "fetch_status": "ok"
     },
@@ -5746,7 +5746,7 @@
       "md_url": "https://platform.claude.com/docs/en/api/beta/organization/rbac_groups.md",
       "title": "RBAC Groups (Beta)",
       "category": "api_reference",
-      "sha256": "5205708469c8fcceab1615f424395b6d97ada61da41b1bd005914fff56aa0296",
+      "sha256": "6fe4e9f87f75d132177d86d05a429d2e38e2f24e3dfd6fcd1187869c3e6b838d",
       "lastmod": null,
       "fetch_status": "ok"
     },
@@ -6032,7 +6032,7 @@
       "md_url": "https://platform.claude.com/docs/en/api/beta/organization/spend_limits.md",
       "title": "Spend Limits (Beta)",
       "category": "api_reference",
-      "sha256": "243b63b6fbd6ba12eedbd4992e9b3d4e4abe48eb20c4fb605c4984d7b1eec9ee",
+      "sha256": "ca68344166a3d6888cce4f136e28adbb1b0626aa0ebe274304baadf54c2b8fd5",
       "lastmod": null,
       "fetch_status": "ok"
     },
@@ -6318,7 +6318,7 @@
       "md_url": "https://platform.claude.com/docs/en/api/beta/organization/users.md",
       "title": "Users (Beta)",
       "category": "api_reference",
-      "sha256": "0e2791b03f87f75f880789d03620c3405e90b6a52b4e17e37e047ccdf4abd515",
+      "sha256": "1cdfc61d56c9ea241db040a26027111e6e5986598d9dc7d8ad6ef9d1aa8229a6",
       "lastmod": null,
       "fetch_status": "ok"
     },
@@ -6461,7 +6461,7 @@
       "md_url": "https://platform.claude.com/docs/en/api/beta/organization/workspaces.md",
       "title": "Workspaces (Beta)",
       "category": "api_reference",
-      "sha256": "afe757cf5b76b99792a9e5285ecf7a446c047fc2535e4bd5af9b8d013e8df875",
+      "sha256": "03aa351f9cca620d875bb6d03ebf3597e840b933c6e8cbaf7db4089d5118a247",
       "lastmod": null,
       "fetch_status": "ok"
     },
@@ -8320,7 +8320,7 @@
       "md_url": "https://platform.claude.com/docs/en/api/files.md",
       "title": "Files",
       "category": "api_reference",
-      "sha256": "b880dc2f7a2fe566bb1b3944b892571083e8cfac137ef6245527893ae3187d4c",
+      "sha256": "d16928b72ec8221bde7b49ab32bfa98bb540704937f652ae5a207b658044bf5c",
       "lastmod": null,
       "fetch_status": "ok"
     },
@@ -8408,7 +8408,7 @@
       "md_url": "https://platform.claude.com/docs/en/api/messages.md",
       "title": "Messages",
       "category": "api_reference",
-      "sha256": "6bcee61a882ee22a522960ffcf364e03b72df3cbb2ca01cbe19882b8a9992969",
+      "sha256": "7a10180ea9d7717c4d4fcf17c77475fdde556d2a0135bd3d2e54c75ff7392b8d",
       "lastmod": null,
       "fetch_status": "ok"
     },
@@ -8573,7 +8573,7 @@
       "md_url": "https://platform.claude.com/docs/en/api/organization.md",
       "title": "Organization",
       "category": "api_reference",
-      "sha256": "a5d28d5e71cca8249b7cd5e1d7e3a8f45ba80c6582fec8b7cd2c0183a51748df",
+      "sha256": "e9aa03ad8d609512ac30576b93f87ecd30e044ee55b2aa5f3675553c7d146af1",
       "lastmod": null,
       "fetch_status": "ok"
     },
@@ -8771,7 +8771,7 @@
       "md_url": "https://platform.claude.com/docs/en/api/organization/api_keys.md",
       "title": "API Keys",
       "category": "api_reference",
-      "sha256": "d0a6c2711db75c791a9c2425716fee980d195d0e41b26c8e9c3e1101f8501cb5",
+      "sha256": "8879e12b053969329e80c4902669b7c1c81e0158e20ee877a80b3a6f46d2b357",
       "lastmod": null,
       "fetch_status": "ok"
     },
@@ -8848,7 +8848,7 @@
       "md_url": "https://platform.claude.com/docs/en/api/organization/external_keys.md",
       "title": "External Keys",
       "category": "api_reference",
-      "sha256": "6f7848b7121f780f6ca302a6766b0a1e86357e3e18ac3ef851da41d311e1b4d7",
+      "sha256": "e8094efeec2090e6687283730ccf0236c3b9a6fe33e70225ab77db6fd746c5d4",
       "lastmod": null,
       "fetch_status": "ok"
     },
@@ -9112,7 +9112,7 @@
       "md_url": "https://platform.claude.com/docs/en/api/organization/invites.md",
       "title": "Invites",
       "category": "api_reference",
-      "sha256": "507dec2579d12d42ebc03657d21b1dab5cedc0c9777dd0679334e91d756d844a",
+      "sha256": "bb4c37d7b44ddc960a0086dcefd3c39227841ba24186e180f8693ef771d9ea8d",
       "lastmod": null,
       "fetch_status": "ok"
     },
@@ -9189,7 +9189,7 @@
       "md_url": "https://platform.claude.com/docs/en/api/organization/rbac_groups.md",
       "title": "RBAC Groups",
       "category": "api_reference",
-      "sha256": "c9cc6b0ca075be52a10c25f83cc303187d18849f0329504e45ee52f0099c1338",
+      "sha256": "58060969d555dfd27f26f982993c6dc9cd7c9d499cbf1ed1e32d42715d5c0eeb",
       "lastmod": null,
       "fetch_status": "ok"
     },
@@ -9563,7 +9563,7 @@
       "md_url": "https://platform.claude.com/docs/en/api/organization/users.md",
       "title": "Users",
       "category": "api_reference",
-      "sha256": "bc25afe2f80b139300dc2e484a8fd0536cbc8d559d6bccf752ac3d1c1259c962",
+      "sha256": "bf20acff0306f93731c72fb6c89e7f3e20895507f565b483e80764ef23c88de1",
       "lastmod": null,
       "fetch_status": "ok"
     },
@@ -9618,7 +9618,7 @@
       "md_url": "https://platform.claude.com/docs/en/api/organization/workspaces.md",
       "title": "Workspaces",
       "category": "api_reference",
-      "sha256": "ba044b5334c6204fa9cca5a87991e9ae417e86824b805b7bc6ab42912cfc1656",
+      "sha256": "1008e76fe019ed42b1079504c9824c76e64f7e09c6de9b8aa2a3b1dcd77ba60c",
       "lastmod": null,
       "fetch_status": "ok"
     },
@@ -9882,7 +9882,7 @@
       "md_url": "https://platform.claude.com/docs/en/api/skills.md",
       "title": "Skills",
       "category": "api_reference",
-      "sha256": "96740bee26ca13784add276ed5f906f02ca37a915b65d7b9edad4329daa8e77a",
+      "sha256": "b514fd0a75b401a0f4e54d3f66ca9b65442a362a6c2d1163afd3fbc8d6d0cf8f",
       "lastmod": null,
       "fetch_status": "ok"
     },
@@ -10003,7 +10003,7 @@
       "md_url": "https://platform.claude.com/docs/en/api/user_profiles.md",
       "title": "User Profiles",
       "category": "api_reference",
-      "sha256": "13395e1541d520413191d1303b27cbfd889c1cefe6d3a70add2ccb867133d405",
+      "sha256": "c890a5d8b41d2b53926b88bbc2f75936f90b0540dcb6e502f5a48e9f8a687d85",
       "lastmod": null,
       "fetch_status": "ok"
     },

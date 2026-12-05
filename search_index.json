@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-05T18:16:18.220499Z",
+  "generated_at": "2026-12-05T21:15:02.885841Z",
   "pages": [
     {
       "filename": "changelog.md",
@@ -56496,7 +56496,7 @@
         "set": 805,
         "list": 804
       },
-      "word_count": 498850
+      "word_count": 498861
     },
     {
       "filename": "docs__en__api__beta-headers.md",
@@ -61892,7 +61892,7 @@
         "want": 28,
         "send": 28
       },
-      "word_count": 13162
+      "word_count": 13168
     },
     {
       "filename": "docs__en__api__beta__environments__archive.md",
@@ -62782,7 +62782,7 @@
         "build": 16,
         "fil": 16
       },
-      "word_count": 6926
+      "word_count": 6927
     },
     {
       "filename": "docs__en__api__beta__environments__work__ack.md",
@@ -74712,7 +74712,7 @@
         "list": 288,
         "code": 281
       },
-      "word_count": 169637
+      "word_count": 169643
     },
     {
       "filename": "docs__en__api__beta__organization__analytics.md",
@@ -79282,7 +79282,7 @@
         "build": 16,
         "fil": 16
       },
-      "word_count": 6542
+      "word_count": 6547
     },
     {
       "filename": "docs__en__api__beta__organization__claude_code__managed_settings__configuration.md",
@@ -81170,7 +81170,7 @@
         "version": 45,
         "under": 43
       },
-      "word_count": 22160
+      "word_count": 22169
     },
     {
       "filename": "docs__en__api__beta__organization__claude_tag__bundles.md",
@@ -85162,7 +85162,7 @@
         "work": 21,
         "don": 21
       },
-      "word_count": 8707
+      "word_count": 8721
     },
     {
       "filename": "docs__en__api__beta__organization__external_storage__activate.md",
@@ -91082,7 +91082,7 @@
         "instead": 32,
         "time": 32
       },
-      "word_count": 18778
+      "word_count": 18783
     },
     {
       "filename": "docs__en__api__beta__organization__plugins__create.md",
@@ -94048,7 +94048,7 @@
         "body": 8,
         "name": 8
       },
-      "word_count": 2663
+      "word_count": 2664
     },
     {
       "filename": "docs__en__api__beta__organization__rbac_groups__create.md",
@@ -97161,7 +97161,7 @@
         "underly": 22,
         "true": 22
       },
-      "word_count": 9166
+      "word_count": 9167
     },
     {
       "filename": "docs__en__api__beta__organization__spend_limits__delete.md",
@@ -100181,7 +100181,7 @@
         "history": 5,
         "here": 5
       },
-      "word_count": 2501
+      "word_count": 2507
     },
     {
       "filename": "docs__en__api__beta__organization__users__list.md",
@@ -102067,7 +102067,7 @@
         "cannot": 35,
         "transcript": 35
       },
-      "word_count": 17374
+      "word_count": 17377
     },
     {
       "filename": "docs__en__api__beta__organization__workspaces__archive.md",
@@ -124218,7 +124218,7 @@
         "retry": 7,
         "such": 7
       },
-      "word_count": 2347
+      "word_count": 2350
     },
     {
       "filename": "docs__en__api__files__delete.md",
@@ -126686,7 +126686,7 @@
         "directly": 276,
         "srvtoolu": 271
       },
-      "word_count": 148158
+      "word_count": 148176
     },
     {
       "filename": "docs__en__api__messages__batches.md",
@@ -130784,7 +130784,7 @@
         "cowork": 112,
         "alway": 111
       },
-      "word_count": 55198
+      "word_count": 55203
     },
     {
       "filename": "docs__en__api__organization__analytics.md",
@@ -132860,7 +132860,7 @@
         "identity": 4,
         "federat": 4
       },
-      "word_count": 2510
+      "word_count": 2512
     },
     {
       "filename": "docs__en__api__organization__api_keys__list.md",
@@ -133742,7 +133742,7 @@
         "used": 10,
         "format": 10
       },
-      "word_count": 4129
+      "word_count": 4133
     },
     {
       "filename": "docs__en__api__organization__external_keys__create.md",
@@ -136802,7 +136802,7 @@
         "about": 4,
         "our": 4
       },
-      "word_count": 1959
+      "word_count": 1963
     },
     {
       "filename": "docs__en__api__organization__invites__create.md",
@@ -137692,7 +137692,7 @@
         "want": 8,
         "about": 8
       },
-      "word_count": 2760
+      "word_count": 2762
     },
     {
       "filename": "docs__en__api__organization__rbac_groups__create.md",
@@ -141620,7 +141620,7 @@
         "before": 3,
         "one": 3
       },
-      "word_count": 1298
+      "word_count": 1299
     },
     {
       "filename": "docs__en__api__organization__users__list.md",
@@ -142629,7 +142629,7 @@
         "must": 25,
         "workspac": 24
       },
-      "word_count": 10639
+      "word_count": 10646
     },
     {
       "filename": "docs__en__api__organization__workspaces__archive.md",
@@ -145416,7 +145416,7 @@
         "platform": 10,
         "com": 10
       },
-      "word_count": 3878
+      "word_count": 3879
     },
     {
       "filename": "docs__en__api__skills__create.md",
@@ -146753,7 +146753,7 @@
         "name": 28,
         "clear": 28
       },
-      "word_count": 14154
+      "word_count": 14158
     },
     {
       "filename": "docs__en__api__user_profiles__action_urls.md",
