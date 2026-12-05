@@ -5,11 +5,16 @@ frontmatter fields Claude Code supports for plugin agents, pin the model the
 maintainer chose, and carry the docs-access, citation, and locality contract
 that makes its answers grounded in the live documentation.
 
-The plugin-identity tests at the end pin the plugin name both manifests carry,
+The plugin-identity tests near the end pin the plugin name both manifests
+carry, a marketplace entry description that cannot differ from plugin.json's,
 the marketplace `renames` map that carries the old name's enabled setting over,
 and the absence of the old namespace and install string from the text files
 under plugin/, the five user-facing files, and the maintainer docs and CI
-workflows listed below.
+workflows listed below. The last tests pin that both manifest descriptions
+mention the specialist agents, that the README's Specialist Agents section sits
+directly above Interactive Courses and names every agent as live-docs:<name>,
+and that one What You Get bullet, directly after the /docs skill bullet, names
+every agent and links to that section.
 """
 
 import json
@@ -444,6 +449,12 @@ class TestPluginIdentity:
         assert _plugin_name() == PLUGIN_NAME
         assert _plugin_entry()["name"] == PLUGIN_NAME
 
+    def test_marketplace_entry_description_cannot_differ(self):
+        # plugin.json carries the description; an entry description, if
+        # present, must equal plugin.json's.
+        description = json.loads(PLUGIN_JSON.read_text())["description"]
+        assert _plugin_entry().get("description", description) == description
+
     def test_marketplace_keeps_its_own_name(self):
         # Users type the marketplace name after `@`; only the plugin was renamed.
         assert _marketplace()["name"] == MARKETPLACE_NAME
@@ -482,3 +493,60 @@ class TestPluginIdentity:
     def test_install_string_is_the_new_one(self, name):
         # Guards the scan above: it must not pass because the files went quiet.
         assert INSTALL_STRING in (REPO_ROOT / name).read_text(encoding="utf-8")
+
+
+# Where users first hear about the agents: the README section and its
+# What You Get bullet, and the plugin and marketplace descriptions (spec 2.6).
+README = REPO_ROOT / "README.md"
+AGENTS_HEADING = "## Specialist Agents"
+
+
+def _agents_bullets():
+    section = _section(README.read_text(encoding="utf-8"), "## What You Get")
+    return [line for line in section.splitlines() if line.startswith("- **Specialist agents**")]
+
+
+class TestSpecialistAgentsListing:
+    def test_descriptions_mention_the_agents(self):
+        assert "specialist agents" in json.loads(PLUGIN_JSON.read_text())["description"].lower()
+        # Top-level or metadata.description: the wording is pinned, not where it sits.
+        marketplace = _marketplace()
+        description = marketplace.get("description") or marketplace.get("metadata", {}).get(
+            "description", ""
+        )
+        assert "specialist agents" in description.lower()
+
+    def test_readme_section_sits_directly_above_interactive_courses(self):
+        lines = README.read_text(encoding="utf-8").splitlines()
+        assert AGENTS_HEADING in lines, f"README has no {AGENTS_HEADING!r} heading"
+        start = lines.index(AGENTS_HEADING) + 1
+        following = [line for line in lines[start:] if line.startswith("## ")]
+        assert following and following[0].startswith("## Interactive Courses"), (
+            f"the heading after {AGENTS_HEADING!r} is {following[:1]}, not '## Interactive Courses'"
+        )
+
+    @pytest.mark.parametrize("path", _params)
+    def test_readme_section_names_the_agent(self, path):
+        section = _section(README.read_text(encoding="utf-8"), AGENTS_HEADING)
+        assert f"live-docs:{path.stem}" in section
+
+    def test_what_you_get_bullet_links_to_the_section(self):
+        bullets = _agents_bullets()
+        assert len(bullets) == 1, "What You Get needs one Specialist agents bullet"
+        # GitHub's anchor for the heading above.
+        assert "(#specialist-agents)" in bullets[0]
+
+    def test_what_you_get_bullet_follows_the_docs_bullet(self):
+        lines = _section(README.read_text(encoding="utf-8"), "## What You Get").splitlines()
+        starts = [i for i, line in enumerate(lines) if line.startswith("- **Specialist agents**")]
+        assert starts, "What You Get has no Specialist agents bullet"
+        before = lines[starts[0] - 1]
+        assert before.startswith("- **`/docs` skill**"), (
+            f"the line before the Specialist agents bullet is {before!r}"
+        )
+
+    @pytest.mark.parametrize("path", _params)
+    def test_what_you_get_bullet_names_the_agent(self, path):
+        bullets = _agents_bullets()
+        assert bullets, "What You Get has no Specialist agents bullet"
+        assert f"`{path.stem}`" in bullets[0]

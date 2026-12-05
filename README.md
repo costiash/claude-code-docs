@@ -47,7 +47,7 @@ The compliance point is not a footnote: this repo contains **zero documentation 
 
 - **Auto-discovery** — ask anything about Claude Code, the API, SDKs, or prompt engineering and Claude reads the relevant docs before answering. No prefix, no command. This is the feature you'll forget is running — your answers are just correct.
 - **`/docs` skill** — explicit lookups when you want them: `/docs hooks`, `/docs extended thinking`, `/docs Agent SDK sessions`
-- **Researcher agent** — questions that need more than three pages, span the API and Claude Code, compare two things, or ask for "everything about" a topic are handed to the `live-docs:docs-researcher` subagent, which reads the pages in its own context and returns one cited synthesis with a "what the docs don't say" section (first of the specialist agents; more follow in 2.2)
+- **Specialist agents** — four subagents for jobs bigger than one lookup: Claude hands `docs-researcher` the questions that need more than three pages, compare two things, span the API and Claude Code, or ask for everything about a topic; `config-auditor` runs behind `/docs audit`, `feature-scout` behind `/docs unlock`, and `migration-guide` behind `/docs upgrade-check` ([details below](#specialist-agents))
 - **Interactive Courses** — turn any topic into a self-contained animated HTML course (below — this one's unique)
 - **Changelog Reports** — visual HTML reports of what changed in the docs, with one-click course generation per entry
 - **Token-efficient by design** — search runs in shell against a prose-free index; Claude's context only ever pays for the specific pages it reads
@@ -56,6 +56,42 @@ The compliance point is not a footnote: this repo contains **zero documentation 
 On your first session after install, Claude clones the metadata repo to `~/.claude-code-docs/`, warms the page cache in the background, and activates the skills. That's the whole setup.
 
 Measured on a clean machine (three runs, 838 pages): the first session is ready in 1–2 s, the full page cache lands in about 45–50 s, the cache takes about 50 MB on disk, and the metadata clone about 4–5 MB.
+
+## Specialist Agents
+
+Some questions need many pages, and some checks need a look at your own files, before there is anything useful to say. The plugin ships four subagents for those jobs. Each works in its own context window and is instructed to search and read the docs with the same scripts the skills use, cite a docs page for every claim it makes about Claude, close with a Sources list, and say so when the docs don't cover something. Only its answer comes back to your conversation.
+
+**Docs researcher** (`live-docs:docs-researcher`). When a question needs more than three pages, spans the API and Claude Code, compares two things, or asks for "everything about" a topic, the `claude-docs` skill has Claude hand it to this agent; single-page lookups stay in your conversation. The researcher reads 3 to 15 pages, from both doc sites when the question touches both, and returns one cited answer with a section on what the docs don't say. You can also call it by name:
+
+```text
+@agent-live-docs:docs-researcher compare hooks and MCP for intercepting tool calls
+```
+
+**Config audit** (`/docs audit [path]`). Checks your Claude Code configuration against the current docs. An area word after `audit` (`hooks`, `permissions`, `mcp`, `plugins`, `memory`, or `settings`) sets the audit's focus, and a path names the project directory to audit. A small script lists which config files exist without opening them (your user settings and `CLAUDE.md`, the home directory's `~/.claude/settings.local.json`, plus the project's settings, `CLAUDE.md` and `CLAUDE.local.md` files, `.mcp.json`, agents, and skills), and the `live-docs:config-auditor` agent reads them, hooks and permission rules included. It sorts what it finds into Invalid, Deprecated/superseded, Security, Missing recommended, and Fine, each with a citation and each problem with a suggested diff; entries no docs page covers get a section of their own. Managed settings, rules, commands, output styles, `AGENTS.md`, MCP servers kept in `~/.claude.json`, user-level agents and skills, and files above the project directory are outside the audit.
+
+```bash
+/docs audit                  # this project and your user config
+/docs audit hooks            # only the hooks
+/docs audit ../other-repo    # another project
+```
+
+**Feature unlock** (`/docs unlock <what you do>`). Describe something you do by hand, point at a script or project that shows it, or both, and the `live-docs:feature-scout` agent looks for documented Claude Code or Claude API features that would do it for you. You get at most seven ranked items, each pairing the manual step with the feature, the one config line or command that sets it up, and a citation, plus a section on what you already use well. The scout is instructed to read only inside the path you name and not to run anything there.
+
+```bash
+/docs unlock I rerun claude in a bash loop until the tests pass
+/docs unlock ./scripts/release.sh
+```
+
+**Upgrade check** (`/docs upgrade-check [--since 7d|30d] [path]`). Asks whether recent doc changes touch your project. The skill diffs the docs manifest over a window (30 days unless `--since` gives days or hours, such as `7d` or `24h`), and the `live-docs:migration-guide` agent reads the new and changed pages that record changes, such as changelogs and migration or deprecation pages. It then searches your project for the settings, flags, model IDs, and other identifiers those pages rename, remove, or change, skipping `node_modules`, `.git`, and the files git's ignore rules exclude (the project's own, and those of any repository it sits in). You get a checklist of `file:line` locations, each with what changed, a citation, and a suggested edit, or a plain statement that nothing is affected, with the changes it considered. It sees which pages changed, not what changed inside them, so it counts only a change that a page it reads states.
+
+```bash
+/docs upgrade-check                        # last 30 days, this project
+/docs upgrade-check --since 7d ../app      # last 7 days, another project
+```
+
+**What the agents can change.** None of the four has a Write or Edit tool. The audit, unlock, and upgrade-check agents are also instructed never to change your files, so their fixes come back as diffs, config lines, and commands for you to review and apply.
+
+**Where your files go.** The plugin sends your files to no service of its own. What an agent reads, such as your config files, the script or project you point the scout at, or the lines the upgrade check's project search finds, goes to the model as part of the agent's normal conversation, as with any file Claude reads in a session; the three agents that read your files are instructed not to repeat secret values in their answers. On a docs cache miss the agent downloads the public documentation page, and a check of recent doc changes can fetch more of this repository's public history into the docs clone; neither download carries your files.
 
 ## Interactive Courses — Learn Claude by Doing
 
@@ -98,13 +134,16 @@ You get a visual HTML report of every added, changed, and removed page — group
 ### Direct Lookups
 
 ```bash
-/docs hooks              # Claude Code hooks
-/docs mcp                # MCP server configuration
-/docs agent sdk python   # Agent SDK Python guide
-/docs --course hooks     # Generate an interactive course on hooks
-/docs --report           # HTML changelog of recent doc changes
-/docs -t                 # Check freshness (read-only)
-/docs what's new         # Recent documentation changes
+/docs hooks                  # Claude Code hooks
+/docs mcp                    # MCP server configuration
+/docs agent sdk python       # Agent SDK Python guide
+/docs --course hooks         # Generate an interactive course on hooks
+/docs --report               # HTML changelog of recent doc changes
+/docs -t                     # Check freshness (read-only)
+/docs what's new             # Recent documentation changes
+/docs audit                  # Audit your Claude Code config against the docs
+/docs unlock <what you do>   # Find documented features that replace manual work
+/docs upgrade-check          # Check whether recent doc changes affect your project
 ```
 
 ### Natural Language Queries
