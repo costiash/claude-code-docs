@@ -7,8 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-Work in progress on the 2.2 "Specialists" release: three of the four plugin
-subagents so far. Nothing here is released yet.
+Work in progress on the 2.2 "Specialists" release: all four plugin
+subagents are in. Nothing here is released yet.
 
 ### Added
 - **`docs-researcher` agent and a delegation rule.** When a question needs
@@ -35,6 +35,22 @@ subagents so far. Nothing here is released yet.
   command that sets it up, and a citation, plus what you already use well.
   The agent has no Write or Edit tool and is instructed never to change your
   files.
+- **`/docs upgrade-check` and the `migration-guide` agent.** A new
+  `claude-docs-upgrade` skill diffs the docs manifest over a window
+  (`--since`, default 30 days) and hands the diff to the
+  `claude-docs:migration-guide` subagent. It reads the changed pages that
+  describe changes (changelogs, release notes, and deprecation, migration,
+  upgrade, API versioning, and what's-new pages, at most six of those that
+  do not date their entries), greps your project for the identifiers they
+  rename, remove, or change (skipping `node_modules`, `.git`, and what the
+  ignore rules of the project and of the git repository holding it
+  exclude), and returns a checklist of `file:line` locations, each with
+  what changed, a citation, and a suggested edit; when nothing is affected
+  it says so and lists the changes it considered. The agent has no Write or
+  Edit tool and is instructed never to change a file.
+- **Agents cannot start subagents.** All four plugin agents now list
+  `Agent` in `disallowedTools`, so none of them can hand work to a nested
+  subagent that has editing tools.
 - **Shellcheck in CI.** The test workflow now lints the plugin and installer
   scripts at `--severity=warning`, the same gate contributors run locally.
 - **Contract tests for plugin agents and the `/docs` router.** Every agent
@@ -45,7 +61,9 @@ subagents so far. Nothing here is released yet.
   confirm that every agent a skill delegates to exists and every agent is
   reached from some skill, and that every skill a route hands off to exists
   and the router's description lists exactly those skills. A six-page
-  invented fixture runs every command the researcher prompt quotes.
+  invented fixture runs every command the researcher prompt quotes, and an
+  invented docs clone and project run the diff, page-filter, and
+  project-search commands the upgrade check quotes.
 
 ## [2.1.0] - 2026-09-17
 

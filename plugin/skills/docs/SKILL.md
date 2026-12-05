@@ -1,6 +1,6 @@
 ---
 name: docs
-description: Router for the /docs command. Look up Claude documentation, ask plain-English questions, generate interactive courses and HTML changelog reports, check freshness, show cache status, sync the local cache, audit your Claude Code config, and find documented features that replace manual work. Dispatches to the claude-docs, claude-docs-validate, claude-docs-course, claude-docs-changelog, claude-docs-audit, and claude-docs-unlock skills.
+description: Router for the /docs command. Look up Claude documentation, ask plain-English questions, generate interactive courses and HTML changelog reports, check freshness, show cache status, sync the local cache, audit your Claude Code config, find documented features that replace manual work, and check whether recent doc changes affect your project. Dispatches to the claude-docs, claude-docs-validate, claude-docs-course, claude-docs-changelog, claude-docs-audit, claude-docs-unlock, and claude-docs-upgrade skills.
 disable-model-invocation: true
 ---
 
@@ -46,6 +46,7 @@ Analyze `$ARGUMENTS` and route:
 > `/docs uninstall` — Show how to remove the plugin and local docs
 > `/docs audit [path]` — Audit your Claude Code config against the current docs
 > `/docs unlock <what you do>` — Find documented features that replace manual work
+> `/docs upgrade-check [--since 7d|30d] [path]` — Check whether recent doc changes affect your project
 > `/docs <question>` — Ask a question about Claude (e.g., `/docs how do I configure MCP?`)
 
 **Freshness check** (`-t`, `--check`, `--freshness`, or user asks about freshness/health/validation):
@@ -84,6 +85,9 @@ Analyze `$ARGUMENTS` and route:
 
 **Unlock** (`unlock <text>`, `what am I missing`, `is there a feature for`):
 → Use the `claude-docs-unlock` skill to find documented features that replace work the user does by hand. Pass it everything after the trigger phrase: a description of the manual work, a file or directory for the scout to read, or both. The scout has no Write or Edit tool and is instructed never to change the user's files. Only the full phrases `what am I missing` and `is there a feature for` trigger this route; a request that starts with `what` or `is` but does not begin with either phrase is not routed here (such a request goes to whichever other route matches it, such as **What's new** or **Freshness check**, and is otherwise a topic lookup).
+
+**Upgrade check** (`upgrade-check [--since 7d|30d]`, `did anything break`, `breaking changes`):
+→ Use the `claude-docs-upgrade` skill to check whether documentation changes in a recent window affect the user's project. Pass it everything after the trigger phrase: `--since <window>` sets the window (default `30d`; only `--since` sets it), and a path names the project directory to check (default: the current directory); a path is anything that starts with `/`, `.`, or `~`, or contains a `/`. Other words after the trigger phrase (for example `breaking changes in the messages API`) are a docs topic: route the request to **Everything else**. A bare window with no `--since` before it (such as `upgrade-check 7d`) is not a topic: tell the user to write `--since` before it (`/docs upgrade-check --since 7d`) and stop. The checker has no Write or Edit tool and is instructed never to change a file. Only the full phrases `did anything break` and `breaking changes` trigger this route; a request that starts with `did` or `breaking` but does not begin with either phrase is not routed here (such a request goes to whichever other route matches it, and is otherwise a topic lookup).
 
 **Everything else** (topic lookups, questions, searches):
 → Use the `claude-docs` skill to find and present documentation.

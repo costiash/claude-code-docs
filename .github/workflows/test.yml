@@ -165,7 +165,7 @@ jobs:
         run: python3 -m pip install pytest pytest-cov pytest-mock pyyaml requests
 
       - name: Run shell-script tests (BSD userland)
-        run: python3 -m pytest tests/unit/test_fetch_docs_sh.py tests/unit/test_manifest_diff_sh.py tests/unit/test_discover_config_sh.py --no-cov -q
+        run: python3 -m pytest tests/unit/test_fetch_docs_sh.py tests/unit/test_manifest_diff_sh.py tests/unit/test_discover_config_sh.py tests/unit/test_upgrade_skill.py --no-cov -q
 
       # Search-quality harness over the committed manifest/index (no page cache
       # needed). Wired into CI once the fuzzy-search awk rewrite cut it from

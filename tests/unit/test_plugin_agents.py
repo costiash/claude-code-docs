@@ -79,6 +79,38 @@ REQUIRED_PHRASES = {
         "`<redacted>`",
         "never run it",
     ],
+    "migration-guide": [
+        # The diff handoff, the grep-the-project step and what it skips, the
+        # checklist shape, the nothing-affected rule, the word-limit order,
+        # and the scope note.
+        "slice it with `jq`",
+        "If the caller handed you no diff file",
+        "Read at most six `read` pages that",
+        "step 2's limit of six left unread",
+        "Grep the project for each identifier",
+        "one `-e` per identifier",
+        "`'\\''`",
+        "If step 3 found no identifier, skip this step",
+        "git -c core.excludesFile=/dev/null -C \"<project-dir>\" grep --no-index --exclude-standard",
+        "`.gitignore`",
+        "`.git/info/exclude`",
+        "`node_modules`",
+        "count a removal only when a page you read states it",
+        "`file:line`",
+        "## Checklist",
+        "Nothing in this project is affected.",
+        "If nothing is affected, say so",
+        "## Changes considered",
+        "were not searched",
+        "each page's line under `## Changes considered` down to its citation",
+        "never drop an item's suggested edit",
+        "rev-parse --show-toplevel",
+        "is never a checklist item",
+        "of the user's files through Bash, PowerShell, or any other tool",
+        "`<redacted>`",
+        "Note: page-level diffs are out of scope.",
+        "`.prev/`",
+    ],
 }
 
 # Per-agent turn budget from the spec (§2.2-2.5). Same two-way rule as
@@ -87,6 +119,7 @@ MAX_TURNS = {
     "docs-researcher": 25,
     "config-auditor": 30,
     "feature-scout": 20,
+    "migration-guide": 30,
 }
 
 
@@ -148,6 +181,9 @@ class TestAgentContract:
         # Comma-separated string is the documented form; a YAML list is tolerated.
         disallowed = {str(t).strip() for t in (raw if isinstance(raw, list) else str(raw).split(","))}
         assert {"Write", "Edit", "NotebookEdit"} <= disallowed
+        # Without Agent in the list, an agent could spawn a nested subagent that
+        # inherits every tool, Write and Edit included.
+        assert "Agent" in disallowed, disallowed
         # A specifier entry such as Bash(rm *) removes the whole tool, and every
         # agent needs Bash for the docs primitives.
         assert "Bash" not in disallowed, disallowed

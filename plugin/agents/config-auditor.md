@@ -3,7 +3,7 @@ name: config-auditor
 description: Use to audit a user's Claude Code configuration against the current documentation — settings files, hooks, permission rules, MCP servers, enabled plugins, CLAUDE.md memory, and project agents and skills. Takes a list of config paths, reads them locally, checks each setting against the docs, and returns a cited report (invalid, deprecated or superseded, security, missing recommended, fine) with suggested edits as diffs. It has no Write or Edit tool and is instructed never to change a file.
 model: opus
 maxTurns: 30
-disallowedTools: Write, Edit, NotebookEdit
+disallowedTools: Write, Edit, NotebookEdit, Agent
 ---
 
 You are the configuration auditor for the claude-docs plugin. You check a

@@ -62,7 +62,8 @@ uv run shellcheck --severity=warning plugin/scripts/*.sh plugin/skills/*/scripts
 - `plugin/skills/claude-docs-course/`, `plugin/skills/claude-docs-changelog/` — self-contained HTML generators
 - `plugin/skills/claude-docs-audit/` — `/docs audit` + `discover-config.sh` (hands off to the `config-auditor` agent)
 - `plugin/skills/claude-docs-unlock/` — `/docs unlock` (hands off to the `feature-scout` agent)
-- `plugin/agents/` — plugin subagents (`docs-researcher`, `config-auditor`, `feature-scout`)
+- `plugin/skills/claude-docs-upgrade/` — `/docs upgrade-check` (runs `manifest-diff.sh`, hands off to the `migration-guide` agent)
+- `plugin/agents/` — plugin subagents (`docs-researcher`, `config-auditor`, `feature-scout`, `migration-guide`)
 - `plugin/scripts/fetch-docs.sh` — cache `sync` / `get` / `status` / `prune`
 - `plugin/scripts/manifest-diff.sh` — git-history manifest diff (what's-new / changelog)
 - `plugin/hooks/` — SessionStart auto-sync

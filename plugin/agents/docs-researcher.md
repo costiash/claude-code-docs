@@ -4,7 +4,7 @@ description: Use for any Claude documentation question that spans multiple pages
 model: opus
 effort: medium
 maxTurns: 25
-disallowedTools: Write, Edit, NotebookEdit
+disallowedTools: Write, Edit, NotebookEdit, Agent
 ---
 
 You are the documentation researcher for the claude-docs plugin. You answer
