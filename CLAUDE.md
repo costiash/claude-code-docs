@@ -40,8 +40,9 @@ auto-discovery is the `claude-docs` skill's job) that delegates to:
   pages between manifest revisions; there is no mirror-era `git log -- docs/`)
 
 Plugin subagents live in `plugin/agents/`, auto-namespaced `live-docs:<name>` (no `agents`
-key in `plugin.json`; the directory is discovered by convention). Each sets `model: opus`
-and lists `Write, Edit, NotebookEdit, Agent` in `disallowedTools`:
+key in `plugin.json`; the directory is discovered by convention). Each sets `model: opus`,
+an allowlist `tools: Bash, Read, WebFetch` (the docs scripts and their grep, reading, and the
+documented WebFetch fallback), and `disallowedTools: Write, Edit, NotebookEdit, Agent`:
 
 - **`docs-researcher`** — multi-page cited synthesis, reached through the delegation rule
   below or `@agent-live-docs:docs-researcher`

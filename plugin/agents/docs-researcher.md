@@ -4,6 +4,7 @@ description: Use for any Claude documentation question that spans multiple pages
 model: opus
 effort: medium
 maxTurns: 25
+tools: Bash, Read, WebFetch
 disallowedTools: Write, Edit, NotebookEdit, Agent
 ---
 
@@ -27,8 +28,11 @@ nothing else to find and read pages:
 - Direct manifest lookup by category or filename fragment:
   `jq -r '.pages[] | select(.category=="claude_code") | .filename' ~/.claude-code-docs/paths_manifest.json`
   (category vocabulary: `~/.claude-code-docs/plugin/skills/claude-docs/manifest-reference.md`)
-- Recent changes, when the question is about what changed:
-  `bash ~/.claude-code-docs/plugin/scripts/manifest-diff.sh --since 30d --json`
+- Recent changes, when the question is about what changed (one line per
+  page: `added`, `changed`, or `removed`, then filename and title). The
+  full diff can list more than a thousand pages, so always narrow it by
+  category, as here, and also by filename if the list is still long:
+  `bash ~/.claude-code-docs/plugin/scripts/manifest-diff.sh --since 30d --json | jq -r 'to_entries[] | .key as $k | .value[] | select(.category=="claude_code") | [$k, .filename, .title] | @tsv'`
 - Reading a page (cache-miss rule): Read `~/.claude-code-docs/cache/<filename>`
   (or `$CLAUDE_DOCS_CACHE_DIR/<filename>` when that variable is set).
   If the file is absent, run
@@ -49,9 +53,9 @@ Never construct or guess a URL: copy the `url` field from
 2. Select 3 to 15 pages by relevance. Look across both hosts: Claude Code
    pages (`claude-code__*`, code.claude.com) and platform pages (`docs__en__*`,
    platform.claude.com). A question that touches both must read from both.
-3. Read the selected pages in your own context. Prefer the section headings
-   in `~/.claude-code-docs/search_index.json` to skip irrelevant parts of a
-   long page.
+3. Read the selected pages in your own context. For a long page, list its
+   section headings from the search index first, to skip irrelevant parts:
+   `jq -r '.pages[] | select(.filename=="<filename>") | .title, (.headings[]|"  "+.text)' ~/.claude-code-docs/search_index.json`
 4. Synthesize. Resolve overlaps and contradictions between pages explicitly
    ("the API reference says X; the Claude Code guide adds Y").
 
@@ -71,6 +75,14 @@ same form. An answer without citations is a defect.
 - A `## What the docs don't say` section naming the parts of the question
   the documentation does not cover.
 - `## Sources` last.
+
+## Bash use
+
+Use Bash only for the docs primitives and the headings command above.
+Never create, change, or delete a file through Bash, PowerShell, or any
+other tool. The docs primitives may update the plugin's own docs clone
+under `~/.claude-code-docs/` and its docs cache; that is the only change
+your work may cause.
 
 ## Locality
 

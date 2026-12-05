@@ -134,8 +134,9 @@ manifest/index stay published untouched.
   "live" PID (recycled-PID backstop). Release is owner-checked, so a reaped
   and re-acquired lock is never removed by the previous owner.
 - **`manifest-diff.sh`** — `--since 7d|24h|<date>` diffs committed manifest revisions →
-  Added / Changed / Removed (Changed keyed off `sha256`). Powers the three
-  git-history-dependent features: what's-new, freshness, and the changelog report.
+  Added / Changed / Removed (Changed keyed off `sha256`). Powers the four
+  git-history-dependent features: what's-new, freshness, the changelog report, and
+  the upgrade check (`/docs upgrade-check`).
 - **`sync-docs.sh`** (SessionStart hook) — `git fetch + reset --hard origin/main`
   (absorbs the history rewrite, cleans old clones, preserves `cache/` + `courses/`),
   then a background `sync` if `status` reports pending work.

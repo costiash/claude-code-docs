@@ -58,8 +58,9 @@ rather than the 2.2 the 2.1.0 entry announced.
   Invalid, Deprecated/superseded, Security, Missing recommended, or Fine:
   each problem with a citation and a suggested diff, each Fine entry with
   its citation, and anything the docs don't cover in its own section. The
-  agent has no Write or Edit tool and is instructed never to change a file;
-  every fix is a diff for the user to apply.
+  agent has no Write or Edit tool and is instructed never to change the
+  user's files or run the commands it finds in their config; every fix is a
+  diff for the user to apply.
 - **`/docs unlock` and the `feature-scout` agent.** A new
   `claude-docs-unlock` skill hands a description of work you do by hand, a
   script or project to read, or both, to the `live-docs:feature-scout`
@@ -80,10 +81,15 @@ rather than the 2.2 the 2.1.0 entry announced.
   exclude), and returns a checklist of `file:line` locations, each with
   what changed, a citation, and a suggested edit; when nothing is affected
   it says so and lists the changes it considered. The agent has no Write or
-  Edit tool and is instructed never to change a file.
-- **Agents cannot start subagents.** All four plugin agents list `Agent`
-  in `disallowedTools`, so none of them can hand work to a nested subagent
-  that has editing tools.
+  Edit tool and is instructed never to change the user's files.
+- **Agents get only the tools they use.** Each plugin agent sets
+  `tools: Bash, Read, WebFetch` and lists Write, Edit,
+  NotebookEdit, and Agent in `disallowedTools`, so none of them can use
+  Claude Code's editing tools, start a nested subagent, or reach MCP,
+  skill, search, messaging, or scheduling tools. Bash stays for the docs
+  scripts, so keeping the user's files unchanged still rests on the
+  agents' instructions; WebFetch stays for the fallback the agent prompts
+  describe when a docs page cannot be fetched.
 - **A landing page for the project.** `index.html`, which in 2.1.0 showed
   the install commands and redirected to the GitHub repository, is now the
   project's landing page, with an `og-image.png` social card for link
@@ -98,12 +104,16 @@ rather than the 2.2 the 2.1.0 entry announced.
   now lints the plugin and installer scripts at `--severity=warning`, the
   same gate contributors run locally. The macOS job, which runs the
   shell-script tests against BSD userland, now also runs the tests for the
-  audit's config discovery and for the commands the upgrade check quotes.
+  audit's config discovery, the commands the upgrade check quotes, the
+  installer's and uninstaller's non-interactive output, and the stderr of
+  both search scripts. The search-script tests find a `jq` installed outside
+  `/usr/bin`, such as Homebrew's, instead of failing without it.
 - **Contract tests for plugin agents and the `/docs` router.** Every agent
   under `plugin/agents/` must parse, use only the frontmatter fields Claude
-  Code supports for plugin agents, pin `model: opus`, deny itself the Write,
-  Edit, NotebookEdit, and Agent tools while keeping Bash for the docs
-  scripts, and carry the docs-access, citation, and locality contract; the
+  Code supports for plugin agents, pin `model: opus`, allow exactly
+  Bash, Read, and WebFetch through `tools`, deny Write, Edit,
+  NotebookEdit, and Agent, and carry the docs-access, citation, and
+  locality contract; the
   router's help block and its routes are checked for one-to-one parity.
   Cross-checks confirm that every agent a skill delegates to exists and
   every agent is reached from some skill, and that every skill a route
@@ -121,24 +131,70 @@ rather than the 2.2 the 2.1.0 entry announced.
 - **The README's architecture section no longer quotes a metadata size.**
   The manifest and search index grow with the documentation set, so a fixed
   size goes stale; the figures in that section's prose and comparison table
-  are gone. The clean-machine measurements further down keep their ranges
-  and the page count they were taken at.
+  are gone. The clean-machine measurements further down keep the page count
+  they were taken at, and the cache and clone sizes are now ranges that
+  cover the docs set growing from 838 to 1,220 pages (clone 4–7 MB, cache
+  50–80 MB). The README also gives
+  the one-time download of the clone's full history that the first check of
+  recent doc changes makes, and lists `/docs status` among the direct
+  lookups.
 - **`CLAUDE.md` covers the agents.** The maintainer notes list the three
   new skills, the four agents, and the delegation rule.
-- **`plugin/agents/` holds the agents.** The `.gitkeep` placeholder that
-  kept the empty directory in 2.1.0 is removed now that the four agent
-  files live there.
 - **Plugin metadata mentions the agents.** The `plugin.json` and
   `marketplace.json` descriptions say the plugin ships specialist agents,
   and the `/docs` router's description lists the skills behind the new
   routes.
+- **More places give the pre-3.0 upgrade step.** `install.sh` tells anyone
+  who had the plugin before 3.0 to run
+  `/plugin marketplace update claude-code-docs` before the install command,
+  the `/docs uninstall` route points them to `UNINSTALL.md`, and the
+  landing page's Teams snippet tells a team that committed the old
+  `enabledPlugins` key to change it.
+- **`/docs what's new` and the changelog report read a narrowed diff.**
+  What's new read the text form of `manifest-diff.sh`, a category, title,
+  and URL for every page that changed, near 100 KB over a busy week; it
+  now prints a total for each kind of change, a count for each category,
+  and at most 8 pages per category (kind, category, title). The changelog
+  report read the `--json` form, every field of every changed page, which
+  over the same week runs to hundreds of KB; it now gets page counts per
+  kind and category, then at most 5 pages for each kind and category
+  (category, filename, title, URL).
+- **The grep-fallback search test can fail.** The 2.1.0 test of the
+  fallback search over the cache used 30 files, too few to fill a pipe,
+  so it also passed against the script before that release's fix. It now
+  uses 2,500 cache files and fails against that script.
+
+### Removed
+- **The `plugin/agents/.gitkeep` placeholder.** It kept the empty
+  directory in 2.1.0; the four agent files live there now.
 
 ### Fixed
 - **The SessionStart hook works when the plugin path has a space.**
   `hooks.json` now wraps `${CLAUDE_PLUGIN_ROOT}` in double quotes. Before,
   a plugin path containing a space split the command and the hook failed
   to start; it also cleared the `claude plugin validate` warning about the
-  unquoted placeholder. The hook's output is unchanged.
+  unquoted placeholder. The quoting changes none of the hook's messages. A
+  test pins the quoted command, runs it from a path with a space, and
+  checks that the hook's timeout exceeds the script's own time budget.
+- **Broad fuzzy searches printed `sort: write failed: Broken pipe`.** The
+  2.1.0 fix quieted the content search only; `fuzzy-search.sh` had the same
+  sort feeding `head`, and now drops that sort's stderr too. A test runs a
+  query that matches thousands of pages and checks that stderr is empty.
+- **`install.sh` no longer calls plugin users' settings legacy.** It
+  grepped the whole of `~/.claude/settings.json` for `claude-code-docs`,
+  which also matched the plugin's own `enabledPlugins` entry, so anyone
+  with the plugin enabled was told to clean up legacy artifacts. It now
+  looks only for a `PreToolUse` hook whose command names
+  `claude-code-docs`, the entry its cleanup removes.
+- **The SessionStart hook no longer blames another session for an
+  unfinished install.** When a first-run clone failed but its directory
+  stayed behind, the hook said another session was installing the docs. A
+  clone killed before git could clean up leaves the same directory with no
+  other session involved, so the message now says the install did not
+  finish and that another session may still be installing it. The next
+  session start completes the install either way. A test ends a clone of
+  the hook's own with the timeout's KILL, with no other session running,
+  and checks that the message does not say another session is installing.
 
 ## [2.1.0] - 2026-09-17
 

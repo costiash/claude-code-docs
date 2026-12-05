@@ -11,18 +11,20 @@
 ## Actions
 
 ### Phase 1: Discover Changes
-1. Run: `~/.claude-code-docs/plugin/scripts/manifest-diff.sh --since 7d --json`
-2. Parse the JSON — three arrays of full page entries: `added`, `changed` (sha256 delta
-   between manifest revisions), `removed`. Found 12 changes:
+1. Run the Phase 1 command from `SKILL.md` with `--since 7d`: `manifest-diff.sh --json`
+   narrowed by `jq` to `count` lines, then at most 5 pages for each kind and category
+2. Read the rows — kinds `added`, `changed` (sha256 delta between manifest revisions),
+   `removed`. Found 12 changes:
    - `added` (1): `claude-code__agent-sdk__tool-search.md` — "Scale to many tools with tool search" (SDK, new)
    - `changed` (11):
      - 5 CLI pages: `claude-code__desktop.md`, `claude-code__sandboxing.md`,
        `claude-code__plugin-marketplaces.md`, `claude-code__common-workflows.md`, `claude-code__settings.md`
-     - 6 SDK pages: `claude-code__agent-sdk__custom-tools.md`, `claude-code__agent-sdk__mcp.md`,
+     - 6 SDK pages (5 listed; the `count` line gives the sixth):
+       `claude-code__agent-sdk__custom-tools.md`, `claude-code__agent-sdk__mcp.md`,
        `claude-code__agent-sdk__python.md`, `claude-code__agent-sdk__typescript.md`,
-       `claude-code__agent-sdk__user-input.md`, `claude-code__agent-sdk__sessions.md`
+       `claude-code__agent-sdk__user-input.md`
    - `removed` (0): empty
-3. Each entry already carries `.category`, `.title`, `.url`, `.filename` — map `category`
+3. Each page row already carries category, filename, title, and url — map `category`
    to a section label via `manifest-reference.md` (`claude_code` → CLI, `agent_sdk` → SDK)
 
 ### Phase 2: Analyze Changes

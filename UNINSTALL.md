@@ -18,6 +18,11 @@ marketplace so it knows the new name):
 /plugin uninstall live-docs@claude-code-docs
 ```
 
+On a Claude Code older than v2.1.193, also delete the old name's entry from
+`enabledPlugins` in your settings yourself, or update Claude Code first. If a
+project's committed `.claude/settings.json` enables the plugin under either
+name, remove that entry there too and commit the change.
+
 To also remove the local documentation files:
 ```bash
 rm -rf ~/.claude-code-docs

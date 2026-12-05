@@ -39,6 +39,12 @@ jobs:
           shellcheck --version
           shellcheck --severity=warning plugin/scripts/*.sh plugin/skills/*/scripts/*.sh plugin/hooks/*.sh install.sh uninstall.sh
 
+      # test_landing_page.py checks every docs page the landing page cites
+      # against the committed paths_manifest.json, which the metadata bot
+      # rewrites every 3 hours. When upstream moves or removes a cited page,
+      # this step fails in whichever run first sees the new manifest, with no
+      # code change. That is deliberate, a canary for a dead link on the site:
+      # fix the citation in index.html.
       - name: Run unit tests
         run: |
           if [ -d "tests/unit" ]; then
@@ -165,7 +171,7 @@ jobs:
         run: python3 -m pip install pytest pytest-cov pytest-mock pyyaml requests
 
       - name: Run shell-script tests (BSD userland)
-        run: python3 -m pytest tests/unit/test_fetch_docs_sh.py tests/unit/test_manifest_diff_sh.py tests/unit/test_discover_config_sh.py tests/unit/test_upgrade_skill.py --no-cov -q
+        run: python3 -m pytest tests/unit/test_fetch_docs_sh.py tests/unit/test_manifest_diff_sh.py tests/unit/test_discover_config_sh.py tests/unit/test_upgrade_skill.py tests/unit/test_uninstall_sh.py tests/unit/test_content_search_sh.py tests/unit/test_fuzzy_search_sh.py tests/unit/test_install_sh.py --no-cov -q
 
       # Search-quality harness over the committed manifest/index (no page cache
       # needed). Wired into CI once the fuzzy-search awk rewrite cut it from

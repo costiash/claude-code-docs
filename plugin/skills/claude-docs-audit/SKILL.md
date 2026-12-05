@@ -7,7 +7,7 @@ description: >
   the user asks to audit or check their Claude Code config, wants a settings
   health check, or runs `/docs audit`. It returns a cited report with
   suggested edits as diffs; the auditor has no Write or Edit tool and is
-  instructed never to change a file.
+  instructed never to change the user's files.
 ---
 
 # Claude Code Config Audit Skill
@@ -16,7 +16,7 @@ Checks the user's Claude Code configuration against the documentation in
 `~/.claude-code-docs/` and reports what is invalid, deprecated or superseded,
 risky, missing, or fine, with a citation for every finding.
 
-**Locality guarantee:** the audit sends your configuration to no service of
+**Locality:** the audit sends your configuration to no service of
 its own. The discovery script only checks which config files exist and never
 opens them, and the auditor reads the listed files with local tools. Three
 things do cross the network: whatever the auditor reads enters the normal
@@ -91,9 +91,9 @@ tell the user that the repository's configuration above the project may
 apply, and that they can audit the repository root (or the main checkout) as
 its own project with `/docs audit <path>`.
 
-If the output is empty, tell the user that none of the files this audit
-covers were found (name them, as listed above), and stop: there is nothing to
-audit.
+If the discovery script printed nothing, tell the user that none of the
+files this audit covers were found (name them, as listed above), and stop:
+there is nothing to audit.
 
 ## Step 3: Delegate the audit
 
@@ -122,9 +122,13 @@ Relay the subagent's report as it is: the one-line summary, the
 each finding's citation and suggested diff, the `## Not covered by the docs`
 section, and the `## Sources` list.
 Keep every citation. Entries the docs do not cover are reported as such, not
-as problems; say so plainly.
+as problems; say so plainly. If the report stops short (for example, it has
+no `### Fine` section or no `## Sources` list), tell the user that the audit
+stopped before it finished, so an empty problem section in it proves
+nothing, and relay what it found.
 
-The audit is meant never to change a file: the auditor has no Write or Edit
-tool and is instructed not to write through Bash. The diffs are suggestions
-for the user to review; apply one only if the user then asks for that
-specific edit.
+The audit is meant never to change the user's files: the auditor has no
+Write or Edit tool, and is instructed not to change them through Bash or any
+other tool and not to run the hook commands, scripts, or MCP server commands
+it finds in the config. The diffs are suggestions for the user to review;
+apply one only if the user then asks for that specific edit.

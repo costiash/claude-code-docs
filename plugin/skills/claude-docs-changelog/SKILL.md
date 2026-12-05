@@ -27,8 +27,11 @@ Generate a self-contained HTML report showing recent documentation changes. The 
 **Find what changed, from the manifest's git history:**
 
 ```bash
-~/.claude-code-docs/plugin/scripts/manifest-diff.sh --since <timeframe> --json
+~/.claude-code-docs/plugin/scripts/manifest-diff.sh --since <timeframe> --json | jq -r '(to_entries[] | .key as $k | .value | group_by(.category)[] | "count\t\($k)\t\(.[0].category)\t\(length)"), (to_entries[] | .key as $k | .value | group_by(.category)[] | sort_by(.title)[:5][] | [$k, .category, .filename, .title, .url] | @tsv)'
 ```
+
+The raw `--json` output holds every field of every page and can run to hundreds of KB,
+so it is narrowed before you read it.
 
 **Default timeframe:** Last 7 days. The user can specify a different window:
 - `/docs --report` → `--since 7d`
@@ -36,17 +39,20 @@ Generate a self-contained HTML report showing recent documentation changes. The 
 - `/docs --report 30d` → `--since 30d`
 - `/docs --report 2026-03-20` → `--since 2026-03-20`
 
-**Parse the JSON** — three arrays, each element a full page entry:
+**Read the output** — tab-separated, in two parts. The kinds are:
 - `added` = new pages
 - `changed` = content changed (keyed off `sha256` deltas, so it catches every real update)
 - `removed` = pages dropped from the manifest
 
-Each entry already carries `.category`, `.title`, `.url`, `.filename` — no filename-pattern
-categorization needed. Map `category` to a label via `manifest-reference.md`.
+First come `count` lines (`count`, kind, category, number of pages): use them for the stats
+bar and the section counts. Then come at most 5 pages for each kind and category, each as
+kind, category, filename, title, url — no filename-pattern categorization needed. Map `category` to a label
+via `manifest-reference.md`.
 
-If all three arrays are empty, tell the user and suggest a wider window.
+If there are no `count` lines, nothing changed in the window: tell the user and suggest a
+wider window.
 
-**Limit scope:** If there are more than 30 changed pages total, focus on the most recent/notable 30 and note how many were omitted.
+**Limit scope:** If there are more than 30 changed pages total, focus on the 30 most notable of the listed pages and note how many were omitted.
 
 ### Phase 2: Analyze Changes
 
@@ -270,7 +276,7 @@ After generating the HTML:
 
 ## URL Generation
 
-Each `manifest-diff.sh` entry already includes the exact `.url` field — use it directly.
+Each page row from Phase 1 already includes the exact `url` — use it directly.
 (If you need a URL for a filename not in the diff output, look it up:
 `jq -r '.pages[] | select(.filename=="<filename>") | .url' ~/.claude-code-docs/paths_manifest.json`.)
 

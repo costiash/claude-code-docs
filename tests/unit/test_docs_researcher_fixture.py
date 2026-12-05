@@ -76,15 +76,26 @@ def docs_root(tmp_path):
     # One commit so manifest-diff.sh has a history to diff against.
     env = {"GIT_CONFIG_GLOBAL": "/dev/null", "GIT_CONFIG_SYSTEM": "/dev/null",
            "GIT_AUTHOR_NAME": "t", "GIT_AUTHOR_EMAIL": "t@t",
-           "GIT_COMMITTER_NAME": "t", "GIT_COMMITTER_EMAIL": "t@t", "PATH": "/usr/bin:/bin"}
+           "GIT_COMMITTER_NAME": "t", "GIT_COMMITTER_EMAIL": "t@t", "PATH": _system_path()}
     for args in (["init", "-q"], ["add", "paths_manifest.json", "search_index.json"], ["commit", "-qm", "fixture"]):
         subprocess.run(["git", *args], cwd=root, env=env, check=True, capture_output=True)
     return root
 
 
+def _system_path():
+    # The system directories first, then the directories of jq and git, for a
+    # jq or git that lives elsewhere (Homebrew, Nix, a pinned copy).
+    dirs = ["/usr/bin", "/bin"]
+    for tool in ("jq", "git"):
+        d = os.path.dirname(shutil.which(tool) or f"/usr/bin/{tool}")
+        if d not in dirs:
+            dirs.append(d)
+    return os.pathsep.join(dirs)
+
+
 def env_for(root):
     return {
-        "PATH": f"{root / 'bin'}{os.pathsep}/usr/bin:/bin",
+        "PATH": f"{root / 'bin'}{os.pathsep}{_system_path()}",
         "FIXTURE_ROOT": str(root),
         "CLAUDE_DOCS_CLONE": str(root),
         "CLAUDE_DOCS_MANIFEST": str(root / "paths_manifest.json"),
@@ -95,7 +106,8 @@ def env_for(root):
 
 def quoted_commands():
     """Every backticked command in the agent prompt that names a plugin
-    script or jq: the two search scripts, fetch-docs get, manifest-diff."""
+    script or jq: the two search scripts, fetch-docs get, manifest-diff, the
+    manifest lookup, and the headings lookup."""
     body = AGENT.read_text().split("---\n", 2)[2]
     cmds = re.findall(r"`((?:bash ~/\.claude-code-docs/plugin/[^`]*\.sh|jq )[^`]*)`", body)
     assert len(cmds) >= 5, cmds
@@ -127,11 +139,24 @@ class TestQuotedCommandsRun:
         assert r.returncode == 0, r.stderr
         assert target.read_text().startswith("# Widget hooks")
 
-    def test_quoted_manifest_diff_yields_the_json_shape(self, docs_root):
+    def test_quoted_manifest_diff_lists_one_row_per_page(self, docs_root):
+        """The quoted diff is narrowed to one category and printed as
+        change, filename, title rows. The fixture has one commit and the
+        window predates it, so every page reads as added."""
         cmd = next(c for c in quoted_commands() if "manifest-diff.sh" in c)
         r = run(docs_root, cmd)
-        data = json.loads(r.stdout)
-        assert set(data) >= {"added", "changed", "removed"}
+        assert r.returncode == 0 and r.stderr == "", r.stderr
+        rows = [line.split("\t") for line in r.stdout.splitlines()]
+        assert sorted(rows) == [
+            ["added", "claude-code__widget-config.md", "Widget configuration"],
+            ["added", "claude-code__widget-hooks.md", "Widget hooks"],
+        ]
+
+    def test_quoted_headings_command_lists_the_page_outline(self, docs_root):
+        cmd = next(c for c in quoted_commands() if "search_index.json" in c)
+        r = run(docs_root, cmd)
+        assert r.returncode == 0 and r.stderr == "", r.stderr
+        assert r.stdout.splitlines() == ["Widget hooks", "  Widget hooks"]
 
     def test_content_search_ranks_the_hooks_page_first(self, docs_root):
         cmd = next(c for c in quoted_commands() if "content-search.sh" in c)
@@ -148,7 +173,7 @@ class TestQuotedCommandsRun:
     def test_manifest_lookup_spans_both_hosts(self, docs_root):
         """The agent is told to read across both hosts; the manifest fields it
         relies on (category, filename, url) exist and separate the hosts."""
-        cmd = next(c for c in quoted_commands() if "jq -r" in c and "category" in c)
+        cmd = next(c for c in quoted_commands() if c.startswith("jq -r") and "paths_manifest.json" in c)
         r = run(docs_root, cmd)
         assert r.stdout.split() == ["claude-code__widget-hooks.md", "claude-code__widget-config.md"]
         hosts = subprocess.run(

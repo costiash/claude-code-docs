@@ -57,6 +57,8 @@ REQUIRED_PHRASES = {
         "What the docs don't say",
         "3 to 15 pages",
         "both hosts",
+        "Use Bash only for the docs primitives",
+        "The docs primitives may update the plugin's own docs clone",
     ],
     "config-auditor": [
         # The five report categories, named exactly, as report headings.
@@ -69,7 +71,9 @@ REQUIRED_PHRASES = {
         "file:path",
         "```diff",
         "You never apply edits.",
-        "must not change any of the user's files through Bash",
+        "of the user's files through Bash, PowerShell, or any other tool",
+        "own docs clone under `~/.claude-code-docs/` and its docs cache",
+        "Never execute a hook command,",
         "`<redacted>`",
         "If the list is empty",
         "If the caller gave no path list at all",
@@ -118,6 +122,7 @@ REQUIRED_PHRASES = {
         "rev-parse --show-toplevel",
         "is never a checklist item",
         "of the user's files through Bash, PowerShell, or any other tool",
+        "own docs clone under `~/.claude-code-docs/` and its docs cache",
         "`<redacted>`",
         "Note: page-level diffs are out of scope.",
         "`.prev/`",
@@ -126,6 +131,9 @@ REQUIRED_PHRASES = {
 
 # Per-agent turn budget from the spec (§2.2-2.5). Same two-way rule as
 # REQUIRED_PHRASES: every shipped agent needs a row and every row an agent.
+# The only tools a plugin agent may use (see test_frontmatter_fields).
+AGENT_TOOLS = {"Bash", "Read", "WebFetch"}
+
 MAX_TURNS = {
     "docs-researcher": 25,
     "config-auditor": 30,
@@ -195,9 +203,19 @@ class TestAgentContract:
         # Without Agent in the list, an agent could spawn a nested subagent that
         # inherits every tool, Write and Edit included.
         assert "Agent" in disallowed, disallowed
+        # An allowlist, not a growing denylist: the agents get exactly the tools
+        # their prompts use (Bash for the docs scripts and their grep, Read to read,
+        # WebFetch for the documented fallback), so MCP, skill, search,
+        # messaging, scheduling, and worktree tools never reach them, whatever
+        # names a given Claude Code version or environment adds.
+        raw_tools = meta.get("tools", "")
+        tools = {str(t).strip() for t in (raw_tools if isinstance(raw_tools, list) else str(raw_tools).split(","))}
+        assert tools == AGENT_TOOLS, f"{path.name}: tools {sorted(tools)} != {sorted(AGENT_TOOLS)}"
         # A specifier entry such as Bash(rm *) removes the whole tool, and every
-        # agent needs Bash for the docs primitives.
+        # agent needs Bash for the docs primitives and WebFetch for the
+        # fallback their prompts describe.
         assert "Bash" not in disallowed, disallowed
+        assert "WebFetch" not in disallowed, disallowed
         assert not any("(" in t for t in disallowed), disallowed
 
     def test_docs_access_contract(self, path):

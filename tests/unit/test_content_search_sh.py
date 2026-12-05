@@ -5,6 +5,7 @@ written for this test, never documentation text.
 """
 
 import json
+import os
 import shutil
 import subprocess
 from pathlib import Path
@@ -19,6 +20,13 @@ SEARCH = (
 pytestmark = pytest.mark.skipif(
     not shutil.which("jq") or not shutil.which("bash"), reason="requires jq + bash"
 )
+
+
+def _path():
+    # The system directories come first, so bash and sort are the system ones
+    # (bash 3.2 and BSD sort on macOS); jq's own directory is appended for a
+    # jq that lives elsewhere, such as Homebrew's.
+    return os.pathsep.join(["/usr/bin", "/bin", os.path.dirname(shutil.which("jq") or "/usr/bin/jq")])
 
 
 def _page(i: int, title: str, terms: dict) -> dict:
@@ -48,7 +56,7 @@ def env(tmp_path):
     index.write_text(json.dumps({"schema_version": 2, "pages": pages}))
     cache = tmp_path / "cache"  # absent: strategy 1 only
     return {
-        "PATH": "/usr/bin:/bin",
+        "PATH": _path(),
         "CLAUDE_DOCS_INDEX": str(index),
         "CLAUDE_DOCS_CACHE_DIR": str(cache),
     }
@@ -90,14 +98,19 @@ class TestQuietPipelines:
 
 class TestGrepFallback:
     def test_fallback_over_cache_is_quiet(self, tmp_path):
+        """Every cached page matches, and the ranked list the second sort
+        emits (one count and full path per page) is far larger than a pipe
+        buffer, so `head -20` closes the pipe long before that sort has
+        finished writing. The names stay short enough that the script's
+        `*.md` glob fits within macOS's argument-size limit."""
         cache = tmp_path / "cache"
         cache.mkdir()
-        for i in range(30):
-            (cache / f"claude-code__fixture-{i:02d}.md").write_text(
-                "placeholder line about widgets\n" * 3
+        for i in range(2500):
+            (cache / f"claude-code__fixture-placeholder-widget-page-{i:05d}.md").write_text(
+                "placeholder line about widgets\n"
             )
         env = {
-            "PATH": "/usr/bin:/bin",
+            "PATH": _path(),
             "CLAUDE_DOCS_INDEX": str(tmp_path / "missing.json"),
             "CLAUDE_DOCS_CACHE_DIR": str(cache),
         }

@@ -8,7 +8,8 @@ description: >
   (default 30 days), hands the diff to a checker that searches the project
   for the identifiers the changes rename, remove, or change, and returns a
   cited checklist of `file:line` locations with suggested edits; the checker
-  has no Write or Edit tool and is instructed never to change a file.
+  has no Write or Edit tool and is instructed never to change the user's
+  files.
 ---
 
 # Claude Docs Upgrade Check Skill
@@ -97,15 +98,18 @@ changed pages, searches the project, and returns the checklist.
 
 Relay the subagent's answer as it is: the one-line summary, the
 `## Checklist` with each item's `file:line`, citation, and suggested edit
-(every item keeps its suggested edit), the `## Changes considered` section, and the `## Sources` list. Keep every
-citation. If the subagent reports that nothing in the project is affected,
-say so plainly and relay the changes it considered. If the answer stops
-short (for example, it has no `## Sources` list), tell the user that the
-check stopped before it finished, and relay what it found.
+(every item keeps its suggested edit), the `## Changes considered` section,
+and the `## Sources` list. Keep every citation. If the subagent reports that
+nothing in the project is affected, say so plainly and relay the changes it
+considered. If the answer stops short (for example, it has no `## Sources`
+list), tell the user that the check stopped before it finished, and relay
+what it found.
 
-Then remove the diff file: `rm -f "<diff-file>"`.
+Remove the diff file only after the subagent has returned its answer, not
+before, because the subagent reads it: `rm -f "<diff-file>"`. If the
+subagent is stopped or fails, still remove the file.
 
-The checker is meant never to change a file: it has no Write or Edit tool
-and is instructed not to change files through Bash or any other tool. Its
-suggested edits are for the user to review; apply one only if the user then
-asks for that specific edit.
+The checker is meant never to change the user's files: it has no Write or
+Edit tool and is instructed not to change them through Bash or any other
+tool. Its suggested edits are for the user to review; apply one only if the
+user then asks for that specific edit.

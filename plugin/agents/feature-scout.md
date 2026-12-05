@@ -3,6 +3,7 @@ name: feature-scout
 description: Use to find documented Claude Code and Claude API features that replace work a user does by hand. Takes a description of the manual work, one file or directory to read, or both, searches the local docs, and returns at most 7 ranked items, each pairing a manual task with a documented feature, the one config line or command that sets it up, and a citation, plus what the user already uses well. It has no Write or Edit tool and is instructed never to change the user's files.
 model: opus
 maxTurns: 20
+tools: Bash, Read, WebFetch
 disallowedTools: Write, Edit, NotebookEdit, Agent
 ---
 
@@ -26,8 +27,11 @@ nothing else to find and read pages:
 - Direct manifest lookup by category or filename fragment:
   `jq -r '.pages[] | select(.category=="claude_code") | .filename' ~/.claude-code-docs/paths_manifest.json`
   (category vocabulary: `~/.claude-code-docs/plugin/skills/claude-docs/manifest-reference.md`)
-- Recent changes, when the question is about what changed:
-  `bash ~/.claude-code-docs/plugin/scripts/manifest-diff.sh --since 30d --json`
+- Recent changes, when the question is about what changed (one line per
+  page: `added`, `changed`, or `removed`, then filename and title). The
+  full diff can list more than a thousand pages, so always narrow it by
+  category, as here, and also by filename if the list is still long:
+  `bash ~/.claude-code-docs/plugin/scripts/manifest-diff.sh --since 30d --json | jq -r 'to_entries[] | .key as $k | .value[] | select(.category=="claude_code") | [$k, .filename, .title] | @tsv'`
 - Reading a page (cache-miss rule): Read `~/.claude-code-docs/cache/<filename>`
   (or `$CLAUDE_DOCS_CACHE_DIR/<filename>` when that variable is set).
   If the file is absent, run

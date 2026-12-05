@@ -22,6 +22,11 @@ if [ -d "$HOME/.claude" ]; then
     echo "  /plugin marketplace add costiash/claude-code-docs"
     echo "  /plugin install live-docs@claude-code-docs"
     echo ""
+    echo "Had it before 3.0, when it was called claude-docs? Run"
+    echo "  /plugin marketplace update claude-code-docs"
+    echo "before the install command; the README covers the rest of the move:"
+    echo "https://github.com/costiash/claude-code-docs#readme"
+    echo ""
     echo "The plugin provides:"
     echo "  - /docs command for documentation lookups"
     echo "  - Auto-discovery Skill (Claude reads docs automatically)"
@@ -40,8 +45,14 @@ if [ -d "$HOME/.claude" ]; then
         fi
     fi
 
-    if [ -f "$HOME/.claude/settings.json" ]; then
-        if grep -q "claude-code-docs" "$HOME/.claude/settings.json" 2>/dev/null; then
+    # Only a PreToolUse hook whose command names claude-code-docs counts: the
+    # same match the cleanup below removes. Grepping the whole file also hit
+    # the plugin's own enabledPlugins entry, so every plugin user was told to
+    # clean up. The result is compared with "true" rather than tested with
+    # jq -e, which jq 1.6 answers with 0 on empty input. Without jq the
+    # cleanup cannot edit settings.json, so settings are not checked.
+    if [ -f "$HOME/.claude/settings.json" ] && command -v jq >/dev/null 2>&1; then
+        if [ "$(jq '[(try .hooks.PreToolUse catch null) | if type == "array" then .[] else empty end | (.hooks? // null) | if type == "array" then .[] else empty end | (.command? // "" | tostring)] | any(contains("claude-code-docs"))' "$HOME/.claude/settings.json" 2>/dev/null)" = "true" ]; then
             legacy_found=true
         fi
     fi

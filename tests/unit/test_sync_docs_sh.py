@@ -99,7 +99,10 @@ class TestFirstRunAndUpdate:
         already failed; "hangs" creates the dir and never finishes; "dies"
         creates the dir and removes it ~1s later (its own clone failed and
         git cleaned up); "none" means no sibling at all (plain failure,
-        nothing left behind).
+        nothing left behind). "killed" has no sibling either: our own clone
+        creates the dir, ignores TERM and hangs, so the timeout's KILL
+        escalation ends it before it can clean up, the way a real git
+        killed mid-clone leaves its directory behind.
         Every other subcommand goes to the real git."""
         real_git = shutil.which("git")
         fake = tmp_path / "bin"
@@ -113,6 +116,8 @@ class TestFirstRunAndUpdate:
             )
         elif sibling == "hangs":
             plant = 'target="${@: -1}"; mkdir -p "$target"; '
+        elif sibling == "killed":
+            plant = 'target="${@: -1}"; mkdir -p "$target/.git"; trap \'\' TERM; exec sleep 60; '
         elif sibling == "dies":
             plant = (
                 'target="${@: -1}"; mkdir -p "$target"; '
@@ -140,15 +145,38 @@ class TestFirstRunAndUpdate:
         assert ctx.startswith("Claude documentation installed (2 pages indexed)."), ctx
         assert "Failed to clone" not in ctx
 
-    def test_first_run_sibling_still_installing_is_reported(self, tmp_path, origin):
-        """The sibling's checkout outlives our bounded wait: say so, do not
-        claim failure (the sibling is still working) or success."""
+    def test_first_run_unfinished_install_is_reported(self, tmp_path, origin):
+        """The directory outlives our bounded wait with no manifest: a
+        sibling may still be checking out, or our own clone was killed
+        before git could clean up. Say the install did not finish, without
+        blaming a sibling that may not exist, and claim neither failure nor
+        success."""
         home = tmp_path / "home"
         home.mkdir()
         r = run_hook(home, origin, budget="3", path=self._fake_git_clone(tmp_path, "hangs"))
         assert r.returncode == 0
         ctx = context_of(r)
-        assert ctx.startswith("Another session is installing Claude documentation"), ctx
+        assert ctx == (
+            "Claude documentation install did not finish (another session may still be "
+            "installing it); it will be completed on the next session start."
+        ), ctx
+
+    def test_first_run_own_killed_clone_does_not_blame_a_sibling(self, tmp_path, origin):
+        """No other session exists: our own clone was killed before git could
+        remove its directory. The message must not claim another session is
+        installing, and the leftover directory stays for the next session
+        start to repair."""
+        home = tmp_path / "home"
+        home.mkdir()
+        r = run_hook(home, origin, budget="3", path=self._fake_git_clone(tmp_path, "killed"))
+        assert r.returncode == 0
+        ctx = context_of(r)
+        assert "Another session is installing" not in ctx, ctx
+        assert ctx == (
+            "Claude documentation install did not finish (another session may still be "
+            "installing it); it will be completed on the next session start."
+        ), ctx
+        assert (home / ".claude-code-docs" / ".git").is_dir()
 
     def test_first_run_sibling_clone_dies_reports_failure(self, tmp_path, origin):
         """The sibling's clone fails after creating the dir (git removes it):

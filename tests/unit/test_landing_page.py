@@ -286,9 +286,10 @@ def test_section_citations_are_manifest_pages():
     section points at a manifest page.
 
     Cited titles are not compared with the manifest's: the manifest is
-    regenerated from upstream every few hours, and a rename there would fail
-    the next unrelated push. A page removed upstream still fails this test;
-    when it does, fix the citation in index.html.
+    regenerated from upstream every few hours, so a rename there would fail
+    the next test run with no change to this repository's code. A page
+    removed or moved upstream still fails this test, in whichever run first
+    sees the new manifest; when it does, fix the citation in index.html.
     """
     urls = {page["url"] for page in json.loads(MANIFEST.read_text())["pages"]}
     for name, card in _cards().items():

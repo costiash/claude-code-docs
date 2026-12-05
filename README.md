@@ -54,7 +54,7 @@ The compliance point is not a footnote: this repo contains **zero documentation 
 
 On your first session after install, Claude clones the metadata repo to `~/.claude-code-docs/`, warms the page cache in the background, and activates the skills. That's the whole setup.
 
-Measured on a clean machine (three runs, 838 pages): the first session is ready in 1–2 s, the full page cache lands in about 45–50 s, the cache takes about 50 MB on disk, and the metadata clone about 4–5 MB.
+Measured on a clean machine (three runs, 838 pages): the first session is ready in 1–2 s and the full page cache lands in about 45–50 s. The cache and the metadata clone grow with the docs set: the cache takes 50–80 MB on disk (about 50 MB at 838 pages, 75–80 MB at 1,220) and the clone 4–7 MB.
 
 ## Specialist Agents
 
@@ -66,7 +66,7 @@ Some questions need many pages, and some checks need a look at your own files, b
 @agent-live-docs:docs-researcher compare hooks and MCP for intercepting tool calls
 ```
 
-**Config audit** (`/docs audit [path]`). Checks your Claude Code configuration against the current docs. An area word after `audit` (`hooks`, `permissions`, `mcp`, `plugins`, `memory`, or `settings`) sets the audit's focus, and a path names the project directory to audit. A small script lists which config files exist without opening them (your user settings and `CLAUDE.md`, the home directory's `~/.claude/settings.local.json`, plus the project's settings, `CLAUDE.md` and `CLAUDE.local.md` files, `.mcp.json`, agents, and skills), and the `live-docs:config-auditor` agent reads them, hooks and permission rules included. It sorts what it finds into Invalid, Deprecated/superseded, Security, Missing recommended, and Fine, each with a citation and each problem with a suggested diff; entries no docs page covers get a section of their own. Managed settings, rules, commands, output styles, `AGENTS.md`, MCP servers kept in `~/.claude.json`, user-level agents and skills, and files above the project directory are outside the audit.
+**Config audit** (`/docs audit [path]`). Checks your Claude Code configuration against the current docs. An area word after `audit` (only `hooks`, `permissions`, `mcp`, `plugins`, `memory`, or `settings`) sets the audit's focus, and a path names the project directory to audit. A small script lists which config files exist without opening them (your user settings and `CLAUDE.md`, the home directory's `~/.claude/settings.local.json`, plus the project's settings, `CLAUDE.md` and `CLAUDE.local.md` files, `.mcp.json`, agents, and skills), and the `live-docs:config-auditor` agent reads them, hooks and permission rules included. It sorts what it finds into Invalid, Deprecated/superseded, Security, Missing recommended, and Fine, each with a citation and each problem with a suggested diff; entries no docs page covers get a section of their own. Managed settings, rules, commands, output styles, `AGENTS.md`, MCP servers kept in `~/.claude.json`, user-level agents and skills, and files above the project directory are outside the audit.
 
 ```bash
 /docs audit                  # this project and your user config
@@ -88,9 +88,9 @@ Some questions need many pages, and some checks need a look at your own files, b
 /docs upgrade-check --since 7d ../app      # last 7 days, another project
 ```
 
-**What the agents can change.** None of the four has a Write or Edit tool. The audit, unlock, and upgrade-check agents are also instructed never to change your files, so their fixes come back as diffs, config lines, and commands for you to review and apply.
+**What the agents can change.** None of the four has a Write or Edit tool, and all four are also instructed never to change your files, so their fixes come back as diffs, config lines, and commands for you to review and apply.
 
-**Where your files go.** The plugin sends your files to no service of its own. What an agent reads, such as your config files, the script or project you point the scout at, or the lines the upgrade check's project search finds, goes to the model as part of the agent's normal conversation, as with any file Claude reads in a session; the three agents that read your files are instructed not to repeat secret values in their answers. On a docs cache miss the agent downloads the public documentation page, and a check of recent doc changes can fetch more of this repository's public history into the docs clone; neither download carries your files.
+**Where your files go.** The plugin sends your files to no service of its own. What an agent reads, such as your config files, the script or project you point the scout at, or the lines the upgrade check's project search finds, goes to the model as part of the agent's normal conversation, as with any file Claude reads in a session; the three agents that read your files are instructed not to repeat secret values in their answers. On a docs cache miss the agent downloads the public documentation page, and a check of recent doc changes can fetch more of this repository's public history into the docs clone (the first such check downloads the full metadata history once, about 25 MB); neither download carries your files.
 
 ## Interactive Courses — Learn Claude by Doing
 
@@ -126,7 +126,7 @@ Anthropic's documentation changes daily. Stay ahead of it:
 /docs --report 30d      # Last 30 days
 ```
 
-You get a visual HTML report of every added, changed, and removed page — grouped by category, with summaries. And each entry carries a **"Create Course"** button: click, paste into Claude Code, and deep-dive into whatever just changed. Docs monitoring and learning in one loop.
+You get a visual HTML report of recent added, changed, and removed pages — grouped by category, with counts for every category and summaries. And each entry carries a **"Create Course"** button: click, paste into Claude Code, and deep-dive into whatever just changed. Docs monitoring and learning in one loop.
 
 ## Usage
 
@@ -139,6 +139,7 @@ You get a visual HTML report of every added, changed, and removed page — group
 /docs --course hooks         # Generate an interactive course on hooks
 /docs --report               # HTML changelog of recent doc changes
 /docs -t                     # Check freshness (read-only)
+/docs status                 # Cache status: cached / pending / stale pages
 /docs what's new             # Recent documentation changes
 /docs audit                  # Audit your Claude Code config against the docs
 /docs unlock <what you do>   # Find documented features that replace manual work
@@ -225,7 +226,7 @@ If Claude Code is detected, the script will guide you to install the plugin inst
 | Problem | Solution |
 |---------|----------|
 | `/docs` not found | Restart Claude Code so the plugin loads; for a script install, check `ls ~/.claude-code-docs/` |
-| Plugin missing, disabled, or reported as not cached after the rename | Run `/plugin marketplace update claude-code-docs`, then `/plugin install live-docs@claude-code-docs` (the plugin used to be called `claude-docs`) |
+| Plugin missing, disabled, or reported as not cached after the rename | Run `/plugin marketplace update claude-code-docs`, then `/plugin install live-docs@claude-code-docs` (the plugin used to be called `claude-docs`). On a Claude Code older than v2.1.193, also delete the old name's entry from `enabledPlugins`; a project's committed `.claude/settings.json` needs its key changed to `live-docs@claude-code-docs` |
 | `jq` missing | `brew install jq` (macOS) or `sudo apt install jq` (Debian/Ubuntu) — the only dependency not preinstalled everywhere |
 | Docs seem outdated | `/docs sync` (or the SessionStart hook, which hard-syncs each session) forces an update; `/docs -t` only checks freshness |
 | Plugin not working | Run `/plugin list` to verify installation |
@@ -251,7 +252,7 @@ Installed it before 3.0, when it was called `claude-docs`? [UNINSTALL.md](UNINST
 - The client fetch layer enforces a **domain allowlist** (`code.claude.com`, `platform.claude.com`, `raw.githubusercontent.com`), HTTPS-only with no redirect following, atomic writes, sha256 integrity checks, and filename path-traversal protection
 - The CI pipeline is **fail-closed at every layer**: discovery floors, manifest transition guards (removal share, stale share, fetched-OK floor), index carry-forward ceilings, and an independent jq re-check of all three transition rules before any commit — pinned to the Python constants by tests and executed, not just read
 - Third-party CI actions are SHA-pinned; workflows run with least-privilege tokens; the shell client is tested on both Linux and macOS (BSD userland, bash 3.2) on every push
-- 230+ automated tests, including a mocked-curl harness that exercises the client's security guards directly and an integration harness that executes the CI safeguard step against synthetic manifests
+- 450+ automated tests, including a mocked-curl harness that exercises the client's security guards directly and an integration harness that executes the CI safeguard step against synthetic manifests
 
 ## Contributing
 

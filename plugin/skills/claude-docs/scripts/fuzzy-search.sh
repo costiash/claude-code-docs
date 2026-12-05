@@ -66,9 +66,12 @@ jq -r '.pages[] | [.filename, (.title // "")] | @tsv' "$MANIFEST" \
 
         if (score > 0) printf "%d\t%s\n", score, fname
     }' \
-| sort -t$'\t' -k1,1nr -k2,2 | head -10 | cut -f2
+| sort -t$'\t' -k1,1nr -k2,2 2>/dev/null | head -10 | cut -f2
 # exit 0 is deliberate: with pipefail, `head -10` closing the pipe early makes
 # sort exit 2 (EPIPE under our `trap '' PIPE`) whenever there are >10 matches —
-# a benign race, not a failure. Real input errors fail loudly at the manifest
-# validation above, before this pipeline runs.
+# a benign race, not a failure. sort inherits the ignored SIGPIPE, so it also
+# prints "write failed: Broken pipe" on stderr when the candidate list is
+# larger than a pipe buffer; its stderr is dropped for that reason, as in
+# content-search.sh. Real input errors fail loudly at the manifest validation
+# above, before this pipeline runs.
 exit 0

@@ -510,6 +510,6 @@ class TestSkillWiring:
         assert '[ -d "<project-dir>" ]' in text  # a mistyped project dir stops the audit
         assert "`live-docs:config-auditor`" in text
         assert AGENT.exists()
-        assert "Locality guarantee" in text
+        assert "**Locality:**" in text
         for category in ("Invalid", "Deprecated/superseded", "Security", "Missing recommended", "Fine"):
             assert f"**{category}**" in text, category

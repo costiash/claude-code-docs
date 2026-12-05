@@ -227,14 +227,19 @@ if [ ! -d "$DOCS_DIR" ]; then
         maybe_background_sync
         output_context "Claude documentation installed ($(doc_count) pages indexed). $INSTALLED_NOTE"
     elif [ -d "$DOCS_DIR" ]; then
-        # Lost a first-run race. git removes a target directory it created
-        # itself when the clone fails, so a DOCS_DIR that survives our failed
-        # clone was created by a sibling session whose clone started first;
-        # ours aborted the moment it saw the directory, long before the
-        # sibling's checkout could land the manifest. Give it a bounded
-        # moment, then report honestly either way instead of a bogus failure.
-        # A directory that vanishes mid-wait means the sibling's clone failed
-        # too (git cleaned up after it): stop waiting and report the failure.
+        # A DOCS_DIR that survives our failed clone has two causes. Usually we
+        # lost a first-run race: git removes a target directory it created
+        # itself when the clone fails, so the directory came from a sibling
+        # session whose clone started first, and ours aborted the moment it
+        # saw it, long before the sibling's checkout could land the manifest.
+        # It can also be what is left of our own clone when git was killed
+        # before it could clean up (the timeout's KILL escalation, or out of
+        # memory); then no sibling exists. Give a sibling a bounded moment,
+        # then report what is known: installed, not finished (the message
+        # names both causes; the next session start completes the install
+        # either way), or failed. A directory that vanishes mid-wait means the
+        # sibling's clone failed too (git cleaned up after it): stop waiting
+        # and report the failure.
         wait_secs=$(cap 10); waited=0
         while [ ! -f "$MANIFEST" ] && [ -d "$DOCS_DIR" ] && [ "$waited" -lt "$wait_secs" ]; do
             sleep 1; waited=$((waited + 1))
@@ -244,7 +249,7 @@ if [ ! -d "$DOCS_DIR" ]; then
             maybe_background_sync
             output_context "Claude documentation installed ($(doc_count) pages indexed). $INSTALLED_NOTE"
         elif [ -d "$DOCS_DIR" ]; then
-            output_context "Another session is installing Claude documentation; it will be ready on the next session start."
+            output_context "Claude documentation install did not finish (another session may still be installing it); it will be completed on the next session start."
         else
             output_context "Failed to clone Claude documentation. Run: git clone $REPO_URL $DOCS_DIR"
         fi
