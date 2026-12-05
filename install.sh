@@ -24,7 +24,7 @@ if [ -d "$HOME/.claude" ]; then
     echo ""
     echo "Had it before 3.0, when it was called claude-docs? Run"
     echo "  /plugin marketplace update claude-code-docs"
-    echo "before the install command; the README covers the rest of the move:"
+    echo "then start a new Claude Code session; the README covers the rest:"
     echo "https://github.com/costiash/claude-code-docs#readme"
     echo ""
     echo "The plugin provides:"

@@ -26,21 +26,23 @@ rather than the 2.2 the 2.1.0 entry announced.
   `claude-docs@` names. `marketplace.json` gains a `renames` map from the
   old name to the new one, so Claude Code v2.1.193 or later carries an
   enabled `claude-docs@claude-code-docs` setting in user, project, or local
-  settings over to the new name. The install itself does not move: because
-  the marketplace comes from a git repository, existing users run
-  `/plugin marketplace update claude-code-docs` and then
-  `/plugin install live-docs@claude-code-docs` once, and `UNINSTALL.md`
-  gives them the same commands before the uninstall. On a Claude Code older
-  than v2.1.193, users also delete the old name's entry from
-  `enabledPlugins` themselves, or update Claude Code. A project whose
-  committed `.claude/settings.json` enables the plugin under its old name
-  changes that key to `live-docs@claude-code-docs` and commits it. A test
-  pins the name in both manifests, the map, and the absence of the old
-  namespace and install string from the text files under `plugin/`, from
-  `README.md`, `UNINSTALL.md`, `install.sh`, `uninstall.sh`, and
-  `index.html`, and from `CONTRIBUTING.md`, `ARCHITECTURE.md`, `CLAUDE.md`,
-  and the workflows under `.github/`. The social card (`og-image.png`) and
-  the reinstall hint `uninstall.sh` prints show the new install command.
+  settings over to the new name. Existing users run
+  `/plugin marketplace update claude-code-docs` once and then start a new
+  session, which loads `live-docs` and rewrites the key; no install command
+  is needed. Background auto-update is off for this marketplace unless a
+  user or an admin turns it on, so the old version keeps working until they
+  refresh and start that new session. `UNINSTALL.md` gives the order that
+  removes a pre-3.0 install: refresh, start a new session, then uninstall
+  `live-docs`. Claude Code older than v2.1.193 ignores `renames`, so those
+  users update Claude Code first. Claude Code rewrites the key in a
+  project's committed `.claude/settings.json` too, and the team commits that
+  change. A test pins the name in both manifests, the map, and the absence
+  of the old namespace and install string from the text files under
+  `plugin/`, from `README.md`, `UNINSTALL.md`, `install.sh`, `uninstall.sh`,
+  and `index.html`, and from `CONTRIBUTING.md`, `ARCHITECTURE.md`,
+  `CLAUDE.md`, and the workflows under `.github/`. The social card
+  (`og-image.png`) and the reinstall hint `uninstall.sh` prints show the new
+  install command.
 
 ### Added
 - **`docs-researcher` agent and a delegation rule.** When a question needs
@@ -146,10 +148,11 @@ rather than the 2.2 the 2.1.0 entry announced.
   routes.
 - **More places give the pre-3.0 upgrade step.** `install.sh` tells anyone
   who had the plugin before 3.0 to run
-  `/plugin marketplace update claude-code-docs` before the install command,
-  the `/docs uninstall` route points them to `UNINSTALL.md`, and the
-  landing page's Teams snippet tells a team that committed the old
-  `enabledPlugins` key to change it.
+  `/plugin marketplace update claude-code-docs` and then start a new Claude
+  Code session, the `/docs uninstall` route points them to `UNINSTALL.md`,
+  and the landing page's Teams snippet tells a team that committed the old
+  `enabledPlugins` key that Claude Code rewrites it, so they commit the
+  change.
 - **`/docs what's new` and the changelog report read a narrowed diff.**
   What's new read the text form of `manifest-diff.sh`, a category, title,
   and URL for every page that changed, near 100 KB over a busy week; it

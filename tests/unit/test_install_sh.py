@@ -62,6 +62,7 @@ def test_pre_3_0_users_are_told_to_refresh_the_marketplace(home):
     assert "before 3.0, when it was called claude-docs" in out
     update = out.index("/plugin marketplace update claude-code-docs")
     assert update < out.index("The plugin provides:")
+    assert update < out.index("then start a new Claude Code session")
     assert "https://github.com/costiash/claude-code-docs#readme" in out
 
 

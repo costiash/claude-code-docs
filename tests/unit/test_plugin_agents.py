@@ -19,6 +19,8 @@ every agent and links to that section.
 
 import json
 import re
+import shutil
+import subprocess
 from pathlib import Path
 
 import pytest
@@ -48,6 +50,32 @@ PRIMITIVES = [
 ]
 LOCALITY_SENTENCE = "You run locally."
 SOURCES_HEADING = "## Sources"
+# A live run guessed a home directory behind `~`, so each agent prints the
+# cache's absolute path once and reads under it.
+CACHE_PATH_LINE = """`printf '%s\\n' "${CLAUDE_DOCS_CACHE_DIR:-$HOME/.claude-code-docs/cache}"`"""
+LONG_PAGE_RULES = (
+    "`grep -n -e '<term>' \"<that path>/<filename>\"`",
+    "`sed -n '<start>,<end>p' \"<that path>/<filename>\"`",
+    "Read the whole section a claim rests on, not only the matching line.",
+)
+ABSENCE_CHECK = (
+    'Before you write that the docs do not cover something, in any wording '
+    '("no page I read mentions it", or "Not documented" in a table), that '
+    'something is the only way to do a thing, or that there are exactly N '
+    'ways, search the whole cache, not only the pages you read. Grep for '
+    'the exact value (`grep -l -i -F -e \'<value>\' "<that path>"/*.md`) and '
+    "for the mechanism's name near the words for what it would do (`grep -l "
+    '-i -E -e \'<name>.{0,40}(<words>)|(<words>).{0,40}<name>\' "<that '
+    'path>"/*.md`, with words such as `permission|approv|deny|block`), then '
+    'read the matching sections, including any page a passage you read '
+    "points to. Put each value in single quotes, writing a `'` inside one "
+    "as `'\\''`, and escape regex characters in `<name>`. Exit status 2 is "
+    'an error, not an empty result: fix the command and run it again. When '
+    'the search finds a match, read it and correct the claim; make the '
+    'claim only when the search finds nothing. If you cannot confirm a '
+    'count this way, write "at least N ways". Do not swap the search for a '
+    'softer wording such as "in the pages I read".'
+)
 
 # Per-agent contract phrases. The set of rows must equal the set of shipped
 # agents: a new agent without a row, or a row whose agent was removed, fails
@@ -222,7 +250,7 @@ class TestAgentContract:
         _, body = load_agent(path)
         for primitive in PRIMITIVES:
             assert primitive in body, f"{path.name} does not name {primitive}"
-        assert "cache/" in body  # reads the local cache first
+        assert CACHE_PATH_LINE in body  # reads the local cache first
         assert "WebFetch" in body  # the never-WebFetch-a-manifest-page rule
         assert SOURCES_HEADING in body
         assert LOCALITY_SENTENCE in body
@@ -390,6 +418,163 @@ def test_failure_honesty_core_is_shared():
     first = next(iter(firsts.values()))
     differing = sorted(name for name, text in firsts.items() if text != first)
     assert not differing, f"Failure honesty core differs in {differing}"
+
+
+def _flat(text):
+    return " ".join(text.split())
+
+
+@pytest.mark.parametrize("path", _params)
+class TestCacheReads:
+    """A live run read another user's home after guessing the path behind `~`,
+    so each agent prints the cache path first and reads long pages in parts."""
+
+    def test_prints_the_cache_path_and_reads_no_tilde_path(self, path):
+        _, body = load_agent(path)
+        assert CACHE_PATH_LINE in body
+        assert "Read `~/" not in body
+        for rule in LONG_PAGE_RULES:
+            assert rule in _flat(body), rule
+
+    def test_absence_check_follows_the_shared_core(self, path):
+        _, body = load_agent(path)
+        paragraphs = _section(body, "## Failure honesty").split("\n\n")
+        assert _flat(paragraphs[2]) == ABSENCE_CHECK
+
+    def test_bash_rule_allows_the_cache_reads(self, path):
+        _, body = load_agent(path)
+        rule = next(p for p in body.split("\n\n") if "Use Bash only for" in p)
+        for part in ("`grep -n`", "`grep -l -i`", "`sed -n`", "under the cache path"):
+            assert part in _flat(rule), part
+
+
+# Each skill that calls an agent: the section that relays its answer, and the
+# report parts that section must keep.
+RELAY_SECTIONS = {
+    "claude-docs": ("## Delegation", ("`## What the docs don't say`", "`## Sources`")),
+    "claude-docs-audit": ("## Step 4: Present the report", ("`## Findings`", "`## Sources`")),
+    "claude-docs-unlock": ("## Step 4: Present the result", ("`## Already using well`", "`## Sources`")),
+    "claude-docs-upgrade": ("## Step 5: Present the result", ("`## Checklist`", "`## Sources`")),
+}
+
+
+@pytest.mark.parametrize("skill", sorted(RELAY_SECTIONS))
+def test_skill_relays_without_uncited_additions(skill):
+    heading, parts = RELAY_SECTIONS[skill]
+    section = _flat(_section((SKILLS_DIR / skill / "SKILL.md").read_text(), heading))
+    assert "You may trim or reformat" in section
+    assert "never add a claim the subagent did not cite" in section
+    assert "as it is" not in section
+    for part in parts:
+        assert part in section, part
+    if skill == "claude-docs":
+        assert "do not add the answer you expect or a conclusion" in section
+    else:
+        assert "never change a finding's meaning" in section
+        assert "marked as yours" in section
+
+
+AUDIT_SKILL = SKILLS_DIR / "claude-docs-audit" / "SKILL.md"
+MIGRATION_GUIDE = AGENTS_DIR / "migration-guide.md"
+
+
+def _git(*args, cwd):
+    env = {"PATH": "/usr/bin:/bin", "HOME": str(cwd), "GIT_CONFIG_NOSYSTEM": "1"}
+    return subprocess.run(["git", *args], cwd=cwd, env=env, capture_output=True, text=True, timeout=30)
+
+
+@pytest.mark.skipif(not shutil.which("git", path="/usr/bin:/bin"), reason="requires git")
+class TestAuditTrackedStatus:
+    """The audit skill marks which project paths git tracks, so the auditor
+    does not call an ignored file committed."""
+
+    def command(self):
+        lines = re.findall(r'^(git -C "<project-dir>" ls-files -- .*)$', AUDIT_SKILL.read_text(), re.M)
+        assert len(lines) == 1, lines
+        assert lines[0].endswith('"<path-1>" "<path-2>"'), lines[0]
+        return lines[0].replace('"<project-dir>"', '"$1"').replace('"<path-1>" "<path-2>"', '"${@:2}"')
+
+    def run(self, project, *paths):
+        return subprocess.run(["bash", "-c", self.command(), "_", str(project), *map(str, paths)],
+                              env={"PATH": "/usr/bin:/bin", "HOME": str(project.parent), "GIT_CONFIG_NOSYSTEM": "1",
+                                   "GIT_CEILING_DIRECTORIES": str(project.parent)},
+                              capture_output=True, text=True, timeout=30)
+
+    def test_tracked_and_untracked_paths(self, tmp_path):
+        repo = tmp_path / "repo"
+        (repo / ".claude" / "agents").mkdir(parents=True)
+        for rel in (".claude/settings.json", ".claude/settings.local.json", ".claude/agents/a.md", "CLAUDE.md"):
+            (repo / rel).write_text("{}\n")
+        _git("init", "-q", cwd=repo)
+        _git("add", ".claude/settings.json", cwd=repo)
+        r = self.run(repo, repo / ".claude/settings.json", repo / ".claude/settings.local.json",
+                     repo / ".claude/agents", repo / "CLAUDE.md")
+        assert (r.returncode, r.stdout) == (0, ".claude/settings.json\n"), r.stderr
+
+    def test_not_a_git_repository(self, tmp_path):
+        project = tmp_path / "plain"
+        project.mkdir()
+        (project / "CLAUDE.md").write_text("x\n")
+        r = self.run(project, project / "CLAUDE.md")
+        assert r.returncode != 0 and "not a git repository" in r.stderr
+
+    def test_this_repository_reports_its_ignored_claude_dir_untracked(self):
+        if not (REPO_ROOT / ".git").exists():
+            pytest.skip("not a git checkout")
+        r = self.run(REPO_ROOT, REPO_ROOT / ".claude" / "settings.json", REPO_ROOT / "CLAUDE.md")
+        assert (r.returncode, r.stdout) == (0, "CLAUDE.md\n"), r.stderr
+
+
+class TestMigrationGuideSearch:
+    """Every identifier the report lists is searched, and a gitignored
+    `.claude/` folder is disclosed instead of read as nothing affected."""
+
+    def test_every_listed_identifier_is_an_e_term(self):
+        text = _flat(MIGRATION_GUIDE.read_text())
+        assert "Every identifier you list under `## Changes considered` must be one of these `-e` terms." in text
+        assert "`-e '\"agent\"'`" in text
+        assert "even when its identifier is a common word such as `agent` or `model`" in text
+
+    def test_discloses_a_gitignored_claude_folder(self):
+        text = _flat(MIGRATION_GUIDE.read_text())
+        assert "say that those files are gitignored and were not searched" in text
+
+    @pytest.mark.skipif(not shutil.which("git", path="/usr/bin:/bin"), reason="requires git")
+    def test_ignored_files_command(self, tmp_path):
+        lines = re.findall(r'`(\[ -d "<project-dir>/\.claude" \] && git [^`]*ls-files --others --cached --ignored[^`]*)`',
+                           MIGRATION_GUIDE.read_text())
+        assert len(lines) == 1, lines
+        cmd = lines[0].replace('"<project-dir>', '"$1')
+
+        def run(project):
+            return subprocess.run(["bash", "-c", cmd, "_", str(project)],
+                                  env={"PATH": "/usr/bin:/bin", "HOME": str(tmp_path), "GIT_CONFIG_NOSYSTEM": "1",
+                                       "GIT_CEILING_DIRECTORIES": str(tmp_path)},
+                                  capture_output=True, text=True, timeout=30)
+
+        # A whole ignored folder, one ignored file beside a searched one, a
+        # pattern on the folder's contents, a tracked file inside an ignored
+        # folder, nothing ignored, and no repository.
+        cases = {"folder": ".claude/\n", "one-file": ".claude/settings.local.json\n",
+                 "contents": ".claude/*\n", "forced": ".claude/\n", "plain": None}
+        for name, ignore in cases.items():
+            project = tmp_path / name
+            (project / ".claude").mkdir(parents=True)
+            (project / ".claude" / "settings.json").write_text("{}")
+            (project / ".claude" / "settings.local.json").write_text("{}")
+            _git("init", "-q", cwd=project)
+            if ignore:
+                (project / ".gitignore").write_text(ignore)
+        _git("add", "-f", ".claude/settings.json", cwd=tmp_path / "forced")
+        assert set(run(tmp_path / "folder").stdout.split()) == {".claude/settings.json", ".claude/settings.local.json"}
+        assert run(tmp_path / "one-file").stdout.split() == [".claude/settings.local.json"]
+        assert set(run(tmp_path / "contents").stdout.split()) == {".claude/settings.json", ".claude/settings.local.json"}
+        assert set(run(tmp_path / "forced").stdout.split()) == {".claude/settings.json", ".claude/settings.local.json"}
+        plain = run(tmp_path / "plain")
+        assert plain.returncode == 0 and plain.stdout == ""
+        bare = tmp_path / "bare"
+        (bare / ".claude").mkdir(parents=True)
+        assert run(bare).returncode not in (0, 1)
 
 
 # Plugin identity. Claude Code namespaces every skill and agent under the
@@ -568,3 +753,115 @@ class TestSpecialistAgentsListing:
         bullets = _agents_bullets()
         assert bullets, "What You Get has no Specialist agents bullet"
         assert f"`{path.stem}`" in bullets[0]
+
+
+# Each phrase guards one prompt rule; removing the rule fails this test.
+LIVE_RERUN_RULES = {
+    AGENTS_DIR / "config-auditor.md": (
+        "naming the entries that no page in the cache documents",
+        "Treat a Bash rule whose `*` or `:*` comes right after the program or a "
+        "command group, such as `Bash(git *)` or `Bash(gh pr:*)`, the same way: it "
+        "allows every subcommand, including ones that write.",
+        "JSON array indexes are zero-based, as in jq",
+        "`jq -c '.permissions.allow // [] | to_entries[]' \"<file>\"`",
+        "repository unless the caller marked it tracked",
+    ),
+    AGENTS_DIR / "feature-scout.md": (
+        "If the page says the command needs a permission mode or allow rule to run "
+        "unattended, put that flag in the item's one command.",
+    ),
+    MIGRATION_GUIDE: (
+        "(\\\\\\[[^]]*\\] |[^ ]+ )?([^:]*: )?(Removed|Renamed|Deprecated|Changed|Dropped)",
+        "If your turns run out first, name the line range you did not read under "
+        "`## Changes considered`.",
+        "If the tool saves the picked lines to a file instead of showing them, Read "
+        "that file in parts with offset and limit; do not narrow the pattern.",
+        "compare that list with your `-e` terms and search any identifier you left out",
+        "such as `-e 'agent:'`",
+        "| awk -F: '$1 >= <start> && $1 <= <end>'",
+    ),
+    SKILLS_DIR / "claude-docs" / "SKILL.md": (
+        'never turn "at least" or "such as" into a fixed count',
+        "never drop a qualifier that narrows a claim",
+        "Put any note of your own after the synthesis, marked as yours.",
+    ),
+    SKILLS_DIR / "claude-docs-audit" / "SKILL.md": (
+        "never drop a qualifier that narrows a claim",
+        "then the marks from Step 2 on separate lines",
+    ),
+    SKILLS_DIR / "claude-docs-unlock" / "SKILL.md": ("never drop a qualifier that narrows a claim",),
+    SKILLS_DIR / "claude-docs-upgrade" / "SKILL.md": ("never drop a qualifier that narrows a claim",),
+}
+
+
+@pytest.mark.parametrize("path", sorted(LIVE_RERUN_RULES), ids=lambda p: f"{p.parent.name}/{p.name}")
+def test_live_rerun_rules_are_present(path):
+    text = _flat(path.read_text())
+    for phrase in LIVE_RERUN_RULES[path]:
+        assert phrase in text, phrase
+
+
+@pytest.mark.parametrize("path", _params)
+def test_read_gets_the_absolute_cache_path(path):
+    _, body = load_agent(path)
+    assert "Give Read the cache's absolute path, never `~` or a variable." in _flat(body)
+
+
+@pytest.mark.parametrize("path", _params)
+def test_manifest_reference_is_read_with_cat(path):
+    _, body = load_agent(path)
+    assert "`cat ~/.claude-code-docs/plugin/skills/claude-docs/manifest-reference.md`" in body
+
+
+@pytest.mark.skipif(not shutil.which("grep", path="/usr/bin:/bin"), reason="requires grep")
+def test_changelog_pick_pattern_matches_each_line_shape():
+    m = re.search(r"`grep -n -i -E '([^']+)' \"<that path>/<filename>\"", MIGRATION_GUIDE.read_text())
+    assert m, "migration-guide.md has no changelog pick command"
+    picked = [
+        "* Removed the foo flag",
+        "* Windows Removed the bar flag",
+        "* **Breaking** Deprecated baz",
+        "* \\[VSCode] Renamed qux",
+        "* \\[Claude Tag] Changed a channel switch",
+        "* Self-hosted runner: Changed the default",
+        "* Dropped support for old shells",
+        "* The flag no longer applies",
+        "* No longer prints a banner",
+        "* Use --new instead of --old",
+        "* The setting was replaced by another",
+    ]
+    skipped = ["* Fixed a crash", "* Added a flag", "plain text"]
+    run = subprocess.run(["grep", "-i", "-E", m.group(1)], input="\n".join(picked + skipped) + "\n",
+                         env={"PATH": "/usr/bin:/bin"}, capture_output=True, text=True, timeout=30)
+    assert run.stdout.splitlines() == picked
+
+
+def test_rename_steps_need_no_install_and_a_new_session():
+    readme = _flat((REPO_ROOT / "README.md").read_text())
+    assert "no install command is needed" in readme
+    assert "start a new Claude Code session" in readme
+    uninstall = _flat((REPO_ROOT / "UNINSTALL.md").read_text())
+    new_session = uninstall.index("start a new Claude Code session")
+    assert new_session < uninstall.index("run `/plugin uninstall live-docs@claude-code-docs`")
+    assert "/plugin install live-docs@claude-code-docs\n/plugin uninstall" not in (REPO_ROOT / "UNINSTALL.md").read_text()
+    assert "does not stick" in uninstall
+
+
+@pytest.mark.parametrize("path", _params)
+def test_whole_cache_greps_stay_on_one_line(path):
+    # The agent copies a command from one code span; a line break inside it
+    # turns the file list into a second command.
+    _, body = load_agent(path)
+    assert "`grep -l -i -F -e '<value>' \"<that path>\"/*.md`" in body
+    assert "`grep -l -i -E -e '<name>.{0,40}(<words>)|(<words>).{0,40}<name>' \"<that path>\"/*.md`" in body
+
+
+def test_uninstall_updates_old_claude_code_first_and_names_the_terminal_form():
+    text = _flat((REPO_ROOT / "UNINSTALL.md").read_text())
+    assert text.index("older than v2.1.193") < text.index("/plugin marketplace update claude-code-docs")
+    assert "`claude plugin uninstall live-docs@claude-code-docs` in a terminal" in text
+
+
+def test_landing_page_says_when_claude_code_rewrites_a_project_key():
+    text = _flat((REPO_ROOT / "index.html").read_text())
+    assert "the first time you start a session in the project after a marketplace refresh" in text

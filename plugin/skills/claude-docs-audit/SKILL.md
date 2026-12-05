@@ -95,10 +95,29 @@ If the discovery script printed nothing, tell the user that none of the
 files this audit covers were found (name them, as listed above), and stop:
 there is nothing to audit.
 
+Then check which listed paths git tracks, so the auditor does not guess
+whether a file is committed. Pass only the listed paths that sit inside the
+project directory: user-level paths are outside the repository, and `git`
+fails on a path outside it. If no listed path sits inside the project
+directory, skip this check, because `ls-files` with no path lists every
+tracked file. The check is read-only:
+
+```bash
+git -C "<project-dir>" ls-files -- "<path-1>" "<path-2>"
+```
+
+It prints each tracked path relative to the project directory, and a listed
+directory is tracked when the output names a file under it. Mark every path
+you passed as tracked or untracked. If it fails with "not a git
+repository", the mark for all of them is "not a git repository"; if it
+fails for another reason, mark them "tracked status unknown".
+
 ## Step 3: Delegate the audit
 
 Delegate to the `live-docs:config-auditor` subagent. Hand it the path list
-verbatim, one per line, plus any config area the user named as a focus
+verbatim, one per line, then the marks from Step 2 on separate lines (each
+project path with tracked, untracked, or "tracked status unknown", or "not
+a git repository"), plus any config area the user named as a focus
 (such as hooks or permissions), the project directory, and the configuration
 directory (`$CLAUDE_CONFIG_DIR` when set, otherwise `~/.claude`), spelled the
 way the script spells it. This prints it (nothing when neither
@@ -116,11 +135,15 @@ them, checks them against the docs, and returns the report.
 
 ## Step 4: Present the report
 
-Relay the subagent's report as it is: the one-line summary, the
+Relay the subagent's report. You may trim or reformat it, but never add a
+claim the subagent did not cite, never change a finding's meaning, and
+never drop a qualifier that narrows a claim. Keep
+these parts: the one-line summary, the
 `## Findings` section with its five categories (**Invalid**,
 **Deprecated/superseded**, **Security**, **Missing recommended**, **Fine**),
 each finding's citation and suggested diff, the `## Not covered by the docs`
-section, and the `## Sources` list.
+section, and the `## Sources` list. Put any note of your own after the
+report, marked as yours.
 Keep every citation. Entries the docs do not cover are reported as such, not
 as problems; say so plainly. If the report stops short (for example, it has
 no `### Fine` section or no `## Sources` list), tell the user that the audit

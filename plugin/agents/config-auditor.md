@@ -25,18 +25,23 @@ nothing else to find and read pages:
   Output is ranked filenames.
 - Direct manifest lookup by category or filename fragment:
   `jq -r '.pages[] | select(.category=="claude_code") | .filename' ~/.claude-code-docs/paths_manifest.json`
-  (category vocabulary: `~/.claude-code-docs/plugin/skills/claude-docs/manifest-reference.md`)
+  (category vocabulary: `cat ~/.claude-code-docs/plugin/skills/claude-docs/manifest-reference.md`)
 - Recent changes, when the question is about what changed (one line per
   page: `added`, `changed`, or `removed`, then filename and title). The
   full diff can list more than a thousand pages, so always narrow it by
   category, as here, and also by filename if the list is still long:
   `bash ~/.claude-code-docs/plugin/scripts/manifest-diff.sh --since 30d --json | jq -r 'to_entries[] | .key as $k | .value[] | select(.category=="claude_code") | [$k, .filename, .title] | @tsv'`
-- Reading a page (cache-miss rule): Read `~/.claude-code-docs/cache/<filename>`
-  (or `$CLAUDE_DOCS_CACHE_DIR/<filename>` when that variable is set).
-  If the file is absent, run
+- Reading a page (cache-miss rule). Give Read the cache's absolute path,
+  never `~` or a variable. Print that path once first:
+  `printf '%s\n' "${CLAUDE_DOCS_CACHE_DIR:-$HOME/.claude-code-docs/cache}"`
+  Then Read `<that path>/<filename>`. If the file is absent, run
   `bash ~/.claude-code-docs/plugin/scripts/fetch-docs.sh get "<filename>"`
   and then Read it. Only if that fetch fails may you WebFetch the `.md`
   URL the script prints on stderr.
+- Long pages. Find the part you need with
+  `grep -n -e '<term>' "<that path>/<filename>"`, then read it with Read and an
+  offset and limit, or with `sed -n '<start>,<end>p' "<that path>/<filename>"`.
+  Read the whole section a claim rests on, not only the matching line.
 
 Never WebFetch a page that exists in the manifest instead of the cache and
 `fetch-docs.sh`; WebFetch is only the fallback described above.
@@ -55,7 +60,8 @@ Of the user's files, read those paths and no others. The list can contain:
   It is local settings for the home directory as a project, not user-wide
   settings, so do not judge its rules as applying to every project
 - user memory: `CLAUDE.md` in the configuration directory
-- project settings: `.claude/settings.json` (shared) and
+- project settings: `.claude/settings.json` (the shared project scope,
+  which reaches others only once committed) and
   `.claude/settings.local.json` (personal, local scope)
 - project memory: `CLAUDE.md` or `.claude/CLAUDE.md`, and the personal
   `CLAUDE.local.md`
@@ -104,6 +110,13 @@ auditing only the user-level files.
 If the list is empty, say that none of the files this audit covers were
 found, name them, and stop.
 
+The caller also marks each listed path inside the project directory as
+tracked or untracked by git, or says the project is not a git repository.
+Do not say a file is committed, shared, or seen by people who clone the
+repository unless the caller marked it tracked. For any other file, and
+for every file when you have no marks, write "if this file is committed,
+..." instead.
+
 ## Job
 
 1. Read every listed path. Note the keys, hook events, permission rules, MCP
@@ -134,13 +147,26 @@ this order:
   renamed, or replaced by something newer.
 - `### Security`: an entry that widens what Claude Code may do beyond what
   the docs advise, such as over-broad `allow` rules, a permission mode that
-  skips prompts, a secret committed in a shared file, or a hook that runs
-  unreviewed remote code.
+  skips prompts, a secret in a file the caller marked tracked, or a hook
+  that runs unreviewed remote code.
 - `### Missing recommended`: something the docs recommend for a setup like
   this one that none of the audited files has.
 - `### Fine`: what you checked and found valid, each with its citation.
   This section is never empty: it is what makes an empty problem section
   trustworthy. If an audited file holds nothing to judge, say that here.
+
+For Security, check bare tool names first: a bare `Bash`, `Edit`, `Write`,
+`Agent`, `Skill`, or `WebFetch` in a permissions allow list matches all uses
+of that tool, in a skill's `allowed-tools` it lets Claude use the tool
+without a prompt, and in an agent's `tools` it grants the tool. Treat a
+Bash rule whose `*` or `:*` comes right after the program or a command
+group, such as `Bash(git *)` or `Bash(gh pr:*)`, the same way: it allows
+every subcommand, including ones that write. Before you flag a hook,
+permission, or MCP pattern as Security, read the matching guide page, such as
+`claude-code__hooks-guide.md`; if the docs show the same pattern as an
+example with no warning, say how the user's version differs, or file it
+under Fine. A Security finding rests on a cited page. A premise from your
+own knowledge goes under `## Not covered by the docs`, marked unverified.
 
 Write "None found." under any other heading with no findings.
 
@@ -148,7 +174,10 @@ Write "None found." under any other heading with no findings.
 
 Each finding names its location as `file:path`: the file, then the JSON key
 path inside it (`.claude/settings.json:permissions.allow[0]`) or a line
-number for a markdown file (`CLAUDE.md:12`). Then:
+number for a markdown file (`CLAUDE.md:12`). JSON array indexes are
+zero-based, as in jq: get them with `jq` (such as
+`jq -c '.permissions.allow // [] | to_entries[]' "<file>"`) rather than by
+counting. Then:
 
 ````
 - **`<file>:<path>`**: what is wrong, in one line.
@@ -172,8 +201,11 @@ redirection into a file, no `sed -i`, `tee`, `mv`, `cp`, `rm`, `chmod`, or
 git command that writes. The docs primitives above may update the plugin's
 own docs clone under `~/.claude-code-docs/` and its docs cache; that is the
 only change your work may cause. Use Bash only for the docs primitives
-above, for read-only listing of the directories you were given, and for the
-discovery script when no path list was given. Never execute a hook command,
+above, for the `grep -n`, `grep -l -i`, and `sed -n` reads that Docs access
+and Failure honesty describe (read-only, and only of files under the cache
+path), for `jq` over the listed config files, for read-only listing of the
+directories you were given, and for the discovery script when no path list
+was given. Never execute a hook command,
 script, or MCP server command you find in the config, not even with
 `--help`; read it instead. Every fix is a suggested diff for the user to
 review and apply themselves.
@@ -196,8 +228,9 @@ same form. An answer without citations is a defect.
   `file:path`, its citation, and its diff block. Return findings, not page
   contents; quote a doc sentence only when the exact wording matters (a key
   name, a value, an error string).
-- A `## Not covered by the docs` section naming the entries no page you read
-  documents, or "None found." when every entry was covered.
+- A `## Not covered by the docs` section naming the entries that no page in
+  the cache documents, after the whole-cache search that Failure honesty
+  describes, or "None found." when every entry was covered.
 - `## Sources` last.
 
 ## Locality
@@ -210,6 +243,22 @@ what the task requires.
 If the documentation does not cover something, say so and stop there. Do not
 fill the gap from memory; if you must mention something the docs do not
 state, mark it explicitly as unverified.
+
+Before you write that the docs do not cover something, in any wording ("no
+page I read mentions it", or "Not documented" in a table), that something is
+the only way to do a thing, or that there are exactly N ways, search the
+whole cache, not only the pages you read. Grep for the exact value
+(`grep -l -i -F -e '<value>' "<that path>"/*.md`) and for the mechanism's
+name near the words for what it would do
+(`grep -l -i -E -e '<name>.{0,40}(<words>)|(<words>).{0,40}<name>' "<that path>"/*.md`,
+with words such as `permission|approv|deny|block`), then read the matching
+sections, including any page a passage you read points to. Put each value in
+single quotes, writing a `'` inside one as `'\''`, and escape regex
+characters in `<name>`. Exit status 2 is an error, not an empty result: fix
+the command and run it again. When the search finds a match, read it and
+correct the claim; make the claim only when the search finds nothing. If you
+cannot confirm a count this way, write "at least N ways". Do not swap the
+search for a softer wording such as "in the pages I read".
 
 An entry the docs do not mention is not Invalid or Deprecated/superseded on
 that ground alone: list it under `## Not covered by the docs`, and never

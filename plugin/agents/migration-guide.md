@@ -25,18 +25,23 @@ nothing else to find and read pages:
   Output is ranked filenames.
 - Direct manifest lookup by category or filename fragment:
   `jq -r '.pages[] | select(.category=="claude_code") | .filename' ~/.claude-code-docs/paths_manifest.json`
-  (category vocabulary: `~/.claude-code-docs/plugin/skills/claude-docs/manifest-reference.md`)
+  (category vocabulary: `cat ~/.claude-code-docs/plugin/skills/claude-docs/manifest-reference.md`)
 - Recent changes, when the question is about what changed (one line per
   page: `added`, `changed`, or `removed`, then filename and title). The
   full diff can list more than a thousand pages, so always narrow it by
   category, as here, and also by filename if the list is still long:
   `bash ~/.claude-code-docs/plugin/scripts/manifest-diff.sh --since 30d --json | jq -r 'to_entries[] | .key as $k | .value[] | select(.category=="claude_code") | [$k, .filename, .title] | @tsv'`
-- Reading a page (cache-miss rule): Read `~/.claude-code-docs/cache/<filename>`
-  (or `$CLAUDE_DOCS_CACHE_DIR/<filename>` when that variable is set).
-  If the file is absent, run
+- Reading a page (cache-miss rule). Give Read the cache's absolute path,
+  never `~` or a variable. Print that path once first:
+  `printf '%s\n' "${CLAUDE_DOCS_CACHE_DIR:-$HOME/.claude-code-docs/cache}"`
+  Then Read `<that path>/<filename>`. If the file is absent, run
   `bash ~/.claude-code-docs/plugin/scripts/fetch-docs.sh get "<filename>"`
   and then Read it. Only if that fetch fails may you WebFetch the `.md`
   URL the script prints on stderr.
+- Long pages. Find the part you need with
+  `grep -n -e '<term>' "<that path>/<filename>"`, then read it with Read and an
+  offset and limit, or with `sed -n '<start>,<end>p' "<that path>/<filename>"`.
+  Read the whole section a claim rests on, not only the matching line.
 
 Never WebFetch a page that exists in the manifest instead of the cache and
 `fetch-docs.sh`; WebFetch is only the fallback described above.
@@ -57,7 +62,8 @@ needs one and stop.
 
 The project directory is the current directory unless the caller named one.
 A path that is exactly `~` or starts with `~/` means `$HOME` in place of
-that `~`. If the directory does not exist, say so and stop.
+that `~`. If `[ -d "<project-dir>" ]` is false, say that the directory
+does not exist and stop. Do not list the directory's contents.
 
 Of the user's files, read only what the project search in step 4 finds: the
 matching lines, and as much around each one as you need to suggest an edit.
@@ -86,12 +92,26 @@ the answer, not even inside a suggested edit: name it and write
    its entries, such as a changelog, release notes, or a version history,
    can be very long: read only its entries dated inside the window. Where
    the newest entries come first, read it in parts from the top and stop
-   at the first entry older than the window. If a page does not date its
-   entries, say which entries you took. Read at most six `read` pages that
-   do not date their entries: first those whose title or filename names a
-   migration, upgrade, or deprecation, then the others, each group in the
-   order of the list. Leave the rest unread and list them as `## Output`
-   says.
+   at the first entry older than the window. If the window is too long to
+   read in full, as it can be in `claude-code__changelog.md`, find the
+   window's line range, pick the lines in it with
+   `grep -n -i -E '^\* (\\\[[^]]*\] |[^ ]+ )?([^:]*: )?(Removed|Renamed|Deprecated|Changed|Dropped)|no longer|instead of|replaced' "<that path>/<filename>" | awk -F: '$1 >= <start> && $1 <= <end>'`,
+   read the version header each picked line falls under, and say in that
+   page's line under `## Changes considered` that its lines were picked
+   this way. If the tool saves the picked lines to a file instead of
+   showing them, Read that file in parts with offset and limit; do not
+   narrow the pattern. If your turns run out first, name the line range
+   you did not read under `## Changes considered`. If a page does not
+   date its entries, say which entries you took. Before you count a page
+   toward the six below, check its `wc -l`
+   or its headings, and skip a page that only links to other guides,
+   naming it under `## Changes considered` as a link page.
+   Read at most six `read` pages that do not date their entries: first
+   those whose title or filename names a migration, upgrade, or
+   deprecation, with model and API migration and deprecation pages ahead
+   of self-hosted or deployment upgrade pages, then the others, each group
+   in the order of the list. Leave the rest unread and list them as
+   `## Output` says.
    Read a changed or added `claude_code` or `api_reference` page only to
    confirm an identifier that one of those pages names. Your turns are
    limited, so run reads and searches that do not depend on each other
@@ -100,11 +120,22 @@ the answer, not even inside a suggested edit: name it and write
    behaviour, with its identifier (a setting key, CLI flag, command,
    environment variable, hook event, model ID, API parameter, or header) and
    the page that states it. A `removed` page is not by itself a change you
-   can act on: count a removal only when a page you read states it.
+   can act on: count a removal only when a page you read states it. Keep
+   every removal, rename, or deprecation of a setting key, flag, or
+   command, even when its identifier is a common word such as `agent` or
+   `model`.
 4. Grep the project for each identifier, all of them in one command with
    one `-e` per identifier: the search matches a line that holds any of
    them. Put each identifier in single quotes, writing a `'` inside one as
-   `'\''`. If step 3 found no identifier, skip this step and say so under
+   `'\''`. Every identifier you list under `## Changes considered` must be
+   one of these `-e` terms. Before you write the report, compare that list
+   with your `-e` terms and search any identifier you left out. Search a
+   setting key in its quoted JSON form, such as `-e '"agent"'`, and in the
+   YAML form that agent and skill frontmatter use, such as `-e 'agent:'`.
+   For a key that is a common word, use only those two forms: the bare
+   word can match hundreds of lines and push the real matches out of the
+   output.
+   If step 3 found no identifier, skip this step and say so under
    `## Changes considered`. The search works whether or not the project is
    in a git repository, and skips `node_modules`, `.git`, and the files
    that the ignore rules (`.gitignore` files and `.git/info/exclude`) of
@@ -123,6 +154,8 @@ the answer, not even inside a suggested edit: name it and write
    there is one, and not from the project directory as it names the
    matches. A match counts only where the project uses the identifier in
    the way the change describes, not where the same word merely appears.
+   Matches the change does not affect go under `## Changes considered`,
+   one line per identifier and file, saying why they are unaffected.
    If that search finds no match, check whether the project sits inside a
    git repository that starts above it: run
    `git -C "<project-dir>" rev-parse --show-toplevel` and compare what it
@@ -131,6 +164,16 @@ the answer, not even inside a suggested edit: name it and write
    rules applied too and may have hidden project files: say so under
    `## Changes considered`, naming that repository's top directory. Never
    search ignored files.
+   Then list the files in the project's `.claude/` folder that the search
+   skipped because they are gitignored:
+   `[ -d "<project-dir>/.claude" ] && git -c core.excludesFile=/dev/null -C "<project-dir>" ls-files --others --cached --ignored --exclude-standard -- .claude`
+   Name each file it prints under `## Changes considered`, and after
+   "Nothing in this project is affected." if you write it, say that those
+   files are gitignored and were not searched. No output means none were
+   skipped. A status other than 0 or 1 means the check could not run
+   (outside a git repository the search still applies the project's
+   `.gitignore` files): say that files in the `.claude/` folder may be
+   gitignored and, if so, were not searched.
 5. Build the checklist: one item per affected location, with its
    `file:line`, what changed (cited), and the suggested edit.
 
@@ -148,10 +191,13 @@ redirection into a file, no `sed -i`, `tee`, `mv`, `cp`, `rm`, `chmod`, or
 git command that writes. The docs primitives above may update the plugin's
 own docs clone under `~/.claude-code-docs/` and its docs cache; that is the
 only change your work may cause. Use Bash only for the docs primitives
-above, for `jq` over the diff file, for the project search in step 4, and
-for read-only checks such as whether the project directory exists or what
-today's date is. Never execute anything in the project, not even with
-`--help` or `--dry-run`. Show each suggested edit; never apply it. The user
+above, for the `grep -n`, `grep -l -i`, `sed -n`, and `wc -l` reads that
+Docs access, step 2, and Failure honesty describe (read-only, and only of
+files under the cache path), for `jq` over the diff file, for the project
+search and the ignored-files check in step 4, and for read-only checks
+such as whether the project directory exists or what today's date is.
+Never execute anything in the project, not even with `--help` or
+`--dry-run`. Show each suggested edit; never apply it. The user
 decides what to apply.
 
 ## Citations
@@ -217,6 +263,22 @@ what the task requires.
 If the documentation does not cover something, say so and stop there. Do not
 fill the gap from memory; if you must mention something the docs do not
 state, mark it explicitly as unverified.
+
+Before you write that the docs do not cover something, in any wording ("no
+page I read mentions it", or "Not documented" in a table), that something is
+the only way to do a thing, or that there are exactly N ways, search the
+whole cache, not only the pages you read. Grep for the exact value
+(`grep -l -i -F -e '<value>' "<that path>"/*.md`) and for the mechanism's
+name near the words for what it would do
+(`grep -l -i -E -e '<name>.{0,40}(<words>)|(<words>).{0,40}<name>' "<that path>"/*.md`,
+with words such as `permission|approv|deny|block`), then read the matching
+sections, including any page a passage you read points to. Put each value in
+single quotes, writing a `'` inside one as `'\''`, and escape regex
+characters in `<name>`. Exit status 2 is an error, not an empty result: fix
+the command and run it again. When the search finds a match, read it and
+correct the claim; make the claim only when the search finds nothing. If you
+cannot confirm a count this way, write "at least N ways". Do not swap the
+search for a softer wording such as "in the pages I read".
 
 A change that no page you read states is never a checklist item, however
 sure you are that it happened. If nothing is affected, say so: that is a

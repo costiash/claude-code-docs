@@ -89,9 +89,15 @@ which product the user means, ask first (see "Different Product Contexts"
 under Synthesis Rules) and delegate only if the answer is "both".
 
 Hand the subagent the user's question verbatim plus any filenames the search
-already surfaced. It returns a cited synthesis with a `## Sources` list; relay
-that synthesis, keep its citations, and do not re-read the pages yourself. If
-the subagent reports that the docs do not cover the question, say so.
+already surfaced. Scope hints are fine, but do not add the answer you expect
+or a conclusion. It returns a cited synthesis with a `## Sources` list. You
+may trim or reformat the synthesis, but never add a claim the subagent did
+not cite, never drop a qualifier that narrows a claim (such as "in the pages
+I read"), never turn "at least" or "such as" into a fixed count, and keep
+its `## What the docs don't say` and `## Sources` sections. Put any note of
+your own after the synthesis, marked as yours. Do not re-read the pages
+yourself. If the subagent reports that the docs do not cover the question,
+say so.
 
 ## Reading a doc (cache-miss rule)
 

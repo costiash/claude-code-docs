@@ -64,9 +64,13 @@ it, checks the docs, and returns the result.
 
 ## Step 4: Present the result
 
-Relay the subagent's answer as it is: the one-line summary, the ranked items
+Relay the subagent's answer. You may trim or reformat it, but never add a
+claim the subagent did not cite, never change a finding's meaning, and
+never drop a qualifier that narrows a claim. Keep
+these parts: the one-line summary, the ranked items
 (at most 7), each with its config line or command and its citation, the
-`## Already using well` section, and the `## Sources` list. Keep every
+`## Already using well` section, and the `## Sources` list. Put any note of
+your own after the answer, marked as yours. Keep every
 citation. If the subagent reports that no documented feature fits, say so
 plainly and do not add features of your own. If the answer stops short
 (for example, it has no `## Sources` list), tell the user that the scout

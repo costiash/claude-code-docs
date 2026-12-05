@@ -17,7 +17,7 @@
 
 Two commands. No Python, no MCP server, no API keys — the client is pure `bash` + `curl` + `jq`.
 
-> **Had the plugin under its old name, `claude-docs`?** It is now `live-docs`, because `claude plugin validate` refuses plugin names that begin with `claude-`. This marketplace is pulled from a git repository, so Claude Code needs the new name installed once: in any session, run `/plugin marketplace update claude-code-docs`, then `/plugin install live-docs@claude-code-docs`. The marketplace also carries a `renames` entry, which lets Claude Code v2.1.193 or later move an enabled setting in your user, project, or local settings over to the new name; on an older Claude Code, also delete the old name's entry from `enabledPlugins` yourself, or update Claude Code. If your project's committed `.claude/settings.json` enables the plugin under its old name, change that key to `live-docs@claude-code-docs` and commit it. Background: [Host and maintain a marketplace](https://code.claude.com/docs/en/plugins/host-marketplace).
+> **Had the plugin under its old name, `claude-docs`?** It is now `live-docs`, because `claude plugin validate` refuses plugin names that begin with `claude-`. Claude Code older than v2.1.193 ignores the marketplace's `renames` entry, so update Claude Code first if yours is older. Then run `/plugin marketplace update claude-code-docs` once and start a new Claude Code session. Claude Code follows the `renames` entry: it loads the plugin as `live-docs` and rewrites its `enabledPlugins` key in your user, project, and local settings; no install command is needed. Background auto-update is off for this marketplace unless you turn it on in the `/plugin` Marketplaces tab, so the old version keeps working until you refresh and start that new session. If your project commits `.claude/settings.json`, commit the rewritten key. Background: [Host and maintain a marketplace](https://code.claude.com/docs/en/plugins/host-marketplace).
 
 ## The Architecture Nobody Else Uses
 
@@ -226,7 +226,7 @@ If Claude Code is detected, the script will guide you to install the plugin inst
 | Problem | Solution |
 |---------|----------|
 | `/docs` not found | Restart Claude Code so the plugin loads; for a script install, check `ls ~/.claude-code-docs/` |
-| Plugin missing, disabled, or reported as not cached after the rename | Run `/plugin marketplace update claude-code-docs`, then `/plugin install live-docs@claude-code-docs` (the plugin used to be called `claude-docs`). On a Claude Code older than v2.1.193, also delete the old name's entry from `enabledPlugins`; a project's committed `.claude/settings.json` needs its key changed to `live-docs@claude-code-docs` |
+| Plugin missing, disabled, or reported as not cached after the rename | On a Claude Code older than v2.1.193, update Claude Code first. Then run `/plugin marketplace update claude-code-docs` and start a new Claude Code session, which moves the old `claude-docs` setting to `live-docs`. If Claude Code still reports the plugin as not cached, run `/plugin install live-docs@claude-code-docs` |
 | `jq` missing | `brew install jq` (macOS) or `sudo apt install jq` (Debian/Ubuntu) — the only dependency not preinstalled everywhere |
 | Docs seem outdated | `/docs sync` (or the SessionStart hook, which hard-syncs each session) forces an update; `/docs -t` only checks freshness |
 | Plugin not working | Run `/plugin list` to verify installation |

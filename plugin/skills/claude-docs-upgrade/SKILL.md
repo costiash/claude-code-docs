@@ -96,10 +96,14 @@ changed pages, searches the project, and returns the checklist.
 
 ## Step 5: Present the result
 
-Relay the subagent's answer as it is: the one-line summary, the
+Relay the subagent's answer. You may trim or reformat it, but never add a
+claim the subagent did not cite, never change a finding's meaning, and
+never drop a qualifier that narrows a claim. Keep
+these parts: the one-line summary, the
 `## Checklist` with each item's `file:line`, citation, and suggested edit
 (every item keeps its suggested edit), the `## Changes considered` section,
-and the `## Sources` list. Keep every citation. If the subagent reports that
+and the `## Sources` list. Put any note of your own after the answer,
+marked as yours. Keep every citation. If the subagent reports that
 nothing in the project is affected, say so plainly and relay the changes it
 considered. If the answer stops short (for example, it has no `## Sources`
 list), tell the user that the check stopped before it finished, and relay
