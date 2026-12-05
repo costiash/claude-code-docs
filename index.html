@@ -122,6 +122,14 @@
       .brand { white-space: nowrap; }
       .brand .tag { display: none; }
     }
+    /* The Agents link joins the row only above 1200px. With the live
+       page-count tag ("live · 1220 pages"), the brand plus the full link row
+       need about 1080px, before page margins and a scrollbar; 1200px keeps a
+       margin for a wider fallback font. Above that width, nowrap stops a
+       tight row from breaking a link or the brand over two lines; below it
+       the links keep their old behaviour. */
+    @media (max-width: 1200px) { .nav-links .nav-extra { display: none; } }
+    @media (min-width: 1201px) { .brand, .nav-links a { white-space: nowrap; } }
 
     /* ---------- Buttons ---------- */
     .btn {
@@ -312,6 +320,18 @@
     .wk-panel.warn p { margin: 0; font-size: 13.5px; color: var(--text-2); }
     .wk-panel.warn code { font-size: 12px; }
 
+    /* ---------- Specialist agents ---------- */
+    .ag-list { display: grid; gap: 16px; }
+    .ag { display: grid; grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.25fr); gap: 28px; align-items: start; }
+    @media (max-width: 900px) { .ag { grid-template-columns: minmax(0, 1fr); gap: 18px; } }
+    .ag .ag-call { margin-top: 14px; }
+    .ag .ag-call b { display: block; margin-bottom: 4px; font-family: var(--mono); font-size: 11px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--amber-2); }
+    .ag .ag-where { margin-top: 14px; font-family: var(--mono); font-size: 12px; color: var(--muted); }
+    .ag-out { margin: 0; min-width: 0; background: #0a0a0d; border: 1px solid var(--line-strong); border-radius: 12px; overflow: hidden; }
+    .ag-out pre { margin: 0; padding: 14px 16px 16px; font-size: 12px; line-height: 1.6; color: var(--text-2); white-space: pre-wrap; overflow-wrap: anywhere; }
+    .ag-out .p { color: var(--amber); } .ag-out .k { color: var(--amber-2); } .ag-out .c { color: var(--muted); }
+    .ag-out .g { color: var(--green); } .ag-out .r { color: var(--red); } .ag-out .t { color: var(--text); }
+
     /* ---------- Search demo ---------- */
     .demo { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 40px; align-items: start; }
     @media (max-width: 900px) { .demo { grid-template-columns: 1fr; } }
@@ -414,6 +434,7 @@
         <a href="#how">How it works</a>
         <a href="#watch">Watch it work</a>
         <a href="#features">Features</a>
+        <a class="nav-extra" href="#agents">Agents</a>
         <a href="#search">Try search</a>
         <a href="#coverage">Coverage</a>
         <a href="#safety">Safety</a>
@@ -638,6 +659,128 @@ exit 0</div>
             <h3>Session-start auto-updates</h3>
             <p>Metadata syncs and changed pages re-fetch in the background every session. No cron jobs, no manual pulls. <code>/docs -t</code> checks freshness; <code>/docs sync</code> forces it.</p>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SPECIALIST AGENTS ================= -->
+    <section id="agents" aria-labelledby="agents-title">
+      <div class="wrap">
+        <p class="kicker rv">Specialist agents</p>
+        <h2 id="agents-title" class="rv">Four specialists that <em>cite</em> the docs.</h2>
+        <p class="intro rv d1">Some questions take a dozen pages to answer, and some checks start with a look at your own setup. For those jobs the plugin ships four subagents. Each one works in a context window of its own, searches the same local index the skills use, is instructed to link a docs page for each thing it says about Claude, and sends back only its report. The output in every card is an illustrative sample we wrote for this page to show the report's shape. It is not captured from a real run.</p>
+
+        <div class="ag-list">
+          <article class="card ag rv" aria-labelledby="ag-researcher">
+            <div>
+              <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 5h6a3 3 0 013 3v11a2 2 0 00-2-2H3z"/><path d="M21 5h-6a3 3 0 00-3 3v11a2 2 0 012-2h7z"/></svg></div>
+              <h3 id="ag-researcher">Docs researcher</h3>
+              <p>For questions that need more than three pages, compare two things, ask for "everything about" a topic, or span the API and Claude Code. It reads 3 to 15 pages in its own context and returns one cited synthesis, with a section on what the docs leave unsaid.</p>
+              <p class="ag-call"><b>How to call it</b>No command needed: when a question calls for it, the <code>claude-docs</code> skill has Claude hand the question over. To call it yourself, mention it: <code>@agent-live-docs:docs-researcher &lt;question&gt;</code></p>
+              <div class="ag-where">agent: live-docs:docs-researcher</div>
+            </div>
+            <figure class="ag-out" aria-label="Illustrative sample of a docs researcher answer, not real output">
+              <figcaption class="wk-head"><i></i><i></i><i></i><span>illustrative sample · not real output</span></figcaption>
+<pre><span class="p">›</span> @agent-live-docs:docs-researcher hooks vs MCP to intercept tool calls
+<span class="t">TL;DR: intercept with a PreToolUse hook; it can match MCP tools too.</span>
+<span class="k">## Intercepting a call</span>
+`PreToolUse` runs before each matching tool call and can block it. MCP
+tools are named `mcp__&lt;server&gt;__&lt;tool&gt;`, so `mcp__tracker__.*` matches
+every tool of a server you configured (a plugin's server gets a scoped name)
+[Hooks reference](<a href="https://code.claude.com/docs/en/hooks">https://code.claude.com/docs/en/hooks</a>).
+<span class="k">## What the docs don't say</span>
+- How much time a hook typically adds to a call: no page read here gives
+  a typical figure.
+<span class="k">## Sources</span>
+- [Hooks reference](<a href="https://code.claude.com/docs/en/hooks">https://code.claude.com/docs/en/hooks</a>)
+- [Connect Claude Code to tools via MCP](<a href="https://code.claude.com/docs/en/mcp">https://code.claude.com/docs/en/mcp</a>)
+- [Extend Claude Code](<a href="https://code.claude.com/docs/en/features-overview">https://code.claude.com/docs/en/features-overview</a>)</pre>
+            </figure>
+          </article>
+
+          <article class="card ag rv" aria-labelledby="ag-audit">
+            <div>
+              <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg></div>
+              <h3 id="ag-audit">Config audit</h3>
+              <p>Checks your settings, hooks, permission rules, MCP servers, enabled plugins, <code>CLAUDE.md</code> files, and project agents and skills against the current docs. Findings land in five fixed groups, Invalid, Deprecated/superseded, Security, Missing recommended, and Fine, each with a citation and each problem with a diff you can apply yourself.</p>
+              <p class="ag-call"><b>How to call it</b><code>/docs audit [path]</code> audits this project and your user config. Add <code>hooks</code>, <code>permissions</code>, <code>mcp</code>, <code>plugins</code>, <code>memory</code>, or <code>settings</code> to narrow it, or a path to audit another project.</p>
+              <div class="ag-where">agent: live-docs:config-auditor</div>
+            </div>
+            <figure class="ag-out" aria-label="Illustrative sample of a config audit report, not real output">
+              <figcaption class="wk-head"><i></i><i></i><i></i><span>illustrative sample · not real output</span></figcaption>
+<pre><span class="p">›</span> /docs audit
+<span class="t">TL;DR: 1 Invalid, 0 Deprecated/superseded, 0 Security,
+0 Missing recommended, 4 Fine.</span>
+<span class="k">## Findings</span>
+<span class="k">### Invalid</span>
+- **`.claude/settings.json:hooks.PreToolCall`**: no such hook event.
+  Why: the event that fires before a tool call is `PreToolUse`, cited as
+  [Hooks reference](<a href="https://code.claude.com/docs/en/hooks">https://code.claude.com/docs/en/hooks</a>).
+  Suggested edit:
+  ```diff
+<span class="r">  - "PreToolCall": [</span>
+<span class="g">  + "PreToolUse": [</span>
+  ```
+<span class="c">⋯ ### Deprecated/superseded to ### Fine, ## Not covered by the docs
+⋯ then ## Sources</span></pre>
+            </figure>
+          </article>
+
+          <article class="card ag rv" aria-labelledby="ag-unlock">
+            <div>
+              <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 017.6-1.7"/></svg></div>
+              <h3 id="ag-unlock">Feature unlock</h3>
+              <p>Tell it about a chore you repeat, point it at a script or project that shows the chore, or both. It looks for a documented Claude Code or Claude API feature that does the work, and returns at most seven ranked items, each with the one config line or command that sets it up, plus what you already use well.</p>
+              <p class="ag-call"><b>How to call it</b><code>/docs unlock &lt;what you do&gt;</code> with a description, a file or directory to read, or both.</p>
+              <div class="ag-where">agent: live-docs:feature-scout</div>
+            </div>
+            <figure class="ag-out" aria-label="Illustrative sample of a feature unlock report, not real output">
+              <figcaption class="wk-head"><i></i><i></i><i></i><span>illustrative sample · not real output</span></figcaption>
+<pre><span class="p">›</span> /docs unlock I rerun claude -p in a bash loop until the tests pass
+<span class="t">TL;DR: one documented feature can replace the whole loop.</span>
+<span class="k">## Features that replace manual work</span>
+1. **You manage a claude -p retry loop by hand → Claude Code has `/goal`.**
+   ```
+   claude -p "/goal npm test exits 0, or stop after 15 turns" \
+     --allowedTools "Bash(npm test *),Read,Edit"
+   ```
+   One run keeps taking turns while a model rules the goal not yet met:
+   [Keep Claude working toward a goal](<a href="https://code.claude.com/docs/en/goal">https://code.claude.com/docs/en/goal</a>).
+<span class="k">## Already using well</span>
+- `claude -p` is the documented way to run Claude Code from a script:
+  [Run Claude Code programmatically](<a href="https://code.claude.com/docs/en/headless">https://code.claude.com/docs/en/headless</a>).
+<span class="c">⋯ then ## Sources</span></pre>
+            </figure>
+          </article>
+
+          <article class="card ag rv" aria-labelledby="ag-upgrade">
+            <div>
+              <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 17V5"/><path d="M6 11l6-6 6 6"/><path d="M5 21h14"/></svg></div>
+              <h3 id="ag-upgrade">Upgrade check</h3>
+              <p>Asks whether recent doc changes touch your project. It reads the changed pages that record changes, such as changelogs and deprecation or migration pages, then searches your project for the settings, flags, model IDs, and other names they rename, remove, or change. You get a checklist of <code>file:line</code> places with a citation and a suggested edit each, or a plain "nothing is affected".</p>
+              <p class="ag-call"><b>How to call it</b><code>/docs upgrade-check [--since 7d|30d] [path]</code> checks the last 30 days unless <code>--since</code> gives days or hours.</p>
+              <div class="ag-where">agent: live-docs:migration-guide</div>
+            </div>
+            <figure class="ag-out" aria-label="Illustrative sample of an upgrade check report, not real output">
+              <figcaption class="wk-head"><i></i><i></i><i></i><span>illustrative sample · not real output</span></figcaption>
+<pre><span class="p">›</span> /docs upgrade-check --since 30d
+<span class="t">TL;DR: over 30d the diff lists 5 added, 48 changed and 0 removed pages;
+I read 1, left 0 unread, and found 1 affected place.</span>
+<span class="k">## Checklist</span>
+- [ ] **`.claude/settings.json:9`**: Claude Code 2.1.323 removed the
+  `subagentStatusLine` setting, cited as
+  [Claude Code changelog](<a href="https://code.claude.com/docs/en/changelog">https://code.claude.com/docs/en/changelog</a>).
+  Suggested edit (delete the whole block):
+  ```diff
+<span class="r">  - "subagentStatusLine": { … },</span>
+  ```
+<span class="c">⋯ then ## Changes considered and ## Sources</span></pre>
+            </figure>
+          </article>
+        </div>
+
+        <div class="callout rv">
+          <strong>They report; you decide.</strong> None of the four has a Write or Edit tool, and the three that read your files are instructed never to change them, so every fix comes back as a diff, a config line, or a command for you to review and apply. What an agent reads goes to the model as part of its conversation, the same as any file Claude reads in a session.
         </div>
       </div>
     </section>
