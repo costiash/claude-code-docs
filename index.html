@@ -524,45 +524,44 @@
 
               <div class="wk-think" data-step="6">
                 <span class="lbl">reasoning · grounded</span>
-                <p data-fact="a">The guide has a recipe for exactly this: a <b>PreToolUse</b> hook with matcher <b>Edit|Write</b> that runs a script. <cite>hooks-guide → Block edits to protected files</cite></p>
-                <p data-fact="b">The script must <b>exit 2</b> to block. The reference is explicit that exit 1 is only a non-blocking error, and stderr becomes Claude's feedback. <cite>hooks → Exit code 2</cite></p>
-                <p data-fact="c">The user wants this shared with the team, so it goes in <b>.claude/settings.json</b>, the project-scoped file that can be committed. <cite>hooks-guide → Configure hook location</cite></p>
-                <p data-fact="d">Path via <b>"$CLAUDE_PROJECT_DIR"</b> so it resolves on every teammate's machine, and the script must be executable. <cite>hooks-guide → Register the hook</cite></p>
-                <p data-fact="e">PreToolUse hooks fire before any permission-mode check, in every mode including <b>bypassPermissions</b>, so a blocking hook is policy users can't switch off. Worth telling the user. <cite>hooks-guide → Hooks and permission modes</cite></p>
+                <p data-fact="a">For a guard like this, the guide's pattern is a <b>PreToolUse</b> hook matched on <b>Edit|Write</b> that hands each call to a small script. <cite>hooks-guide → Block edits to protected files</cite></p>
+                <p data-fact="b">To stop the edit, the script has to <b>exit 2</b>: that counts as a blocking error, and whatever it prints to stderr is the reason Claude sees. Other non-zero codes are only reported. <cite>hooks → Exit code 2</cite></p>
+                <p data-fact="c">A rule for the whole team belongs in <b>.claude/settings.json</b>, the project settings file meant to be committed and shared. <cite>hooks-guide → Configure hook location</cite></p>
+                <p data-fact="d">Start the script with <b>bash</b> and keep <b>$CLAUDE_PROJECT_DIR</b> inside double quotes: this is shell form, which runs through Git Bash on Windows, and the quotes keep a project path with spaces in one piece. <cite>hooks → Exec form and shell form</cite></p>
+                <p data-fact="e">PreToolUse runs ahead of the permission-mode check in every mode, <b>bypassPermissions</b> included, so nobody switches this guard off by changing modes. Worth telling the user. <cite>hooks-guide → Hooks and permission modes</cite></p>
               </div>
 
-              <div class="wk-line" data-step="7"><span class="tag tool">write</span><span>.claude/hooks/protect-files.sh</span></div>
-              <div class="wk-code" data-step="7"><span class="c">#!/bin/bash</span>
-INPUT=$(cat)
-FILE_PATH=$(echo "$INPUT" | jq -r <span class="s">'.tool_input.file_path // empty'</span>)
-FILE_PATH="${FILE_PATH//\\//}"   <span class="c"># normalise Windows separators, as the guide does</span>
-PROTECTED_PATTERNS=(<span class="s">".env"</span> <span class="s">"package-lock.json"</span> <span class="s">".git/"</span>)
-for pattern in "${PROTECTED_PATTERNS[@]}"; do
-  if [[ "$FILE_PATH" == *"$pattern"* ]]; then
-    echo <span class="s">"Blocked: $FILE_PATH matches protected pattern '$pattern'"</span> >&2
-    exit 2   <span class="c"># exit 2 = block; stderr becomes Claude's feedback</span>
-  fi
-done
+              <div class="wk-line" data-step="7"><span class="tag tool">write</span><span>.claude/hooks/guard.sh</span></div>
+              <div class="wk-code" data-step="7"><span class="c">#!/usr/bin/env bash</span>
+<span class="c"># The tool call arrives as JSON on stdin.</span>
+target=$(jq -r <span class="s">'.tool_input.file_path // ""'</span>) || {
+  echo <span class="s">'guard: jq failed; blocking to be safe'</span> >&2; exit 2; }
+target=${target//\\//}   <span class="c"># Windows paths use backslashes</span>
+case "$target" in
+  *.env | */.env.* | *.pem | *.key | */secrets/*)
+    printf <span class="s">'guard: refusing to edit %s\n'</span> "$target" >&2
+    exit 2 ;;   <span class="c"># 2 = block; stderr reaches Claude</span>
+esac
 exit 0</div>
-              <div class="wk-line" data-step="8"><span class="tag tool">bash</span><span>chmod +x .claude/hooks/protect-files.sh</span></div>
+              <div class="wk-line" data-step="8"><span class="tag tool">bash</span><span>bash -n .claude/hooks/guard.sh <span class="m">· syntax check passes</span></span></div>
               <div class="wk-line" data-step="9"><span class="tag tool">edit</span><span>.claude/settings.json</span></div>
               <div class="wk-code" data-step="9"><span class="add">+ "hooks": {
 +   "PreToolUse": [{
-+     "matcher": "Edit|Write",
 +     "hooks": [{
-+       "type": "command",
-+       "command": "\"$CLAUDE_PROJECT_DIR\"/.claude/hooks/protect-files.sh"
-+     }]
++       "command": "bash \"$CLAUDE_PROJECT_DIR/.claude/hooks/guard.sh\"",
++       "type": "command"
++     }],
++     "matcher": "Edit|Write"
 +   }]
 + }</span></div>
 
-              <div class="wk-line" data-step="10"><span class="tag tool">test</span><span>Edit <span class="k">.env</span> <span class="m">· add a comment, as the guide's test step suggests</span></span></div>
-              <div class="wk-line" data-step="11"><span class="tag hook">PreToolUse</span><span>protect-files.sh → <span class="m">stderr:</span> Blocked: .env matches protected pattern '.env' <span class="m">· exit 2</span></span></div>
+              <div class="wk-line" data-step="10"><span class="tag tool">test</span><span>Edit <span class="k">.env</span> <span class="m">· a throwaway change, to prove the guard fires</span></span></div>
+              <div class="wk-line" data-step="11"><span class="tag hook">PreToolUse</span><span>guard.sh → <span class="m">stderr:</span> guard: refusing to edit …/.env <span class="m">· exit 2</span></span></div>
               <div class="wk-line" data-step="12"><span class="tag ok">blocked</span><span class="g">Edit never ran. Hook works.</span></div>
 
               <div class="wk-final" data-step="13">
-                Done. The hook lives in <code>.claude/settings.json</code> so it ships with the repo. It blocks edits to <code>.env</code>, <code>package-lock.json</code>, and anything under <code>.git/</code>. PreToolUse hooks run in every permission mode, so this is policy, not a suggestion. Add more patterns in <code>.claude/hooks/protect-files.sh</code>.
-                <div class="src">Sources:<br><a href="https://code.claude.com/docs/en/hooks-guide#block-edits-to-protected-files">code.claude.com/docs/en/hooks-guide#block-edits-to-protected-files</a><br><a href="https://code.claude.com/docs/en/hooks#exit-code-2">code.claude.com/docs/en/hooks#exit-code-2</a></div>
+                Done. The guard is registered in <code>.claude/settings.json</code>; commit it together with <code>.claude/hooks/guard.sh</code> and every teammate's sessions pick it up once they trust the folder. It refuses edits to <code>.env</code> files (templates such as <code>.env.example</code> too), <code>*.pem</code> and <code>*.key</code> files, and anything in a <code>secrets/</code> folder, and because PreToolUse runs before any permission mode applies, it holds even in bypass mode. It covers the Edit and Write tools only, so shell commands can still reach these files. To cover more, extend the <code>case</code> list in <code>.claude/hooks/guard.sh</code>.
+                <div class="src">Sources:<br><a href="https://code.claude.com/docs/en/hooks-guide#block-edits-to-protected-files">code.claude.com/docs/en/hooks-guide#block-edits-to-protected-files</a><br><a href="https://code.claude.com/docs/en/hooks#exit-code-2">code.claude.com/docs/en/hooks#exit-code-2</a><br><a href="https://code.claude.com/docs/en/hooks#exec-form-and-shell-form">code.claude.com/docs/en/hooks#exec-form-and-shell-form</a></div>
               </div>
             </div>
           </div>
@@ -582,7 +581,7 @@ exit 0</div>
                 <li data-fact="a"><span class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" aria-hidden="true"><path d="M5 12l4 4L19 6"/></svg></span><span>PreToolUse + matcher <code>Edit|Write</code></span></li>
                 <li data-fact="b"><span class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" aria-hidden="true"><path d="M5 12l4 4L19 6"/></svg></span><span>Exit 2 blocks. Exit 1 does not.</span></li>
                 <li data-fact="c"><span class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" aria-hidden="true"><path d="M5 12l4 4L19 6"/></svg></span><span>Project scope → <code>.claude/settings.json</code></span></li>
-                <li data-fact="d"><span class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" aria-hidden="true"><path d="M5 12l4 4L19 6"/></svg></span><span><code>$CLAUDE_PROJECT_DIR</code> path + <code>chmod +x</code></span></li>
+                <li data-fact="d"><span class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" aria-hidden="true"><path d="M5 12l4 4L19 6"/></svg></span><span><code>bash</code> + quoted <code>$CLAUDE_PROJECT_DIR</code></span></li>
                 <li data-fact="e"><span class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" aria-hidden="true"><path d="M5 12l4 4L19 6"/></svg></span><span>Runs in every permission mode</span></li>
               </ul>
             </div>
@@ -592,7 +591,7 @@ exit 0</div>
             </div>
             <div class="wk-panel warn rv d3">
               <h4>Without the plugin</h4>
-              <p>Claude answers from training data. The likely slip here is <code>exit 1</code>, the conventional failure code. The reference states that exit 1 is treated as a non-blocking error and the edit proceeds. The hook would look right and silently do nothing.</p>
+              <p>Claude answers from training data. The likely slip here is <code>exit 1</code>, the conventional failure code. The reference states that exit 1 is treated as a non-blocking error and the edit proceeds. The hook would look right and fail without blocking the edit.</p>
             </div>
           </div>
         </div>
@@ -1013,7 +1012,7 @@ exit 0</div>
     (function () {
       var root = $("#wk"); if (!root) return;
       var log = $("#wk-log"), typed = $("#wk-typed"), userBox = $(".wk-user", root);
-      var PROMPT = "Add a hook that stops you from editing .env and lock files. Follow the official best practices, and make it something the whole team gets.";
+      var PROMPT = "Add a hook that stops you from editing secret files like .env and private keys. Follow the official docs, and make it something the whole team gets.";
       var STEPS = [ // [step id, delay ms after previous]
         [2, 700], [3, 700], [4, 600], [5, 500], [6, 500], [7, 4200], [8, 500], [9, 700], [10, 1000], [11, 900], [12, 500], [13, 700]
       ];
