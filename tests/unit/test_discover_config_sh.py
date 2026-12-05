@@ -508,7 +508,7 @@ class TestSkillWiring:
         text = SKILL.read_text()
         assert text.startswith("---\nname: claude-docs-audit\n")
         assert '[ -d "<project-dir>" ]' in text  # a mistyped project dir stops the audit
-        assert "`claude-docs:config-auditor`" in text
+        assert "`live-docs:config-auditor`" in text
         assert AGENT.exists()
         assert "Locality guarantee" in text
         for category in ("Invalid", "Deprecated/superseded", "Security", "Missing recommended", "Fine"):

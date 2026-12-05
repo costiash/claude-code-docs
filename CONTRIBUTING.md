@@ -17,7 +17,7 @@ CI fetches pages only to hash them and build a lossy, prose-free index, into the
 - All user-facing features ship via the Claude Code plugin (skills, commands, hooks).
 - The client layer is **bash + curl + jq** — no Python on user machines.
 - Python under `scripts/` is **CI-only** (discover pages, fetch + hash into scratch, build the manifest and index). It runs in GitHub Actions and is never installed with the plugin.
-- Single install path: the plugin marketplace. The plugin slug `claude-docs` must not change.
+- Single install path: the plugin marketplace. The plugin slug is `live-docs` (renamed in 2.2 from `claude-docs`, a name `claude plugin validate` rejects as reserved). Any further rename needs a new entry in the `renames` map in `.claude-plugin/marketplace.json`; never edit or drop an existing one.
 
 ## Getting started
 

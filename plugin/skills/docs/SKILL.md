@@ -25,7 +25,7 @@ If `~/.claude-code-docs/paths_manifest.json` doesn't exist, inform the user:
 > Documentation not found. Set up with:
 > ```
 > /plugin marketplace add costiash/claude-code-docs
-> /plugin install claude-docs@claude-code-docs
+> /plugin install live-docs@claude-code-docs
 > ```
 > Then restart Claude Code so the SessionStart hook can clone the metadata and sync the cache.
 
@@ -74,7 +74,7 @@ Analyze `$ARGUMENTS` and route:
 → Report the total and the per-category breakdown.
 
 **Uninstall** (`uninstall`):
-→ Tell the user: `/plugin uninstall claude-docs@claude-code-docs`
+→ Tell the user: `/plugin uninstall live-docs@claude-code-docs`
 → Optionally clean up the clone and cache: `rm -rf ~/.claude-code-docs` (this also removes `~/.claude-code-docs/cache/` and any generated courses).
 
 **Course generation** (`--course <topic>`, `course <topic>`):

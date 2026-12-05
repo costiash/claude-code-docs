@@ -12,10 +12,12 @@
 
 ```bash
 /plugin marketplace add costiash/claude-code-docs
-/plugin install claude-docs@claude-code-docs
+/plugin install live-docs@claude-code-docs
 ```
 
 Two commands. No Python, no MCP server, no API keys — the client is pure `bash` + `curl` + `jq`.
+
+> **Had the plugin under its old name, `claude-docs`?** It is now `live-docs`, because `claude plugin validate` refuses plugin names that begin with `claude-`. This marketplace is pulled from a git repository, so Claude Code needs the new name installed once: in any session, run `/plugin marketplace update claude-code-docs`, then `/plugin install live-docs@claude-code-docs`. The marketplace also carries a `renames` entry, which lets Claude Code v2.1.193 or later move an enabled setting in your user, project, or local settings over to the new name; on an older Claude Code, also delete the old name's entry from `enabledPlugins` yourself, or update Claude Code. If your project's committed `.claude/settings.json` enables the plugin under its old name, change that key to `live-docs@claude-code-docs` and commit it. Background: [Host and maintain a marketplace](https://code.claude.com/docs/en/plugins/host-marketplace).
 
 ## The Architecture Nobody Else Uses
 
@@ -45,7 +47,7 @@ The compliance point is not a footnote: this repo contains **zero documentation 
 
 - **Auto-discovery** — ask anything about Claude Code, the API, SDKs, or prompt engineering and Claude reads the relevant docs before answering. No prefix, no command. This is the feature you'll forget is running — your answers are just correct.
 - **`/docs` skill** — explicit lookups when you want them: `/docs hooks`, `/docs extended thinking`, `/docs Agent SDK sessions`
-- **Researcher agent** — questions that need more than three pages, span the API and Claude Code, compare two things, or ask for "everything about" a topic are handed to the `claude-docs:docs-researcher` subagent, which reads the pages in its own context and returns one cited synthesis with a "what the docs don't say" section (first of the specialist agents; more follow in 2.2)
+- **Researcher agent** — questions that need more than three pages, span the API and Claude Code, compare two things, or ask for "everything about" a topic are handed to the `live-docs:docs-researcher` subagent, which reads the pages in its own context and returns one cited synthesis with a "what the docs don't say" section (first of the specialist agents; more follow in 2.2)
 - **Interactive Courses** — turn any topic into a self-contained animated HTML course (below — this one's unique)
 - **Changelog Reports** — visual HTML reports of what changed in the docs, with one-click course generation per entry
 - **Token-efficient by design** — search runs in shell against a prose-free index; Claude's context only ever pays for the specific pages it reads
@@ -154,7 +156,7 @@ Auto-prompt every team member to install the plugin by adding this to your proje
     }
   },
   "enabledPlugins": {
-    "claude-docs@claude-code-docs": true
+    "live-docs@claude-code-docs": true
   }
 }
 ```
@@ -185,17 +187,20 @@ If Claude Code is detected, the script will guide you to install the plugin inst
 | Problem | Solution |
 |---------|----------|
 | `/docs` not found | Restart Claude Code so the plugin loads; for a script install, check `ls ~/.claude-code-docs/` |
+| Plugin missing, disabled, or reported as not cached after the rename | Run `/plugin marketplace update claude-code-docs`, then `/plugin install live-docs@claude-code-docs` (the plugin used to be called `claude-docs`) |
 | `jq` missing | `brew install jq` (macOS) or `sudo apt install jq` (Debian/Ubuntu) — the only dependency not preinstalled everywhere |
 | Docs seem outdated | `/docs sync` (or the SessionStart hook, which hard-syncs each session) forces an update; `/docs -t` only checks freshness |
 | Plugin not working | Run `/plugin list` to verify installation |
-| Script install fails | Install the plugin instead: `/plugin install claude-docs@claude-code-docs` |
+| Script install fails | Install the plugin instead: `/plugin install live-docs@claude-code-docs` |
 
 ## Uninstalling
 
 **Plugin:**
 ```bash
-/plugin uninstall claude-docs@claude-code-docs
+/plugin uninstall live-docs@claude-code-docs
 ```
+
+Installed it before 2.2, when it was called `claude-docs`? [UNINSTALL.md](UNINSTALL.md) covers that case.
 
 **Script install:**
 ```bash

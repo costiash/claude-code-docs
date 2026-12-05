@@ -34,7 +34,7 @@ Verify `~/.claude-code-docs/paths_manifest.json` exists. If not:
 > Documentation not found. Run this in Claude Code to install:
 > ```
 > /plugin marketplace add costiash/claude-code-docs
-> /plugin install claude-docs@claude-code-docs
+> /plugin install live-docs@claude-code-docs
 > ```
 
 ## Step 2: Read the request
@@ -57,7 +57,7 @@ they do by hand, and stop.
 
 ## Step 3: Delegate to the scout
 
-Delegate to the `claude-docs:feature-scout` subagent. Hand it what the
+Delegate to the `live-docs:feature-scout` subagent. Hand it what the
 request holds: the user's description verbatim, the path from Step 2, or
 both. Do not read the path into this context yourself: the subagent reads
 it, checks the docs, and returns the result.

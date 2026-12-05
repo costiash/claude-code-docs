@@ -20,7 +20,7 @@ if [ -d "$HOME/.claude" ]; then
     echo "Run these two commands inside Claude Code:"
     echo ""
     echo "  /plugin marketplace add costiash/claude-code-docs"
-    echo "  /plugin install claude-docs@claude-code-docs"
+    echo "  /plugin install live-docs@claude-code-docs"
     echo ""
     echo "The plugin provides:"
     echo "  - /docs command for documentation lookups"
@@ -146,7 +146,7 @@ else
     echo ""
     echo "To use with Claude Code later, install the plugin:"
     echo "  /plugin marketplace add costiash/claude-code-docs"
-    echo "  /plugin install claude-docs@claude-code-docs"
+    echo "  /plugin install live-docs@claude-code-docs"
 fi
 
 echo ""

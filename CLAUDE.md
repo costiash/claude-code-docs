@@ -16,10 +16,12 @@ Actions every 3 hours with safeguards against catastrophic manifest changes.
 
 ## Delivery: the `/docs` skill and its sibling skills
 
-Documentation ships as a Claude Code plugin rooted at `plugin/` (the `source` in
-`.claude-plugin/marketplace.json`). `plugin/skills/docs/SKILL.md` is a lean router
-(manual-only via `disable-model-invocation`, so it fires only on an explicit `/docs`;
-auto-discovery is the `claude-docs` skill's job) that delegates to:
+Documentation ships as the `live-docs` Claude Code plugin rooted at `plugin/` (the
+`source` in `.claude-plugin/marketplace.json`, whose `renames` map carries the old
+`claude-docs` name's enabled setting over; the skill names keep their `claude-docs`
+prefix). `plugin/skills/docs/SKILL.md` is a lean router (manual-only via
+`disable-model-invocation`, so it fires only on an explicit `/docs`; auto-discovery is
+the `claude-docs` skill's job) that delegates to:
 
 - **`claude-docs`** — all lookups, questions, and searches. Search strategy, synthesis
   rules, and URL generation live in its `SKILL.md`; the category-to-label mapping lives in
@@ -33,7 +35,7 @@ auto-discovery is the `claude-docs` skill's job) that delegates to:
 - **`claude-docs-upgrade`** — upgrade check (`upgrade-check [--since 7d|30d]`), handed to the `migration-guide` agent
 - **`plugin/scripts/manifest-diff.sh`** — "what's new" queries (added/changed/removed
   pages between manifest revisions; there is no mirror-era `git log -- docs/`)
-- **`plugin/agents/`** — plugin subagents, auto-namespaced `claude-docs:<name>` (no
+- **`plugin/agents/`** — plugin subagents, auto-namespaced `live-docs:<name>` (no
   `agents` key in `plugin.json`; the directory is discovered by convention). Holds the
   2.2 specialist agents: `docs-researcher` (delegation target of `claude-docs`),
   `config-auditor` (behind `/docs audit`, via the `claude-docs-audit` skill),

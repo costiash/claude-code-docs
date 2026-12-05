@@ -34,7 +34,7 @@ Verify `~/.claude-code-docs/paths_manifest.json` exists. If not:
 > Documentation not found. Run this in Claude Code to install:
 > ```
 > /plugin marketplace add costiash/claude-code-docs
-> /plugin install claude-docs@claude-code-docs
+> /plugin install live-docs@claude-code-docs
 > ```
 
 ## Step 2: Read the request
@@ -88,7 +88,7 @@ stop.
 
 ## Step 4: Delegate the check
 
-Delegate to the `claude-docs:migration-guide` subagent. Hand it the path of
+Delegate to the `live-docs:migration-guide` subagent. Hand it the path of
 the diff file, the window, the counts line from Step 3, and the project
 directory. Do not search the project yourself: the subagent reads the
 changed pages, searches the project, and returns the checklist.

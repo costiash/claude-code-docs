@@ -5,7 +5,17 @@
 If you installed via the Claude Code plugin:
 
 ```bash
-/plugin uninstall claude-docs@claude-code-docs
+/plugin uninstall live-docs@claude-code-docs
+```
+
+Releases before 2.2 called the plugin `claude-docs`. If you installed it before 2.2,
+or are not sure when, run these commands instead (the first refreshes the
+marketplace so it knows the new name):
+
+```bash
+/plugin marketplace update claude-code-docs
+/plugin install live-docs@claude-code-docs
+/plugin uninstall live-docs@claude-code-docs
 ```
 
 To also remove the local documentation files:
@@ -40,5 +50,5 @@ rm -rf ~/.claude-code-docs
 
 ```bash
 /plugin marketplace add costiash/claude-code-docs
-/plugin install claude-docs@claude-code-docs
+/plugin install live-docs@claude-code-docs
 ```

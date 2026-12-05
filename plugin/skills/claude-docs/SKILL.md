@@ -74,7 +74,7 @@ jq -r '.pages[] | select(.category=="claude_code") | .filename' ~/.claude-code-d
 ## Delegation
 
 Single-page lookups stay inline: search, read the one page, answer. Delegate
-to the `claude-docs:docs-researcher` subagent instead of reading pages into
+to the `live-docs:docs-researcher` subagent instead of reading pages into
 this context when **any** of these hold:
 
 - the answer needs more than 3 pages;

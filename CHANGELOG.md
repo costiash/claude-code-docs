@@ -8,19 +8,42 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 Work in progress on the 2.2 "Specialists" release: all four plugin
-subagents are in. Nothing here is released yet.
+subagents are in, and the plugin is renamed from `claude-docs` to
+`live-docs`. Nothing here is released yet.
+
+### Breaking Changes
+- **The plugin is now called `live-docs`.** `claude plugin validate` refuses
+  plugin names that start with `claude-`, so the plugin is renamed. The install string is `live-docs@claude-code-docs`, agents are
+  addressed as `live-docs:<agent>`, and the router's full name is
+  `/live-docs:docs`; skill names, the marketplace name, and
+  `~/.claude-code-docs` are unchanged. Entries for earlier releases keep
+  the old `claude-docs:` and `claude-docs@` names. `marketplace.json` gains
+  a `renames` map from the old name to the new one, so Claude Code v2.1.193
+  or later carries an enabled `claude-docs@claude-code-docs` setting in
+  user, project, or local settings over to the new name. The install
+  itself does not move: because the marketplace comes from a git
+  repository, existing users run `/plugin marketplace update
+  claude-code-docs` and then `/plugin install live-docs@claude-code-docs`
+  once, and `UNINSTALL.md` gives them the same commands before the
+  uninstall. A test pins the name in both manifests, the map, and the
+  absence of the old namespace and install string from the text files
+  under `plugin/`, from `README.md`, `UNINSTALL.md`, `install.sh`,
+  `uninstall.sh`, and `index.html`, and from `CONTRIBUTING.md`,
+  `ARCHITECTURE.md`, `CLAUDE.md`, and the workflows under `.github/`. The
+  social card (`og-image.png`) and the reinstall hint `uninstall.sh` prints
+  show the new install command.
 
 ### Added
 - **`docs-researcher` agent and a delegation rule.** When a question needs
   more than three pages, spans the API and Claude Code, is a comparison, or
   asks for "everything about" a topic, the `claude-docs` skill hands it to
-  the `claude-docs:docs-researcher` subagent, which reads the pages in its
+  the `live-docs:docs-researcher` subagent, which reads the pages in its
   own context and returns one cited synthesis with a "what the docs don't
   say" section. Single-page lookups stay inline (at most three pages).
 - **`/docs audit` and the `config-auditor` agent.** A new
   `claude-docs-audit` skill lists which Claude Code config files exist
   (settings, memory, `.mcp.json`, project agents and skills) without opening
-  them, then hands the list to the `claude-docs:config-auditor`
+  them, then hands the list to the `live-docs:config-auditor`
   subagent. It checks each entry against the current docs and reports it as
   Invalid, Deprecated/superseded, Security, Missing recommended, or Fine:
   each problem with a citation and a suggested diff, each Fine entry with
@@ -29,7 +52,7 @@ subagents are in. Nothing here is released yet.
   every fix is a diff for the user to apply.
 - **`/docs unlock` and the `feature-scout` agent.** A new
   `claude-docs-unlock` skill hands a description of work you do by hand, a
-  script or project to read, or both, to the `claude-docs:feature-scout`
+  script or project to read, or both, to the `live-docs:feature-scout`
   subagent. It returns at most seven ranked items, each pairing the manual
   task with a documented Claude Code or API feature, the one config line or
   command that sets it up, and a citation, plus what you already use well.
@@ -38,7 +61,7 @@ subagents are in. Nothing here is released yet.
 - **`/docs upgrade-check` and the `migration-guide` agent.** A new
   `claude-docs-upgrade` skill diffs the docs manifest over a window
   (`--since`, default 30 days) and hands the diff to the
-  `claude-docs:migration-guide` subagent. It reads the changed pages that
+  `live-docs:migration-guide` subagent. It reads the changed pages that
   describe changes (changelogs, release notes, and deprecation, migration,
   upgrade, API versioning, and what's-new pages, at most six of those that
   do not date their entries), greps your project for the identifiers they
@@ -64,6 +87,13 @@ subagents are in. Nothing here is released yet.
   invented fixture runs every command the researcher prompt quotes, and an
   invented docs clone and project run the diff, page-filter, and
   project-search commands the upgrade check quotes.
+
+### Fixed
+- **The SessionStart hook works when the plugin path has a space.**
+  `hooks.json` now wraps `${CLAUDE_PLUGIN_ROOT}` in double quotes. Before,
+  a plugin path containing a space split the command and the hook failed
+  to start; it also cleared the `claude plugin validate` warning about the
+  unquoted placeholder. The hook's output is unchanged.
 
 ## [2.1.0] - 2026-09-17
 

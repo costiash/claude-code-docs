@@ -477,7 +477,7 @@ class TestSkillWiring:
     def test_skill_hands_the_diff_file_to_the_shipped_agent(self):
         text = SKILL.read_text()
         assert text.startswith("---\nname: claude-docs-upgrade\n")
-        assert "`claude-docs:migration-guide`" in text
+        assert "`live-docs:migration-guide`" in text
         # The agent's summary line reports the diff counts, which the skill hands over.
         assert "the counts line from Step 3" in " ".join(text.split())
         assert "the numbers of pages the file lists as added, changed, and removed" in " ".join(

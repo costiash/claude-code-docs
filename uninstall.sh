@@ -14,7 +14,10 @@ KEPT_NONINTERACTIVE=0
 
 echo "To uninstall the plugin, run inside Claude Code:"
 echo ""
-echo "  /plugin uninstall claude-docs@claude-code-docs"
+echo "  /plugin uninstall live-docs@claude-code-docs"
+echo ""
+echo "Installed it before 2.2, when it was called claude-docs? See"
+echo "https://github.com/costiash/claude-code-docs/blob/main/UNINSTALL.md"
 echo ""
 
 if [ -d "$INSTALL_DIR" ]; then
@@ -74,4 +77,4 @@ if [ "$KEPT_NONINTERACTIVE" -eq 1 ]; then
 else
     echo "Uninstall complete."
 fi
-echo "To reinstall: /plugin marketplace add costiash/claude-code-docs"
+echo "To reinstall: /plugin marketplace add costiash/claude-code-docs, then /plugin install live-docs@claude-code-docs"

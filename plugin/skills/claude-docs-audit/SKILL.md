@@ -35,7 +35,7 @@ Verify `~/.claude-code-docs/paths_manifest.json` exists. If not:
 > Documentation not found. Run this in Claude Code to install:
 > ```
 > /plugin marketplace add costiash/claude-code-docs
-> /plugin install claude-docs@claude-code-docs
+> /plugin install live-docs@claude-code-docs
 > ```
 
 ## Step 2: Discover the config files
@@ -97,7 +97,7 @@ audit.
 
 ## Step 3: Delegate the audit
 
-Delegate to the `claude-docs:config-auditor` subagent. Hand it the path list
+Delegate to the `live-docs:config-auditor` subagent. Hand it the path list
 verbatim, one per line, plus any config area the user named as a focus
 (such as hooks or permissions), the project directory, and the configuration
 directory (`$CLAUDE_CONFIG_DIR` when set, otherwise `~/.claude`), spelled the
