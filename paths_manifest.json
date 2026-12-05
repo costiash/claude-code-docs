@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-05T00:18:23.673985Z",
+  "generated_at": "2026-12-05T03:14:35.818493Z",
   "sources": [
     "https://platform.claude.com/sitemap.xml",
     "https://code.claude.com/docs/sitemap.xml",
@@ -1104,8 +1104,8 @@
       "md_url": "https://code.claude.com/docs/en/desktop-wsl.md",
       "title": "Claude Code Desktop in WSL",
       "category": "claude_code",
-      "sha256": "887bdabff86b2c629b88f60e10585116f7c137a5bbe4e0d9ef15191e388a9e1c",
-      "lastmod": "2026-10-19T19:44:55.657Z",
+      "sha256": "efa04a4e102c09f869992edda1df44811e0f67a190cfdc6019d62bd31045bd81",
+      "lastmod": "2026-12-05T00:19:47.326Z",
       "fetch_status": "ok"
     },
     {
@@ -11565,7 +11565,7 @@
       "md_url": "https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/external-storage.md",
       "title": "Setup guide",
       "category": "core_documentation",
-      "sha256": "0829ea02486b6082daaae74c05c6c2035fa442aba88e19a0d43aa324b8e7d55d",
+      "sha256": "ec8d4cac910701691a66329e79e79715079bf71bb70b60523e17831dfae72f67",
       "lastmod": null,
       "fetch_status": "ok"
     },
@@ -11576,7 +11576,7 @@
       "md_url": "https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/external-storage-manage.md",
       "title": "Manage",
       "category": "core_documentation",
-      "sha256": "575a62c2a7b5bb63171ad37fd738f671d10714e2afd3af96bae3cad3c0f3bfba",
+      "sha256": "77d7f3c29b3704f2270de6a2905478404574a257ef1dd7e32590244e497298ee",
       "lastmod": null,
       "fetch_status": "ok"
     },
@@ -11587,7 +11587,7 @@
       "md_url": "https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/faq.md",
       "title": "FAQ",
       "category": "core_documentation",
-      "sha256": "9d57e8ee72c0451cf777508523cb783396dc347ac6964da97d2725d6287f93c1",
+      "sha256": "193948b858b9b9a45fe6b855b842f975e750a7079e4c66bda92a94eb9d7259d4",
       "lastmod": null,
       "fetch_status": "ok"
     },
@@ -12742,7 +12742,7 @@
       "md_url": "https://platform.claude.com/docs/en/managed-agents/tools-web-restrictions.md",
       "title": "Web tool restrictions",
       "category": "core_documentation",
-      "sha256": "351ba5597602377f16cf4c9711261d3c6bcbbdabd84217a0399c92f01f660b4e",
+      "sha256": "e2d1c84f6dd3efece67e3f90d69f61d763da51d788b7cfab8c6889567719663f",
       "lastmod": null,
       "fetch_status": "ok"
     },
