@@ -7,7 +7,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-Work in progress on the 2.2 "Specialists" release: two of the four plugin
+Work in progress on the 2.2 "Specialists" release: three of the four plugin
 subagents so far. Nothing here is released yet.
 
 ### Added
@@ -27,13 +27,24 @@ subagents so far. Nothing here is released yet.
   its citation, and anything the docs don't cover in its own section. The
   agent has no Write or Edit tool and is instructed never to change a file;
   every fix is a diff for the user to apply.
+- **`/docs unlock` and the `feature-scout` agent.** A new
+  `claude-docs-unlock` skill hands a description of work you do by hand, a
+  script or project to read, or both, to the `claude-docs:feature-scout`
+  subagent. It returns at most seven ranked items, each pairing the manual
+  task with a documented Claude Code or API feature, the one config line or
+  command that sets it up, and a citation, plus what you already use well.
+  The agent has no Write or Edit tool and is instructed never to change your
+  files.
 - **Shellcheck in CI.** The test workflow now lints the plugin and installer
   scripts at `--severity=warning`, the same gate contributors run locally.
 - **Contract tests for plugin agents and the `/docs` router.** Every agent
   under `plugin/agents/` must parse, use only the frontmatter fields Claude
   Code supports for plugin agents, pin `model: opus`, be read-only, and
   carry the docs-access, citation, and locality contract; the router's help
-  block and its routes are checked for one-to-one parity. A six-page
+  block and its routes are checked for one-to-one parity. Cross-checks
+  confirm that every agent a skill delegates to exists and every agent is
+  reached from some skill, and that every skill a route hands off to exists
+  and the router's description lists exactly those skills. A six-page
   invented fixture runs every command the researcher prompt quotes.
 
 ## [2.1.0] - 2026-09-17

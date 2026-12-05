@@ -6,15 +6,19 @@ maintainer chose, and carry the docs-access, citation, and locality contract
 that makes its answers grounded in the live documentation.
 """
 
+import json
+import re
 from pathlib import Path
 
 import pytest
 import yaml
 
-AGENTS_DIR = Path(__file__).parent.parent.parent / "plugin" / "agents"
-CLAUDE_DOCS_SKILL = (
-    Path(__file__).parent.parent.parent / "plugin" / "skills" / "claude-docs" / "SKILL.md"
-)
+PLUGIN_DIR = Path(__file__).parent.parent.parent / "plugin"
+AGENTS_DIR = PLUGIN_DIR / "agents"
+SKILLS_DIR = PLUGIN_DIR / "skills"
+PLUGIN_JSON = PLUGIN_DIR / ".claude-plugin" / "plugin.json"
+CLAUDE_DOCS_SKILL = SKILLS_DIR / "claude-docs" / "SKILL.md"
+UNLOCK_SKILL = SKILLS_DIR / "claude-docs-unlock" / "SKILL.md"
 
 ALLOWED_FIELDS = {
     "name", "description", "model", "effort", "maxTurns", "tools", "disallowedTools",
@@ -62,6 +66,19 @@ REQUIRED_PHRASES = {
         "## Findings",
         "## Not covered by the docs",
     ],
+    "feature-scout": [
+        # The item cap, the item shape, and the per-item citation contract.
+        "List at most 7 items",
+        "seven is a limit",
+        "by hand → Claude Code has",
+        "Every item cites the page that documents its feature.",
+        "never an item",
+        "## Already using well",
+        "of the user's files through Bash, PowerShell, or any other tool",
+        "own docs clone under `~/.claude-code-docs/` and its docs cache",
+        "`<redacted>`",
+        "never run it",
+    ],
 }
 
 # Per-agent turn budget from the spec (§2.2-2.5). Same two-way rule as
@@ -69,6 +86,7 @@ REQUIRED_PHRASES = {
 MAX_TURNS = {
     "docs-researcher": 25,
     "config-auditor": 30,
+    "feature-scout": 20,
 }
 
 
@@ -198,6 +216,86 @@ class TestConfigAuditorReport:
             assert part in output, part
         positions = [output.index(p) for p in parts]
         assert positions == sorted(positions), dict(zip(parts, positions))
+
+
+class TestFeatureScoutReport:
+    """Where the feature-scout's report parts sit, and that its item cap agrees
+    everywhere the cap is stated."""
+
+    @pytest.fixture()
+    def agent(self):
+        path = AGENTS_DIR / "feature-scout.md"
+        assert path.exists(), "feature-scout.md missing"
+        return load_agent(path)
+
+    def test_output_section_lays_out_the_report(self, agent):
+        output = _section(agent[1], "## Output")
+        parts = (
+            "`## Features that replace manual work`",
+            "List at most 7 items",
+            "`## Already using well`",
+            "`## Sources` last",
+        )
+        for part in parts:
+            assert part in output, part
+        positions = [output.index(p) for p in parts]
+        assert positions == sorted(positions), dict(zip(parts, positions))
+
+    def test_item_cap_agrees_in_agent_and_skill(self, agent):
+        meta, _ = agent
+        assert "at most 7" in meta["description"], "agent description"
+        assert UNLOCK_SKILL.exists(), "claude-docs-unlock SKILL.md missing"
+        skill_meta, skill_body = load_agent(UNLOCK_SKILL)
+        assert "at most 7" in skill_meta["description"], "skill description"
+        assert "at most 7" in _section(skill_body, "## Step 4: Present the result"), "skill Step 4"
+
+
+def _plugin_name():
+    return json.loads(PLUGIN_JSON.read_text())["name"]
+
+
+def _delegation_ref():
+    # The namespace comes from plugin.json, so a rename cannot leave the regex
+    # matching nothing. The lookbehind skips skill invocations such as
+    # `/<plugin>:docs`; the optional prefix accepts the `@agent-<plugin>:<name>`
+    # mention form. Names are captured in any case and compared exactly below:
+    # the docs do not say scoped names match case-insensitively.
+    return re.compile(r"(?<![/\w-])(?:@agent-)?" + re.escape(_plugin_name()) + r":([\w-]+)")
+
+
+@pytest.mark.parametrize(
+    ("text", "expected"),
+    [
+        ("the `{p}:feature-scout` subagent", ["feature-scout"]),
+        ("@{p}:config-auditor", ["config-auditor"]),
+        ("@agent-{p}:feature-scout", ["feature-scout"]),
+        ("`{p}:Feature-Scout`", ["Feature-Scout"]),
+        ("run `/{p}:docs sync`", []),
+    ],
+)
+def test_delegation_ref_forms(text, expected):
+    assert _delegation_ref().findall(text.format(p=_plugin_name())) == expected
+
+
+def test_every_agent_a_skill_delegates_to_exists():
+    """A skill that names `<plugin>:<agent>` hands work to that agent, so the
+    agent must exist; and every shipped agent must be reached from a skill."""
+    ref = _delegation_ref()
+    shipped = {p.stem for p in AGENTS}
+    named = {}
+    for skill in sorted(SKILLS_DIR.glob("*/SKILL.md")):
+        for agent in ref.findall(skill.read_text()):
+            named.setdefault(agent, []).append(skill.parent.name)
+    assert named, "no skill delegates to a plugin agent"
+    for agent, skills in sorted(named.items()):
+        # Set membership, not is_file(): a case-insensitive filesystem would
+        # report Feature-Scout.md as present.
+        assert agent in shipped, (
+            f"{skills} delegate to {_plugin_name()}:{agent}, but no shipped agent "
+            f"is named {agent!r} (shipped: {sorted(shipped)})"
+        )
+    unreached = shipped - set(named)
+    assert not unreached, f"agents no skill delegates to: {sorted(unreached)}"
 
 
 SHARED_SECTIONS = ("## Docs access", "## Citations", "## Locality")

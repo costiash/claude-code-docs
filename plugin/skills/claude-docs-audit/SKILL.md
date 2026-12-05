@@ -18,14 +18,16 @@ risky, missing, or fine, with a citation for every finding.
 
 **Locality guarantee:** the audit sends your configuration to no service of
 its own. The discovery script only checks which config files exist and never
-opens them, and the auditor reads the listed files with local tools. Two
-things do cross the network, as in any Claude Code session: whatever the
-auditor reads enters the normal conversation with the model, so a secret in
+opens them, and the auditor reads the listed files with local tools. Three
+things do cross the network: whatever the auditor reads enters the normal
+conversation with the model, as in any Claude Code session, so a secret in
 those files (such as a token in a settings `env` block) enters the model's
 context, though the auditor is instructed to name such keys and not repeat
-their values;
-and on a docs cache miss the auditor downloads the public documentation page,
-which carries none of your configuration.
+their values; on a docs cache miss the auditor downloads the public
+documentation page, which carries none of your configuration; and if the
+auditor checks recent doc changes, git may fetch more history of the
+plugin's public metadata repository into the docs clone, which also carries
+none of your configuration.
 
 ## Step 1: Check that the docs are installed
 

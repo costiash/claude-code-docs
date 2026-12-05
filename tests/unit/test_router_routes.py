@@ -1,13 +1,17 @@
 """Help block <-> routing parity for the /docs router (plugin/skills/docs/SKILL.md).
 
 Every form advertised in the help block must have a route, and every route
-must be advertised, so help and behaviour cannot drift apart.
+must be advertised, so help and behaviour cannot drift apart. Every skill a
+route hands off to must exist under that name.
 """
 
 import re
 from pathlib import Path
 
-ROUTER = Path(__file__).parent.parent.parent / "plugin" / "skills" / "docs" / "SKILL.md"
+import yaml
+
+SKILLS_DIR = Path(__file__).parent.parent.parent / "plugin" / "skills"
+ROUTER = SKILLS_DIR / "docs" / "SKILL.md"
 
 HELP_LINE = re.compile(r"^> `/docs ([^`]*)`")
 ROUTE_LINE = re.compile(r"^\*\*(.+?)\*\* \((.*)\):$")
@@ -90,3 +94,26 @@ def test_every_route_is_advertised():
         assert any(_first_token(t) in help_tokens for t in triggers), (
             f"route {name!r} ({triggers}) is not listed in the help block"
         )
+
+
+def _skill_name(skill: str):
+    text = (SKILLS_DIR / skill / "SKILL.md").read_text()
+    assert text.startswith("---\n"), f"{skill}/SKILL.md: no frontmatter"
+    return yaml.safe_load(text.split("---\n", 2)[1])["name"]
+
+
+def test_routed_skills_exist_and_match_the_description():
+    """Every skill a route hands off to exists under that name, and the
+    router's description lists exactly the skills the routes use."""
+    text = ROUTER.read_text()
+    routing = text.split("## Routing", 1)[1].split("\n## ", 1)[0]
+    routed = set(re.findall(r"Use the `([a-z0-9-]+)` skill", routing))
+    assert routed, "no route hands off to a skill"
+    for skill in sorted(routed):
+        assert (SKILLS_DIR / skill / "SKILL.md").is_file(), f"routed skill {skill!r} has no SKILL.md"
+        assert _skill_name(skill) == skill, f"{skill}/SKILL.md frontmatter name differs from its directory"
+    description = yaml.safe_load(text.split("---\n", 2)[1])["description"]
+    m = re.search(r"Dispatches to the (.+?) skills\.", description)
+    assert m, "router description has no 'Dispatches to the ... skills.' list"
+    listed = {s for s in re.split(r",\s*(?:and\s+)?|\s+and\s+", m.group(1)) if s}
+    assert listed == routed, f"description lists {sorted(listed)}, routes use {sorted(routed)}"

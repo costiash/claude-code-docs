@@ -1,6 +1,6 @@
 ---
 name: docs
-description: Router for the /docs command. Look up Claude documentation, ask plain-English questions, generate interactive courses and HTML changelog reports, check freshness, show cache status, sync the local cache, and audit your Claude Code config. Dispatches to the claude-docs, claude-docs-validate, claude-docs-course, claude-docs-changelog, and claude-docs-audit skills.
+description: Router for the /docs command. Look up Claude documentation, ask plain-English questions, generate interactive courses and HTML changelog reports, check freshness, show cache status, sync the local cache, audit your Claude Code config, and find documented features that replace manual work. Dispatches to the claude-docs, claude-docs-validate, claude-docs-course, claude-docs-changelog, claude-docs-audit, and claude-docs-unlock skills.
 disable-model-invocation: true
 ---
 
@@ -45,6 +45,7 @@ Analyze `$ARGUMENTS` and route:
 > `/docs --stats` — Page counts by category
 > `/docs uninstall` — Show how to remove the plugin and local docs
 > `/docs audit [path]` — Audit your Claude Code config against the current docs
+> `/docs unlock <what you do>` — Find documented features that replace manual work
 > `/docs <question>` — Ask a question about Claude (e.g., `/docs how do I configure MCP?`)
 
 **Freshness check** (`-t`, `--check`, `--freshness`, or user asks about freshness/health/validation):
@@ -79,7 +80,10 @@ Analyze `$ARGUMENTS` and route:
 → Use the `claude-docs-course` skill to generate an interactive HTML course on the given topic.
 
 **Audit** (`audit`, `check my config`, `settings doctor`):
-→ Use the `claude-docs-audit` skill to audit the user's Claude Code config against the current docs. The report suggests edits as diffs; the auditor has no Write or Edit tool and is instructed never to change a file. A path after `audit` (`/docs audit ../my-repo`) names the project directory to audit; a path is anything that starts with `/`, `.`, or `~`, or contains a `/`. Words naming a config area (`hooks`, `permissions`, `mcp`, `plugins`, `memory`, `settings`) set the audit's focus and pass to the skill; a path and an area may come in either order (`/docs audit hooks ../repo`). With nothing after `audit`, audit the current directory with no focus. Other words after `audit` (for example `audit logs`) are a docs topic: route the request to **Everything else**. Only the full phrases `check my config` and `settings doctor` trigger this route; `/docs settings` or `/docs check …` alone is a topic lookup.
+→ Use the `claude-docs-audit` skill to audit the user's Claude Code config against the current docs. The report suggests edits as diffs; the auditor has no Write or Edit tool and is instructed never to change a file. A path after `audit` (`/docs audit ../my-repo`) names the project directory to audit; a path is anything that starts with `/`, `.`, or `~`, or contains a `/`. Words naming a config area (`hooks`, `permissions`, `mcp`, `plugins`, `memory`, `settings`) set the audit's focus and pass to the skill; a path and an area may come in either order (`/docs audit hooks ../repo`). With nothing after `audit`, audit the current directory with no focus. Other words after `audit` (for example `audit logs`) are a docs topic: route the request to **Everything else**. Only the full phrases `check my config` and `settings doctor` trigger this route; a request that starts with `settings` or `check` but does not begin with either phrase is not routed here (such a request goes to whichever other route matches it, such as **Freshness check**, and is otherwise a topic lookup).
+
+**Unlock** (`unlock <text>`, `what am I missing`, `is there a feature for`):
+→ Use the `claude-docs-unlock` skill to find documented features that replace work the user does by hand. Pass it everything after the trigger phrase: a description of the manual work, a file or directory for the scout to read, or both. The scout has no Write or Edit tool and is instructed never to change the user's files. Only the full phrases `what am I missing` and `is there a feature for` trigger this route; a request that starts with `what` or `is` but does not begin with either phrase is not routed here (such a request goes to whichever other route matches it, such as **What's new** or **Freshness check**, and is otherwise a topic lookup).
 
 **Everything else** (topic lookups, questions, searches):
 → Use the `claude-docs` skill to find and present documentation.

@@ -29,12 +29,14 @@ auto-discovery is the `claude-docs` skill's job) that delegates to:
 - **`claude-docs-course`** — interactive course generation (`--course <topic>`)
 - **`claude-docs-changelog`** — HTML changelog reports (`--report`)
 - **`claude-docs-audit`** — config audit (`audit`), handed to the `config-auditor` agent
+- **`claude-docs-unlock`** — feature discovery (`unlock <text>`), handed to the `feature-scout` agent
 - **`plugin/scripts/manifest-diff.sh`** — "what's new" queries (added/changed/removed
   pages between manifest revisions; there is no mirror-era `git log -- docs/`)
 - **`plugin/agents/`** — plugin subagents, auto-namespaced `claude-docs:<name>` (no
   `agents` key in `plugin.json`; the directory is discovered by convention). Holds the
-  2.2 specialist agents: `docs-researcher` (delegation target of `claude-docs`) and
-  `config-auditor` (behind `/docs audit`, via the `claude-docs-audit` skill).
+  2.2 specialist agents: `docs-researcher` (delegation target of `claude-docs`),
+  `config-auditor` (behind `/docs audit`, via the `claude-docs-audit` skill), and
+  `feature-scout` (behind `/docs unlock`, via the `claude-docs-unlock` skill).
 
 A SessionStart hook keeps the metadata current via `git reset --hard origin/main`.
 
