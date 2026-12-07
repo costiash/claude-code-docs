@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-07T18:16:22.135524Z",
+  "generated_at": "2026-12-07T21:15:11.241417Z",
   "pages": [
     {
       "filename": "changelog.md",
@@ -21614,7 +21614,7 @@
         "bash": 75,
         "file": 70,
         "call": 70,
-        "prompt": 69,
+        "prompt": 68,
         "input": 66,
         "see": 62,
         "match": 60,
@@ -21644,7 +21644,7 @@
         "error": 41,
         "mcp": 37
       },
-      "word_count": 40893
+      "word_count": 40889
     },
     {
       "filename": "claude-code__hooks-guide.md",
@@ -25717,47 +25717,47 @@
         }
       ],
       "terms": {
-        "event": 366,
-        "claude": 298,
-        "code": 270,
+        "event": 375,
+        "claude": 303,
+        "code": 274,
         "session": 219,
-        "tool": 189,
+        "tool": 190,
         "attribut": 189,
-        "set": 148,
+        "set": 151,
         "request": 121,
         "setting": 114,
-        "such": 106,
+        "such": 108,
         "name": 104,
-        "call": 99,
+        "call": 100,
         "plugin": 90,
         "manag": 88,
-        "only": 86,
+        "only": 87,
         "metric": 84,
-        "value": 77,
+        "value": 78,
+        "prompt": 77,
         "hook": 76,
         "per": 76,
-        "prompt": 75,
         "user": 73,
-        "later": 71,
+        "later": 72,
         "api": 70,
-        "span": 67,
-        "requir": 66,
-        "attribute": 66,
+        "span": 68,
+        "requir": 67,
+        "attribute": 67,
         "under": 65,
+        "run": 63,
         "nam": 63,
         "default": 63,
-        "run": 62,
         "server": 60,
         "response": 60,
         "export": 59,
-        "one": 58,
+        "one": 59,
         "see": 56,
         "includ": 56,
-        "each": 54,
+        "each": 53,
         "agent": 52,
+        "start": 52,
         "mcp": 52,
         "counter": 52,
-        "start": 51,
         "content": 51,
         "read": 50,
         "standard": 49,
@@ -25768,7 +25768,7 @@
         "correlation": 44,
         "doesn": 43
       },
-      "word_count": 22941
+      "word_count": 23087
     },
     {
       "filename": "claude-code__network-config.md",
@@ -56470,7 +56470,7 @@
         "model": 1816,
         "organization": 1717,
         "call": 1650,
-        "workspace": 1608,
+        "workspace": 1610,
         "user": 1572,
         "api": 1499,
         "version": 1442,
@@ -56480,7 +56480,7 @@
         "agent": 1373,
         "session": 1354,
         "response": 1353,
-        "only": 1281,
+        "only": 1280,
         "content": 1247,
         "server": 1225,
         "key": 1209,
@@ -56489,7 +56489,7 @@
         "per": 1076,
         "send": 1046,
         "block": 1038,
-        "one": 1026,
+        "one": 1027,
         "whether": 1024,
         "date": 1012,
         "beta": 1005,
@@ -56508,7 +56508,7 @@
         "set": 805,
         "list": 804
       },
-      "word_count": 498861
+      "word_count": 498911
     },
     {
       "filename": "docs__en__api__beta-headers.md",
@@ -74683,7 +74683,7 @@
         "remove": 932,
         "api": 881,
         "key": 819,
-        "workspace": 813,
+        "workspace": 815,
         "default": 743,
         "version": 699,
         "http": 666,
@@ -74693,8 +74693,8 @@
         "group": 528,
         "null": 521,
         "time": 519,
-        "one": 501,
-        "only": 500,
+        "one": 502,
+        "only": 499,
         "date": 488,
         "send": 472,
         "channel": 470,
@@ -74724,7 +74724,7 @@
         "list": 288,
         "code": 281
       },
-      "word_count": 169643
+      "word_count": 169693
     },
     {
       "filename": "docs__en__api__beta__organization__analytics.md",
@@ -102028,7 +102028,7 @@
         }
       ],
       "terms": {
-        "workspace": 369,
+        "workspace": 371,
         "key": 204,
         "request": 194,
         "storage": 190,
@@ -102056,16 +102056,16 @@
         "version": 57,
         "nam": 57,
         "response": 56,
-        "attach": 55,
+        "attach": 56,
         "beta": 54,
-        "profile": 53,
+        "profile": 52,
         "service": 51,
         "where": 49,
         "limit": 49,
         "review": 47,
         "human": 46,
-        "only": 45,
         "inference": 45,
+        "only": 44,
         "error": 43,
         "own": 42,
         "parameter": 41,
@@ -102079,7 +102079,7 @@
         "cannot": 35,
         "transcript": 35
       },
-      "word_count": 17377
+      "word_count": 17427
     },
     {
       "filename": "docs__en__api__beta__organization__workspaces__archive.md",
@@ -102208,7 +102208,7 @@
         }
       ],
       "terms": {
-        "workspace": 55,
+        "workspace": 56,
         "key": 49,
         "storage": 38,
         "request": 36,
@@ -102218,9 +102218,9 @@
         "value": 23,
         "organization": 21,
         "statu": 21,
-        "user": 18,
-        "profile": 16,
+        "user": 17,
         "aws": 15,
+        "profile": 15,
         "platform": 14,
         "claude": 14,
         "attach": 13,
@@ -102241,12 +102241,12 @@
         "inference": 8,
         "geo": 8,
         "region": 8,
-        "only": 8,
         "where": 8,
         "create": 7,
         "must": 7,
         "set": 7,
         "same": 7,
+        "only": 7,
         "cmek": 6,
         "kms": 6,
         "arn": 6,
@@ -102259,7 +102259,7 @@
         "copi": 6,
         "bucket": 6
       },
-      "word_count": 2523
+      "word_count": 2529
     },
     {
       "filename": "docs__en__api__beta__organization__workspaces__list.md",
@@ -102301,24 +102301,25 @@
         "storage": 11,
         "claude": 10,
         "deprecat": 10,
+        "workspac": 9,
         "platform": 9,
         "default": 9,
         "need": 9,
         "external": 9,
-        "workspac": 8,
         "organization": 8,
         "longer": 8,
         "remove": 8,
         "list": 7,
+        "page": 7,
+        "attach": 7,
         "aws": 7,
         "anthropic": 7,
-        "page": 6,
+        "only": 6,
         "response": 6,
         "send": 6,
-        "attach": 6,
         "object": 5,
         "return": 5,
-        "only": 5,
+        "user": 5,
         "configuration": 5,
         "data": 5,
         "api": 4,
@@ -102327,7 +102328,6 @@
         "compartment": 4,
         "kms": 4,
         "cmek": 4,
-        "user": 4,
         "profile": 4,
         "inference": 4,
         "region": 4,
@@ -102337,15 +102337,15 @@
         "doc": 3,
         "parameter": 3,
         "result": 3,
+        "ids": 3,
         "whether": 3,
         "archiv": 3,
         "version": 3,
         "field": 3,
         "str": 3,
-        "indicat": 3,
-        "encryption": 3
+        "indicat": 3
       },
-      "word_count": 1356
+      "word_count": 1389
     },
     {
       "filename": "docs__en__api__beta__organization__workspaces__members.md",
@@ -104140,7 +104140,7 @@
         }
       ],
       "terms": {
-        "workspace": 64,
+        "workspace": 65,
         "key": 50,
         "storage": 45,
         "request": 44,
@@ -104166,13 +104166,13 @@
         "longer": 9,
         "set": 9,
         "same": 9,
-        "only": 9,
         "error": 9,
         "human": 9,
         "api": 8,
         "remove": 8,
         "configuration": 8,
         "inference": 8,
+        "only": 8,
         "once": 8,
         "where": 8,
         "geo": 7,
@@ -104191,7 +104191,7 @@
         "account": 6,
         "policy": 6
       },
-      "word_count": 2707
+      "word_count": 2718
     },
     {
       "filename": "docs__en__api__beta__sessions.md",
@@ -130747,7 +130747,7 @@
       "terms": {
         "organization": 459,
         "key": 456,
-        "workspace": 430,
+        "workspace": 432,
         "api": 344,
         "user": 331,
         "claude": 306,
@@ -130759,7 +130759,7 @@
         "version": 246,
         "day": 244,
         "return": 229,
-        "only": 218,
+        "only": 217,
         "member": 212,
         "service": 202,
         "response": 200,
@@ -130791,12 +130791,12 @@
         "role": 117,
         "statu": 116,
         "same": 115,
+        "one": 114,
         "distinct": 114,
-        "one": 113,
         "cowork": 112,
         "alway": 111
       },
-      "word_count": 55203
+      "word_count": 55253
     },
     {
       "filename": "docs__en__api__organization__analytics.md",
@@ -142590,17 +142590,17 @@
         }
       ],
       "terms": {
-        "workspace": 322,
+        "workspace": 324,
         "key": 204,
         "organization": 87,
         "request": 83,
         "default": 76,
         "value": 75,
         "user": 70,
-        "profile": 61,
+        "profile": 60,
         "account": 57,
         "return": 53,
-        "attach": 52,
+        "attach": 53,
         "member": 52,
         "version": 51,
         "limit": 50,
@@ -142619,29 +142619,29 @@
         "example": 33,
         "response": 32,
         "inference": 31,
+        "every": 31,
         "membership": 31,
         "alway": 30,
         "identifier": 30,
         "sandbox": 30,
         "platform": 29,
         "policy": 29,
-        "every": 29,
         "list": 28,
         "kms": 28,
         "cmek": 28,
         "data": 28,
         "role": 28,
         "group": 28,
+        "archiv": 27,
         "type": 27,
         "acces": 27,
         "rate": 27,
         "entry": 27,
-        "archiv": 25,
+        "workspac": 25,
         "region": 25,
-        "must": 25,
-        "workspac": 24
+        "must": 25
       },
-      "word_count": 10646
+      "word_count": 10699
     },
     {
       "filename": "docs__en__api__organization__workspaces__archive.md",
@@ -142771,11 +142771,11 @@
       ],
       "terms": {
         "key": 47,
-        "workspace": 40,
+        "workspace": 41,
         "request": 19,
-        "user": 13,
-        "profile": 12,
+        "user": 12,
         "value": 11,
+        "profile": 11,
         "http": 10,
         "organization": 10,
         "attach": 10,
@@ -142821,7 +142821,7 @@
         "customer": 3,
         "manag": 3
       },
-      "word_count": 1309
+      "word_count": 1315
     },
     {
       "filename": "docs__en__api__organization__workspaces__list.md",
@@ -142858,27 +142858,29 @@
       "terms": {
         "key": 25,
         "workspace": 20,
-        "workspac": 8,
+        "workspac": 9,
         "value": 8,
         "list": 7,
+        "page": 7,
         "default": 7,
+        "attach": 7,
         "organization": 6,
-        "page": 6,
         "aws": 6,
-        "attach": 6,
         "platform": 5,
         "claude": 5,
         "object": 5,
+        "user": 5,
         "configuration": 5,
         "return": 4,
         "compartment": 4,
         "kms": 4,
         "cmek": 4,
-        "user": 4,
         "profile": 4,
         "request": 4,
         "api": 3,
         "result": 3,
+        "only": 3,
+        "ids": 3,
         "archiv": 3,
         "response": 3,
         "version": 3,
@@ -142899,15 +142901,13 @@
         "immediately": 2,
         "after": 2,
         "before": 2,
-        "only": 2,
-        "ids": 2,
+        "most": 2,
         "whether": 2,
         "include": 2,
         "false": 2,
-        "rfc": 2,
-        "datetime": 2
+        "isn": 2
       },
-      "word_count": 808
+      "word_count": 841
     },
     {
       "filename": "docs__en__api__organization__workspaces__members.md",
@@ -144702,7 +144702,7 @@
       ],
       "terms": {
         "key": 48,
-        "workspace": 44,
+        "workspace": 45,
         "request": 20,
         "user": 19,
         "profile": 18,
@@ -144752,7 +144752,7 @@
         "code": 3,
         "console": 3
       },
-      "word_count": 1343
+      "word_count": 1354
     },
     {
       "filename": "docs__en__api__overview.md",
@@ -159111,15 +159111,15 @@
         }
       ],
       "terms": {
-        "acces": 91,
-        "transparency": 68,
+        "acces": 89,
+        "transparency": 66,
         "event": 62,
         "content": 47,
         "claude": 45,
-        "anthropic": 44,
+        "anthropic": 45,
         "api": 43,
-        "organization": 34,
-        "cover": 32,
+        "organization": 33,
+        "cover": 31,
         "feed": 27,
         "key": 26,
         "record": 23,
@@ -159127,17 +159127,17 @@
         "preservation": 23,
         "see": 22,
         "activity": 20,
-        "accordion": 20,
         "cmek": 18,
+        "accordion": 18,
         "human": 17,
         "doe": 17,
         "platform": 15,
         "manag": 15,
         "log": 15,
-        "title": 14,
         "data": 14,
         "customer": 14,
-        "enabl": 13,
+        "title": 13,
+        "enabl": 12,
         "safety": 12,
         "automat": 12,
         "only": 11,
@@ -159162,7 +159162,7 @@
         "own": 7,
         "example": 7
       },
-      "word_count": 3104
+      "word_count": 3075
     },
     {
       "filename": "docs__en__manage-claude__access-transparency-log.md",
@@ -168802,17 +168802,17 @@
         "request": 32,
         "customer": 28,
         "end": 23,
-        "organization": 23,
-        "one": 19,
+        "organization": 22,
+        "one": 20,
         "send": 18,
         "profil": 17,
-        "anthropic": 16,
-        "api": 16,
-        "create": 15,
+        "anthropic": 17,
         "each": 15,
-        "see": 15,
-        "claude": 13,
+        "api": 15,
+        "see": 14,
+        "create": 13,
         "workspace": 12,
+        "claude": 11,
         "own": 11,
         "every": 10,
         "need": 10,
@@ -168835,6 +168835,8 @@
         "com": 5,
         "return": 5,
         "hold": 5,
+        "before": 5,
+        "don": 5,
         "federation": 5,
         "get": 5,
         "also": 5,
@@ -168844,11 +168846,9 @@
         "acces": 5,
         "leave": 5,
         "way": 4,
-        "instead": 4,
-        "work": 4,
-        "through": 4
+        "instead": 4
       },
-      "word_count": 2338
+      "word_count": 2331
     },
     {
       "filename": "docs__en__manage-claude__user-profiles__how-user-profiles-work.md",
