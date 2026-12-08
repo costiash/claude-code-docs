@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-08T00:20:14.126009Z",
+  "generated_at": "2026-12-08T03:15:33.432289Z",
   "sources": [
     "https://platform.claude.com/sitemap.xml",
     "https://code.claude.com/docs/sitemap.xml",
@@ -1127,7 +1127,7 @@
       "title": "Environment variables",
       "category": "claude_code",
       "sha256": "f9fe6e6f583399ec691f7461bdacb3aa8673c79a57bd3e9174a7ef9f3683304c",
-      "lastmod": "2026-12-07T21:15:14.765Z",
+      "lastmod": "2026-12-08T00:07:40.853Z",
       "fetch_status": "ok"
     },
     {
@@ -1324,8 +1324,8 @@
       "md_url": "https://code.claude.com/docs/en/how-claude-code-works.md",
       "title": "How Claude Code works",
       "category": "claude_code",
-      "sha256": "281ca94a2feaf8773f8df0ab9b7c9323f5ac766310dded77a7084333eb9a0f29",
-      "lastmod": "2026-12-02T20:49:51.680Z",
+      "sha256": "dced43684e16d83caf78103c5200b9fe30ef913b88e45fc74da8e7b784cc8fb7",
+      "lastmod": "2026-12-08T00:33:22.799Z",
       "fetch_status": "ok"
     },
     {
@@ -1412,8 +1412,8 @@
       "md_url": "https://code.claude.com/docs/en/llm-gateway-protocol.md",
       "title": "Claude Code gateway compatibility guide",
       "category": "claude_code",
-      "sha256": "cd45264f75b77c2eb7cdf6b504e35b12d3d354a33351c2d292b35dcb9e48f60a",
-      "lastmod": "2026-12-07T21:24:32.874Z",
+      "sha256": "3db2671fb77eb18b5dd40b6bf3b60346349b6bfb2a3c795ae7747b681bfe06ff",
+      "lastmod": "2026-12-08T01:25:48.165Z",
       "fetch_status": "ok"
     },
     {
@@ -1523,7 +1523,7 @@
       "title": "Monitoring",
       "category": "claude_code",
       "sha256": "3891a894f7d16492872b7a7e17fcd47d679c30d57f2f17e8a57a26f9b012daeb",
-      "lastmod": "2026-12-07T19:17:09.989Z",
+      "lastmod": "2026-12-08T00:07:05.551Z",
       "fetch_status": "ok"
     },
     {
@@ -2204,8 +2204,8 @@
       "md_url": "https://code.claude.com/docs/en/settings.md",
       "title": "Settings files and precedence",
       "category": "claude_code",
-      "sha256": "cad06e15f5fdf90a0104b7a79c388777c638bbbbba20832d2944e5762957345c",
-      "lastmod": "2026-12-03T06:12:22.722Z",
+      "sha256": "4eb44d9ef6f5a3299d538e3369050516fbbfdf9a97425501d62519fcae304be7",
+      "lastmod": "2026-12-08T00:15:25.624Z",
       "fetch_status": "ok"
     },
     {
