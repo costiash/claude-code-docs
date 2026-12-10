@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-10T06:20:27.860966Z",
+  "generated_at": "2026-12-10T09:16:15.475981Z",
   "sources": [
     "https://platform.claude.com/sitemap.xml",
     "https://code.claude.com/docs/sitemap.xml",
@@ -1599,8 +1599,8 @@
       "md_url": "https://code.claude.com/docs/en/plugin-evals.md",
       "title": "Test plugins with evals",
       "category": "claude_code",
-      "sha256": "af4454593d0c13b5ee94a0798365d3655858092ee320eda1f073333e1688fd3e",
-      "lastmod": "2026-12-09T22:37:36.153Z",
+      "sha256": "72b135bf1d33f4f2a18b3720348c1027692e6a9e8cb610ef1fb689a3b1583a6a",
+      "lastmod": "2026-12-10T07:04:18.555Z",
       "fetch_status": "ok"
     },
     {
