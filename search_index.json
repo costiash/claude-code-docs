@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-10T09:16:20.468076Z",
+  "generated_at": "2026-12-10T15:16:27.756345Z",
   "pages": [
     {
       "filename": "changelog.md",
@@ -167919,8 +167919,8 @@
         "result": 70,
         "search": 66,
         "claude": 49,
-        "block": 40,
-        "citation": 34,
+        "block": 42,
+        "citation": 36,
         "content": 32,
         "tool": 29,
         "text": 17,
@@ -167939,13 +167939,14 @@
         "api": 9,
         "see": 9,
         "str": 9,
+        "must": 9,
         "application": 8,
         "model": 8,
         "same": 8,
-        "must": 8,
         "example": 8,
         "support": 7,
         "only": 7,
+        "each": 7,
         "both": 7,
         "field": 7,
         "http": 6,
@@ -167964,10 +167965,9 @@
         "rag": 5,
         "cloud": 5,
         "manag": 5,
-        "web": 5,
-        "each": 5
+        "web": 5
       },
-      "word_count": 8018
+      "word_count": 8039
     },
     {
       "filename": "docs__en__build-with-claude__skills-guide.md",

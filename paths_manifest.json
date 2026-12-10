@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-10T09:16:15.475981Z",
+  "generated_at": "2026-12-10T15:16:22.581819Z",
   "sources": [
     "https://platform.claude.com/sitemap.xml",
     "https://code.claude.com/docs/sitemap.xml",
@@ -11565,7 +11565,7 @@
       "md_url": "https://platform.claude.com/docs/en/build-with-claude/search-results.md",
       "title": "Search results",
       "category": "core_documentation",
-      "sha256": "f842783a5c7750978eede138d3838d15da9107591f6106e9e4c7b7f3011375c7",
+      "sha256": "2ab97025031c47256231845d8018fa8243dd23c0283b7b0f2da2830c9dd16ab2",
       "lastmod": null,
       "fetch_status": "ok"
     },
