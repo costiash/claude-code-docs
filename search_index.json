@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-11T03:16:52.276915Z",
+  "generated_at": "2026-12-11T12:17:34.511256Z",
   "pages": [
     {
       "filename": "changelog.md",
@@ -24578,13 +24578,13 @@
         "enable": 12,
         "timeout": 12,
         "user": 11,
-        "skill": 11,
         "stdio": 11,
         "need": 11,
         "entry": 11,
-        "project": 11
+        "project": 11,
+        "block": 11
       },
-      "word_count": 26485
+      "word_count": 26399
     },
     {
       "filename": "claude-code__mcp-quickstart.md",
