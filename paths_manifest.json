@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-11T15:17:07.724665Z",
+  "generated_at": "2026-12-11T18:16:32.703879Z",
   "sources": [
     "https://platform.claude.com/sitemap.xml",
     "https://code.claude.com/docs/sitemap.xml",
@@ -59,8 +59,8 @@
       "md_url": "https://code.claude.com/docs/en/agent-sdk/agent-loop.md",
       "title": "How the agent loop works",
       "category": "agent_sdk",
-      "sha256": "ee8e9f8543f8485177c3dc7c212f4632597d86e4c5e2388adee709519255e721",
-      "lastmod": "2026-12-04T22:54:50.512Z",
+      "sha256": "bb3f754bcd6d3d1f8d8977cdc021772aa08410515e380b1c9c02f123e769d1d7",
+      "lastmod": "2026-12-11T15:42:44.658Z",
       "fetch_status": "ok"
     },
     {
@@ -180,8 +180,8 @@
       "md_url": "https://code.claude.com/docs/en/agent-sdk/modifying-system-prompts.md",
       "title": "Modifying system prompts",
       "category": "agent_sdk",
-      "sha256": "fa26aa9c98f62f549512c74e3b75d02db1e66c328b3795ec4985c00732746e91",
-      "lastmod": "2026-12-02T12:11:34.803Z",
+      "sha256": "cdeac15dd699ba3a5c1cd0f74110bdb0ee286ec6398b71a87523bc0de8c3e55e",
+      "lastmod": "2026-12-11T15:42:44.658Z",
       "fetch_status": "ok"
     },
     {
@@ -818,8 +818,8 @@
       "md_url": "https://code.claude.com/docs/en/cli-reference.md",
       "title": "CLI reference",
       "category": "claude_code",
-      "sha256": "00862c808de4d86f6b37bb4530e4a003f9a4a289c1ac2f49d917e53a11fee62b",
-      "lastmod": "2026-12-11T14:04:47.642Z",
+      "sha256": "d2085dccb7837cbd82b859204517c956389978afbd0a3123b6aa24c15cecefcc",
+      "lastmod": "2026-12-11T15:42:44.658Z",
       "fetch_status": "ok"
     },
     {
@@ -1280,8 +1280,8 @@
       "md_url": "https://code.claude.com/docs/en/headless.md",
       "title": "Run Claude Code programmatically",
       "category": "claude_code",
-      "sha256": "a8b7b9d67e2d0c4a4d1e5b0efba464f7e115f115ee2564990d84b2d3b30c475a",
-      "lastmod": "2026-12-10T19:52:49.320Z",
+      "sha256": "5ba5a5cdb701cff7e2c42c7721b7873580f15c0f52c3b13db4d7d7318ddcc657",
+      "lastmod": "2026-12-11T15:42:44.658Z",
       "fetch_status": "ok"
     },
     {
@@ -1577,8 +1577,8 @@
       "md_url": "https://code.claude.com/docs/en/permissions.md",
       "title": "Configure permissions",
       "category": "claude_code",
-      "sha256": "7b686c77a703fe9a531d7f6f9fd791072ce0799643733c51daa5ca879d298002",
-      "lastmod": "2026-12-11T14:04:47.642Z",
+      "sha256": "ae163be1fcc99fdc3e8a190ae610c38b6b415d93b8a87ef9b58d0caee0f984c6",
+      "lastmod": "2026-12-11T15:43:24.286Z",
       "fetch_status": "ok"
     },
     {
@@ -2215,8 +2215,8 @@
       "md_url": "https://code.claude.com/docs/en/settings-example.md",
       "title": "Example settings files",
       "category": "claude_code",
-      "sha256": "4f08e30d9e0cafb3c9afe62dc900701c57fe9d49597399e762c083780a85a3df",
-      "lastmod": "2026-12-10T21:01:58.935Z",
+      "sha256": "01e4f9d561a2525cedd89c007d97e59b780adbc258d10abfd694af8316677169",
+      "lastmod": "2026-12-11T15:42:44.658Z",
       "fetch_status": "ok"
     },
     {
@@ -2226,8 +2226,8 @@
       "md_url": "https://code.claude.com/docs/en/settings-reference.md",
       "title": "All settings",
       "category": "claude_code",
-      "sha256": "ce571717a092508a3eed2e3e5c4a3b785f4f711cd0f37aba900ff8bb0e3595dd",
-      "lastmod": "2026-12-11T14:08:36.139Z",
+      "sha256": "3bb9ae1d23ba5321882dbbd7c9da7da0736e3fc5807a710301cccb038c625cdd",
+      "lastmod": "2026-12-11T15:43:24.286Z",
       "fetch_status": "ok"
     },
     {
@@ -2699,7 +2699,7 @@
       "md_url": "https://platform.claude.com/docs/en/agents-and-tools/mcp-connector.md",
       "title": "MCP connector",
       "category": "agents_and_tools",
-      "sha256": "ff97ee6dbda7e9d1fa9db661c4b095f0c4e84918bcf613de5f1ef449acfb98fc",
+      "sha256": "ca0fb5433a0d2c4fb15143bc668fa6b232bd616a456829e265508b167d603fe9",
       "lastmod": null,
       "fetch_status": "ok"
     },
@@ -3128,7 +3128,7 @@
       "md_url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-runner.md",
       "title": "Tool runner (SDK)",
       "category": "agents_and_tools",
-      "sha256": "198aa0044d4e34ce046ec90d6a107dcaf9eb300a073d9ce57b244f99f08b18e4",
+      "sha256": "fd5095e7d9ed88d4a9d00530ffbdac095e861895db71b286c2b54d0188f8ebd4",
       "lastmod": null,
       "fetch_status": "ok"
     },
@@ -11807,7 +11807,7 @@
       "md_url": "https://platform.claude.com/docs/en/build-with-claude/vision.md",
       "title": "Overview",
       "category": "core_documentation",
-      "sha256": "ec7b3b0885559efc12d901872490ad2ae6a70b7b26ceb959fb49440ad5cfd062",
+      "sha256": "08cc9f18dab51895c3015f23bfeb9842caa31e7cdc45744e86339af771bb4bd1",
       "lastmod": null,
       "fetch_status": "ok"
     },
@@ -11873,7 +11873,7 @@
       "md_url": "https://platform.claude.com/docs/en/cli-sdks-libraries/cli/quickstart.md",
       "title": "Quickstart",
       "category": "core_documentation",
-      "sha256": "00fdd7e041c36da5b0f0573a3fa5a3c2cb9ecba40a2f161230260d4c80d6268c",
+      "sha256": "bc3b6fa7f11bc9978a94928030c0182bd5ed06560f093843eb11bb35ad0274f7",
       "lastmod": null,
       "fetch_status": "ok"
     },
@@ -11884,7 +11884,7 @@
       "md_url": "https://platform.claude.com/docs/en/cli-sdks-libraries/cli/scripting.md",
       "title": "Scripting and automation",
       "category": "core_documentation",
-      "sha256": "55bef66b58d6f7b976822a92483266fcc0236b443d71f64cb482f40caa2b8fd0",
+      "sha256": "c65f5538dc1c291342659d4c38874a7d7a404f46d63f103af621f0d20f5c8f1e",
       "lastmod": null,
       "fetch_status": "ok"
     },
@@ -11906,7 +11906,7 @@
       "md_url": "https://platform.claude.com/docs/en/cli-sdks-libraries/cli/using.md",
       "title": "Using the CLI",
       "category": "core_documentation",
-      "sha256": "badc455f37c185374bb7dd8ccd45121d7c9ecb6c93172e583708317d0f2017e1",
+      "sha256": "b359243205723057e004682174fb004b80418a7ecbfd02d6b9317ad0503c449e",
       "lastmod": null,
       "fetch_status": "ok"
     },
@@ -11928,7 +11928,7 @@
       "md_url": "https://platform.claude.com/docs/en/cli-sdks-libraries/libraries/openai-sdk.md",
       "title": "OpenAI SDK compatibility",
       "category": "core_documentation",
-      "sha256": "ba89776b50bae9c13aa3d42b9dabb2abc5cf812f8d3ed74b8e42062a146cb526",
+      "sha256": "cee05bd4084edb208fbea2b1c65851b156ca4229cff68461cd5f4ad8acdbd611",
       "lastmod": null,
       "fetch_status": "ok"
     },
@@ -11950,7 +11950,7 @@
       "md_url": "https://platform.claude.com/docs/en/cli-sdks-libraries/overview.md",
       "title": "Overview",
       "category": "core_documentation",
-      "sha256": "534054eb54bcda1830a85cb153043e3f88ae40f95f495a533c1bc935b059f07f",
+      "sha256": "8219bb5af74ec6c2a8dccf6539c894bb7b8bbad2fff61889f6008fb6eb314af1",
       "lastmod": null,
       "fetch_status": "ok"
     },
@@ -11961,7 +11961,7 @@
       "md_url": "https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/csharp.md",
       "title": "C#",
       "category": "core_documentation",
-      "sha256": "950654431305e1e094e36f0bc8e8a63ac56c5a8ea8f0a3aaf69b0e6631554531",
+      "sha256": "be2c2da7ae6f99716426c66620e184396d14a2a02259a5883e35907f4ec25350",
       "lastmod": null,
       "fetch_status": "ok"
     },
@@ -11972,7 +11972,7 @@
       "md_url": "https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/go.md",
       "title": "Go",
       "category": "core_documentation",
-      "sha256": "716d349f9720a515b76d79ab9939f49b0d50e7e3297d85851123c0528c9378e0",
+      "sha256": "9ba0d79324cee4efd62bdf6833b721a0676cb8344427e3d834398a2c1d6b06a2",
       "lastmod": null,
       "fetch_status": "ok"
     },
@@ -11983,7 +11983,7 @@
       "md_url": "https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/java.md",
       "title": "Java",
       "category": "core_documentation",
-      "sha256": "6f22e57b62f70106efa562ac1d21a45118cd4d30b08511ed92ab18258c61b3d5",
+      "sha256": "2440fb6dd0c2eda0d6883ce7f3e1d4be31b718e0194527662cf10a114f132408",
       "lastmod": null,
       "fetch_status": "ok"
     },
@@ -11994,7 +11994,7 @@
       "md_url": "https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/php.md",
       "title": "PHP",
       "category": "core_documentation",
-      "sha256": "433f4a4b6503ae9057ce2885a3f1b12e157a0edc40c1a9c434773c9229e22269",
+      "sha256": "d0edc3991b8785af50f85b534788a28d8215f846633bcb3c9976a2ec4970ec94",
       "lastmod": null,
       "fetch_status": "ok"
     },
@@ -12005,7 +12005,7 @@
       "md_url": "https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/python.md",
       "title": "Python",
       "category": "core_documentation",
-      "sha256": "3e6dbe31d4104b677302d5b436acb20d5fa07094a7095de8f232a84e4f6893e9",
+      "sha256": "7b982e54877137565e5cdd4afb0bdf5eea073b9fa98ebc8716400ab53933cfa0",
       "lastmod": null,
       "fetch_status": "ok"
     },
@@ -12016,7 +12016,7 @@
       "md_url": "https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/ruby.md",
       "title": "Ruby",
       "category": "core_documentation",
-      "sha256": "e8c61cb994d15cd17bc821d7c8172672eae444eb6d7805324cf2301042c53479",
+      "sha256": "9b67f8e08e9044219d8e1708d85e4a7f5eb1c12f7b99cb071846718874fdc3ad",
       "lastmod": null,
       "fetch_status": "ok"
     },
@@ -12049,7 +12049,7 @@
       "md_url": "https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/terraform/behavior.md",
       "title": "How the provider behaves",
       "category": "core_documentation",
-      "sha256": "d6c4236c97d0446572b6587136ab305fedb563f54cc95f1356e6c6ac684d7b8c",
+      "sha256": "ce59af4de30a852b68a09e21901e8567437e543b19b8d97a762f838a7caad754",
       "lastmod": null,
       "fetch_status": "ok"
     },
@@ -12071,7 +12071,7 @@
       "md_url": "https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/typescript.md",
       "title": "TypeScript",
       "category": "core_documentation",
-      "sha256": "146295c5cfb646229439d115ebc55ac6fac194f1d8d58f1180d53b7f67241911",
+      "sha256": "b4696e2028f15143bbd447772e2f923d40945a02f3b5f9cae96fd84ef4722202",
       "lastmod": null,
       "fetch_status": "ok"
     },
@@ -12236,7 +12236,7 @@
       "md_url": "https://platform.claude.com/docs/en/manage-claude/claude-tag-api.md",
       "title": "Claude Tag API",
       "category": "core_documentation",
-      "sha256": "8ad17c21935a48cb494d0921a8829da8ab8868b109ece13d81252578da55ab81",
+      "sha256": "b1d6fe9b35f48a9f67cfff3c0d54e4b9a1c25077f663df2a24156c7b603d1de1",
       "lastmod": null,
       "fetch_status": "ok"
     },
