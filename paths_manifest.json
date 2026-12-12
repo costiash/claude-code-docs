@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-12T03:16:43.051140Z",
+  "generated_at": "2026-12-12T18:16:18.735954Z",
   "sources": [
     "https://platform.claude.com/sitemap.xml",
     "https://code.claude.com/docs/sitemap.xml",
@@ -2644,7 +2644,7 @@
       "md_url": "https://platform.claude.com/docs/en/about-claude/use-case-guides/content-moderation.md",
       "title": "Content moderation",
       "category": "about_claude",
-      "sha256": "648df350eb2eede1448515b35583172f95a6b7e3175d2bd0850f48a315f46f20",
+      "sha256": "c7d4c53e4852432686bb79c688884f6defc74ead1bc1c176c72bbac184fba21f",
       "lastmod": null,
       "fetch_status": "ok"
     },
@@ -2655,7 +2655,7 @@
       "md_url": "https://platform.claude.com/docs/en/about-claude/use-case-guides/customer-support-chat.md",
       "title": "Customer support agent",
       "category": "about_claude",
-      "sha256": "34c194c4f528bfb9d3fdeb09593b2bac6a7cd492813a44cfce42c605f11405ce",
+      "sha256": "32acdf6dbf5143a795ab01c92cc36ed5f42e3bd475f5ad302b0e837ec7f42e0d",
       "lastmod": null,
       "fetch_status": "ok"
     },
@@ -2666,7 +2666,7 @@
       "md_url": "https://platform.claude.com/docs/en/about-claude/use-case-guides/legal-summarization.md",
       "title": "Legal summarization",
       "category": "about_claude",
-      "sha256": "7251b05d23d1b7b1525809b2913999ac2f71cd540a9b099c1e73bc97fb1cc0af",
+      "sha256": "079ed709df7dd71f3d3964a9039b7eb829b06a47a426b467bee578aff2e6fd68",
       "lastmod": null,
       "fetch_status": "ok"
     },
@@ -3183,7 +3183,7 @@
       "md_url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-runner.md",
       "title": "Tool runner (SDK)",
       "category": "agents_and_tools",
-      "sha256": "fd5095e7d9ed88d4a9d00530ffbdac095e861895db71b286c2b54d0188f8ebd4",
+      "sha256": "3a17701a4dde978f3130d65439e3c3042ee516945530f93fb628158e71194bea",
       "lastmod": null,
       "fetch_status": "ok"
     },
@@ -11400,7 +11400,7 @@
       "md_url": "https://platform.claude.com/docs/en/build-with-claude/effort.md",
       "title": "Overview",
       "category": "core_documentation",
-      "sha256": "2e036d09b812e55b1c391e08d1fefd58736ebed1c08412ccc008c1e2123702b4",
+      "sha256": "9ed9f5e001cc50dedc40a21eef493de158c7b024f15652963761ba73249ecffb",
       "lastmod": null,
       "fetch_status": "ok"
     },
@@ -12687,7 +12687,7 @@
       "md_url": "https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/external-storage.md",
       "title": "Setup guide",
       "category": "core_documentation",
-      "sha256": "42eb1034d50a7f979e68ae82d3c7c30c6ce232adac6fb1a993dd1a60578a6aa6",
+      "sha256": "058b04c3423231d067b71362874f17cb0029f36feac1b4ade638ce61f31e5bbc",
       "lastmod": null,
       "fetch_status": "ok"
     },
@@ -13039,7 +13039,7 @@
       "md_url": "https://platform.claude.com/docs/en/manage-claude/opentelemetry/sdk.md",
       "title": "Get Anthropic SDK spans",
       "category": "core_documentation",
-      "sha256": "ecc76b81a6e9bea5d3b9996cfe50f24c855e068f8f36a5744bdc0977d9657961",
+      "sha256": "191ca4109081b436e16cd1394ce917f0664176ce8664c89d37dfd98d011dcbb3",
       "lastmod": null,
       "fetch_status": "ok"
     },
@@ -13721,7 +13721,7 @@
       "md_url": "https://platform.claude.com/docs/en/managed-agents/quickstart.md",
       "title": "Quickstart",
       "category": "core_documentation",
-      "sha256": "5630cf7352c32f4e3a53275f7678cc90a4f30d261c3a1b6f19f790b9ce7f1280",
+      "sha256": "cbe61d207a58d7bddf2478367466d6088e1ccb7f6bb2392e2316df4b58c996d8",
       "lastmod": null,
       "fetch_status": "ok"
     },
@@ -14865,7 +14865,7 @@
       "md_url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/increase-consistency.md",
       "title": "Increase output consistency",
       "category": "test_and_evaluate",
-      "sha256": "b7dbb60aa4ca4a63e18da36403d6a626de8204d664a63092707ccc6ab23afd3f",
+      "sha256": "d0eb2f0c41099d43f56171bf2e6bdbf093a7af9e70a77b16044a5d4742bfea33",
       "lastmod": null,
       "fetch_status": "ok"
     },
@@ -14876,7 +14876,7 @@
       "md_url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks.md",
       "title": "Mitigate jailbreaks",
       "category": "test_and_evaluate",
-      "sha256": "6cc36ea7cd1429c61fae7b5fc922ef2b0a5da82f1ce631f04b806c7c4c6e596e",
+      "sha256": "d1d5bee520b8b2437e3603cb9d86f3d03f96c76f716515d35f17c12992e54464",
       "lastmod": null,
       "fetch_status": "ok"
     },
@@ -14898,7 +14898,7 @@
       "md_url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-latency.md",
       "title": "Reducing latency",
       "category": "test_and_evaluate",
-      "sha256": "05881ed07d41fdd829476a9dae5259d6ba848028f8013a1747c199fd5e4c613f",
+      "sha256": "7a84b88627c0cb30f6a162b47761ccfe4701ef3cba3c3f3a6fc691d8c38dbc70",
       "lastmod": null,
       "fetch_status": "ok"
     },

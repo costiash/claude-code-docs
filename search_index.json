@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-12T03:16:49.882844Z",
+  "generated_at": "2026-12-12T18:16:22.758241Z",
   "pages": [
     {
       "filename": "changelog.md",
@@ -42692,7 +42692,7 @@
         "post": 5,
         "consider": 5
       },
-      "word_count": 12761
+      "word_count": 12758
     },
     {
       "filename": "docs__en__about-claude__use-case-guides__customer-support-chat.md",
@@ -42838,7 +42838,7 @@
         "evaluate": 7,
         "test": 7
       },
-      "word_count": 6044
+      "word_count": 6043
     },
     {
       "filename": "docs__en__about-claude__use-case-guides__legal-summarization.md",
@@ -42956,7 +42956,7 @@
         "guide": 7,
         "creat": 7
       },
-      "word_count": 6493
+      "word_count": 6489
     },
     {
       "filename": "docs__en__about-claude__use-case-guides__overview.md",
@@ -48970,7 +48970,7 @@
         "such": 8,
         "clas": 8
       },
-      "word_count": 7191
+      "word_count": 7189
     },
     {
       "filename": "docs__en__agents-and-tools__tool-use__tool-search-tool.md",
@@ -166406,19 +166406,19 @@
         }
       ],
       "terms": {
-        "claude": 208,
+        "claude": 219,
         "effort": 116,
-        "opu": 70,
+        "opu": 74,
         "think": 58,
         "level": 48,
         "model": 47,
-        "fable": 34,
+        "fable": 36,
+        "sonnet": 35,
         "default": 34,
         "task": 34,
-        "sonnet": 33,
+        "mytho": 29,
         "token": 28,
         "prompt": 28,
-        "mytho": 27,
         "set": 27,
         "support": 24,
         "work": 23,
@@ -166429,7 +166429,7 @@
         "request": 18,
         "tool": 18,
         "cod": 18,
-        "haiku": 16,
+        "haiku": 17,
         "per": 16,
         "start": 16,
         "platform": 15,
@@ -166455,9 +166455,9 @@
         "chang": 10,
         "workload": 10,
         "adaptive": 9,
-        "run": 9
+        "available": 9
       },
-      "word_count": 4107
+      "word_count": 4147
     },
     {
       "filename": "docs__en__build-with-claude__effort-per-message.md",
@@ -184072,7 +184072,7 @@
         "version": 6,
         "environment": 6
       },
-      "word_count": 3480
+      "word_count": 3479
     },
     {
       "filename": "docs__en__manage-claude__organization-webhooks.md",
@@ -191140,7 +191140,7 @@
         "set": 6,
         "wsl": 6
       },
-      "word_count": 3891
+      "word_count": 3890
     },
     {
       "filename": "docs__en__managed-agents__reference.md",
@@ -201183,7 +201183,7 @@
         "trait": 2,
         "scenario": 2
       },
-      "word_count": 1535
+      "word_count": 1534
     },
     {
       "filename": "docs__en__test-and-evaluate__strengthen-guardrails__mitigate-jailbreaks.md",
@@ -201261,7 +201261,7 @@
         "don": 3,
         "structur": 3
       },
-      "word_count": 1597
+      "word_count": 1596
     },
     {
       "filename": "docs__en__test-and-evaluate__strengthen-guardrails__reduce-hallucinations.md",
