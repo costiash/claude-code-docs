@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-15T03:18:47.011131Z",
+  "generated_at": "2026-12-15T06:19:33.134771Z",
   "sources": [
     "https://platform.claude.com/sitemap.xml",
     "https://code.claude.com/docs/sitemap.xml",
@@ -12896,7 +12896,7 @@
       "md_url": "https://platform.claude.com/docs/en/manage-claude/compliance-sessions.md",
       "title": "Session transcripts",
       "category": "core_documentation",
-      "sha256": "6b67824a10fe36d1d01960fcf4dd39ddb5bf83d2b662662f77123815268883ff",
+      "sha256": "dc844e36cb457e66de11fc8e5e23372d0772359d98547d22ed1a538124be56f7",
       "lastmod": null,
       "fetch_status": "ok"
     },
@@ -13116,7 +13116,7 @@
       "md_url": "https://platform.claude.com/docs/en/manage-claude/inference-hooks-endpoint.md",
       "title": "Build an integration",
       "category": "core_documentation",
-      "sha256": "e842eff8b3cac06f0e12d752338a3dc4b1dc3ccdccff2aa2a0b2c61916221ab4",
+      "sha256": "80388f7f8aaa19f5e8f34530b8ad485727fca463d62b0d0e68cbc9827cd0f222",
       "lastmod": null,
       "fetch_status": "ok"
     },
@@ -13323,9 +13323,20 @@
       "filename": "docs__en__manage-claude__plugins-api.md",
       "url": "https://platform.claude.com/docs/en/manage-claude/plugins-api",
       "md_url": "https://platform.claude.com/docs/en/manage-claude/plugins-api.md",
-      "title": "Plugins API",
+      "title": "Overview",
       "category": "core_documentation",
       "sha256": "e57d4dbbf086e28a9367ab589abb4b53a98e422f52e31204b49e2bdc86d5612b",
+      "lastmod": null,
+      "fetch_status": "ok"
+    },
+    {
+      "id": "docs/en/manage-claude/plugins-api/troubleshooting",
+      "filename": "docs__en__manage-claude__plugins-api__troubleshooting.md",
+      "url": "https://platform.claude.com/docs/en/manage-claude/plugins-api/troubleshooting",
+      "md_url": "https://platform.claude.com/docs/en/manage-claude/plugins-api/troubleshooting.md",
+      "title": "Troubleshooting",
+      "category": "core_documentation",
+      "sha256": "affe45fd38032abc0cf3b7365d6098019ffbe68551349fe19d2be0754bd96724",
       "lastmod": null,
       "fetch_status": "ok"
     },
@@ -13403,6 +13414,39 @@
       "title": "Usage and Cost Analytics API",
       "category": "core_documentation",
       "sha256": "ba7848dc008299d6301e9885cc82fa0b7665eb524499bef70cc51e5629cca7af",
+      "lastmod": null,
+      "fetch_status": "ok"
+    },
+    {
+      "id": "docs/en/manage-claude/usage-cost-analytics-api/projects-and-project-tags",
+      "filename": "docs__en__manage-claude__usage-cost-analytics-api__projects-and-project-tags.md",
+      "url": "https://platform.claude.com/docs/en/manage-claude/usage-cost-analytics-api/projects-and-project-tags",
+      "md_url": "https://platform.claude.com/docs/en/manage-claude/usage-cost-analytics-api/projects-and-project-tags.md",
+      "title": "Overview",
+      "category": "core_documentation",
+      "sha256": "eabc9ccf7ac8da339951aad52f7a1a85549a564a3abb54c948f2a90029a4b131",
+      "lastmod": null,
+      "fetch_status": "ok"
+    },
+    {
+      "id": "docs/en/manage-claude/usage-cost-analytics-api/projects-and-project-tags/rules-and-limits",
+      "filename": "docs__en__manage-claude__usage-cost-analytics-api__projects-and-project-tags__rules-and-limits.md",
+      "url": "https://platform.claude.com/docs/en/manage-claude/usage-cost-analytics-api/projects-and-project-tags/rules-and-limits",
+      "md_url": "https://platform.claude.com/docs/en/manage-claude/usage-cost-analytics-api/projects-and-project-tags/rules-and-limits.md",
+      "title": "Rules and limits",
+      "category": "core_documentation",
+      "sha256": "9fe259f33877d3d9aede7f407a6f4ac3bfca652ac7a155a773653a54dab0c93c",
+      "lastmod": null,
+      "fetch_status": "ok"
+    },
+    {
+      "id": "docs/en/manage-claude/usage-cost-analytics-api/projects-and-project-tags/troubleshooting",
+      "filename": "docs__en__manage-claude__usage-cost-analytics-api__projects-and-project-tags__troubleshooting.md",
+      "url": "https://platform.claude.com/docs/en/manage-claude/usage-cost-analytics-api/projects-and-project-tags/troubleshooting",
+      "md_url": "https://platform.claude.com/docs/en/manage-claude/usage-cost-analytics-api/projects-and-project-tags/troubleshooting.md",
+      "title": "Troubleshooting",
+      "category": "core_documentation",
+      "sha256": "cfed79c84485d36749d718a6ea967c63781a9adfb88f48cc0e3fe238ea706d47",
       "lastmod": null,
       "fetch_status": "ok"
     },

@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-15T03:18:51.713857Z",
+  "generated_at": "2026-12-15T06:19:39.793022Z",
   "pages": [
     {
       "filename": "changelog.md",
@@ -183597,6 +183597,10 @@
           "level": 3
         },
         {
+          "text": "Text that Anthropic adds to user messages",
+          "level": 3
+        },
+        {
           "text": "Retention and deletion",
           "level": 2
         },
@@ -183610,15 +183614,15 @@
         }
       ],
       "terms": {
-        "session": 263,
-        "claude": 111,
+        "session": 267,
+        "claude": 114,
         "return": 71,
         "endpoint": 63,
+        "user": 57,
         "list": 56,
-        "user": 56,
-        "transcript": 50,
+        "transcript": 55,
+        "project": 51,
         "run": 49,
-        "project": 49,
         "local": 41,
         "content": 41,
         "organization": 39,
@@ -183627,41 +183631,41 @@
         "call": 35,
         "each": 34,
         "request": 34,
+        "remote": 32,
         "start": 31,
         "task": 31,
         "compliance": 30,
         "see": 30,
-        "remote": 30,
+        "message": 29,
         "code": 28,
+        "new": 28,
         "one": 28,
         "retention": 28,
         "default": 28,
-        "new": 27,
-        "doe": 26,
+        "doe": 27,
+        "block": 26,
         "tool": 25,
-        "block": 25,
         "only": 24,
         "cloud": 24,
         "key": 23,
         "filter": 23,
         "google": 23,
-        "message": 23,
         "delet": 23,
         "cowork": 22,
+        "tag": 22,
+        "also": 22,
         "result": 21,
-        "also": 21,
         "time": 21,
         "period": 20,
+        "text": 20,
         "conversation": 19,
         "activity": 19,
         "set": 18,
         "captur": 18,
         "record": 18,
-        "own": 18,
-        "through": 17,
-        "page": 17
+        "own": 18
       },
-      "word_count": 7808
+      "word_count": 8014
     },
     {
       "filename": "docs__en__manage-claude__data-residency.md",
@@ -185847,7 +185851,7 @@
         "deny": 11,
         "trip": 11
       },
-      "word_count": 7271
+      "word_count": 7275
     },
     {
       "filename": "docs__en__manage-claude__inference-hooks-file-checks.md",
@@ -187920,7 +187924,7 @@
     {
       "filename": "docs__en__manage-claude__plugins-api.md",
       "id": "docs/en/manage-claude/plugins-api",
-      "title": "Plugins API",
+      "title": "Overview",
       "category": "core_documentation",
       "url": "https://platform.claude.com/docs/en/manage-claude/plugins-api",
       "headings": [
@@ -188198,6 +188202,116 @@
         "send": 28
       },
       "word_count": 18854
+    },
+    {
+      "filename": "docs__en__manage-claude__plugins-api__troubleshooting.md",
+      "id": "docs/en/manage-claude/plugins-api/troubleshooting",
+      "title": "Troubleshooting",
+      "category": "core_documentation",
+      "url": "https://platform.claude.com/docs/en/manage-claude/plugins-api/troubleshooting",
+      "headings": [
+        {
+          "text": "If the scan blocks a version",
+          "level": 2
+        },
+        {
+          "text": "During the setup",
+          "level": 3
+        },
+        {
+          "text": "For a new build",
+          "level": 3
+        },
+        {
+          "text": "If the scan ends in an error",
+          "level": 2
+        },
+        {
+          "text": "Fix an archive that the scan refused",
+          "level": 3
+        },
+        {
+          "text": "Store a new version",
+          "level": 3
+        },
+        {
+          "text": "Get a new scan",
+          "level": 3
+        },
+        {
+          "text": "Check an unavailable result",
+          "level": 3
+        },
+        {
+          "text": "If an upload fails",
+          "level": 2
+        },
+        {
+          "text": "Retries by the SDK",
+          "level": 3
+        },
+        {
+          "text": "If an upload returns `registration_pending`",
+          "level": 3
+        },
+        {
+          "text": "Find out whether an upload was stored",
+          "level": 3
+        }
+      ],
+      "terms": {
+        "version": 75,
+        "upload": 55,
+        "plugin": 48,
+        "scan": 46,
+        "new": 31,
+        "again": 24,
+        "fil": 22,
+        "stor": 21,
+        "response": 20,
+        "see": 17,
+        "check": 17,
+        "result": 16,
+        "read": 15,
+        "same": 13,
+        "one": 13,
+        "error": 12,
+        "own": 12,
+        "send": 12,
+        "api": 11,
+        "member": 11,
+        "first": 11,
+        "serv": 11,
+        "fail": 10,
+        "whether": 10,
+        "cannot": 10,
+        "after": 10,
+        "step": 10,
+        "get": 10,
+        "create": 10,
+        "claude": 9,
+        "content": 9,
+        "return": 8,
+        "marketplace": 8,
+        "build": 8,
+        "pinn": 8,
+        "run": 8,
+        "section": 7,
+        "other": 7,
+        "limit": 7,
+        "scann": 7,
+        "follow": 7,
+        "later": 7,
+        "earlier": 7,
+        "contact": 7,
+        "support": 7,
+        "store": 7,
+        "request": 7,
+        "attempt": 7,
+        "end": 6,
+        "still": 6
+      },
+      "word_count": 2467
     },
     {
       "filename": "docs__en__manage-claude__project-tags.md",
@@ -189028,6 +189142,312 @@
         "only": 9
       },
       "word_count": 6824
+    },
+    {
+      "filename": "docs__en__manage-claude__usage-cost-analytics-api__projects-and-project-tags.md",
+      "id": "docs/en/manage-claude/usage-cost-analytics-api/projects-and-project-tags",
+      "title": "Overview",
+      "category": "core_documentation",
+      "url": "https://platform.claude.com/docs/en/manage-claude/usage-cost-analytics-api/projects-and-project-tags",
+      "headings": [
+        {
+          "text": "When to use reports by project and project tag",
+          "level": 2
+        },
+        {
+          "text": "How reports by project and project tag work",
+          "level": 2
+        },
+        {
+          "text": "Before you begin",
+          "level": 2
+        },
+        {
+          "text": "Get a month\u2019s cost by project and project tag",
+          "level": 2
+        },
+        {
+          "text": "Request the report",
+          "level": 3
+        },
+        {
+          "text": "Match project IDs to names",
+          "level": 3
+        },
+        {
+          "text": "Check the result",
+          "level": 2
+        },
+        {
+          "text": "Change what the report covers",
+          "level": 2
+        },
+        {
+          "text": "Considerations",
+          "level": 2
+        },
+        {
+          "text": "Availability",
+          "level": 2
+        },
+        {
+          "text": "More on reports by project and project tag",
+          "level": 2
+        },
+        {
+          "text": "Reference",
+          "level": 2
+        },
+        {
+          "text": "Related topics",
+          "level": 2
+        }
+      ],
+      "terms": {
+        "project": 90,
+        "tag": 47,
+        "cost": 28,
+        "report": 25,
+        "usage": 22,
+        "claude": 22,
+        "row": 19,
+        "each": 16,
+        "api": 13,
+        "group": 12,
+        "value": 12,
+        "analytic": 11,
+        "one": 10,
+        "request": 10,
+        "month": 9,
+        "key": 9,
+        "code": 8,
+        "total": 8,
+        "spend": 7,
+        "organization": 7,
+        "set": 7,
+        "get": 7,
+        "csharp": 7,
+        "enterprise": 6,
+        "work": 6,
+        "both": 6,
+        "only": 6,
+        "page": 6,
+        "endpoint": 6,
+        "limit": 6,
+        "before": 6,
+        "send": 6,
+        "cardgroup": 6,
+        "card": 6,
+        "own": 5,
+        "nam": 5,
+        "ids": 5,
+        "same": 5,
+        "match": 5,
+        "change": 5,
+        "list": 5,
+        "title": 4,
+        "http": 4,
+        "platform": 4,
+        "com": 4,
+        "doc": 4,
+        "manage": 4,
+        "want": 4,
+        "usd": 4,
+        "two": 4
+      },
+      "word_count": 1837
+    },
+    {
+      "filename": "docs__en__manage-claude__usage-cost-analytics-api__projects-and-project-tags__rules-and-limits.md",
+      "id": "docs/en/manage-claude/usage-cost-analytics-api/projects-and-project-tags/rules-and-limits",
+      "title": "Rules and limits",
+      "category": "core_documentation",
+      "url": "https://platform.claude.com/docs/en/manage-claude/usage-cost-analytics-api/projects-and-project-tags/rules-and-limits",
+      "headings": [
+        {
+          "text": "Group and filter parameters",
+          "level": 2
+        },
+        {
+          "text": "Project tag filters in request logs",
+          "level": 2
+        },
+        {
+          "text": "Project tag keys and values",
+          "level": 2
+        },
+        {
+          "text": "Limits on grouping by project or project tag",
+          "level": 2
+        },
+        {
+          "text": "Parent organization keys",
+          "level": 2
+        },
+        {
+          "text": "How usage is assigned to projects",
+          "level": 2
+        },
+        {
+          "text": "Upgraded projects in reports",
+          "level": 2
+        }
+      ],
+      "terms": {
+        "project": 62,
+        "tag": 39,
+        "key": 26,
+        "usage": 21,
+        "filter": 17,
+        "value": 17,
+        "request": 15,
+        "group": 14,
+        "limit": 13,
+        "row": 12,
+        "valu": 11,
+        "csharp": 11,
+        "rul": 10,
+        "url": 10,
+        "organization": 10,
+        "java": 10,
+        "php": 10,
+        "report": 8,
+        "apply": 7,
+        "each": 7,
+        "upgrad": 6,
+        "one": 6,
+        "curl": 6,
+        "cli": 6,
+        "dimension": 6,
+        "chat": 6,
+        "cost": 5,
+        "api": 5,
+        "get": 5,
+        "only": 5,
+        "ids": 5,
+        "under": 5,
+        "list": 5,
+        "such": 5,
+        "claude": 4,
+        "analytic": 4,
+        "parameter": 4,
+        "both": 4,
+        "keep": 4,
+        "form": 4,
+        "start": 4,
+        "return": 4,
+        "error": 4,
+        "also": 4,
+        "another": 4,
+        "set": 4,
+        "session": 4,
+        "cowork": 4,
+        "before": 4,
+        "parent": 3
+      },
+      "word_count": 1371
+    },
+    {
+      "filename": "docs__en__manage-claude__usage-cost-analytics-api__projects-and-project-tags__troubleshooting.md",
+      "id": "docs/en/manage-claude/usage-cost-analytics-api/projects-and-project-tags/troubleshooting",
+      "title": "Troubleshooting",
+      "category": "core_documentation",
+      "url": "https://platform.claude.com/docs/en/manage-claude/usage-cost-analytics-api/projects-and-project-tags/troubleshooting",
+      "headings": [
+        {
+          "text": "Start with the latest version",
+          "level": 2
+        },
+        {
+          "text": "A request returns a `400` error",
+          "level": 2
+        },
+        {
+          "text": "Every row has no project or no tag value",
+          "level": 2
+        },
+        {
+          "text": "Some rows have no project or no tag value",
+          "level": 2
+        },
+        {
+          "text": "A tagged project shows the previous value or no value",
+          "level": 2
+        },
+        {
+          "text": "The rows don\u2019t add up to the total",
+          "level": 2
+        },
+        {
+          "text": "A past month\u2019s rows changed",
+          "level": 2
+        },
+        {
+          "text": "A project tag filter returns no rows or all usage",
+          "level": 2
+        },
+        {
+          "text": "A project appears in more than one row",
+          "level": 2
+        },
+        {
+          "text": "A project has no name",
+          "level": 2
+        }
+      ],
+      "terms": {
+        "project": 57,
+        "tag": 35,
+        "usage": 22,
+        "row": 22,
+        "value": 20,
+        "request": 15,
+        "organization": 14,
+        "group": 12,
+        "report": 11,
+        "java": 11,
+        "key": 10,
+        "csharp": 10,
+        "check": 9,
+        "cost": 8,
+        "php": 8,
+        "filter": 7,
+        "chang": 7,
+        "valu": 7,
+        "total": 6,
+        "each": 6,
+        "chat": 6,
+        "claude": 5,
+        "page": 5,
+        "list": 5,
+        "start": 5,
+        "change": 5,
+        "every": 5,
+        "show": 5,
+        "some": 5,
+        "one": 5,
+        "match": 5,
+        "ids": 5,
+        "get": 5,
+        "range": 5,
+        "analytic": 4,
+        "api": 4,
+        "add": 4,
+        "cause": 4,
+        "doesn": 4,
+        "name": 4,
+        "other": 4,
+        "outside": 4,
+        "own": 4,
+        "same": 4,
+        "between": 4,
+        "month": 4,
+        "fix": 3,
+        "error": 3,
+        "find": 3,
+        "don": 3
+      },
+      "word_count": 1203
     },
     {
       "filename": "docs__en__manage-claude__usage-cost-api.md",
