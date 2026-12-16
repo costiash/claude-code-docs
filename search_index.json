@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-16T09:18:19.695163Z",
+  "generated_at": "2026-12-16T12:18:55.150403Z",
   "pages": [
     {
       "filename": "changelog.md",
@@ -199696,6 +199696,80 @@
         "cleanup": 5
       },
       "word_count": 1574
+    },
+    {
+      "filename": "docs__en__managed-agents__self-hosted__sandbox-files.md",
+      "id": "docs/en/managed-agents/self-hosted/sandbox-files",
+      "title": "Sandbox files",
+      "category": "core_documentation",
+      "url": "https://platform.claude.com/docs/en/managed-agents/self-hosted/sandbox-files",
+      "headings": [
+        {
+          "text": "Moving data in and out",
+          "level": 2
+        },
+        {
+          "text": "How long files last",
+          "level": 2
+        },
+        {
+          "text": "The 1-hour limit",
+          "level": 2
+        }
+      ],
+      "terms": {
+        "fil": 15,
+        "sandbox": 13,
+        "session": 11,
+        "agent": 7,
+        "work": 7,
+        "directory": 7,
+        "volume": 7,
+        "limit": 6,
+        "hour": 6,
+        "kubernet": 6,
+        "docker": 6,
+        "compose": 6,
+        "tab": 6,
+        "turn": 6,
+        "claude": 5,
+        "long": 5,
+        "after": 5,
+        "idle": 5,
+        "last": 4,
+        "run": 4,
+        "start": 4,
+        "about": 4,
+        "new": 4,
+        "set": 4,
+        "title": 3,
+        "self": 3,
+        "host": 3,
+        "manag": 3,
+        "keep": 3,
+        "within": 3,
+        "day": 3,
+        "time": 2,
+        "move": 2,
+        "note": 2,
+        "acces": 2,
+        "console": 2,
+        "organization": 2,
+        "switch": 2,
+        "repositori": 2,
+        "upload": 2,
+        "container": 2,
+        "each": 2,
+        "stop": 2,
+        "remov": 2,
+        "end": 2,
+        "even": 2,
+        "continu": 2,
+        "get": 2,
+        "chang": 2,
+        "minut": 2
+      },
+      "word_count": 576
     },
     {
       "filename": "docs__en__managed-agents__self-hosted__stop-a-sandbox.md",

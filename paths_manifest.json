@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-16T09:18:14.936890Z",
+  "generated_at": "2026-12-16T12:18:50.436659Z",
   "sources": [
     "https://platform.claude.com/sitemap.xml",
     "https://code.claude.com/docs/sitemap.xml",
@@ -14525,6 +14525,17 @@
       "title": "Roll back",
       "category": "core_documentation",
       "sha256": "a3f3a2ebcde9b073adec21083bf793b656b764cfc3eaaabc5a34d169a849f991",
+      "lastmod": null,
+      "fetch_status": "ok"
+    },
+    {
+      "id": "docs/en/managed-agents/self-hosted/sandbox-files",
+      "filename": "docs__en__managed-agents__self-hosted__sandbox-files.md",
+      "url": "https://platform.claude.com/docs/en/managed-agents/self-hosted/sandbox-files",
+      "md_url": "https://platform.claude.com/docs/en/managed-agents/self-hosted/sandbox-files.md",
+      "title": "Sandbox files",
+      "category": "core_documentation",
+      "sha256": "96394ed85e535f202cd307e408102390271c7dee66d25606adc55e6c3017b148",
       "lastmod": null,
       "fetch_status": "ok"
     },
