@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-16T06:18:59.180244Z",
+  "generated_at": "2026-12-16T09:18:14.936890Z",
   "sources": [
     "https://platform.claude.com/sitemap.xml",
     "https://code.claude.com/docs/sitemap.xml",
@@ -14073,7 +14073,7 @@
       "md_url": "https://platform.claude.com/docs/en/managed-agents/permission-policies.md",
       "title": "Permission policies",
       "category": "core_documentation",
-      "sha256": "39db077b6bdd58844e1d7cbeaf1d7d82a6673df829f72ea3f02ba160484fb51d",
+      "sha256": "2acdbc0080ef565485a49fa7f858493077a019976678dbccac1a97aa058816a0",
       "lastmod": null,
       "fetch_status": "ok"
     },
