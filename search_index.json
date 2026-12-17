@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-17T00:20:19.357286Z",
+  "generated_at": "2026-12-17T03:18:01.613284Z",
   "pages": [
     {
       "filename": "changelog.md",
@@ -10807,58 +10807,58 @@
         }
       ],
       "terms": {
-        "fix": 7630,
-        "session": 3438,
-        "claude": 3029,
-        "now": 2408,
-        "after": 1674,
-        "add": 1657,
-        "chang": 1589,
-        "code": 1457,
-        "improv": 1411,
-        "command": 1209,
-        "tool": 1195,
-        "prompt": 1171,
-        "show": 1146,
-        "being": 1132,
-        "mode": 1125,
-        "vscode": 1100,
-        "instead": 1024,
-        "fail": 982,
-        "agent": 954,
-        "plugin": 873,
-        "model": 868,
-        "background": 831,
-        "file": 828,
-        "server": 823,
-        "error": 821,
-        "start": 803,
-        "mcp": 745,
-        "hook": 722,
-        "list": 704,
-        "setting": 688,
-        "turn": 675,
-        "open": 653,
-        "while": 651,
-        "cloud": 646,
-        "read": 644,
-        "terminal": 642,
-        "message": 629,
-        "permission": 628,
-        "run": 627,
-        "one": 618,
-        "window": 615,
-        "runn": 608,
-        "remote": 560,
-        "only": 539,
-        "auto": 530,
-        "text": 524,
-        "request": 508,
-        "fil": 499,
-        "say": 498,
-        "call": 472
+        "fix": 7691,
+        "session": 3463,
+        "claude": 3070,
+        "now": 2425,
+        "after": 1691,
+        "add": 1666,
+        "chang": 1608,
+        "code": 1474,
+        "improv": 1416,
+        "command": 1230,
+        "tool": 1203,
+        "prompt": 1180,
+        "show": 1148,
+        "being": 1141,
+        "mode": 1134,
+        "vscode": 1117,
+        "instead": 1029,
+        "fail": 991,
+        "agent": 964,
+        "plugin": 879,
+        "model": 870,
+        "background": 844,
+        "file": 836,
+        "server": 834,
+        "error": 823,
+        "start": 810,
+        "mcp": 754,
+        "hook": 727,
+        "list": 707,
+        "setting": 690,
+        "turn": 684,
+        "open": 663,
+        "while": 657,
+        "cloud": 654,
+        "read": 647,
+        "terminal": 643,
+        "run": 636,
+        "permission": 635,
+        "message": 633,
+        "one": 626,
+        "window": 620,
+        "runn": 612,
+        "remote": 562,
+        "only": 546,
+        "auto": 539,
+        "text": 528,
+        "request": 516,
+        "fil": 502,
+        "say": 499,
+        "call": 476
       },
-      "word_count": 267197
+      "word_count": 269411
     },
     {
       "filename": "claude-code__channels.md",
@@ -13317,18 +13317,18 @@
         }
       ],
       "terms": {
-        "project": 341,
+        "project": 340,
         "thread": 302,
-        "claude": 189,
-        "work": 99,
+        "claude": 187,
+        "work": 98,
         "cloud": 91,
-        "session": 85,
+        "session": 86,
         "start": 84,
         "one": 71,
         "conversation": 63,
         "new": 61,
         "task": 58,
-        "code": 54,
+        "code": 53,
         "run": 52,
         "repository": 51,
         "turn": 49,
@@ -13344,16 +13344,16 @@
         "each": 37,
         "folder": 37,
         "app": 36,
-        "fil": 36,
+        "fil": 35,
         "own": 34,
         "organization": 31,
         "computer": 28,
         "request": 28,
         "instruction": 27,
-        "keep": 26,
         "memory": 25,
         "plan": 25,
         "off": 25,
+        "keep": 25,
         "every": 25,
         "pull": 25,
         "connect": 25,
@@ -13368,7 +13368,7 @@
         "menu": 21,
         "once": 21
       },
-      "word_count": 10077
+      "word_count": 10051
     },
     {
       "filename": "claude-code__claude-security.md",
@@ -25330,7 +25330,7 @@
         "src": 5,
         "search": 4
       },
-      "word_count": 7513
+      "word_count": 7486
     },
     {
       "filename": "claude-code__microsoft-foundry.md",
@@ -28883,7 +28883,7 @@
         "source": 28,
         "one": 27,
         "add": 26,
-        "each": 26,
+        "each": 25,
         "see": 25,
         "download": 24,
         "without": 23,
@@ -28906,9 +28906,9 @@
         "manag": 15,
         "other": 14,
         "github": 14,
+        "session": 14,
         "fail": 14,
         "private": 13,
-        "session": 13,
         "accept": 13,
         "archive": 13,
         "name": 13,
@@ -28918,7 +28918,7 @@
         "fil": 12,
         "header": 12
       },
-      "word_count": 5513
+      "word_count": 5523
     },
     {
       "filename": "claude-code__plugins__install.md",
@@ -29051,9 +29051,9 @@
       "terms": {
         "plugin": 209,
         "install": 102,
-        "claude": 81,
+        "claude": 82,
         "marketplace": 75,
-        "code": 64,
+        "code": 65,
         "add": 52,
         "session": 45,
         "run": 43,
@@ -29068,8 +29068,8 @@
         "shell": 24,
         "open": 23,
         "repository": 20,
+        "start": 19,
         "turn": 19,
-        "start": 18,
         "name": 18,
         "uninstall": 18,
         "select": 17,
@@ -29100,7 +29100,7 @@
         "set": 11,
         "sync": 11
       },
-      "word_count": 5012
+      "word_count": 5016
     },
     {
       "filename": "claude-code__plugins__loading.md",
@@ -29256,8 +29256,8 @@
       ],
       "terms": {
         "plugin": 224,
-        "claude": 112,
-        "code": 90,
+        "claude": 113,
+        "code": 91,
         "session": 78,
         "install": 78,
         "load": 73,
@@ -29267,8 +29267,8 @@
         "version": 38,
         "setting": 37,
         "set": 36,
+        "start": 34,
         "source": 33,
-        "start": 33,
         "one": 33,
         "path": 32,
         "copy": 31,
@@ -29306,7 +29306,7 @@
         "manag": 14,
         "list": 14
       },
-      "word_count": 6416
+      "word_count": 6420
     },
     {
       "filename": "claude-code__plugins__manifest-reference.md",
@@ -29694,7 +29694,7 @@
         "level": 13,
         "every": 13
       },
-      "word_count": 6850
+      "word_count": 6853
     },
     {
       "filename": "claude-code__plugins__measure.md",
@@ -29926,9 +29926,9 @@
         "such": 18,
         "any": 18,
         "event": 18,
-        "one": 17,
         "prompt": 17,
         "line": 17,
+        "one": 16,
         "control": 15,
         "start": 15,
         "also": 14,
@@ -29938,7 +29938,7 @@
         "count": 13,
         "fil": 13
       },
-      "word_count": 6179
+      "word_count": 6186
     },
     {
       "filename": "claude-code__plugins__mods__api.md",
@@ -30795,7 +30795,7 @@
         "draw": 96,
         "pane": 86,
         "call": 80,
-        "one": 70,
+        "one": 69,
         "session": 68,
         "hook": 65,
         "tab": 63,
@@ -30814,9 +30814,9 @@
         "open": 38,
         "change": 36,
         "prompt": 35,
+        "backdrop": 34,
         "own": 33,
         "add": 33,
-        "backdrop": 33,
         "write": 32,
         "such": 30,
         "key": 30,
@@ -30927,9 +30927,9 @@
         }
       ],
       "terms": {
-        "mod": 123,
-        "claude": 77,
-        "code": 65,
+        "mod": 124,
+        "claude": 78,
+        "code": 66,
         "run": 37,
         "hook": 35,
         "session": 34,
@@ -30948,13 +30948,13 @@
         "read": 17,
         "setting": 16,
         "built": 15,
-        "turn": 14,
+        "turn": 13,
         "add": 12,
+        "own": 12,
         "each": 12,
         "tab": 12,
         "doe": 12,
         "before": 11,
-        "own": 11,
         "fil": 11,
         "show": 11,
         "list": 11,
@@ -30963,6 +30963,7 @@
         "work": 10,
         "spinner": 10,
         "app": 10,
+        "stop": 10,
         "terminal": 10,
         "yes": 10,
         "where": 9,
@@ -30973,12 +30974,11 @@
         "desktop": 9,
         "organization": 9,
         "check": 9,
-        "stop": 9,
         "search": 8,
         "interface": 8,
         "change": 8
       },
-      "word_count": 3596
+      "word_count": 3604
     },
     {
       "filename": "claude-code__plugins__mods__reference.md",
@@ -33874,7 +33874,7 @@
         "while": 21,
         "own": 21
       },
-      "word_count": 9643
+      "word_count": 9646
     },
     {
       "filename": "claude-code__routines.md",
@@ -35351,6 +35351,7 @@
         "model": 8,
         "keep": 8,
         "set": 7,
+        "default": 7,
         "task": 7,
         "same": 7,
         "work": 7,
@@ -35365,10 +35366,9 @@
         "finish": 7,
         "api": 6,
         "com": 6,
-        "deploy": 6,
-        "default": 6
+        "deploy": 6
       },
-      "word_count": 2644
+      "word_count": 2646
     },
     {
       "filename": "claude-code__self-hosted-environments-configuration.md",
@@ -35555,13 +35555,13 @@
         }
       ],
       "terms": {
-        "session": 371,
+        "session": 370,
         "runner": 251,
         "hook": 219,
         "claude": 104,
         "code": 77,
         "environment": 68,
-        "request": 68,
+        "request": 67,
         "set": 66,
         "server": 66,
         "start": 64,
@@ -35588,7 +35588,7 @@
         "later": 37,
         "fail": 36,
         "work": 35,
-        "anthropic": 35,
+        "anthropic": 34,
         "before": 33,
         "script": 32,
         "only": 32,
@@ -35597,16 +35597,16 @@
         "log": 31,
         "command": 31,
         "value": 29,
-        "every": 29,
         "same": 29,
         "first": 29,
+        "every": 28,
         "stop": 28,
         "prompt": 27,
         "default": 26,
         "example": 26,
         "key": 26
       },
-      "word_count": 14598
+      "word_count": 14587
     },
     {
       "filename": "claude-code__self-hosted-environments-deploy.md",
@@ -36118,10 +36118,10 @@
         "page": 10,
         "deploy": 10,
         "version": 10,
-        "after": 10,
         "directory": 10,
         "work": 9,
         "owner": 9,
+        "after": 9,
         "http": 8,
         "self": 8,
         "runn": 8,
@@ -36148,7 +36148,7 @@
         "route": 5,
         "test": 5
       },
-      "word_count": 2247
+      "word_count": 2248
     },
     {
       "filename": "claude-code__self-hosted-environments-reference.md",
@@ -36237,7 +36237,7 @@
       "terms": {
         "session": 165,
         "runner": 150,
-        "code": 47,
+        "code": 46,
         "environment": 46,
         "requir": 46,
         "later": 46,
@@ -36246,9 +36246,9 @@
         "orchestrator": 38,
         "flag": 33,
         "before": 31,
+        "see": 30,
         "spawn": 30,
         "alert": 30,
-        "see": 29,
         "host": 28,
         "set": 28,
         "poll": 28,
@@ -37798,7 +37798,7 @@
         "scope": 161,
         "one": 160,
         "run": 143,
-        "only": 140,
+        "only": 141,
         "such": 135,
         "mode": 134,
         "theme": 132,
@@ -37814,9 +37814,9 @@
         "hook": 99,
         "tool": 98,
         "see": 98,
-        "prompt": 95,
+        "prompt": 94,
+        "permission": 93,
         "project": 93,
-        "permission": 91,
         "read": 90,
         "fil": 88,
         "plugin": 88,
@@ -37830,7 +37830,7 @@
         "local": 72,
         "keep": 71
       },
-      "word_count": 59229
+      "word_count": 59235
     },
     {
       "filename": "claude-code__setup.md",
@@ -38940,10 +38940,10 @@
       ],
       "terms": {
         "script": 71,
+        "claude": 69,
         "line": 69,
-        "claude": 68,
         "statu": 64,
-        "code": 60,
+        "code": 61,
         "session": 53,
         "field": 39,
         "cache": 35,
@@ -38969,28 +38969,28 @@
         "current": 18,
         "see": 17,
         "output": 17,
-        "example": 16,
         "first": 16,
         "terminal": 16,
         "while": 16,
         "each": 16,
         "add": 15,
+        "example": 15,
         "model": 15,
         "read": 15,
         "count": 15,
         "json": 14,
+        "such": 14,
         "link": 14,
         "requir": 14,
         "before": 13,
         "usage": 13,
-        "such": 13,
         "second": 13,
         "time": 13,
         "bash": 13,
         "after": 13,
         "spend": 13
       },
-      "word_count": 8069
+      "word_count": 8072
     },
     {
       "filename": "claude-code__sub-agents.md",
@@ -39894,7 +39894,7 @@
         "cloud": 19,
         "output": 19
       },
-      "word_count": 12916
+      "word_count": 12918
     },
     {
       "filename": "claude-code__troubleshoot-install.md",
@@ -185447,7 +185447,7 @@
     {
       "filename": "docs__en__manage-claude__claude-tag-api.md",
       "id": "docs/en/manage-claude/claude-tag-api",
-      "title": "Claude Tag API",
+      "title": "Overview",
       "category": "core_documentation",
       "url": "https://platform.claude.com/docs/en/manage-claude/claude-tag-api",
       "headings": [
@@ -185713,6 +185713,222 @@
         "default": 23
       },
       "word_count": 15951
+    },
+    {
+      "filename": "docs__en__manage-claude__claude-tag-bundle-plugins.md",
+      "id": "docs/en/manage-claude/claude-tag-bundle-plugins",
+      "title": "Bundle plugins",
+      "category": "core_documentation",
+      "url": "https://platform.claude.com/docs/en/manage-claude/claude-tag-bundle-plugins",
+      "headings": [
+        {
+          "text": "Before you begin",
+          "level": 2
+        },
+        {
+          "text": "Find plugin IDs",
+          "level": 2
+        },
+        {
+          "text": "Read a Bundle\u2019s plugins",
+          "level": 2
+        },
+        {
+          "text": "Replace a Bundle\u2019s plugins",
+          "level": 2
+        },
+        {
+          "text": "Send a list that you store",
+          "level": 3
+        },
+        {
+          "text": "Stop a plugin from loading",
+          "level": 2
+        },
+        {
+          "text": "Which plugins you can add",
+          "level": 2
+        },
+        {
+          "text": "Organizations with restricted changes",
+          "level": 2
+        },
+        {
+          "text": "Troubleshooting",
+          "level": 2
+        },
+        {
+          "text": "Technical details",
+          "level": 2
+        },
+        {
+          "text": "What the Activity Feed records",
+          "level": 3
+        }
+      ],
+      "terms": {
+        "plugin": 75,
+        "add": 40,
+        "list": 36,
+        "claude": 30,
+        "request": 20,
+        "bundle": 19,
+        "one": 18,
+        "organization": 17,
+        "read": 16,
+        "only": 10,
+        "doe": 10,
+        "tag": 9,
+        "api": 9,
+        "send": 9,
+        "change": 9,
+        "session": 8,
+        "hold": 8,
+        "see": 8,
+        "bundl": 8,
+        "anthropic": 8,
+        "chang": 8,
+        "find": 7,
+        "replace": 7,
+        "load": 7,
+        "each": 7,
+        "might": 7,
+        "remov": 7,
+        "some": 7,
+        "ids": 6,
+        "key": 6,
+        "return": 6,
+        "stor": 6,
+        "apply": 5,
+        "need": 5,
+        "publish": 5,
+        "every": 5,
+        "back": 5,
+        "check": 5,
+        "marketplace": 5,
+        "cmek": 5,
+        "nam": 4,
+        "follow": 4,
+        "start": 4,
+        "codegroup": 4,
+        "after": 4,
+        "new": 4,
+        "use": 4,
+        "condition": 4,
+        "cannot": 4,
+        "such": 4
+      },
+      "word_count": 2229
+    },
+    {
+      "filename": "docs__en__manage-claude__claude-tag-bundle-repositories.md",
+      "id": "docs/en/manage-claude/claude-tag-bundle-repositories",
+      "title": "Bundle repositories",
+      "category": "core_documentation",
+      "url": "https://platform.claude.com/docs/en/manage-claude/claude-tag-bundle-repositories",
+      "headings": [
+        {
+          "text": "Before you begin",
+          "level": 2
+        },
+        {
+          "text": "Read a Bundle\u2019s repositories",
+          "level": 2
+        },
+        {
+          "text": "Replace a Bundle\u2019s repositories",
+          "level": 2
+        },
+        {
+          "text": "Access that a removal leaves",
+          "level": 3
+        },
+        {
+          "text": "Change between write and read-only access",
+          "level": 3
+        },
+        {
+          "text": "Send a list that you store",
+          "level": 3
+        },
+        {
+          "text": "Limits",
+          "level": 2
+        },
+        {
+          "text": "Organizations with restricted changes",
+          "level": 2
+        },
+        {
+          "text": "Troubleshooting",
+          "level": 2
+        },
+        {
+          "text": "Technical details and special cases",
+          "level": 2
+        },
+        {
+          "text": "What the Activity Feed records",
+          "level": 3
+        },
+        {
+          "text": "If a repository is renamed on GitHub",
+          "level": 3
+        }
+      ],
+      "terms": {
+        "list": 51,
+        "acces": 39,
+        "github": 35,
+        "repository": 35,
+        "read": 34,
+        "claude": 32,
+        "organization": 30,
+        "request": 30,
+        "bundle": 27,
+        "only": 26,
+        "one": 26,
+        "entry": 26,
+        "repositori": 24,
+        "add": 21,
+        "send": 20,
+        "write": 17,
+        "name": 17,
+        "csharp": 16,
+        "change": 14,
+        "both": 13,
+        "grant": 13,
+        "return": 12,
+        "see": 11,
+        "app": 11,
+        "each": 11,
+        "entri": 11,
+        "doe": 10,
+        "stor": 10,
+        "nam": 9,
+        "java": 9,
+        "reach": 9,
+        "chang": 9,
+        "renam": 9,
+        "remov": 9,
+        "limit": 8,
+        "connect": 8,
+        "tag": 7,
+        "replace": 7,
+        "php": 7,
+        "hold": 7,
+        "another": 7,
+        "cmek": 7,
+        "follow": 6,
+        "account": 6,
+        "codegroup": 6,
+        "same": 6,
+        "some": 6,
+        "also": 6,
+        "com": 5,
+        "api": 5
+      },
+      "word_count": 3267
     },
     {
       "filename": "docs__en__manage-claude__cmek.md",
@@ -195503,6 +195719,92 @@
         "usd": 4
       },
       "word_count": 1836
+    },
+    {
+      "filename": "docs__en__manage-claude__usage-cost-analytics-api__projects-and-project-tags__chat-and-session-tags.md",
+      "id": "docs/en/manage-claude/usage-cost-analytics-api/projects-and-project-tags/chat-and-session-tags",
+      "title": "Chat and session tags",
+      "category": "core_documentation",
+      "url": "https://platform.claude.com/docs/en/manage-claude/usage-cost-analytics-api/projects-and-project-tags/chat-and-session-tags",
+      "headings": [
+        {
+          "text": "When to use chat and session tags",
+          "level": 2
+        },
+        {
+          "text": "How chat and session tags work",
+          "level": 2
+        },
+        {
+          "text": "Before you begin",
+          "level": 2
+        },
+        {
+          "text": "Get a month\u2019s cost by tag",
+          "level": 2
+        },
+        {
+          "text": "Change what the report covers",
+          "level": 2
+        },
+        {
+          "text": "Considerations",
+          "level": 2
+        }
+      ],
+      "terms": {
+        "tag": 31,
+        "project": 22,
+        "chat": 16,
+        "session": 15,
+        "value": 15,
+        "cost": 14,
+        "usage": 13,
+        "report": 10,
+        "claude": 7,
+        "analytic": 5,
+        "work": 5,
+        "api": 4,
+        "count": 4,
+        "isn": 4,
+        "usd": 4,
+        "key": 4,
+        "add": 4,
+        "get": 4,
+        "group": 4,
+        "each": 4,
+        "change": 4,
+        "outside": 3,
+        "some": 3,
+        "who": 3,
+        "set": 3,
+        "follow": 3,
+        "member": 3,
+        "one": 3,
+        "row": 3,
+        "include": 2,
+        "url": 2,
+        "com": 2,
+        "enterprise": 2,
+        "code": 2,
+        "acros": 2,
+        "beta": 2,
+        "department": 2,
+        "same": 2,
+        "toward": 2,
+        "before": 2,
+        "optional": 2,
+        "page": 2,
+        "place": 2,
+        "keep": 2,
+        "codegroup": 2,
+        "amount": 2,
+        "start": 2,
+        "also": 2,
+        "consideration": 2,
+        "valu": 2
+      },
+      "word_count": 1038
     },
     {
       "filename": "docs__en__manage-claude__usage-cost-analytics-api__projects-and-project-tags__rules-and-limits.md",
