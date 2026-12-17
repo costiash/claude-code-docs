@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-17T18:18:40.657039Z",
+  "generated_at": "2026-12-17T21:17:49.516917Z",
   "sources": [
     "https://platform.claude.com/sitemap.xml",
     "https://code.claude.com/docs/sitemap.xml",
@@ -15,7 +15,7 @@
       "md_url": "https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md",
       "title": "Claude Code Changelog",
       "category": "release_notes",
-      "sha256": "5c4992c8ef47c4075d9abef75ed2fd8e79183cc8d22696c8226fb6811dbaea4c",
+      "sha256": "70ea19dda81920a1081a89b4d80d4681555ab023924ef201d4629f1fe092c989",
       "lastmod": null,
       "fetch_status": "ok"
     },
@@ -554,8 +554,8 @@
       "md_url": "https://code.claude.com/docs/en/authentication.md",
       "title": "Authentication",
       "category": "claude_code",
-      "sha256": "b8669bd61ce1a7a8d694e40305226ff9f48c9456dd2bade2e36ede2a9f5e5793",
-      "lastmod": "2026-12-16T21:55:17.147Z",
+      "sha256": "e2cd790fd6ab16176e8089729c2b1fbe6dedb29b02a689c1039379908ad048ef",
+      "lastmod": "2026-12-17T19:14:08.077Z",
       "fetch_status": "ok"
     },
     {
@@ -664,8 +664,8 @@
       "md_url": "https://code.claude.com/docs/en/claude-apps-gateway.md",
       "title": "Claude apps gateway for Amazon Bedrock, Claude Platform on AWS, Google Cloud, and Microsoft Foundry",
       "category": "claude_code",
-      "sha256": "86966593524e69cf06af3f98d5dd5f6b3f6dee66896068f5058c08266a48dc2a",
-      "lastmod": "2026-12-16T20:35:24.933Z",
+      "sha256": "5892258265d0e98c938b928d8efbf16efcd215360f838f04e76634cddc55c5b7",
+      "lastmod": "2026-12-17T19:14:08.077Z",
       "fetch_status": "ok"
     },
     {
@@ -675,8 +675,8 @@
       "md_url": "https://code.claude.com/docs/en/claude-apps-gateway-config.md",
       "title": "Claude apps gateway configuration",
       "category": "claude_code",
-      "sha256": "c806306b8189ad65bfdcad8f47e65caa8faef4e13bd9515922308fb8801761ea",
-      "lastmod": "2026-12-16T00:06:19.638Z",
+      "sha256": "cea4c73eba7647ccba2dad2b2f9191602249ff5380f043bda8f4e60be64ac4f9",
+      "lastmod": "2026-12-17T19:16:05.914Z",
       "fetch_status": "ok"
     },
     {
@@ -686,8 +686,8 @@
       "md_url": "https://code.claude.com/docs/en/claude-apps-gateway-deploy.md",
       "title": "Claude apps gateway deployment and operations",
       "category": "claude_code",
-      "sha256": "42cb571fb3a77a6412faae17e963012a577989f577391008d3f5bcb0e9dff906",
-      "lastmod": "2026-12-15T19:52:51.103Z",
+      "sha256": "4654f1eb57232ebb30a5f388ec94d185ff1b147e3797f3764909d32a2229bcae",
+      "lastmod": "2026-12-17T19:16:05.914Z",
       "fetch_status": "ok"
     },
     {
@@ -697,8 +697,8 @@
       "md_url": "https://code.claude.com/docs/en/claude-apps-gateway-on-aws.md",
       "title": "Deploy Claude apps gateway on AWS",
       "category": "claude_code",
-      "sha256": "e2cc2dbc2035390034a9d3a6f70c3878e82689c67f000888d47863d80a73bdc7",
-      "lastmod": "2026-12-14T19:25:30.732Z",
+      "sha256": "664b86f1560c2112ad0f3e205f309685d9205b54c7acc3517cc5f4de96d4af7d",
+      "lastmod": "2026-12-17T19:16:05.914Z",
       "fetch_status": "ok"
     },
     {
@@ -708,8 +708,8 @@
       "md_url": "https://code.claude.com/docs/en/claude-apps-gateway-on-gcp.md",
       "title": "Deploy Claude apps gateway on Google Cloud",
       "category": "claude_code",
-      "sha256": "f2296ba6a98fee7f50aeb0932f0cac48de1a13857483d6919aa6ddc77fad32dc",
-      "lastmod": "2026-11-23T04:15:19.207Z",
+      "sha256": "b26d184587374b11bfb115bfcc01769d16b119f21c01e90359b7222cabaa8091",
+      "lastmod": "2026-12-17T19:15:49.885Z",
       "fetch_status": "ok"
     },
     {
@@ -719,8 +719,8 @@
       "md_url": "https://code.claude.com/docs/en/claude-apps-gateway-spend-limits.md",
       "title": "Claude apps gateway spend limits",
       "category": "claude_code",
-      "sha256": "fb242adc3f43c3c62907aca0b374ff37beae8ecf2bf8efa652ca9d3ffefe8bb1",
-      "lastmod": "2026-12-17T05:16:01.603Z",
+      "sha256": "2ecae0eef65a8850ce06f5b137d9f9236db9c76a56161686a949f8c002e94743",
+      "lastmod": "2026-12-17T19:16:05.914Z",
       "fetch_status": "ok"
     },
     {
@@ -983,8 +983,8 @@
       "md_url": "https://code.claude.com/docs/en/costs.md",
       "title": "Manage costs effectively",
       "category": "claude_code",
-      "sha256": "a9f3ee4e8bfc3996b74096be685e3d021e4ab6af2df6b4aa7d985ddbe89021a7",
-      "lastmod": "2026-12-17T03:04:15.925Z",
+      "sha256": "587398ea9d194b82cca97694a8ce94f1e75cf399032fbb0b01fc483f8f87a60c",
+      "lastmod": "2026-12-17T19:15:49.885Z",
       "fetch_status": "ok"
     },
     {
@@ -1225,8 +1225,8 @@
       "md_url": "https://code.claude.com/docs/en/gateways.md",
       "title": "Run Claude Code through a gateway",
       "category": "claude_code",
-      "sha256": "cf73e49964ac73862e4b7aad4347746bae1516a26c9c2ed47feb7d2381ad9d27",
-      "lastmod": "2026-12-14T20:32:53.697Z",
+      "sha256": "a173f599e7b2a2fdbe23daf462d2338f2b1e34dcf35c7c378c60c83da30512f0",
+      "lastmod": "2026-12-17T19:14:08.077Z",
       "fetch_status": "ok"
     },
     {
@@ -1302,8 +1302,8 @@
       "md_url": "https://code.claude.com/docs/en/google-vertex-ai.md",
       "title": "Claude Code on Google Cloud's Agent Platform",
       "category": "claude_code",
-      "sha256": "a6afeed72fe01ed1000849250861095567a3bcbee0f71349628496d95e7088d7",
-      "lastmod": "2026-12-15T23:41:22.627Z",
+      "sha256": "5a28ba87bc711e7f54db0b4d80a15d580ff2a6540308a91bcf6854ca4522ad84",
+      "lastmod": "2026-12-17T19:14:08.077Z",
       "fetch_status": "ok"
     },
     {
@@ -1445,8 +1445,8 @@
       "md_url": "https://code.claude.com/docs/en/llm-gateway-protocol.md",
       "title": "Claude Code gateway compatibility guide",
       "category": "claude_code",
-      "sha256": "2c64a3564dcd863e72f35c5abb672aade9325bc280485abc60658feac08b9126",
-      "lastmod": "2026-12-17T14:18:13.580Z",
+      "sha256": "52a980f2923f538361d6ba4ff79ad0084d00c0e140d9060fea1dae4cc7432daa",
+      "lastmod": "2026-12-17T19:14:08.077Z",
       "fetch_status": "ok"
     },
     {
@@ -1555,8 +1555,8 @@
       "md_url": "https://code.claude.com/docs/en/monitoring-usage.md",
       "title": "Monitoring",
       "category": "claude_code",
-      "sha256": "85e20c056d2c4db350fc67b6781f1e1c07c10576760f873ece2137688d1dc3cb",
-      "lastmod": "2026-12-17T16:28:54.806Z",
+      "sha256": "6ac9c31279693130ef3d4ffc7118199f577df5e2e618634fdebe4cd92919b853",
+      "lastmod": "2026-12-17T19:14:08.077Z",
       "fetch_status": "ok"
     },
     {
@@ -2303,8 +2303,8 @@
       "md_url": "https://code.claude.com/docs/en/settings-reference.md",
       "title": "All settings",
       "category": "claude_code",
-      "sha256": "768c08ed6a06642650f8eea2207e2ab0ea5577d363db22a55da2e1a347f51a99",
-      "lastmod": "2026-12-17T15:16:12.874Z",
+      "sha256": "0ff8adbed844698fbf45bd825097a0a7a873f5de10e51db631bc111a4e60536a",
+      "lastmod": "2026-12-17T19:15:49.885Z",
       "fetch_status": "ok"
     },
     {
@@ -2633,7 +2633,7 @@
       "md_url": "https://platform.claude.com/docs/en/about-claude/models/optimizing-for-cost-and-intelligence.md",
       "title": "Optimizing for cost and intelligence",
       "category": "about_claude",
-      "sha256": "572d8d07db8ec8c0730608f6646b4f5883c44a102abb04de72b7c2ac10fc4e9b",
+      "sha256": "5f171b36df6e27171363a140a1d21f28456190fb6fc5f3828a71c86e6a544012",
       "lastmod": null,
       "fetch_status": "ok"
     },
@@ -2666,7 +2666,7 @@
       "md_url": "https://platform.claude.com/docs/en/about-claude/use-case-guides/content-moderation.md",
       "title": "Content moderation",
       "category": "about_claude",
-      "sha256": "bcce8452298fafa2cee3a253a1ef4714fb7904a11b1ee91e0a1629cf595ef034",
+      "sha256": "9a9937ca2b9636da4c811d62a4eb2768f61512ee5647518cf1c1178cd4026720",
       "lastmod": null,
       "fetch_status": "ok"
     },
@@ -2677,7 +2677,7 @@
       "md_url": "https://platform.claude.com/docs/en/about-claude/use-case-guides/customer-support-chat.md",
       "title": "Customer support agent",
       "category": "about_claude",
-      "sha256": "d570f23a68ea4d8cb56cf6bd0a4224a949e4ca4f92a7adeaaaca8113756a68b3",
+      "sha256": "52ab14ccb073776bd98e44d569a84cf6af844cf8febd3320bd17e509613407d5",
       "lastmod": null,
       "fetch_status": "ok"
     },
@@ -2688,7 +2688,7 @@
       "md_url": "https://platform.claude.com/docs/en/about-claude/use-case-guides/legal-summarization.md",
       "title": "Legal summarization",
       "category": "about_claude",
-      "sha256": "a798845f20c0687b77fed02dbbad20fc902dfa676d72ad62c2f78f80c65181a7",
+      "sha256": "25ebd9c8fa5f6620f298bfe936fb0839dffecdf7965e99b06e23b001551b6dc8",
       "lastmod": null,
       "fetch_status": "ok"
     },
@@ -2710,7 +2710,7 @@
       "md_url": "https://platform.claude.com/docs/en/about-claude/use-case-guides/ticket-routing.md",
       "title": "Ticket routing",
       "category": "about_claude",
-      "sha256": "8be2739668b7db2d76e047b94d078a82f8ff10c29d37f7aa06949aecf982f7be",
+      "sha256": "6afdd9179edd736a4178c3d477bc6845e981cbd8dcfca391149d161c7405dd21",
       "lastmod": null,
       "fetch_status": "ok"
     },
@@ -2765,7 +2765,7 @@
       "md_url": "https://platform.claude.com/docs/en/agents-and-tools/agent-skills/quickstart.md",
       "title": "Quickstart",
       "category": "agents_and_tools",
-      "sha256": "b3a46ffdf4e99e57ea5216e49f5202b3d2f27c3343fa5d9db538f241540fbecd",
+      "sha256": "0b3438a7feebfcf9fe8d04c0fc29b85bdc955004606889eca339cc3d827a95fe",
       "lastmod": null,
       "fetch_status": "ok"
     },
@@ -2776,7 +2776,7 @@
       "md_url": "https://platform.claude.com/docs/en/agents-and-tools/mcp-connector.md",
       "title": "MCP connector",
       "category": "agents_and_tools",
-      "sha256": "0a658b03da3a86d410468eed66d404dbc870edab9be7607b2dfc89c5b5c60986",
+      "sha256": "686363f2118efd14891ae985387ec208c8d129223a83f9aff9d4c9521231ddf4",
       "lastmod": null,
       "fetch_status": "ok"
     },
@@ -3084,7 +3084,7 @@
       "md_url": "https://platform.claude.com/docs/en/agents-and-tools/mcp-tunnels/claude-platform/overview.md",
       "title": "How it works",
       "category": "agents_and_tools",
-      "sha256": "43707cb57be7a0b91a83e33d2aa6cc383918f82d5afadcb4139ce68e737ee78d",
+      "sha256": "19046bea8cd1ee209d02bec2496e2f3e08e9e0ab7fb8ff7f3a653451a6ade621",
       "lastmod": null,
       "fetch_status": "ok"
     },
@@ -3205,7 +3205,7 @@
       "md_url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/advisor-tool.md",
       "title": "Advisor tool",
       "category": "agents_and_tools",
-      "sha256": "00a133d6ec50018403ff9ba6bb92c9c8f5a01e8dcc2b830e59d96e75ec6bcecd",
+      "sha256": "7bedb014b6bc8a9ae14ade8b224233ad2381b6b286b004aa971b65bb0e414e68",
       "lastmod": null,
       "fetch_status": "ok"
     },
@@ -3227,7 +3227,7 @@
       "md_url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/async-tool-loop.md",
       "title": "Build an async tool loop",
       "category": "agents_and_tools",
-      "sha256": "4d19a548ca4b63a772533f6ef242f783a19986a725ab544b90e50b098cf83b3f",
+      "sha256": "c5aff815d14a0b6b06afba228123525edd981dd9ebe9a04f973ccdf0b502dbd7",
       "lastmod": null,
       "fetch_status": "ok"
     },
@@ -3260,7 +3260,7 @@
       "md_url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/bash-tool.md",
       "title": "Bash tool",
       "category": "agents_and_tools",
-      "sha256": "20825e1d76d9ad31e2e5dccacad99fa04337d962bba1fc1e7a8f25164823381b",
+      "sha256": "380ab769875f0b5263eff1e79510e8a723b56680bc8d6d73139dbbdea3564bd3",
       "lastmod": null,
       "fetch_status": "ok"
     },
@@ -3282,7 +3282,7 @@
       "md_url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/browser-use-tool.md",
       "title": "Browser use tool",
       "category": "agents_and_tools",
-      "sha256": "e2dea3c028b1b245a896fe13034e9cc3064a96b63f6527746ea958bc83326fa2",
+      "sha256": "70de782503bdb475fe8891b91f37544d1d0a3480dbb1e0762941633532fd995a",
       "lastmod": null,
       "fetch_status": "ok"
     },
@@ -3293,7 +3293,7 @@
       "md_url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/build-a-tool-using-agent.md",
       "title": "Tutorial: Build a tool-using agent",
       "category": "agents_and_tools",
-      "sha256": "0e6fe32afa2f7d91d772d62713c4489d9289323bb1250ffb2f1985fd9e9ed6f0",
+      "sha256": "7387036844a58d82cd345a0b028d396fc9e97e0fee75274f14d3f8b640eecbe9",
       "lastmod": null,
       "fetch_status": "ok"
     },
@@ -3304,7 +3304,7 @@
       "md_url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/code-execution-tool.md",
       "title": "Code execution tool",
       "category": "agents_and_tools",
-      "sha256": "836ed221f97bc4eb5407cf62d552ba3aed00230319f0f484ec82b5fcf04b3eb9",
+      "sha256": "77c0d120d56b758d94555061cb77ea00681b56454e6085ab3e9ffa700ad03da2",
       "lastmod": null,
       "fetch_status": "ok"
     },
@@ -3315,7 +3315,7 @@
       "md_url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool.md",
       "title": "Computer use tool",
       "category": "agents_and_tools",
-      "sha256": "5bd0365d8ae959623c0a49c20c018ec9e4fa9a17eca3175d012fbceeac3ca800",
+      "sha256": "77968e36ee0bb3883cd631239102b1328001bbbb1f1b8ec48d6cc8d83046dd06",
       "lastmod": null,
       "fetch_status": "ok"
     },
@@ -3326,7 +3326,7 @@
       "md_url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools.md",
       "title": "Define tools",
       "category": "agents_and_tools",
-      "sha256": "44acc5449d331d7402b34fe38a9ef793bd21aef4c3239893398b0c92e4063c99",
+      "sha256": "2d6ece068b05bf81e6d7bc4f06ba25532b9cbc8d01471d1e987d066f20a59d36",
       "lastmod": null,
       "fetch_status": "ok"
     },
@@ -3337,7 +3337,7 @@
       "md_url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/fine-grained-tool-streaming.md",
       "title": "Fine-grained tool streaming",
       "category": "agents_and_tools",
-      "sha256": "b30b979227042c1b2ecbcfd0aafbf114518ff25594d79c5a41d4a2443dc0a786",
+      "sha256": "972d11db3ae222f343c1cf0806790da0531658279a5993a5d2d0043e806943d9",
       "lastmod": null,
       "fetch_status": "ok"
     },
@@ -3381,7 +3381,7 @@
       "md_url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/make-tool-calls-async.md",
       "title": "Make tool calls async",
       "category": "agents_and_tools",
-      "sha256": "86ba74b5df90ccc0aa8eb7a0fdda3d7eea1c85b88dc37da50215506fa1281124",
+      "sha256": "1753725e22d9e0c48b86480f237f2b1d048dbafe1de24940b9824fe51aed084e",
       "lastmod": null,
       "fetch_status": "ok"
     },
@@ -3414,7 +3414,7 @@
       "md_url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool.md",
       "title": "Memory tool",
       "category": "agents_and_tools",
-      "sha256": "d9bb11e9ae936ed3366b805255be7bb783dd54100a0ee03fc91cda3182eb568b",
+      "sha256": "8f8b7945c5fc3e6c5450ce62179b8914f69413effbb7e1d340621c9ac4fb28e3",
       "lastmod": null,
       "fetch_status": "ok"
     },
@@ -3425,7 +3425,7 @@
       "md_url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview.md",
       "title": "Overview",
       "category": "agents_and_tools",
-      "sha256": "4168bbca596f9986ce9bfb88c5a1b418f637ecf76b2467b8452e43bb595ca8df",
+      "sha256": "9507b1d116fa401b3f54433fd644aa817ce77d6abc551553c0dfcaf489801bc1",
       "lastmod": null,
       "fetch_status": "ok"
     },
@@ -3436,7 +3436,7 @@
       "md_url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/parallel-tool-use.md",
       "title": "Parallel tool use",
       "category": "agents_and_tools",
-      "sha256": "65425210058d8e500c1ba4fdf88daa91517afe93062a46f0085ca3aa60da7053",
+      "sha256": "cb187ca00b355238671e618fd87cd0402a8367fe306d7ea3d14a35ac9a2809f2",
       "lastmod": null,
       "fetch_status": "ok"
     },
@@ -3447,7 +3447,7 @@
       "md_url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/programmatic-tool-calling.md",
       "title": "Programmatic tool calling",
       "category": "agents_and_tools",
-      "sha256": "dae473f389507df3998bfaad9d4ad6a51ec1e22057a1b3f48a47d8efc9fe23b0",
+      "sha256": "02c5992a6b10c6c2527de13ba26401b25938414b92f33688b11bf6442e19cca3",
       "lastmod": null,
       "fetch_status": "ok"
     },
@@ -3458,7 +3458,7 @@
       "md_url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/server-tools.md",
       "title": "Server tools",
       "category": "agents_and_tools",
-      "sha256": "ef5b576f3937dd422102cbfeba74e6082cf702f8161b6dea006cb2b52898a872",
+      "sha256": "13a505fe6c50c067c171c84755813c7073ba474860ba20279f39fcbaa55eab8d",
       "lastmod": null,
       "fetch_status": "ok"
     },
@@ -3469,7 +3469,7 @@
       "md_url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/strict-tool-use.md",
       "title": "Strict tool use",
       "category": "agents_and_tools",
-      "sha256": "b77fa1a40a478357ed21947c95937e7f3594bc031f8a06abbb81fb5eab87b4d0",
+      "sha256": "ef84313fcc9ecddae7f572fd0a0570041f0dab951706ffeabb36169616c522e0",
       "lastmod": null,
       "fetch_status": "ok"
     },
@@ -3480,7 +3480,7 @@
       "md_url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/text-editor-tool.md",
       "title": "Text editor tool",
       "category": "agents_and_tools",
-      "sha256": "4ef5475060647a3ae276ffd0cf96158a81f11ee31b7b4a06d2f55faec3f46f17",
+      "sha256": "f9716f9564ad3b3c27a0930669104cb0c183cc3006a7d5d8296b65eb280e52ab",
       "lastmod": null,
       "fetch_status": "ok"
     },
@@ -3524,7 +3524,7 @@
       "md_url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-search-tool.md",
       "title": "Tool search tool",
       "category": "agents_and_tools",
-      "sha256": "e6b4da468f547dffe050c545f5138ee54883e567b31f69faecd2780d2d2f6852",
+      "sha256": "a160fcc02cf0f4633c32f5a39ddd349a08196805a777aed77ad111da9930b7fb",
       "lastmod": null,
       "fetch_status": "ok"
     },
@@ -3557,7 +3557,7 @@
       "md_url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/web-fetch-tool.md",
       "title": "Web fetch tool",
       "category": "agents_and_tools",
-      "sha256": "3c666d74fa4504f7535b53ffe17328f9ece8451917ed57da676b42e17a8a42e1",
+      "sha256": "ab5e7c9e886a64ade99f8338c432aa0a6da9e37e605c502ecd99eceea366c623",
       "lastmod": null,
       "fetch_status": "ok"
     },
@@ -3568,7 +3568,7 @@
       "md_url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/web-search-tool.md",
       "title": "Web search tool",
       "category": "agents_and_tools",
-      "sha256": "d12aa637df2b97de673b29111175793dbdd63c1eeb8361d0292faa7a3ca867f6",
+      "sha256": "93f15651b663ef9164b6f561a0c8cda9ef168088b77670dcd39bb71fde1a279e",
       "lastmod": null,
       "fetch_status": "ok"
     },
@@ -3590,7 +3590,7 @@
       "md_url": "https://platform.claude.com/docs/en/api/beta-headers.md",
       "title": "Beta headers",
       "category": "api_reference",
-      "sha256": "ea747cead47d4665252476e5d9bc04b04256ab91c3a8f7b623d1501037e2a26e",
+      "sha256": "cb32ffcf8798d8f917e510f837c76ad9762f5a185525c41c093bb8b993c9afa6",
       "lastmod": null,
       "fetch_status": "ok"
     },
@@ -11983,7 +11983,7 @@
       "md_url": "https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed.md",
       "title": "Anthropic-managed",
       "category": "core_documentation",
-      "sha256": "035beaf0a7c7600dd3c47b179c62859f0f78ed8675e738fe58f207762a84ed22",
+      "sha256": "07c6ec50b6a5a35dfdce08731df643a0dcd42409305eeb666c937ac9353ef4a3",
       "lastmod": null,
       "fetch_status": "ok"
     },
@@ -12258,7 +12258,7 @@
       "md_url": "https://platform.claude.com/docs/en/build-with-claude/overview.md",
       "title": "Features overview",
       "category": "core_documentation",
-      "sha256": "7eb2b7ce87e2d571f048f8583fa2d125c4ec455a604d8f8cd9df7dc63f8f6b8a",
+      "sha256": "1b9134f28440f272cf0cc4d29a15cf23eece95aabbaa752e8f9f608bc8fa5a1e",
       "lastmod": null,
       "fetch_status": "ok"
     },
@@ -12896,7 +12896,7 @@
       "md_url": "https://platform.claude.com/docs/en/home.md",
       "title": "Start building with Claude",
       "category": "core_documentation",
-      "sha256": "c6d3a2a5ea3284454bd126a6fea791d49713ab9f9049851cc20da15a244f6a4f",
+      "sha256": "4e664c53b450f5b4e275daeffde6e542593d970e6662c4172be5af391bf4a34e",
       "lastmod": null,
       "fetch_status": "ok"
     },
@@ -12907,7 +12907,7 @@
       "md_url": "https://platform.claude.com/docs/en/manage-claude/access-transparency.md",
       "title": "Overview",
       "category": "core_documentation",
-      "sha256": "acd4bdd877961adbc88c2de23fedb0b8a49171fbfe9dba0f51c735f27cc08b3d",
+      "sha256": "cb080b5259878c7b78b7e19362ad3d98cd4815647e55e0443e4f973c9f311d24",
       "lastmod": null,
       "fetch_status": "ok"
     },
@@ -12973,7 +12973,7 @@
       "md_url": "https://platform.claude.com/docs/en/manage-claude/api-and-data-retention.md",
       "title": "API and data retention",
       "category": "core_documentation",
-      "sha256": "0ca91562bf1c8ca1f38fbb651dddcbcc10a729bfe31506cc8d95fd9af23e0d5d",
+      "sha256": "6ed6cda53580ba5229b0e29e5854f491399e1467e320b5d6bb316e53bbcb0257",
       "lastmod": null,
       "fetch_status": "ok"
     },
@@ -13429,13 +13429,35 @@
       "fetch_status": "ok"
     },
     {
+      "id": "docs/en/manage-claude/enterprise-frontier-safeguards/apply",
+      "filename": "docs__en__manage-claude__enterprise-frontier-safeguards__apply.md",
+      "url": "https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/apply",
+      "md_url": "https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/apply.md",
+      "title": "Apply for access",
+      "category": "core_documentation",
+      "sha256": "c225570540fbb9af4ec8d55695b1ba585c31c66326d598fd65fe49703599d055",
+      "lastmod": null,
+      "fetch_status": "ok"
+    },
+    {
+      "id": "docs/en/manage-claude/enterprise-frontier-safeguards/apply-from-a-link",
+      "filename": "docs__en__manage-claude__enterprise-frontier-safeguards__apply-from-a-link.md",
+      "url": "https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/apply-from-a-link",
+      "md_url": "https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/apply-from-a-link.md",
+      "title": "Apply from a vendor's link",
+      "category": "core_documentation",
+      "sha256": "d34411652c649b46d796d785cda31701f27490fcd4b17a42bd9943e54c35a495",
+      "lastmod": null,
+      "fetch_status": "ok"
+    },
+    {
       "id": "docs/en/manage-claude/enterprise-frontier-safeguards/customer-managed-keys",
       "filename": "docs__en__manage-claude__enterprise-frontier-safeguards__customer-managed-keys.md",
       "url": "https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/customer-managed-keys",
       "md_url": "https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/customer-managed-keys.md",
       "title": "Use a key with EFS",
       "category": "core_documentation",
-      "sha256": "1fc93c9504bc1be79bee5c9369bcc3a2b4a517897ea35e8f0c2180f088ce3ece",
+      "sha256": "ddc5954beee52f7d6cee76c481b853bdb9c52dcb36dd8a14f0598db95f455a25",
       "lastmod": null,
       "fetch_status": "ok"
     },
@@ -13490,7 +13512,7 @@
       "md_url": "https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/faq.md",
       "title": "FAQ",
       "category": "core_documentation",
-      "sha256": "1bfb991a8e96d56e3f6d43aa42cf151e43471a811f43319ba7fca7db37394ed7",
+      "sha256": "3a8ce9919f296fab4d2464a72198b9ff330677d24e3838e81115205d439900c0",
       "lastmod": null,
       "fetch_status": "ok"
     },
@@ -13501,7 +13523,7 @@
       "md_url": "https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/flagged-cases.md",
       "title": "Overview",
       "category": "core_documentation",
-      "sha256": "e8d10f56a4d3302fe00e5be56d769fe587963b59c4009c001c212526bcddde2c",
+      "sha256": "9754e906f546227a8d5138cca08bac5e9fda6900ff10829372c7f8b22cb973ea",
       "lastmod": null,
       "fetch_status": "ok"
     },
@@ -13512,7 +13534,7 @@
       "md_url": "https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/human-review-and-access-transparency.md",
       "title": "Human Review",
       "category": "core_documentation",
-      "sha256": "1bda84db9abf272ac8fe69d462f9f4d0d55f1ce4da857f470e806b019cf5a11b",
+      "sha256": "f70e07664d1716820fad58239e0bac52147a3b9f32406aef480af9f533c5c476",
       "lastmod": null,
       "fetch_status": "ok"
     },
@@ -13523,7 +13545,183 @@
       "md_url": "https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/overview.md",
       "title": "Overview",
       "category": "core_documentation",
-      "sha256": "b245f585ab16ad1b5ae3390df673ae607d69b21bc74612962e9140e86f35b5bb",
+      "sha256": "5490c93fca373beb06d6880331ad9accb90530cfd5a75b8932e9608b25cbf065",
+      "lastmod": null,
+      "fetch_status": "ok"
+    },
+    {
+      "id": "docs/en/manage-claude/enterprise-frontier-safeguards/platforms",
+      "filename": "docs__en__manage-claude__enterprise-frontier-safeguards__platforms.md",
+      "url": "https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/platforms",
+      "md_url": "https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/platforms.md",
+      "title": "Overview",
+      "category": "core_documentation",
+      "sha256": "2961d0974ae60cba5c86972d1ade2ffe02af7801eafb0400b9b5a1e67b1f7cdd",
+      "lastmod": null,
+      "fetch_status": "ok"
+    },
+    {
+      "id": "docs/en/manage-claude/enterprise-frontier-safeguards/platforms-amazon-bedrock",
+      "filename": "docs__en__manage-claude__enterprise-frontier-safeguards__platforms-amazon-bedrock.md",
+      "url": "https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/platforms-amazon-bedrock",
+      "md_url": "https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/platforms-amazon-bedrock.md",
+      "title": "On Amazon Bedrock",
+      "category": "core_documentation",
+      "sha256": "c58de4542054553626f6c6a5022476f278b1ecd54f2fc44c5d806467e91c1985",
+      "lastmod": null,
+      "fetch_status": "ok"
+    },
+    {
+      "id": "docs/en/manage-claude/enterprise-frontier-safeguards/platforms-claude-on-google-cloud",
+      "filename": "docs__en__manage-claude__enterprise-frontier-safeguards__platforms-claude-on-google-cloud.md",
+      "url": "https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/platforms-claude-on-google-cloud",
+      "md_url": "https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/platforms-claude-on-google-cloud.md",
+      "title": "On Google Cloud (Google managed)",
+      "category": "core_documentation",
+      "sha256": "db505d60a4b0792321e394f962bf1effdad2994b7f7a7fa15fed2bd7809ca66e",
+      "lastmod": null,
+      "fetch_status": "ok"
+    },
+    {
+      "id": "docs/en/manage-claude/enterprise-frontier-safeguards/platforms-customer-bucket",
+      "filename": "docs__en__manage-claude__enterprise-frontier-safeguards__platforms-customer-bucket.md",
+      "url": "https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/platforms-customer-bucket",
+      "md_url": "https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/platforms-customer-bucket.md",
+      "title": "Customer-held bucket",
+      "category": "core_documentation",
+      "sha256": "712d9dadd84ac4cae5399d23c20e10ddd7805717bae534cb6d50c2bddf0cc1d0",
+      "lastmod": null,
+      "fetch_status": "ok"
+    },
+    {
+      "id": "docs/en/manage-claude/enterprise-frontier-safeguards/platforms-customer-bucket-set-up",
+      "filename": "docs__en__manage-claude__enterprise-frontier-safeguards__platforms-customer-bucket-set-up.md",
+      "url": "https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/platforms-customer-bucket-set-up",
+      "md_url": "https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/platforms-customer-bucket-set-up.md",
+      "title": "Customer-held bucket setup",
+      "category": "core_documentation",
+      "sha256": "ffa5a5f9904b034bfffacb749a72c4f9fcb1a97d4a1e9e10b6e562598e9c582d",
+      "lastmod": null,
+      "fetch_status": "ok"
+    },
+    {
+      "id": "docs/en/manage-claude/enterprise-frontier-safeguards/platforms-customer-bucket-setup-files",
+      "filename": "docs__en__manage-claude__enterprise-frontier-safeguards__platforms-customer-bucket-setup-files.md",
+      "url": "https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/platforms-customer-bucket-setup-files",
+      "md_url": "https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/platforms-customer-bucket-setup-files.md",
+      "title": "Bucket lookup and files",
+      "category": "core_documentation",
+      "sha256": "af7ab06f08e9c4a1a3a2f65b5385893e85419722a5fbc5d574f53c237216a739",
+      "lastmod": null,
+      "fetch_status": "ok"
+    },
+    {
+      "id": "docs/en/manage-claude/enterprise-frontier-safeguards/platforms-eligibility-rules",
+      "filename": "docs__en__manage-claude__enterprise-frontier-safeguards__platforms-eligibility-rules.md",
+      "url": "https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/platforms-eligibility-rules",
+      "md_url": "https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/platforms-eligibility-rules.md",
+      "title": "Customer eligibility",
+      "category": "core_documentation",
+      "sha256": "e67d07ad08850305aeba1fb944efce168374d21937821501a00306f847a0bb51",
+      "lastmod": null,
+      "fetch_status": "ok"
+    },
+    {
+      "id": "docs/en/manage-claude/enterprise-frontier-safeguards/platforms-internal-organization",
+      "filename": "docs__en__manage-claude__enterprise-frontier-safeguards__platforms-internal-organization.md",
+      "url": "https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/platforms-internal-organization",
+      "md_url": "https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/platforms-internal-organization.md",
+      "title": "For your internal organization",
+      "category": "core_documentation",
+      "sha256": "71a056b30767ae967f9c8bcf03ad86ca7e539fa74badaaeafe12204478a6b8d7",
+      "lastmod": null,
+      "fetch_status": "ok"
+    },
+    {
+      "id": "docs/en/manage-claude/enterprise-frontier-safeguards/platforms-manage-customers",
+      "filename": "docs__en__manage-claude__enterprise-frontier-safeguards__platforms-manage-customers.md",
+      "url": "https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/platforms-manage-customers",
+      "md_url": "https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/platforms-manage-customers.md",
+      "title": "Manage EFS customers",
+      "category": "core_documentation",
+      "sha256": "5ca87d5e3225671711ef7db1f9167f997e7cdb4dda60043557f44277b245b9c0",
+      "lastmod": null,
+      "fetch_status": "ok"
+    },
+    {
+      "id": "docs/en/manage-claude/enterprise-frontier-safeguards/platforms-offboard",
+      "filename": "docs__en__manage-claude__enterprise-frontier-safeguards__platforms-offboard.md",
+      "url": "https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/platforms-offboard",
+      "md_url": "https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/platforms-offboard.md",
+      "title": "End EFS for a customer",
+      "category": "core_documentation",
+      "sha256": "ccdb78f9fae28ca6b9052abf457e8e4c4b522027e11af69eb5afd2428d628993",
+      "lastmod": null,
+      "fetch_status": "ok"
+    },
+    {
+      "id": "docs/en/manage-claude/enterprise-frontier-safeguards/platforms-onboard",
+      "filename": "docs__en__manage-claude__enterprise-frontier-safeguards__platforms-onboard.md",
+      "url": "https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/platforms-onboard",
+      "md_url": "https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/platforms-onboard.md",
+      "title": "Onboard a customer",
+      "category": "core_documentation",
+      "sha256": "2f928accfa922174f231af84b37e382c0f549a37c9baa77a0e884052d2711b4f",
+      "lastmod": null,
+      "fetch_status": "ok"
+    },
+    {
+      "id": "docs/en/manage-claude/enterprise-frontier-safeguards/platforms-set-up",
+      "filename": "docs__en__manage-claude__enterprise-frontier-safeguards__platforms-set-up.md",
+      "url": "https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/platforms-set-up",
+      "md_url": "https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/platforms-set-up.md",
+      "title": "Set up your organization",
+      "category": "core_documentation",
+      "sha256": "107781540db3edfdaafc3ef61be16f2bbaec9716d693a66e5a9a5e3193af4ecf",
+      "lastmod": null,
+      "fetch_status": "ok"
+    },
+    {
+      "id": "docs/en/manage-claude/enterprise-frontier-safeguards/platforms-status-fields-and-events",
+      "filename": "docs__en__manage-claude__enterprise-frontier-safeguards__platforms-status-fields-and-events.md",
+      "url": "https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/platforms-status-fields-and-events",
+      "md_url": "https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/platforms-status-fields-and-events.md",
+      "title": "Status fields and events",
+      "category": "core_documentation",
+      "sha256": "bcf1458eac6c1b77dfd75082d10c790ce915867f6a2eb9b2b30a7d3226105c99",
+      "lastmod": null,
+      "fetch_status": "ok"
+    },
+    {
+      "id": "docs/en/manage-claude/enterprise-frontier-safeguards/platforms-troubleshooting",
+      "filename": "docs__en__manage-claude__enterprise-frontier-safeguards__platforms-troubleshooting.md",
+      "url": "https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/platforms-troubleshooting",
+      "md_url": "https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/platforms-troubleshooting.md",
+      "title": "Troubleshooting",
+      "category": "core_documentation",
+      "sha256": "fc2cb19e8b0ffdf7e10b0d9163e68eb8808f42c38cefcc6f3eb7bde9fa850ea0",
+      "lastmod": null,
+      "fetch_status": "ok"
+    },
+    {
+      "id": "docs/en/manage-claude/enterprise-frontier-safeguards/platforms-whole-application",
+      "filename": "docs__en__manage-claude__enterprise-frontier-safeguards__platforms-whole-application.md",
+      "url": "https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/platforms-whole-application",
+      "md_url": "https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/platforms-whole-application.md",
+      "title": "Whole-application profile",
+      "category": "core_documentation",
+      "sha256": "09f5ee06fc159729a461f50c2d62c6d5a064fb2d55c281749bba86b4112b65a9",
+      "lastmod": null,
+      "fetch_status": "ok"
+    },
+    {
+      "id": "docs/en/manage-claude/enterprise-frontier-safeguards/platforms-workspace-rules",
+      "filename": "docs__en__manage-claude__enterprise-frontier-safeguards__platforms-workspace-rules.md",
+      "url": "https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/platforms-workspace-rules",
+      "md_url": "https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/platforms-workspace-rules.md",
+      "title": "Workspaces and platforms",
+      "category": "core_documentation",
+      "sha256": "6d5f7dcba39136cbc147c6da8faf10b6f33947cd77d7a4112cab83084e69c469",
       "lastmod": null,
       "fetch_status": "ok"
     },
@@ -13567,7 +13765,7 @@
       "md_url": "https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/setup-amazon-bedrock.md",
       "title": "Amazon Bedrock",
       "category": "core_documentation",
-      "sha256": "d2745ccf709ee0eb5ff85a0a41cc95760d7a8cd56a6ce17c86772351a70aad5a",
+      "sha256": "b905e4e3e0339ad842e9a4af7b22f65080ba28929350cebd0789784d3bb6f424",
       "lastmod": null,
       "fetch_status": "ok"
     },
@@ -13578,7 +13776,7 @@
       "md_url": "https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/setup-claude-models-on-google-cloud-anthropic-managed.md",
       "title": "Claude Models on Google Cloud (Anthropic managed)",
       "category": "core_documentation",
-      "sha256": "8c3c456bc57ccb08d1d0785d198ae6da4098e688efe7e5d4881c788be6fc429b",
+      "sha256": "f13831af295c68eebaf0c528219970c3ea4e30da8f37939457051ac32e0f957e",
       "lastmod": null,
       "fetch_status": "ok"
     },
@@ -13589,7 +13787,7 @@
       "md_url": "https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/setup-claude-platform-on-aws.md",
       "title": "Claude Platform on AWS",
       "category": "core_documentation",
-      "sha256": "00dcc5b64b8cc789b5f0e0139cc37ab126250566257e2df2f8340e765addf363",
+      "sha256": "c32ed97edfae857d5297cfe362a7342fd18d664a547c6ff3b3a187baf0a9ed98",
       "lastmod": null,
       "fetch_status": "ok"
     },
@@ -13600,7 +13798,7 @@
       "md_url": "https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/setup-console.md",
       "title": "Claude Platform",
       "category": "core_documentation",
-      "sha256": "ad232769321a5dc8d0e926844a9e2293d324d3826b4f259b600f0977ba42b95a",
+      "sha256": "bee0c44c5f25a511e732fd71de4f5d2774f7370bf86e72ad805da4649794e21a",
       "lastmod": null,
       "fetch_status": "ok"
     },
@@ -13611,7 +13809,7 @@
       "md_url": "https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/setup-google-cloud-agent-platform.md",
       "title": "Google Cloud's Agent Platform",
       "category": "core_documentation",
-      "sha256": "b8cc0f1a286aa074aaf4c05f7db5bfd95f1864fec10d943f5d1833c027900ee4",
+      "sha256": "56d697c8fbae9d6fa10d1496696684a86063643b2f7e578a83b2676f012b3037",
       "lastmod": null,
       "fetch_status": "ok"
     },
@@ -14128,7 +14326,7 @@
       "md_url": "https://platform.claude.com/docs/en/manage-claude/user-profiles.md",
       "title": "Overview",
       "category": "core_documentation",
-      "sha256": "adc1f387bbba3eb1bac4431198f552d742adce5212b23f2fb9bf75c11cb82491",
+      "sha256": "a424d67db2ad95a91c7ac81a7926a0b9fc0e2219f4b4d927f5af8505057ca60c",
       "lastmod": null,
       "fetch_status": "ok"
     },
@@ -14139,7 +14337,7 @@
       "md_url": "https://platform.claude.com/docs/en/manage-claude/user-profiles-verification-portal.md",
       "title": "Verification Portal links",
       "category": "core_documentation",
-      "sha256": "b068e1b0f4a28f581ad99898f88efc3950316651b79765cba515660629670237",
+      "sha256": "c31fb9c93af4ec69d6438f1b31f9eff3fa7f4a378f019b24cd3ddfbb4ea57dd9",
       "lastmod": null,
       "fetch_status": "ok"
     },
@@ -14161,7 +14359,18 @@
       "md_url": "https://platform.claude.com/docs/en/manage-claude/user-profiles/check-eligibility.md",
       "title": "Check eligibility",
       "category": "core_documentation",
-      "sha256": "394fd37c94e7e12134d5c0f75cdadcff75c168d0d26a21ddb81d859314be6a10",
+      "sha256": "1ab13a8d328720530d5e895670f764f8971cfea52c5e16a956579d80fde6c75d",
+      "lastmod": null,
+      "fetch_status": "ok"
+    },
+    {
+      "id": "docs/en/manage-claude/user-profiles/end-customer-applications",
+      "filename": "docs__en__manage-claude__user-profiles__end-customer-applications.md",
+      "url": "https://platform.claude.com/docs/en/manage-claude/user-profiles/end-customer-applications",
+      "md_url": "https://platform.claude.com/docs/en/manage-claude/user-profiles/end-customer-applications.md",
+      "title": "End-customer applications",
+      "category": "core_documentation",
+      "sha256": "952f9714e01a65dd68f2a7f695b22206ae3c0b75a0e15b6b4b98109ac86b4af1",
       "lastmod": null,
       "fetch_status": "ok"
     },
@@ -14172,7 +14381,7 @@
       "md_url": "https://platform.claude.com/docs/en/manage-claude/user-profiles/how-user-profiles-work.md",
       "title": "How user profiles work",
       "category": "core_documentation",
-      "sha256": "610c73e9896a11a368700a27c84815f316297ec2e6870ca4f8d7e6d9a93d331e",
+      "sha256": "aedfeb1e4c5fddfb39e98406ecf9cf9ea16eec71220ecb7ca94b5754b6e5c5ff",
       "lastmod": null,
       "fetch_status": "ok"
     },
@@ -14195,6 +14404,50 @@
       "title": "Cloud platforms",
       "category": "core_documentation",
       "sha256": "c20c72b2145a2e70f488fb9f36b6878784d706f7bf349e427582fddd1dc38da8",
+      "lastmod": null,
+      "fetch_status": "ok"
+    },
+    {
+      "id": "docs/en/manage-claude/user-profiles/promptable-offerings",
+      "filename": "docs__en__manage-claude__user-profiles__promptable-offerings.md",
+      "url": "https://platform.claude.com/docs/en/manage-claude/user-profiles/promptable-offerings",
+      "md_url": "https://platform.claude.com/docs/en/manage-claude/user-profiles/promptable-offerings.md",
+      "title": "Promptable offerings",
+      "category": "core_documentation",
+      "sha256": "61d00be0b748e0c116ececc16dc87fb7d4733bfdbe59e8b88e45e97ed283d280",
+      "lastmod": null,
+      "fetch_status": "ok"
+    },
+    {
+      "id": "docs/en/manage-claude/user-profiles/promptable-offerings/examples",
+      "filename": "docs__en__manage-claude__user-profiles__promptable-offerings__examples.md",
+      "url": "https://platform.claude.com/docs/en/manage-claude/user-profiles/promptable-offerings/examples",
+      "md_url": "https://platform.claude.com/docs/en/manage-claude/user-profiles/promptable-offerings/examples.md",
+      "title": "Offering examples",
+      "category": "core_documentation",
+      "sha256": "f5abb846e14e6d11e39c6f7f79cfc48a81700938ef9b83e5fb9934b5b1e522dc",
+      "lastmod": null,
+      "fetch_status": "ok"
+    },
+    {
+      "id": "docs/en/manage-claude/user-profiles/promptable-offerings/guardrails",
+      "filename": "docs__en__manage-claude__user-profiles__promptable-offerings__guardrails.md",
+      "url": "https://platform.claude.com/docs/en/manage-claude/user-profiles/promptable-offerings/guardrails",
+      "md_url": "https://platform.claude.com/docs/en/manage-claude/user-profiles/promptable-offerings/guardrails.md",
+      "title": "Offering guardrails",
+      "category": "core_documentation",
+      "sha256": "3f021a7fd2d1a02d56d386301ab88a3b13f3c8f86414d2499f344320be56b73b",
+      "lastmod": null,
+      "fetch_status": "ok"
+    },
+    {
+      "id": "docs/en/manage-claude/user-profiles/promptable-offerings/requirements",
+      "filename": "docs__en__manage-claude__user-profiles__promptable-offerings__requirements.md",
+      "url": "https://platform.claude.com/docs/en/manage-claude/user-profiles/promptable-offerings/requirements",
+      "md_url": "https://platform.claude.com/docs/en/manage-claude/user-profiles/promptable-offerings/requirements.md",
+      "title": "Offering requirements",
+      "category": "core_documentation",
+      "sha256": "0e374f237460ea54f4d44b85abedb3ece7e8e08ae8c75310b87cb606dcfcb76f",
       "lastmod": null,
       "fetch_status": "ok"
     },
@@ -15657,7 +15910,7 @@
       "md_url": "https://platform.claude.com/docs/en/release-notes/overview.md",
       "title": "Overview",
       "category": "release_notes",
-      "sha256": "eaaadb9aafba1c56c4d94d37c1b9e98a0cc12ade96644d97e40ca7b32b54aab3",
+      "sha256": "b58079d7f1fd9b78c2bc653ae9aad9546173e86114078ca0073fc93eb59c851a",
       "lastmod": null,
       "fetch_status": "ok"
     },

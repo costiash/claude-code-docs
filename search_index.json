@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-17T18:18:47.001254Z",
+  "generated_at": "2026-12-17T21:17:53.990983Z",
   "pages": [
     {
       "filename": "changelog.md",
@@ -12,6 +12,10 @@
         {
           "text": "Changelog",
           "level": 1
+        },
+        {
+          "text": "2.1.352",
+          "level": 2
         },
         {
           "text": "2.1.351",
@@ -1867,58 +1871,58 @@
         }
       ],
       "terms": {
-        "fix": 7487,
-        "session": 3463,
-        "claude": 3066,
-        "now": 2426,
-        "after": 1691,
-        "add": 1475,
-        "code": 1470,
-        "chang": 1415,
-        "improv": 1320,
-        "command": 1231,
-        "tool": 1203,
-        "prompt": 1180,
-        "show": 1148,
-        "being": 1141,
-        "mode": 1134,
-        "vscode": 1117,
-        "instead": 1028,
-        "fail": 991,
-        "agent": 963,
-        "plugin": 879,
-        "model": 871,
-        "background": 844,
-        "server": 835,
-        "file": 835,
-        "error": 823,
-        "start": 810,
-        "mcp": 754,
-        "hook": 727,
-        "list": 706,
-        "setting": 690,
-        "turn": 684,
-        "open": 663,
-        "while": 657,
-        "cloud": 654,
-        "read": 647,
-        "terminal": 643,
-        "run": 636,
-        "permission": 635,
-        "message": 633,
-        "one": 626,
-        "window": 620,
-        "runn": 612,
-        "remote": 562,
-        "only": 546,
-        "auto": 540,
-        "text": 528,
-        "request": 516,
-        "fil": 502,
-        "say": 499,
-        "call": 476
+        "fix": 7560,
+        "session": 3498,
+        "claude": 3121,
+        "now": 2446,
+        "after": 1722,
+        "code": 1495,
+        "add": 1493,
+        "chang": 1434,
+        "improv": 1326,
+        "command": 1245,
+        "tool": 1214,
+        "prompt": 1189,
+        "show": 1156,
+        "being": 1154,
+        "mode": 1143,
+        "vscode": 1126,
+        "instead": 1032,
+        "fail": 1003,
+        "agent": 969,
+        "plugin": 888,
+        "model": 881,
+        "background": 854,
+        "server": 848,
+        "file": 841,
+        "start": 834,
+        "error": 825,
+        "mcp": 763,
+        "hook": 730,
+        "list": 708,
+        "turn": 700,
+        "setting": 697,
+        "open": 671,
+        "while": 665,
+        "cloud": 663,
+        "read": 650,
+        "terminal": 648,
+        "message": 642,
+        "run": 639,
+        "one": 638,
+        "permission": 636,
+        "window": 631,
+        "runn": 618,
+        "remote": 566,
+        "only": 550,
+        "auto": 547,
+        "text": 532,
+        "request": 520,
+        "fil": 506,
+        "say": 500,
+        "call": 482
       },
-      "word_count": 267116
+      "word_count": 269950
     },
     {
       "filename": "claude-code__accessibility.md",
@@ -10233,25 +10237,25 @@
         }
       ],
       "terms": {
-        "claude": 137,
-        "code": 73,
-        "sign": 72,
+        "claude": 135,
+        "code": 71,
+        "sign": 71,
         "login": 64,
         "key": 61,
-        "credential": 56,
+        "credential": 55,
         "api": 54,
         "organization": 45,
+        "set": 43,
         "console": 42,
-        "set": 42,
         "profile": 36,
-        "session": 31,
+        "session": 32,
         "account": 30,
         "setting": 30,
         "run": 26,
         "manag": 26,
         "developer": 24,
         "team": 23,
-        "cloud": 23,
+        "cloud": 22,
         "gateway": 21,
         "log": 19,
         "see": 18,
@@ -10261,30 +10265,30 @@
         "prompt": 16,
         "anthropic": 16,
         "instead": 15,
-        "user": 15,
         "such": 15,
+        "user": 14,
         "without": 14,
         "one": 14,
+        "machine": 14,
         "federation": 14,
         "stor": 13,
         "create": 13,
-        "only": 13,
         "token": 13,
-        "other": 13,
-        "machine": 13,
-        "agent": 12,
         "enterprise": 12,
-        "platform": 12,
         "after": 12,
         "variable": 12,
         "through": 12,
+        "only": 12,
+        "other": 12,
+        "agent": 11,
         "before": 11,
         "authentication": 11,
-        "bedrock": 11,
+        "platform": 11,
         "browser": 11,
-        "check": 11
+        "check": 11,
+        "doesn": 11
       },
-      "word_count": 4814
+      "word_count": 4796
     },
     {
       "filename": "claude-code__auto-mode-classifier-billing.md",
@@ -11533,58 +11537,58 @@
         }
       ],
       "terms": {
-        "gateway": 174,
-        "claude": 135,
-        "code": 91,
-        "setting": 79,
-        "manag": 69,
-        "developer": 65,
-        "sign": 62,
-        "session": 49,
+        "gateway": 160,
+        "claude": 126,
+        "code": 83,
+        "setting": 74,
+        "manag": 63,
+        "developer": 60,
+        "sign": 57,
+        "session": 50,
         "set": 47,
-        "block": 45,
-        "policy": 43,
-        "model": 42,
-        "run": 37,
-        "key": 37,
-        "only": 35,
-        "machine": 35,
+        "block": 44,
+        "policy": 44,
+        "model": 39,
+        "key": 39,
+        "run": 35,
         "source": 35,
+        "only": 33,
+        "machine": 31,
         "list": 31,
         "parent": 31,
-        "see": 29,
-        "cloud": 28,
-        "one": 28,
-        "later": 28,
+        "see": 28,
         "file": 27,
-        "server": 27,
-        "upstream": 27,
+        "cloud": 27,
+        "one": 27,
         "own": 26,
         "desktop": 26,
         "addres": 25,
-        "through": 24,
-        "client": 24,
-        "idp": 24,
-        "connect": 24,
-        "request": 23,
+        "through": 22,
+        "idp": 22,
+        "later": 22,
+        "check": 22,
+        "request": 21,
         "add": 21,
-        "requir": 21,
-        "check": 21,
         "lock": 21,
-        "any": 20,
-        "per": 19,
-        "each": 19,
+        "client": 20,
+        "connect": 20,
+        "server": 19,
+        "upstream": 19,
         "cli": 19,
-        "telemetry": 18,
-        "provider": 18,
+        "any": 19,
+        "each": 18,
+        "send": 18,
         "allowlist": 18,
         "available": 17,
-        "platform": 17,
-        "credential": 17,
-        "send": 17,
-        "need": 17
+        "per": 17,
+        "telemetry": 17,
+        "provider": 17,
+        "requir": 17,
+        "suppli": 17,
+        "api": 16,
+        "credential": 16
       },
-      "word_count": 8134
+      "word_count": 7452
     },
     {
       "filename": "claude-code__claude-apps-gateway-config.md",
@@ -11618,6 +11622,10 @@
           "level": 3
         },
         {
+          "text": "Read groups from a list of objects",
+          "level": 4
+        },
+        {
           "text": "Certificate client authentication",
           "level": 4
         },
@@ -11628,6 +11636,10 @@
         {
           "text": "IdP requests through a forward proxy",
           "level": 4
+        },
+        {
+          "text": "Connect to the IdP by hostname",
+          "level": 5
         },
         {
           "text": "Proxy-only egress",
@@ -11675,6 +11687,10 @@
         },
         {
           "text": "Log which guardrail filter fired",
+          "level": 5
+        },
+        {
+          "text": "AWS GovCloud (US)",
           "level": 5
         },
         {
@@ -11746,6 +11762,10 @@
           "level": 3
         },
         {
+          "text": "How the meter matches an override row",
+          "level": 4
+        },
+        {
           "text": "Mark prices up",
           "level": 4
         },
@@ -11764,6 +11784,10 @@
         {
           "text": "Apply every matching policy",
           "level": 4
+        },
+        {
+          "text": "Settings that `policy_mode: layered` refuses",
+          "level": 5
         },
         {
           "text": "Start sessions on a model the policy allows",
@@ -11850,11 +11874,27 @@
           "level": 3
         },
         {
+          "text": "Identity attributes in telemetry",
+          "level": 4
+        },
+        {
+          "text": "Set telemetry destinations",
+          "level": 4
+        },
+        {
+          "text": "Telemetry settings on developer machines",
+          "level": 4
+        },
+        {
           "text": "Send cumulative metrics",
           "level": 4
         },
         {
           "text": "Add your own labels",
+          "level": 4
+        },
+        {
+          "text": "Authenticate exports with Google Cloud credentials",
           "level": 4
         },
         {
@@ -11899,58 +11939,58 @@
         }
       ],
       "terms": {
-        "gateway": 404,
-        "claude": 200,
-        "upstream": 176,
-        "set": 160,
-        "key": 150,
-        "developer": 139,
-        "request": 136,
-        "policy": 135,
-        "code": 129,
-        "one": 116,
+        "gateway": 383,
+        "claude": 198,
+        "set": 167,
+        "upstream": 166,
+        "key": 139,
+        "policy": 136,
+        "code": 132,
+        "developer": 129,
+        "request": 122,
         "list": 115,
-        "model": 107,
-        "every": 100,
-        "block": 98,
-        "group": 84,
-        "later": 80,
-        "each": 79,
-        "only": 75,
-        "session": 72,
-        "idp": 72,
-        "desktop": 71,
-        "default": 69,
-        "client": 69,
-        "token": 69,
-        "start": 66,
-        "setting": 65,
-        "requir": 64,
-        "proxy": 64,
-        "sign": 62,
-        "own": 60,
-        "such": 60,
-        "bedrock": 58,
-        "match": 58,
-        "user": 56,
-        "server": 56,
-        "before": 55,
+        "model": 114,
+        "one": 112,
+        "block": 106,
+        "every": 89,
+        "group": 85,
+        "each": 85,
+        "later": 81,
+        "idp": 80,
+        "session": 74,
+        "token": 72,
+        "default": 72,
+        "requir": 69,
+        "desktop": 69,
+        "setting": 68,
+        "proxy": 68,
+        "such": 66,
+        "only": 63,
+        "sign": 60,
+        "client": 59,
+        "bedrock": 57,
+        "send": 56,
         "add": 55,
-        "see": 54,
-        "per": 50,
-        "send": 50,
-        "endpoint": 44,
-        "fail": 44,
-        "doesn": 44,
-        "provider": 43,
-        "value": 43,
-        "nam": 43,
-        "aws": 42,
-        "boot": 42,
-        "without": 42,
-        "manag": 41
+        "see": 53,
+        "user": 53,
+        "own": 52,
+        "match": 51,
+        "start": 49,
+        "server": 48,
+        "aws": 47,
+        "file": 44,
+        "before": 44,
+        "also": 44,
+        "fail": 43,
+        "value": 42,
+        "nam": 42,
+        "other": 41,
+        "through": 41,
+        "per": 40,
+        "check": 40,
+        "manag": 39
       },
-      "word_count": 22428
+      "word_count": 21918
     },
     {
       "filename": "claude-code__claude-apps-gateway-deploy.md",
@@ -11968,8 +12008,28 @@
           "level": 2
         },
         {
+          "text": "Configure Okta",
+          "level": 3
+        },
+        {
+          "text": "Configure Microsoft Entra ID",
+          "level": 3
+        },
+        {
+          "text": "Configure Google Workspace",
+          "level": 3
+        },
+        {
+          "text": "Renew sessions with refresh tokens",
+          "level": 3
+        },
+        {
           "text": "Deployment",
           "level": 2
+        },
+        {
+          "text": "Configure your load balancer or ingress",
+          "level": 3
         },
         {
           "text": "Choose an address for the gateway",
@@ -12002,6 +12062,10 @@
         {
           "text": "Logs",
           "level": 3
+        },
+        {
+          "text": "Set the operational log level",
+          "level": 4
         },
         {
           "text": "Write operational logs as JSON",
@@ -12060,6 +12124,10 @@
           "level": 3
         },
         {
+          "text": "SSRF guard",
+          "level": 4
+        },
+        {
           "text": "User-code brute-force resistance",
           "level": 3
         },
@@ -12074,6 +12142,30 @@
         {
           "text": "Troubleshooting",
           "level": 2
+        },
+        {
+          "text": "Login and startup errors",
+          "level": 3
+        },
+        {
+          "text": "Boot and database errors",
+          "level": 3
+        },
+        {
+          "text": "Sign-in callback and session errors",
+          "level": 3
+        },
+        {
+          "text": "Scope, browser, and redirect errors",
+          "level": 3
+        },
+        {
+          "text": "Inference and telemetry errors",
+          "level": 3
+        },
+        {
+          "text": "Certificate errors",
+          "level": 3
         },
         {
           "text": "Request headers too large after sign-in",
@@ -12105,58 +12197,58 @@
         }
       ],
       "terms": {
-        "gateway": 202,
-        "developer": 95,
+        "gateway": 201,
+        "developer": 103,
         "request": 84,
         "claude": 72,
-        "code": 66,
-        "set": 61,
-        "sign": 59,
-        "idp": 58,
-        "one": 50,
-        "replica": 48,
-        "upstream": 47,
-        "only": 45,
-        "run": 44,
-        "log": 44,
-        "limit": 41,
-        "token": 38,
-        "addres": 37,
-        "default": 36,
-        "each": 36,
-        "keep": 35,
-        "see": 35,
-        "first": 34,
-        "every": 34,
-        "proxy": 32,
-        "session": 31,
+        "sign": 69,
+        "set": 66,
+        "code": 65,
+        "idp": 61,
+        "one": 46,
+        "log": 46,
+        "replica": 45,
+        "run": 41,
+        "token": 41,
+        "upstream": 40,
+        "addres": 38,
+        "limit": 38,
+        "keep": 37,
+        "default": 37,
+        "see": 36,
+        "group": 34,
+        "setting": 33,
+        "each": 33,
+        "only": 32,
+        "every": 31,
         "block": 31,
         "stream": 31,
-        "setting": 30,
-        "cloud": 29,
-        "before": 28,
-        "second": 28,
+        "session": 30,
+        "error": 30,
+        "first": 28,
         "policy": 28,
-        "start": 28,
-        "fail": 27,
-        "cli": 27,
-        "check": 25,
-        "also": 24,
-        "without": 24,
-        "raise": 24,
-        "secret": 23,
+        "before": 27,
+        "cloud": 26,
+        "check": 26,
+        "refresh": 26,
+        "start": 26,
+        "cli": 26,
+        "fail": 25,
+        "database": 24,
+        "proxy": 24,
         "network": 23,
-        "group": 23,
-        "refresh": 23,
-        "still": 23,
-        "end": 22,
-        "wait": 22,
-        "own": 21,
-        "client": 21,
-        "per": 21,
-        "event": 21
+        "still": 22,
+        "secret": 21,
+        "list": 21,
+        "send": 21,
+        "add": 21,
+        "manag": 21,
+        "event": 21,
+        "host": 21,
+        "open": 21,
+        "own": 20
       },
-      "word_count": 11148
+      "word_count": 10851
     },
     {
       "filename": "claude-code__claude-apps-gateway-on-aws.md",
@@ -12206,14 +12298,6 @@
           "level": 3
         },
         {
-          "text": "Container metrics",
-          "level": 3
-        },
-        {
-          "text": "Spend",
-          "level": 3
-        },
-        {
           "text": "Cost attribution",
           "level": 2
         },
@@ -12235,58 +12319,58 @@
         }
       ],
       "terms": {
-        "gateway": 87,
-        "aws": 50,
-        "secret": 45,
-        "bedrock": 36,
-        "group": 33,
-        "role": 31,
-        "developer": 26,
-        "ecs": 26,
-        "claude": 25,
-        "model": 25,
-        "task": 25,
+        "gateway": 79,
+        "aws": 48,
+        "secret": 39,
+        "bedrock": 33,
+        "role": 29,
+        "claude": 26,
+        "group": 26,
+        "developer": 25,
         "team": 24,
-        "per": 23,
-        "amazon": 22,
-        "private": 22,
-        "image": 22,
-        "policy": 22,
-        "iam": 20,
-        "run": 20,
-        "only": 20,
-        "log": 20,
-        "eks": 19,
-        "one": 19,
-        "build": 19,
-        "step": 19,
-        "alb": 18,
-        "default": 18,
+        "model": 23,
+        "ecs": 21,
+        "amazon": 21,
+        "policy": 20,
+        "run": 19,
+        "private": 19,
+        "task": 19,
+        "create": 19,
+        "iam": 18,
+        "one": 18,
+        "per": 18,
+        "log": 18,
+        "eks": 17,
         "see": 17,
-        "own": 17,
-        "subnet": 17,
-        "create": 17,
-        "bundle": 17,
-        "upstream": 16,
-        "service": 16,
+        "own": 16,
+        "subnet": 16,
+        "image": 16,
         "set": 16,
-        "security": 16,
+        "upstream": 15,
         "need": 15,
-        "every": 15,
+        "step": 15,
+        "default": 15,
         "each": 15,
-        "manager": 14,
-        "idp": 14,
-        "internal": 14,
-        "load": 14,
-        "arn": 14,
+        "only": 14,
+        "service": 14,
+        "bundle": 14,
+        "build": 14,
         "deploy": 13,
-        "client": 13,
-        "instance": 13,
+        "manager": 13,
+        "idp": 13,
+        "internal": 13,
         "account": 13,
-        "two": 13,
-        "instead": 12
+        "arn": 13,
+        "alb": 13,
+        "sign": 12,
+        "two": 12,
+        "every": 12,
+        "before": 11,
+        "rds": 11,
+        "deployment": 11,
+        "load": 11
       },
-      "word_count": 6405
+      "word_count": 5670
     },
     {
       "filename": "claude-code__claude-apps-gateway-on-gcp.md",
@@ -12325,58 +12409,58 @@
         }
       ],
       "terms": {
-        "cloud": 55,
-        "gateway": 38,
-        "run": 30,
+        "cloud": 51,
+        "gateway": 36,
+        "run": 28,
         "google": 23,
         "service": 22,
-        "gke": 20,
+        "gke": 19,
         "load": 18,
         "secret": 16,
         "internal": 16,
         "balancer": 16,
         "deploy": 15,
-        "private": 15,
-        "model": 14,
-        "vpc": 14,
-        "sql": 13,
+        "ingres": 15,
+        "private": 14,
+        "model": 13,
+        "vpc": 13,
         "claude": 12,
-        "only": 12,
-        "ingres": 12,
+        "create": 12,
         "deployment": 11,
+        "only": 11,
         "front": 11,
-        "check": 11,
+        "sql": 10,
         "account": 10,
         "image": 10,
-        "create": 10,
         "agent": 9,
         "platform": 9,
-        "via": 9,
-        "application": 9,
-        "reach": 9,
-        "work": 8,
         "identity": 8,
-        "artifact": 8,
-        "need": 8,
+        "via": 8,
+        "application": 8,
         "default": 8,
         "network": 8,
-        "api": 7,
+        "check": 8,
+        "reach": 8,
         "developer": 7,
+        "example": 7,
         "see": 7,
         "build": 7,
         "client": 7,
         "sign": 7,
+        "api": 6,
         "endpoint": 6,
         "app": 6,
+        "work": 6,
         "manager": 6,
-        "page": 6,
         "provision": 6,
         "idp": 6,
         "request": 6,
         "container": 6,
-        "below": 6
+        "end": 6,
+        "below": 6,
+        "need": 6
       },
-      "word_count": 2827
+      "word_count": 2740
     },
     {
       "filename": "claude-code__claude-apps-gateway-spend-limits.md",
@@ -12434,6 +12518,14 @@
           "level": 3
         },
         {
+          "text": "Log spend by group",
+          "level": 2
+        },
+        {
+          "text": "Fix spend missing from a group's total",
+          "level": 3
+        },
+        {
           "text": "Data lifecycle",
           "level": 2
         },
@@ -12443,58 +12535,58 @@
         }
       ],
       "terms": {
-        "cap": 47,
-        "gateway": 40,
-        "developer": 28,
-        "spend": 24,
-        "request": 20,
-        "each": 19,
-        "claude": 17,
-        "per": 17,
-        "admin": 14,
-        "group": 14,
+        "gateway": 49,
+        "cap": 43,
+        "developer": 35,
+        "group": 33,
+        "spend": 29,
+        "each": 26,
+        "claude": 25,
+        "request": 23,
+        "code": 21,
+        "set": 21,
+        "later": 17,
+        "default": 14,
         "one": 14,
-        "later": 14,
-        "default": 13,
-        "api": 12,
-        "limit": 12,
-        "period": 12,
-        "row": 12,
-        "code": 11,
-        "header": 11,
+        "per": 14,
+        "row": 13,
+        "admin": 12,
+        "token": 12,
+        "period": 11,
         "reset": 10,
-        "last": 10,
-        "set": 9,
-        "token": 9,
-        "list": 9,
+        "api": 9,
+        "endpoint": 9,
+        "block": 9,
+        "send": 9,
+        "last": 9,
         "principal": 9,
-        "response": 8,
+        "before": 8,
+        "limit": 8,
+        "cost": 8,
+        "header": 8,
+        "log": 8,
+        "list": 8,
+        "return": 7,
         "query": 7,
-        "upstream": 7,
-        "anthropic": 7,
-        "date": 7,
+        "idp": 7,
+        "any": 7,
         "message": 7,
-        "meter": 7,
-        "amount": 7,
-        "pag": 6,
-        "return": 6,
-        "before": 6,
-        "through": 6,
-        "every": 6,
-        "provider": 6,
-        "block": 6,
+        "response": 7,
+        "such": 7,
+        "first": 7,
+        "parameter": 7,
+        "setting": 7,
+        "app": 6,
+        "day": 6,
+        "upstream": 6,
+        "field": 6,
         "user": 6,
+        "pas": 6,
         "name": 6,
-        "any": 6,
-        "usage": 6,
-        "first": 6,
-        "requir": 6,
-        "seen": 6,
-        "endpoint": 5,
-        "app": 5,
-        "month": 5
+        "cent": 6,
+        "budget": 6
       },
-      "word_count": 2479
+      "word_count": 2854
     },
     {
       "filename": "claude-code__claude-code-on-the-web.md",
@@ -15775,15 +15867,15 @@
         }
       ],
       "terms": {
-        "claude": 137,
-        "code": 85,
+        "claude": 134,
+        "code": 83,
         "usage": 79,
-        "token": 51,
         "spend": 51,
         "limit": 51,
+        "token": 50,
         "session": 49,
-        "per": 43,
-        "user": 36,
+        "per": 42,
+        "user": 35,
         "request": 35,
         "cost": 34,
         "plan": 34,
@@ -15795,22 +15887,22 @@
         "each": 30,
         "organization": 28,
         "api": 25,
-        "show": 24,
+        "show": 25,
         "prompt": 24,
         "enterprise": 23,
         "credit": 23,
         "report": 23,
         "model": 22,
         "count": 22,
+        "one": 21,
         "work": 21,
         "developer": 20,
-        "one": 20,
         "start": 19,
         "cache": 18,
         "check": 18,
-        "set": 17,
-        "setting": 17,
         "command": 17,
+        "set": 16,
+        "setting": 16,
         "tool": 16,
         "bill": 16,
         "line": 16,
@@ -15826,7 +15918,7 @@
         "output": 15,
         "send": 15
       },
-      "word_count": 6178
+      "word_count": 6142
     },
     {
       "filename": "claude-code__cross-session-messaging.md",
@@ -20171,58 +20263,58 @@
         }
       ],
       "terms": {
-        "gateway": 77,
-        "claude": 41,
-        "code": 25,
-        "provider": 19,
-        "developer": 17,
-        "credential": 16,
-        "run": 12,
-        "anthropic": 12,
-        "app": 12,
-        "organization": 11,
-        "sign": 11,
-        "request": 10,
+        "gateway": 61,
+        "claude": 34,
+        "code": 21,
+        "developer": 14,
+        "provider": 14,
+        "credential": 11,
+        "anthropic": 11,
+        "app": 10,
+        "model": 10,
         "through": 9,
         "other": 9,
-        "model": 9,
-        "api": 8,
-        "send": 8,
-        "forward": 8,
+        "organization": 9,
+        "sign": 9,
+        "request": 8,
+        "api": 7,
+        "run": 7,
         "usage": 7,
-        "each": 7,
-        "session": 7,
         "telemetry": 7,
         "llm": 6,
         "host": 6,
-        "already": 6,
+        "send": 6,
         "proxy": 5,
-        "configure": 5,
+        "each": 5,
         "rout": 5,
+        "session": 5,
         "client": 5,
-        "agent": 4,
         "search": 4,
         "http": 4,
         "self": 4,
         "track": 4,
-        "cover": 4,
-        "one": 4,
+        "already": 4,
         "work": 4,
-        "subscription": 4,
+        "configure": 4,
         "cloud": 4,
-        "own": 4,
+        "amazon": 4,
+        "bedrock": 4,
         "see": 4,
-        "set": 4,
-        "where": 4,
-        "instead": 3,
+        "agent": 3,
         "com": 3,
         "documentation": 3,
-        "product": 3,
-        "between": 3,
-        "traffic": 3,
-        "directly": 3
+        "cover": 3,
+        "budget": 3,
+        "includ": 3,
+        "forward": 3,
+        "google": 3,
+        "microsoft": 3,
+        "foundry": 3,
+        "doesn": 3,
+        "machin": 3,
+        "zone": 3
       },
-      "word_count": 1228
+      "word_count": 990
     },
     {
       "filename": "claude-code__github-actions.md",
@@ -21417,16 +21509,16 @@
         }
       ],
       "terms": {
-        "model": 114,
-        "claude": 73,
-        "code": 61,
-        "google": 48,
-        "cloud": 47,
-        "agent": 45,
-        "platform": 45,
-        "default": 28,
-        "project": 25,
-        "set": 25,
+        "model": 112,
+        "claude": 67,
+        "code": 55,
+        "google": 46,
+        "cloud": 45,
+        "agent": 44,
+        "platform": 44,
+        "default": 27,
+        "project": 24,
+        "set": 24,
         "region": 22,
         "credential": 19,
         "pin": 18,
@@ -21435,26 +21527,24 @@
         "version": 16,
         "session": 15,
         "request": 14,
-        "support": 14,
         "start": 13,
-        "gcp": 12,
+        "support": 13,
         "run": 12,
         "check": 12,
-        "see": 11,
+        "gcp": 11,
+        "such": 11,
         "through": 10,
-        "such": 10,
         "specific": 10,
         "file": 9,
         "before": 9,
         "configur": 9,
         "configuration": 9,
+        "see": 9,
         "enabl": 9,
-        "example": 9,
         "environment": 9,
         "variabl": 9,
         "pinn": 9,
-        "search": 8,
-        "endpoint": 8,
+        "example": 8,
         "wizard": 8,
         "prompt": 8,
         "setting": 8,
@@ -21462,13 +21552,15 @@
         "command": 8,
         "back": 8,
         "alia": 8,
+        "search": 7,
         "instead": 7,
-        "acces": 7,
+        "endpoint": 7,
         "garden": 7,
         "switch": 7,
-        "current": 7
+        "current": 7,
+        "haiku": 7
       },
-      "word_count": 3056
+      "word_count": 2990
     },
     {
       "filename": "claude-code__headless.md",
@@ -23891,14 +23983,14 @@
         }
       ],
       "terms": {
-        "claude": 171,
+        "claude": 170,
         "gateway": 145,
         "request": 139,
         "code": 134,
         "header": 73,
         "field": 66,
         "value": 61,
-        "model": 55,
+        "model": 58,
         "upstream": 46,
         "developer": 44,
         "forward": 43,
@@ -23908,41 +24000,41 @@
         "tool": 40,
         "agent": 37,
         "body": 36,
-        "see": 36,
         "through": 36,
+        "see": 35,
         "retry": 35,
         "send": 32,
-        "anthropic": 32,
         "bedrock": 32,
+        "anthropic": 31,
         "reject": 31,
         "prompt": 30,
-        "platform": 30,
         "keep": 29,
+        "platform": 29,
         "amazon": 29,
         "without": 29,
         "later": 29,
         "such": 28,
-        "one": 26,
         "only": 26,
         "check": 26,
         "beta": 26,
+        "api": 25,
         "response": 25,
+        "one": 25,
         "error": 25,
-        "api": 24,
-        "messag": 24,
         "session": 24,
         "conversation": 24,
+        "messag": 23,
         "provider": 23,
         "doesn": 22,
         "own": 22,
         "system": 21,
         "entry": 21,
+        "before": 20,
+        "default": 20,
         "endpoint": 19,
-        "before": 19,
-        "nam": 19,
-        "mode": 19
+        "nam": 19
       },
-      "word_count": 8324
+      "word_count": 8323
     },
     {
       "filename": "claude-code__llm-gateway-rollout.md",
@@ -26320,8 +26412,8 @@
       ],
       "terms": {
         "event": 389,
-        "claude": 315,
-        "code": 288,
+        "claude": 314,
+        "code": 287,
         "session": 230,
         "tool": 190,
         "attribut": 188,
@@ -26335,7 +26427,7 @@
         "only": 88,
         "plugin": 87,
         "value": 82,
-        "metric": 80,
+        "metric": 79,
         "later": 79,
         "hook": 78,
         "prompt": 77,
@@ -26350,10 +26442,10 @@
         "default": 64,
         "nam": 63,
         "one": 62,
-        "response": 62,
-        "includ": 59,
+        "response": 61,
         "server": 59,
         "agent": 58,
+        "includ": 58,
         "export": 57,
         "start": 56,
         "see": 55,
@@ -26362,15 +26454,15 @@
         "mode": 52,
         "read": 51,
         "command": 51,
-        "each": 50,
         "mcp": 50,
+        "each": 49,
         "standard": 48,
         "trac": 47,
         "file": 46,
         "environment": 46,
-        "count": 46
+        "count": 45
       },
-      "word_count": 23582
+      "word_count": 23554
     },
     {
       "filename": "claude-code__network-config.md",
@@ -37840,15 +37932,15 @@
         "sandbox": 254,
         "default": 251,
         "json": 238,
-        "set": 236,
+        "set": 238,
         "command": 231,
-        "key": 216,
+        "key": 217,
         "model": 215,
         "any": 212,
         "turn": 172,
         "type": 167,
         "scope": 161,
-        "one": 160,
+        "one": 159,
         "run": 143,
         "only": 141,
         "such": 135,
@@ -37859,21 +37951,21 @@
         "null": 119,
         "unset": 116,
         "block": 111,
-        "each": 107,
+        "each": 108,
         "every": 106,
         "list": 105,
         "tool": 101,
         "path": 101,
         "see": 100,
         "hook": 99,
-        "prompt": 94,
+        "prompt": 95,
         "permission": 93,
         "project": 93,
         "read": 90,
         "fil": 88,
         "plugin": 88,
         "terminal": 87,
-        "add": 83,
+        "add": 84,
         "entry": 80,
         "show": 76,
         "directory": 74,
@@ -37882,7 +37974,7 @@
         "start": 72,
         "local": 72
       },
-      "word_count": 59469
+      "word_count": 59518
     },
     {
       "filename": "claude-code__setup.md",
@@ -43136,7 +43228,7 @@
         "post": 5,
         "consider": 5
       },
-      "word_count": 14116
+      "word_count": 14169
     },
     {
       "filename": "docs__en__about-claude__use-case-guides__customer-support-chat.md",
@@ -43400,7 +43492,7 @@
         "guide": 7,
         "creat": 7
       },
-      "word_count": 6956
+      "word_count": 7002
     },
     {
       "filename": "docs__en__about-claude__use-case-guides__overview.md",
@@ -43596,7 +43688,7 @@
         "csharp": 8,
         "java": 8
       },
-      "word_count": 10298
+      "word_count": 10290
     },
     {
       "filename": "docs__en__agents-and-tools__agent-skills__best-practices.md",
@@ -44418,7 +44510,7 @@
         "exampl": 4,
         "fil": 4
       },
-      "word_count": 4685
+      "word_count": 4692
     },
     {
       "filename": "docs__en__agents-and-tools__mcp-connector.md",
@@ -44672,7 +44764,7 @@
         "object": 8,
         "side": 8
       },
-      "word_count": 7397
+      "word_count": 7416
     },
     {
       "filename": "docs__en__agents-and-tools__mcp-tunnels__claude-enterprise__add-a-server.md",
@@ -47436,7 +47528,7 @@
         "stack": 5,
         "component": 5
       },
-      "word_count": 2218
+      "word_count": 2220
     },
     {
       "filename": "docs__en__agents-and-tools__mcp-tunnels__concepts.md",
@@ -48498,7 +48590,7 @@
         "read": 12,
         "own": 12
       },
-      "word_count": 11980
+      "word_count": 12040
     },
     {
       "filename": "docs__en__agents-and-tools__tool-use__async-tool-errors.md",
@@ -48770,7 +48862,7 @@
         "while": 6,
         "finish": 6
       },
-      "word_count": 7357
+      "word_count": 7350
     },
     {
       "filename": "docs__en__agents-and-tools__tool-use__async-tools.md",
@@ -49108,7 +49200,7 @@
         "runn": 5,
         "example": 5
       },
-      "word_count": 7996
+      "word_count": 8037
     },
     {
       "filename": "docs__en__agents-and-tools__tool-use__browser-use-sdk.md",
@@ -49504,7 +49596,7 @@
         "line": 16,
         "reference": 15
       },
-      "word_count": 11577
+      "word_count": 11579
     },
     {
       "filename": "docs__en__agents-and-tools__tool-use__build-a-tool-using-agent.md",
@@ -49594,7 +49686,7 @@
         "array": 3,
         "see": 3
       },
-      "word_count": 14898
+      "word_count": 14919
     },
     {
       "filename": "docs__en__agents-and-tools__tool-use__code-execution-tool.md",
@@ -49808,7 +49900,7 @@
         "state": 7,
         "also": 7
       },
-      "word_count": 6878
+      "word_count": 6892
     },
     {
       "filename": "docs__en__agents-and-tools__tool-use__computer-use-tool.md",
@@ -49998,7 +50090,7 @@
         "codegroup": 16,
         "keep": 16
       },
-      "word_count": 13212
+      "word_count": 13228
     },
     {
       "filename": "docs__en__agents-and-tools__tool-use__define-tools.md",
@@ -50120,7 +50212,7 @@
         "usage": 5,
         "work": 5
       },
-      "word_count": 4343
+      "word_count": 4365
     },
     {
       "filename": "docs__en__agents-and-tools__tool-use__fine-grained-tool-streaming.md",
@@ -50214,7 +50306,7 @@
         "codegroupitem": 4,
         "context": 4
       },
-      "word_count": 3788
+      "word_count": 3806
     },
     {
       "filename": "docs__en__agents-and-tools__tool-use__handle-async-tool-output-safely.md",
@@ -50586,7 +50678,7 @@
         "final": 6,
         "finish": 6
       },
-      "word_count": 4684
+      "word_count": 4696
     },
     {
       "filename": "docs__en__agents-and-tools__tool-use__manage-async-tool-calls.md",
@@ -51008,7 +51100,7 @@
         "follow": 4,
         "character": 4
       },
-      "word_count": 5068
+      "word_count": 5063
     },
     {
       "filename": "docs__en__agents-and-tools__tool-use__overview.md",
@@ -51102,7 +51194,7 @@
         "description": 4,
         "return": 4
       },
-      "word_count": 3754
+      "word_count": 3766
     },
     {
       "filename": "docs__en__agents-and-tools__tool-use__parallel-tool-use.md",
@@ -51212,7 +51304,7 @@
         "end": 5,
         "http": 4
       },
-      "word_count": 6488
+      "word_count": 6525
     },
     {
       "filename": "docs__en__agents-and-tools__tool-use__programmatic-tool-calling.md",
@@ -51486,7 +51578,7 @@
         "available": 8,
         "card": 8
       },
-      "word_count": 6978
+      "word_count": 7000
     },
     {
       "filename": "docs__en__agents-and-tools__tool-use__server-tools.md",
@@ -51584,7 +51676,7 @@
         "field": 3,
         "need": 3
       },
-      "word_count": 5181
+      "word_count": 5194
     },
     {
       "filename": "docs__en__agents-and-tools__tool-use__strict-tool-use.md",
@@ -51686,7 +51778,7 @@
         "last": 3,
         "grammar": 3
       },
-      "word_count": 3971
+      "word_count": 4014
     },
     {
       "filename": "docs__en__agents-and-tools__tool-use__text-editor-tool.md",
@@ -51824,7 +51916,7 @@
         "sonnet": 3,
         "bedrock": 3
       },
-      "word_count": 9612
+      "word_count": 9642
     },
     {
       "filename": "docs__en__agents-and-tools__tool-use__tool-combinations.md",
@@ -52292,7 +52384,7 @@
         "array": 7,
         "prompt": 7
       },
-      "word_count": 4055
+      "word_count": 4066
     },
     {
       "filename": "docs__en__agents-and-tools__tool-use__tool-use-with-prompt-caching.md",
@@ -52650,7 +52742,7 @@
         "also": 9,
         "side": 9
       },
-      "word_count": 5048
+      "word_count": 5054
     },
     {
       "filename": "docs__en__agents-and-tools__tool-use__web-search-tool.md",
@@ -52808,7 +52900,7 @@
         "availability": 6,
         "only": 6
       },
-      "word_count": 3660
+      "word_count": 3664
     },
     {
       "filename": "docs__en__api__beta.md",
@@ -63328,7 +63420,7 @@
         "become": 2,
         "part": 2
       },
-      "word_count": 1052
+      "word_count": 1054
     },
     {
       "filename": "docs__en__api__beta__agents.md",
@@ -173216,7 +173308,7 @@
         "see": 45,
         "workspace": 45,
         "request": 44,
-        "beta": 43,
+        "beta": 44,
         "acces": 38,
         "limit": 38,
         "follow": 37,
@@ -173253,7 +173345,7 @@
         "app": 16,
         "url": 15
       },
-      "word_count": 7344
+      "word_count": 7352
     },
     {
       "filename": "docs__en__build-with-claude__claude-models-on-google-cloud__google-managed.md",
@@ -176344,7 +176436,7 @@
         "request": 21,
         "session": 21,
         "api": 20,
-        "let": 18,
+        "let": 19,
         "call": 17,
         "sdk": 16,
         "each": 14,
@@ -176355,9 +176447,9 @@
         "code": 12,
         "mcp": 12,
         "messag": 11,
+        "own": 11,
         "response": 11,
         "compaction": 11,
-        "own": 10,
         "result": 10,
         "token": 10,
         "send": 10,
@@ -176387,7 +176479,7 @@
         "data": 6,
         "chang": 6
       },
-      "word_count": 2636
+      "word_count": 2659
     },
     {
       "filename": "docs__en__build-with-claude__pdf-support.md",
@@ -184028,9 +184120,9 @@
       "headings": [],
       "terms": {
         "claude": 71,
-        "api": 28,
+        "api": 27,
         "doc": 23,
-        "tool": 22,
+        "tool": 21,
         "build": 20,
         "platform": 16,
         "agent": 15,
@@ -184039,7 +184131,7 @@
         "homefeature": 14,
         "http": 13,
         "com": 13,
-        "model": 13,
+        "model": 12,
         "href": 11,
         "sdk": 11,
         "output": 10,
@@ -184056,7 +184148,6 @@
         "key": 6,
         "our": 6,
         "run": 6,
-        "call": 6,
         "destination": 6,
         "manag": 5,
         "code": 5,
@@ -184068,6 +184159,7 @@
         "new": 5,
         "turn": 5,
         "input": 5,
+        "own": 5,
         "loop": 5,
         "anthropic": 5,
         "beta": 5,
@@ -184078,7 +184170,7 @@
         "through": 4,
         "homequickchip": 4
       },
-      "word_count": 1646
+      "word_count": 1650
     },
     {
       "filename": "docs__en__manage-claude__access-transparency.md",
@@ -184157,48 +184249,48 @@
         }
       ],
       "terms": {
-        "acces": 83,
-        "transparency": 62,
+        "acces": 86,
+        "transparency": 65,
         "event": 62,
         "content": 47,
         "claude": 44,
         "api": 43,
-        "anthropic": 41,
-        "cover": 31,
-        "organization": 28,
-        "key": 28,
+        "anthropic": 42,
+        "cover": 32,
+        "organization": 30,
+        "key": 29,
         "feed": 27,
         "compliance": 25,
         "record": 24,
         "preservation": 23,
-        "see": 20,
+        "see": 22,
+        "turn": 21,
         "activity": 20,
         "accordion": 18,
-        "turn": 17,
         "doe": 17,
         "platform": 16,
         "human": 16,
         "log": 15,
         "only": 14,
+        "customer": 14,
         "title": 13,
         "data": 13,
         "cmek": 13,
         "safety": 12,
         "automat": 12,
         "manag": 12,
-        "customer": 11,
+        "enterprise": 11,
         "str": 11,
         "view": 10,
         "process": 10,
         "step": 10,
+        "after": 9,
         "read": 9,
-        "enterprise": 9,
         "google": 9,
         "cloud": 9,
+        "attach": 9,
         "visible": 8,
         "generate": 8,
-        "after": 8,
-        "attach": 8,
         "preserv": 8,
         "written": 8,
         "enabl": 7,
@@ -184208,7 +184300,7 @@
         "under": 7,
         "code": 7
       },
-      "word_count": 3042
+      "word_count": 3110
     },
     {
       "filename": "docs__en__manage-claude__access-transparency-log.md",
@@ -184949,42 +185041,42 @@
         }
       ],
       "terms": {
-        "claude": 145,
-        "zdr": 112,
+        "claude": 148,
+        "zdr": 113,
         "hipaa": 91,
-        "data": 76,
-        "api": 72,
-        "anthropic": 63,
-        "organization": 63,
-        "retention": 60,
+        "data": 77,
+        "api": 73,
+        "anthropic": 64,
+        "organization": 64,
+        "retention": 61,
         "yes": 55,
         "readines": 51,
         "eligible": 48,
         "tool": 48,
+        "legacy": 46,
         "featur": 45,
-        "legacy": 45,
-        "cover": 41,
+        "cover": 43,
         "feature": 40,
         "see": 38,
-        "under": 36,
-        "model": 34,
+        "under": 37,
+        "model": 36,
         "request": 33,
-        "manag": 30,
+        "manag": 31,
         "retain": 28,
         "accordion": 28,
         "arrangement": 27,
-        "platform": 25,
+        "platform": 26,
         "code": 25,
         "phi": 25,
         "learn": 22,
+        "cloud": 22,
         "efs": 22,
         "baa": 22,
         "workspace": 22,
         "title": 21,
-        "cloud": 21,
         "step": 21,
+        "google": 20,
         "page": 19,
-        "google": 19,
         "enterprise": 19,
         "eligibility": 18,
         "doe": 18,
@@ -184997,10 +185089,10 @@
         "prompt": 15,
         "available": 15,
         "agent": 15,
-        "table": 14,
-        "policy": 14
+        "aws": 14,
+        "table": 14
       },
-      "word_count": 5724
+      "word_count": 5766
     },
     {
       "filename": "docs__en__manage-claude__api-keys.md",
@@ -189213,6 +189305,222 @@
       "word_count": 1152
     },
     {
+      "filename": "docs__en__manage-claude__enterprise-frontier-safeguards__apply.md",
+      "id": "docs/en/manage-claude/enterprise-frontier-safeguards/apply",
+      "title": "Apply for access",
+      "category": "core_documentation",
+      "url": "https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/apply",
+      "headings": [
+        {
+          "text": "Choose the organization that applies",
+          "level": 2
+        },
+        {
+          "text": "Before you begin",
+          "level": 2
+        },
+        {
+          "text": "1. Check the limits",
+          "level": 2
+        },
+        {
+          "text": "Limits of EFS and Enterprise Data Controls",
+          "level": 3
+        },
+        {
+          "text": "Limits of the data retention exemption",
+          "level": 3
+        },
+        {
+          "text": "2. Gather your company\u2019s details",
+          "level": 2
+        },
+        {
+          "text": "Public bodies and universities",
+          "level": 3
+        },
+        {
+          "text": "3. Submit the application",
+          "level": 2
+        },
+        {
+          "text": "4. Wait for the decision",
+          "level": 2
+        },
+        {
+          "text": "5. Finish setup",
+          "level": 2
+        },
+        {
+          "text": "Accept the EFS terms",
+          "level": 3
+        },
+        {
+          "text": "Finish without the terms to get only the exemption",
+          "level": 3
+        }
+      ],
+      "terms": {
+        "claude": 58,
+        "organization": 51,
+        "where": 45,
+        "cloud": 43,
+        "anthropic": 26,
+        "model": 24,
+        "aws": 24,
+        "google": 24,
+        "platform": 23,
+        "efs": 23,
+        "enterprise": 22,
+        "term": 22,
+        "data": 21,
+        "label": 21,
+        "portal": 21,
+        "apply": 18,
+        "company": 18,
+        "application": 17,
+        "setup": 16,
+        "retention": 15,
+        "manag": 15,
+        "accept": 15,
+        "frontier": 14,
+        "safeguard": 14,
+        "link": 14,
+        "internal": 14,
+        "exemption": 13,
+        "follow": 12,
+        "page": 12,
+        "account": 12,
+        "program": 12,
+        "cover": 11,
+        "contact": 11,
+        "support": 11,
+        "legacy": 10,
+        "only": 10,
+        "get": 10,
+        "click": 10,
+        "team": 9,
+        "don": 9,
+        "gcp": 9,
+        "already": 9,
+        "console": 9,
+        "show": 9,
+        "finish": 9,
+        "appli": 9,
+        "ask": 8,
+        "zdr": 8,
+        "eligible": 8,
+        "customer": 8
+      },
+      "word_count": 2244
+    },
+    {
+      "filename": "docs__en__manage-claude__enterprise-frontier-safeguards__apply-from-a-link.md",
+      "id": "docs/en/manage-claude/enterprise-frontier-safeguards/apply-from-a-link",
+      "title": "Apply from a vendor's link",
+      "category": "core_documentation",
+      "url": "https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/apply-from-a-link",
+      "headings": [
+        {
+          "text": "Before you begin",
+          "level": 2
+        },
+        {
+          "text": "1. Check the limits",
+          "level": 2
+        },
+        {
+          "text": "Limits of the data retention exemption",
+          "level": 3
+        },
+        {
+          "text": "Limits of EFS",
+          "level": 3
+        },
+        {
+          "text": "2. Gather your company\u2019s details",
+          "level": 2
+        },
+        {
+          "text": "Public bodies and universities",
+          "level": 3
+        },
+        {
+          "text": "3. Link your organization and apply",
+          "level": 2
+        },
+        {
+          "text": "4. Wait for the decision",
+          "level": 2
+        },
+        {
+          "text": "5. Finish setup",
+          "level": 2
+        },
+        {
+          "text": "Get the data retention exemption",
+          "level": 3
+        },
+        {
+          "text": "Turn on EFS",
+          "level": 3
+        }
+      ],
+      "terms": {
+        "organization": 28,
+        "vendor": 22,
+        "link": 18,
+        "anthropic": 17,
+        "apply": 16,
+        "efs": 16,
+        "company": 15,
+        "claude": 11,
+        "ask": 11,
+        "setup": 11,
+        "enterprise": 10,
+        "data": 10,
+        "portal": 10,
+        "application": 10,
+        "retention": 9,
+        "request": 9,
+        "program": 9,
+        "term": 9,
+        "frontier": 8,
+        "safeguard": 8,
+        "page": 8,
+        "support": 8,
+        "step": 8,
+        "open": 7,
+        "approv": 7,
+        "follow": 7,
+        "finish": 7,
+        "through": 6,
+        "product": 6,
+        "exemption": 6,
+        "account": 6,
+        "cloud": 6,
+        "government": 6,
+        "contact": 6,
+        "click": 6,
+        "such": 5,
+        "customer": 5,
+        "verification": 5,
+        "public": 5,
+        "get": 5,
+        "cover": 5,
+        "model": 5,
+        "legacy": 5,
+        "internal": 5,
+        "only": 5,
+        "team": 5,
+        "accept": 5,
+        "one": 5,
+        "registration": 5,
+        "number": 5
+      },
+      "word_count": 1408
+    },
+    {
       "filename": "docs__en__manage-claude__enterprise-frontier-safeguards__customer-managed-keys.md",
       "id": "docs/en/manage-claude/enterprise-frontier-safeguards/customer-managed-keys",
       "title": "Use a key with EFS",
@@ -189257,13 +189565,13 @@
         "manag": 14,
         "platform": 14,
         "attach": 14,
-        "data": 12,
+        "data": 13,
         "storage": 11,
         "bucket": 11,
         "step": 11,
+        "enterprise": 10,
         "encrypt": 10,
         "service": 10,
-        "enterprise": 9,
         "own": 9,
         "acces": 9,
         "frontier": 8,
@@ -189300,7 +189608,7 @@
         "kms": 4,
         "within": 4
       },
-      "word_count": 1262
+      "word_count": 1270
     },
     {
       "filename": "docs__en__manage-claude__enterprise-frontier-safeguards__customer-owned-storage.md",
@@ -189875,12 +190183,12 @@
         "efs": 49,
         "accordion": 46,
         "data": 45,
+        "claude": 42,
         "bucket": 42,
-        "claude": 41,
         "storage": 40,
         "safety": 35,
         "workspace": 32,
-        "manag": 29,
+        "manag": 30,
         "own": 26,
         "see": 25,
         "title": 24,
@@ -189888,41 +190196,41 @@
         "review": 22,
         "acces": 22,
         "key": 22,
+        "cloud": 21,
         "customer": 20,
-        "cloud": 20,
         "enterprise": 18,
-        "model": 16,
+        "model": 17,
+        "google": 17,
         "api": 15,
-        "google": 15,
         "safeguard": 14,
         "set": 14,
         "frontier": 13,
-        "team": 13,
         "turn": 13,
         "human": 13,
         "one": 13,
         "retention": 12,
+        "team": 12,
         "transparency": 12,
         "zdr": 11,
         "organization": 11,
-        "request": 11,
         "aws": 11,
         "off": 11,
         "seal": 10,
         "transcript": 10,
         "cas": 9,
-        "account": 9,
         "where": 9,
         "doe": 9,
+        "request": 9,
         "stop": 9,
         "automat": 9,
+        "account": 8,
         "monitor": 8,
         "under": 7,
         "use": 7,
         "stor": 7,
         "console": 7
       },
-      "word_count": 2386
+      "word_count": 2380
     },
     {
       "filename": "docs__en__manage-claude__enterprise-frontier-safeguards__flagged-cases.md",
@@ -190015,9 +190323,9 @@
       "terms": {
         "safety": 79,
         "case": 48,
-        "anthropic": 44,
+        "anthropic": 45,
         "cas": 27,
-        "respond": 20,
+        "respond": 21,
         "bucket": 19,
         "api": 18,
         "review": 15,
@@ -190040,14 +190348,15 @@
         "only": 8,
         "account": 8,
         "one": 8,
+        "need": 8,
         "accordion": 8,
         "monitor": 7,
         "check": 7,
         "human": 7,
         "workspace": 7,
         "each": 7,
-        "need": 7,
         "acces": 7,
+        "day": 7,
         "off": 6,
         "find": 6,
         "messag": 6,
@@ -190056,7 +190365,6 @@
         "through": 6,
         "read": 6,
         "data": 6,
-        "day": 6,
         "card": 6,
         "http": 5,
         "com": 5,
@@ -190064,7 +190372,7 @@
         "policy": 5,
         "work": 5
       },
-      "word_count": 1696
+      "word_count": 1752
     },
     {
       "filename": "docs__en__manage-claude__enterprise-frontier-safeguards__human-review-and-access-transparency.md",
@@ -190095,12 +190403,12 @@
         }
       ],
       "terms": {
-        "anthropic": 37,
-        "acces": 27,
+        "anthropic": 38,
+        "acces": 28,
         "claude": 26,
         "review": 22,
+        "transparency": 19,
         "data": 19,
-        "transparency": 18,
         "platform": 18,
         "turn": 18,
         "event": 16,
@@ -190118,20 +190426,22 @@
         "workspace": 10,
         "check": 9,
         "manag": 9,
+        "organization": 9,
         "automat": 8,
         "see": 8,
         "step": 8,
         "activity": 8,
+        "only": 7,
         "monitor": 7,
-        "organization": 7,
         "feed": 7,
         "key": 7,
         "team": 6,
         "workspac": 6,
         "storage": 6,
         "own": 6,
+        "customer": 6,
         "title": 5,
-        "only": 5,
+        "efs": 5,
         "get": 5,
         "someone": 5,
         "view": 5,
@@ -190141,12 +190451,10 @@
         "http": 4,
         "term": 4,
         "new": 4,
-        "efs": 4,
         "page": 4,
-        "time": 4,
-        "customer": 4
+        "time": 4
       },
-      "word_count": 1228
+      "word_count": 1261
     },
     {
       "filename": "docs__en__manage-claude__enterprise-frontier-safeguards__overview.md",
@@ -190177,58 +190485,1706 @@
         }
       ],
       "terms": {
-        "claude": 28,
-        "efs": 27,
+        "claude": 29,
+        "efs": 28,
         "anthropic": 25,
-        "enterprise": 20,
+        "enterprise": 21,
         "data": 20,
+        "frontier": 16,
+        "safeguard": 16,
         "safety": 16,
-        "frontier": 15,
-        "safeguard": 15,
-        "manag": 14,
+        "manag": 15,
+        "model": 14,
         "card": 14,
         "platform": 13,
-        "model": 13,
+        "own": 13,
         "key": 12,
-        "own": 11,
         "storage": 10,
         "workspace": 10,
-        "team": 9,
-        "organization": 8,
+        "organization": 9,
         "review": 8,
+        "team": 8,
         "title": 7,
         "http": 7,
         "com": 7,
         "doc": 7,
         "manage": 7,
         "seal": 7,
-        "account": 7,
+        "cloud": 7,
         "cas": 7,
+        "customer": 7,
         "acces": 7,
         "api": 7,
         "zdr": 6,
-        "cloud": 6,
+        "account": 6,
         "term": 6,
-        "request": 6,
         "icon": 6,
         "href": 6,
         "retention": 5,
         "most": 5,
         "capable": 5,
-        "customer": 5,
+        "doesn": 5,
         "control": 5,
+        "get": 5,
         "program": 5,
         "eligible": 4,
         "warn": 4,
         "agreement": 4,
         "service": 4,
-        "doesn": 4,
         "bucket": 4,
         "encrypt": 4,
         "automat": 4,
         "monitor": 4
       },
-      "word_count": 925
+      "word_count": 940
+    },
+    {
+      "filename": "docs__en__manage-claude__enterprise-frontier-safeguards__platforms.md",
+      "id": "docs/en/manage-claude/enterprise-frontier-safeguards/platforms",
+      "title": "Overview",
+      "category": "core_documentation",
+      "url": "https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/platforms",
+      "headings": [
+        {
+          "text": "When to use EFS for your customers",
+          "level": 2
+        },
+        {
+          "text": "Who can offer EFS",
+          "level": 3
+        },
+        {
+          "text": "How EFS for your customers works",
+          "level": 2
+        },
+        {
+          "text": "Choose your path",
+          "level": 2
+        },
+        {
+          "text": "Can end users send open-ended prompts and get open-ended output?",
+          "level": 3
+        },
+        {
+          "text": "Who holds the key and bucket?",
+          "level": 3
+        },
+        {
+          "text": "Which customers can get EFS",
+          "level": 3
+        },
+        {
+          "text": "Your path",
+          "level": 3
+        },
+        {
+          "text": "More on EFS for your customers",
+          "level": 2
+        },
+        {
+          "text": "Reference",
+          "level": 2
+        },
+        {
+          "text": "Related topics",
+          "level": 2
+        },
+        {
+          "text": "Availability",
+          "level": 2
+        },
+        {
+          "text": "API support",
+          "level": 3
+        },
+        {
+          "text": "[Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages)",
+          "level": 4
+        }
+      ],
+      "terms": {
+        "claude": 79,
+        "customer": 54,
+        "platform": 41,
+        "efs": 31,
+        "card": 22,
+        "bucket": 21,
+        "enterprise": 20,
+        "frontier": 20,
+        "safeguard": 20,
+        "anthropic": 18,
+        "safety": 18,
+        "google": 15,
+        "manage": 14,
+        "model": 13,
+        "cloud": 13,
+        "team": 13,
+        "hold": 13,
+        "key": 13,
+        "title": 12,
+        "http": 12,
+        "com": 12,
+        "doc": 12,
+        "fable": 12,
+        "opu": 12,
+        "beta": 11,
+        "bedrock": 11,
+        "data": 11,
+        "user": 11,
+        "icon": 11,
+        "href": 11,
+        "follow": 10,
+        "setup": 10,
+        "cas": 10,
+        "set": 9,
+        "amazon": 9,
+        "step": 9,
+        "manag": 9,
+        "who": 9,
+        "one": 9,
+        "workspace": 9,
+        "profile": 9,
+        "offer": 8,
+        "term": 8,
+        "request": 8,
+        "cardgroup": 8,
+        "own": 7,
+        "review": 7,
+        "eligible": 7,
+        "sonnet": 6,
+        "get": 6
+      },
+      "word_count": 1489
+    },
+    {
+      "filename": "docs__en__manage-claude__enterprise-frontier-safeguards__platforms-amazon-bedrock.md",
+      "id": "docs/en/manage-claude/enterprise-frontier-safeguards/platforms-amazon-bedrock",
+      "title": "On Amazon Bedrock",
+      "category": "core_documentation",
+      "url": "https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/platforms-amazon-bedrock",
+      "headings": [
+        {
+          "text": "Prerequisites",
+          "level": 2
+        },
+        {
+          "text": "1. Become an EFS platform",
+          "level": 2
+        },
+        {
+          "text": "Apply",
+          "level": 3
+        },
+        {
+          "text": "Wait for approval",
+          "level": 3
+        },
+        {
+          "text": "Turn off EFS and Enterprise Data Controls for the account",
+          "level": 3
+        },
+        {
+          "text": "Enroll as a platform",
+          "level": 3
+        },
+        {
+          "text": "2. Set up a bucket and key",
+          "level": 2
+        },
+        {
+          "text": "Create the bucket and key",
+          "level": 3
+        },
+        {
+          "text": "If the end customer holds the bucket and key",
+          "level": 3
+        },
+        {
+          "text": "3. Onboard an end customer",
+          "level": 2
+        },
+        {
+          "text": "Check that they\u2019re eligible",
+          "level": 3
+        },
+        {
+          "text": "Create their user profile",
+          "level": 3
+        },
+        {
+          "text": "Create their project",
+          "level": 3
+        },
+        {
+          "text": "Link the project to the profile",
+          "level": 3
+        },
+        {
+          "text": "Save the bucket and key on the project",
+          "level": 3
+        },
+        {
+          "text": "Turn on EFS for the project",
+          "level": 3
+        },
+        {
+          "text": "4. Send requests",
+          "level": 2
+        },
+        {
+          "text": "Review Safety Cases",
+          "level": 2
+        },
+        {
+          "text": "Keep access working",
+          "level": 2
+        },
+        {
+          "text": "Turn off EFS for an end customer",
+          "level": 2
+        },
+        {
+          "text": "Other kinds of end customer",
+          "level": 2
+        },
+        {
+          "text": "If an end customer doesn\u2019t use EFS",
+          "level": 3
+        },
+        {
+          "text": "What differs on Amazon Bedrock",
+          "level": 2
+        },
+        {
+          "text": "More on EFS for your customers",
+          "level": 2
+        }
+      ],
+      "terms": {
+        "customer": 51,
+        "end": 42,
+        "project": 39,
+        "efs": 33,
+        "account": 26,
+        "aws": 25,
+        "profile": 25,
+        "bucket": 23,
+        "anthropic": 17,
+        "request": 16,
+        "platform": 15,
+        "user": 15,
+        "key": 15,
+        "link": 14,
+        "bedrock": 13,
+        "each": 13,
+        "own": 13,
+        "amazon": 11,
+        "claude": 11,
+        "enterprise": 10,
+        "cli": 10,
+        "set": 10,
+        "acces": 10,
+        "codegroup": 10,
+        "send": 9,
+        "safety": 9,
+        "organization": 9,
+        "hold": 9,
+        "review": 8,
+        "turn": 8,
+        "without": 8,
+        "frontier": 7,
+        "safeguard": 7,
+        "cas": 7,
+        "eligible": 7,
+        "create": 7,
+        "list": 7,
+        "don": 6,
+        "data": 6,
+        "response": 6,
+        "only": 6,
+        "case": 6,
+        "codegroupitem": 6,
+        "who": 5,
+        "other": 5,
+        "off": 5,
+        "need": 5,
+        "follow": 5,
+        "name": 5,
+        "header": 5
+      },
+      "word_count": 3735
+    },
+    {
+      "filename": "docs__en__manage-claude__enterprise-frontier-safeguards__platforms-claude-on-google-cloud.md",
+      "id": "docs/en/manage-claude/enterprise-frontier-safeguards/platforms-claude-on-google-cloud",
+      "title": "On Google Cloud (Google managed)",
+      "category": "core_documentation",
+      "url": "https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/platforms-claude-on-google-cloud",
+      "headings": [
+        {
+          "text": "Prerequisites",
+          "level": 2
+        },
+        {
+          "text": "1. Get access",
+          "level": 2
+        },
+        {
+          "text": "Link your Google Cloud projects",
+          "level": 3
+        },
+        {
+          "text": "Get approved",
+          "level": 3
+        },
+        {
+          "text": "2. Set up storage",
+          "level": 2
+        },
+        {
+          "text": "Choose your regions",
+          "level": 3
+        },
+        {
+          "text": "Create your buckets",
+          "level": 3
+        },
+        {
+          "text": "Set up bucket notifications",
+          "level": 3
+        },
+        {
+          "text": "Sign in as an admin",
+          "level": 3
+        },
+        {
+          "text": "Optional: Create your own encryption key",
+          "level": 3
+        },
+        {
+          "text": "Save your buckets and keys",
+          "level": 3
+        },
+        {
+          "text": "3. Turn on EFS",
+          "level": 2
+        },
+        {
+          "text": "Turn off Google\u2019s data retention and sharing settings",
+          "level": 3
+        },
+        {
+          "text": "Enroll your project",
+          "level": 3
+        },
+        {
+          "text": "4. Onboard an end customer",
+          "level": 2
+        },
+        {
+          "text": "Check that they\u2019re eligible",
+          "level": 3
+        },
+        {
+          "text": "Create their user profile",
+          "level": 3
+        },
+        {
+          "text": "Check their status",
+          "level": 3
+        },
+        {
+          "text": "Send their requests",
+          "level": 3
+        },
+        {
+          "text": "Verify",
+          "level": 2
+        },
+        {
+          "text": "If the request fails",
+          "level": 3
+        },
+        {
+          "text": "Review Safety Cases",
+          "level": 2
+        },
+        {
+          "text": "Keep access working",
+          "level": 2
+        },
+        {
+          "text": "Replace a bucket or key",
+          "level": 3
+        },
+        {
+          "text": "Special cases",
+          "level": 2
+        },
+        {
+          "text": "If you use domain-restricted sharing or VPC Service Controls",
+          "level": 3
+        },
+        {
+          "text": "If a request shouldn\u2019t use EFS",
+          "level": 3
+        },
+        {
+          "text": "If an end customer holds the key and bucket",
+          "level": 3
+        },
+        {
+          "text": "More on EFS for your customers",
+          "level": 2
+        }
+      ],
+      "terms": {
+        "bucket": 52,
+        "customer": 46,
+        "project": 44,
+        "key": 37,
+        "end": 34,
+        "efs": 33,
+        "google": 30,
+        "claude": 24,
+        "cloud": 23,
+        "anthropic": 23,
+        "request": 21,
+        "each": 20,
+        "account": 18,
+        "profile": 17,
+        "organization": 17,
+        "platform": 16,
+        "own": 16,
+        "team": 15,
+        "one": 14,
+        "check": 14,
+        "model": 13,
+        "region": 13,
+        "set": 12,
+        "send": 12,
+        "call": 12,
+        "ask": 12,
+        "safety": 12,
+        "codegroup": 12,
+        "enterprise": 11,
+        "frontier": 11,
+        "safeguard": 11,
+        "create": 11,
+        "data": 10,
+        "first": 10,
+        "acces": 10,
+        "new": 10,
+        "link": 9,
+        "list": 9,
+        "turn": 9,
+        "setting": 9,
+        "cas": 9,
+        "api": 9,
+        "user": 8,
+        "traffic": 8,
+        "admin": 8,
+        "service": 8,
+        "warn": 8,
+        "hold": 8,
+        "save": 8,
+        "card": 8
+      },
+      "word_count": 4617
+    },
+    {
+      "filename": "docs__en__manage-claude__enterprise-frontier-safeguards__platforms-customer-bucket.md",
+      "id": "docs/en/manage-claude/enterprise-frontier-safeguards/platforms-customer-bucket",
+      "title": "Customer-held bucket",
+      "category": "core_documentation",
+      "url": "https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/platforms-customer-bucket",
+      "headings": [
+        {
+          "text": "When to use a customer\u2019s own bucket and key",
+          "level": 2
+        },
+        {
+          "text": "How a customer\u2019s own bucket works",
+          "level": 2
+        },
+        {
+          "text": "What your customer can see",
+          "level": 2
+        },
+        {
+          "text": "Reference",
+          "level": 2
+        },
+        {
+          "text": "Related topics",
+          "level": 2
+        }
+      ],
+      "terms": {
+        "customer": 25,
+        "bucket": 23,
+        "platform": 15,
+        "claude": 14,
+        "key": 12,
+        "card": 10,
+        "own": 8,
+        "manage": 8,
+        "enterprise": 8,
+        "frontier": 8,
+        "safeguard": 8,
+        "safety": 7,
+        "title": 6,
+        "http": 6,
+        "com": 6,
+        "doc": 6,
+        "workspace": 6,
+        "cardgroup": 6,
+        "hold": 5,
+        "prompt": 5,
+        "transcript": 5,
+        "icon": 5,
+        "href": 5,
+        "team": 4,
+        "keep": 4,
+        "traffic": 4,
+        "text": 4,
+        "tool": 4,
+        "read": 3,
+        "who": 3,
+        "link": 3,
+        "cas": 3,
+        "use": 3,
+        "request": 3,
+        "definition": 3,
+        "rul": 3,
+        "col": 3,
+        "fil": 3,
+        "should": 2,
+        "cloud": 2,
+        "storage": 2,
+        "serve": 2,
+        "need": 2,
+        "data": 2,
+        "revoke": 2,
+        "send": 2,
+        "review": 2,
+        "failure": 2,
+        "affect": 2,
+        "only": 2
+      },
+      "word_count": 458
+    },
+    {
+      "filename": "docs__en__manage-claude__enterprise-frontier-safeguards__platforms-customer-bucket-set-up.md",
+      "id": "docs/en/manage-claude/enterprise-frontier-safeguards/platforms-customer-bucket-set-up",
+      "title": "Customer-held bucket setup",
+      "category": "core_documentation",
+      "url": "https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/platforms-customer-bucket-set-up",
+      "headings": [
+        {
+          "text": "Prerequisites",
+          "level": 2
+        },
+        {
+          "text": "1. Connect the customer\u2019s bucket",
+          "level": 2
+        },
+        {
+          "text": "2. Optional: Send the key setup instructions",
+          "level": 2
+        },
+        {
+          "text": "3. Optional: Check and add the customer\u2019s key",
+          "level": 2
+        },
+        {
+          "text": "4. Create the linked workspace",
+          "level": 2
+        },
+        {
+          "text": "Create the workspace",
+          "level": 3
+        },
+        {
+          "text": "5. Tell your customer what to expect",
+          "level": 2
+        },
+        {
+          "text": "Verify",
+          "level": 2
+        },
+        {
+          "text": "Reference",
+          "level": 2
+        },
+        {
+          "text": "Related topics",
+          "level": 2
+        }
+      ],
+      "terms": {
+        "where": 64,
+        "bucket": 56,
+        "customer": 40,
+        "label": 31,
+        "storage": 27,
+        "cloud": 22,
+        "google": 19,
+        "claude": 17,
+        "key": 16,
+        "platform": 16,
+        "gcs": 15,
+        "amazon": 14,
+        "setup": 14,
+        "user": 13,
+        "profile": 13,
+        "workspace": 11,
+        "api": 10,
+        "console": 10,
+        "own": 9,
+        "file": 9,
+        "safeguard": 8,
+        "anthropic": 8,
+        "admin": 8,
+        "send": 8,
+        "request": 8,
+        "card": 8,
+        "manage": 7,
+        "enterprise": 7,
+        "frontier": 7,
+        "organization": 7,
+        "register": 6,
+        "before": 6,
+        "fil": 6,
+        "userprofileid": 6,
+        "title": 5,
+        "set": 5,
+        "http": 5,
+        "com": 5,
+        "doc": 5,
+        "connect": 5,
+        "link": 5,
+        "create": 5,
+        "region": 5,
+        "method": 5,
+        "attach": 5,
+        "safety": 5,
+        "other": 4,
+        "new": 4,
+        "aws": 4,
+        "step": 4
+      },
+      "word_count": 2273
+    },
+    {
+      "filename": "docs__en__manage-claude__enterprise-frontier-safeguards__platforms-customer-bucket-setup-files.md",
+      "id": "docs/en/manage-claude/enterprise-frontier-safeguards/platforms-customer-bucket-setup-files",
+      "title": "Bucket lookup and files",
+      "category": "core_documentation",
+      "url": "https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/platforms-customer-bucket-setup-files",
+      "headings": [
+        {
+          "text": "A customer\u2019s buckets",
+          "level": 2
+        },
+        {
+          "text": "Workspaces already linked to a customer",
+          "level": 2
+        },
+        {
+          "text": "Amazon S3 setup files",
+          "level": 2
+        },
+        {
+          "text": "More on customer-held buckets",
+          "level": 2
+        }
+      ],
+      "terms": {
+        "customer": 22,
+        "bucket": 20,
+        "workspace": 11,
+        "step": 11,
+        "key": 10,
+        "link": 9,
+        "setup": 9,
+        "request": 9,
+        "title": 8,
+        "attach": 8,
+        "file": 8,
+        "claude": 7,
+        "fil": 6,
+        "platform": 6,
+        "turn": 6,
+        "tab": 6,
+        "enterprise": 5,
+        "frontier": 5,
+        "safeguard": 5,
+        "efs": 4,
+        "storage": 4,
+        "warn": 4,
+        "create": 4,
+        "set": 4,
+        "card": 4,
+        "held": 3,
+        "http": 3,
+        "com": 3,
+        "doc": 3,
+        "manage": 3,
+        "already": 3,
+        "review": 3,
+        "admin": 3,
+        "api": 3,
+        "csharp": 3,
+        "java": 3,
+        "php": 3,
+        "one": 3,
+        "show": 3,
+        "template": 3,
+        "lookup": 2,
+        "workspac": 2,
+        "register": 2,
+        "amazon": 2,
+        "list": 2,
+        "call": 2,
+        "credential": 2,
+        "authenticate": 2,
+        "filter": 2,
+        "codegroup": 2
+      },
+      "word_count": 9995
+    },
+    {
+      "filename": "docs__en__manage-claude__enterprise-frontier-safeguards__platforms-eligibility-rules.md",
+      "id": "docs/en/manage-claude/enterprise-frontier-safeguards/platforms-eligibility-rules",
+      "title": "Customer eligibility",
+      "category": "core_documentation",
+      "url": "https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/platforms-eligibility-rules",
+      "headings": [
+        {
+          "text": "Criteria that Anthropic approved in writing",
+          "level": 2
+        },
+        {
+          "text": "Your mark and verification links",
+          "level": 2
+        },
+        {
+          "text": "Customers who apply to Anthropic",
+          "level": 2
+        },
+        {
+          "text": "One request that creates and marks",
+          "level": 2
+        },
+        {
+          "text": "Customers without EFS",
+          "level": 2
+        },
+        {
+          "text": "Customers who get ZDR instead of EFS",
+          "level": 2
+        },
+        {
+          "text": "Customers who serve Claude to their own customers",
+          "level": 2
+        },
+        {
+          "text": "Reference",
+          "level": 2
+        },
+        {
+          "text": "Related topics",
+          "level": 2
+        }
+      ],
+      "terms": {
+        "customer": 41,
+        "efs": 22,
+        "mark": 18,
+        "claude": 14,
+        "platform": 13,
+        "anthropic": 13,
+        "zdr": 11,
+        "user": 9,
+        "request": 9,
+        "workspace": 9,
+        "enterprise": 8,
+        "frontier": 8,
+        "safeguard": 8,
+        "without": 8,
+        "own": 8,
+        "profile": 8,
+        "card": 8,
+        "who": 7,
+        "statu": 7,
+        "eligibility": 6,
+        "don": 6,
+        "get": 6,
+        "onboard": 6,
+        "eligible": 6,
+        "title": 5,
+        "rul": 5,
+        "http": 5,
+        "com": 5,
+        "doc": 5,
+        "manage": 5,
+        "criteria": 5,
+        "serve": 5,
+        "apply": 5,
+        "create": 5,
+        "end": 5,
+        "through": 4,
+        "approv": 4,
+        "verification": 4,
+        "send": 4,
+        "because": 4,
+        "stop": 4,
+        "cardgroup": 4,
+        "icon": 4,
+        "href": 4,
+        "every": 3,
+        "set": 3,
+        "list": 3,
+        "also": 3,
+        "check": 3,
+        "link": 3
+      },
+      "word_count": 816
+    },
+    {
+      "filename": "docs__en__manage-claude__enterprise-frontier-safeguards__platforms-internal-organization.md",
+      "id": "docs/en/manage-claude/enterprise-frontier-safeguards/platforms-internal-organization",
+      "title": "For your internal organization",
+      "category": "core_documentation",
+      "url": "https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/platforms-internal-organization",
+      "headings": [
+        {
+          "text": "Prerequisites",
+          "level": 2
+        },
+        {
+          "text": "What can block EFS for your internal organization",
+          "level": 2
+        },
+        {
+          "text": "1. Create or link your internal organization",
+          "level": 2
+        },
+        {
+          "text": "2. Wait for any copy of Legacy ZDR",
+          "level": 2
+        },
+        {
+          "text": "3. Set up EFS in your internal organization",
+          "level": 2
+        },
+        {
+          "text": "Verify",
+          "level": 2
+        },
+        {
+          "text": "Related topics",
+          "level": 2
+        }
+      ],
+      "terms": {
+        "organization": 32,
+        "efs": 20,
+        "internal": 16,
+        "claude": 15,
+        "link": 11,
+        "safeguard": 10,
+        "customer": 10,
+        "term": 10,
+        "zdr": 10,
+        "enterprise": 9,
+        "frontier": 9,
+        "platform": 9,
+        "legacy": 8,
+        "set": 7,
+        "anthropic": 7,
+        "portal": 7,
+        "under": 6,
+        "don": 6,
+        "only": 6,
+        "card": 5,
+        "get": 4,
+        "follow": 4,
+        "traffic": 4,
+        "warn": 4,
+        "admin": 4,
+        "accept": 4,
+        "acces": 4,
+        "data": 4,
+        "retention": 4,
+        "new": 4,
+        "verification": 4,
+        "request": 4,
+        "create": 4,
+        "before": 4,
+        "title": 3,
+        "http": 3,
+        "com": 3,
+        "doc": 3,
+        "manage": 3,
+        "own": 3,
+        "agreement": 3,
+        "carri": 3,
+        "ask": 3,
+        "block": 3,
+        "phi": 3,
+        "one": 3,
+        "manag": 3,
+        "zero": 3,
+        "account": 3,
+        "team": 3
+      },
+      "word_count": 770
+    },
+    {
+      "filename": "docs__en__manage-claude__enterprise-frontier-safeguards__platforms-manage-customers.md",
+      "id": "docs/en/manage-claude/enterprise-frontier-safeguards/platforms-manage-customers",
+      "title": "Manage EFS customers",
+      "category": "core_documentation",
+      "url": "https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/platforms-manage-customers",
+      "headings": [
+        {
+          "text": "Track approval status",
+          "level": 2
+        },
+        {
+          "text": "Receive status change events",
+          "level": 3
+        },
+        {
+          "text": "Use the newest eligibility list",
+          "level": 2
+        },
+        {
+          "text": "Review your customers\u2019 Safety Cases",
+          "level": 2
+        },
+        {
+          "text": "Trace an Access Transparency record to a customer",
+          "level": 2
+        },
+        {
+          "text": "Tell a customer when their key or bucket fails",
+          "level": 2
+        },
+        {
+          "text": "Reference",
+          "level": 2
+        },
+        {
+          "text": "Related topics",
+          "level": 2
+        }
+      ],
+      "terms": {
+        "customer": 33,
+        "event": 15,
+        "claude": 14,
+        "platform": 13,
+        "bucket": 12,
+        "statu": 12,
+        "safety": 10,
+        "enterprise": 8,
+        "frontier": 8,
+        "safeguard": 8,
+        "efs": 8,
+        "csharp": 8,
+        "card": 8,
+        "title": 7,
+        "manage": 7,
+        "check": 7,
+        "user": 7,
+        "profile": 7,
+        "step": 7,
+        "list": 7,
+        "cas": 6,
+        "acces": 6,
+        "record": 6,
+        "key": 6,
+        "fail": 6,
+        "change": 6,
+        "http": 5,
+        "com": 5,
+        "doc": 5,
+        "approval": 5,
+        "review": 5,
+        "anthropic": 5,
+        "java": 5,
+        "mark": 5,
+        "follow": 5,
+        "organization": 5,
+        "request": 4,
+        "who": 4,
+        "webhook": 4,
+        "doesn": 4,
+        "field": 4,
+        "message": 4,
+        "own": 4,
+        "transparency": 4,
+        "cardgroup": 4,
+        "icon": 4,
+        "href": 4,
+        "track": 3,
+        "each": 3,
+        "read": 3
+      },
+      "word_count": 864
+    },
+    {
+      "filename": "docs__en__manage-claude__enterprise-frontier-safeguards__platforms-offboard.md",
+      "id": "docs/en/manage-claude/enterprise-frontier-safeguards/platforms-offboard",
+      "title": "End EFS for a customer",
+      "category": "core_documentation",
+      "url": "https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/platforms-offboard",
+      "headings": [
+        {
+          "text": "Move a customer\u2019s traffic off EFS",
+          "level": 2
+        },
+        {
+          "text": "Remove the mark and keep the user profile",
+          "level": 2
+        },
+        {
+          "text": "Delete a customer\u2019s user profile",
+          "level": 2
+        },
+        {
+          "text": "Related topics",
+          "level": 2
+        }
+      ],
+      "terms": {
+        "step": 32,
+        "customer": 25,
+        "user": 16,
+        "profile": 16,
+        "title": 15,
+        "efs": 14,
+        "delete": 11,
+        "move": 10,
+        "traffic": 10,
+        "mark": 10,
+        "workspace": 10,
+        "bucket": 10,
+        "claude": 9,
+        "platform": 8,
+        "zdr": 8,
+        "request": 8,
+        "end": 7,
+        "enterprise": 7,
+        "frontier": 7,
+        "safeguard": 7,
+        "manage": 6,
+        "anthropic": 6,
+        "keep": 6,
+        "card": 6,
+        "off": 5,
+        "remove": 5,
+        "without": 5,
+        "http": 4,
+        "com": 4,
+        "doc": 4,
+        "serve": 4,
+        "own": 4,
+        "link": 4,
+        "stop": 4,
+        "eligibility": 3,
+        "remov": 3,
+        "doesn": 3,
+        "key": 3,
+        "any": 3,
+        "attach": 3,
+        "check": 3,
+        "approval": 3,
+        "send": 3,
+        "rul": 3,
+        "api": 3,
+        "still": 3,
+        "approv": 3,
+        "refus": 3,
+        "until": 3,
+        "archive": 3
+      },
+      "word_count": 683
+    },
+    {
+      "filename": "docs__en__manage-claude__enterprise-frontier-safeguards__platforms-onboard.md",
+      "id": "docs/en/manage-claude/enterprise-frontier-safeguards/platforms-onboard",
+      "title": "Onboard a customer",
+      "category": "core_documentation",
+      "url": "https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/platforms-onboard",
+      "headings": [
+        {
+          "text": "Prerequisites",
+          "level": 2
+        },
+        {
+          "text": "1. Check that the customer is eligible",
+          "level": 2
+        },
+        {
+          "text": "2. Create and mark the user profile",
+          "level": 2
+        },
+        {
+          "text": "3. Wait for Anthropic\u2019s approval",
+          "level": 2
+        },
+        {
+          "text": "4. Add the user profile ID to every request",
+          "level": 2
+        },
+        {
+          "text": "Verify",
+          "level": 2
+        },
+        {
+          "text": "Onboard a customer who applies to Anthropic",
+          "level": 2
+        },
+        {
+          "text": "Reference",
+          "level": 2
+        },
+        {
+          "text": "Related topics",
+          "level": 2
+        }
+      ],
+      "terms": {
+        "customer": 61,
+        "user": 25,
+        "efs": 25,
+        "profile": 22,
+        "anthropic": 19,
+        "claude": 16,
+        "platform": 14,
+        "workspace": 13,
+        "list": 13,
+        "bucket": 13,
+        "check": 12,
+        "mark": 12,
+        "send": 12,
+        "request": 12,
+        "card": 10,
+        "own": 9,
+        "title": 8,
+        "enterprise": 8,
+        "frontier": 8,
+        "safeguard": 8,
+        "manage": 8,
+        "create": 8,
+        "eligibility": 8,
+        "who": 8,
+        "onboard": 7,
+        "eligible": 7,
+        "approval": 7,
+        "zdr": 7,
+        "http": 6,
+        "com": 6,
+        "doc": 6,
+        "match": 6,
+        "follow": 6,
+        "organization": 6,
+        "set": 6,
+        "approv": 6,
+        "term": 6,
+        "without": 6,
+        "hold": 6,
+        "tab": 6,
+        "link": 6,
+        "apply": 5,
+        "step": 5,
+        "setup": 5,
+        "acces": 5,
+        "only": 5,
+        "rul": 5,
+        "change": 5,
+        "csharp": 5,
+        "statu": 5
+      },
+      "word_count": 1526
+    },
+    {
+      "filename": "docs__en__manage-claude__enterprise-frontier-safeguards__platforms-set-up.md",
+      "id": "docs/en/manage-claude/enterprise-frontier-safeguards/platforms-set-up",
+      "title": "Set up your organization",
+      "category": "core_documentation",
+      "url": "https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/platforms-set-up",
+      "headings": [
+        {
+          "text": "Prerequisites",
+          "level": 2
+        },
+        {
+          "text": "1. Accept the EFS terms",
+          "level": 2
+        },
+        {
+          "text": "2. Wait for Anthropic\u2019s setup",
+          "level": 2
+        },
+        {
+          "text": "3. Connect your bucket",
+          "level": 2
+        },
+        {
+          "text": "4. Create the workspace that has EFS on",
+          "level": 2
+        },
+        {
+          "text": "Create the workspace",
+          "level": 3
+        },
+        {
+          "text": "5. Optional: Create a workspace for customers without EFS",
+          "level": 2
+        },
+        {
+          "text": "Verify",
+          "level": 2
+        },
+        {
+          "text": "More on EFS for your customers",
+          "level": 2
+        },
+        {
+          "text": "Reference",
+          "level": 2
+        }
+      ],
+      "terms": {
+        "customer": 25,
+        "organization": 21,
+        "claude": 20,
+        "efs": 20,
+        "anthropic": 17,
+        "workspace": 16,
+        "card": 15,
+        "platform": 14,
+        "bucket": 13,
+        "create": 12,
+        "enterprise": 11,
+        "frontier": 11,
+        "safeguard": 11,
+        "step": 11,
+        "where": 11,
+        "key": 10,
+        "acces": 10,
+        "phi": 10,
+        "turn": 10,
+        "storage": 9,
+        "one": 9,
+        "setup": 9,
+        "console": 9,
+        "review": 9,
+        "api": 8,
+        "account": 8,
+        "team": 8,
+        "set": 7,
+        "offer": 7,
+        "traffic": 7,
+        "admin": 7,
+        "data": 7,
+        "human": 7,
+        "transparency": 7,
+        "user": 7,
+        "accept": 6,
+        "follow": 6,
+        "own": 6,
+        "before": 6,
+        "confirm": 6,
+        "off": 6,
+        "manag": 6,
+        "send": 6,
+        "title": 5,
+        "http": 5,
+        "com": 5,
+        "doc": 5,
+        "manage": 5,
+        "term": 5,
+        "workspac": 5
+      },
+      "word_count": 1299
+    },
+    {
+      "filename": "docs__en__manage-claude__enterprise-frontier-safeguards__platforms-status-fields-and-events.md",
+      "id": "docs/en/manage-claude/enterprise-frontier-safeguards/platforms-status-fields-and-events",
+      "title": "Status fields and events",
+      "category": "core_documentation",
+      "url": "https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/platforms-status-fields-and-events",
+      "headings": [
+        {
+          "text": "The `programs.efs` field",
+          "level": 2
+        },
+        {
+          "text": "Status change events",
+          "level": 2
+        },
+        {
+          "text": "More on EFS for your customers",
+          "level": 2
+        },
+        {
+          "text": "More reference",
+          "level": 2
+        }
+      ],
+      "terms": {
+        "customer": 16,
+        "platform": 14,
+        "event": 12,
+        "claude": 12,
+        "statu": 11,
+        "enterprise": 10,
+        "field": 10,
+        "card": 10,
+        "frontier": 9,
+        "safeguard": 9,
+        "change": 9,
+        "user": 8,
+        "profile": 7,
+        "title": 6,
+        "http": 6,
+        "com": 6,
+        "doc": 6,
+        "manage": 6,
+        "efs": 6,
+        "approval": 5,
+        "bucket": 5,
+        "icon": 5,
+        "href": 5,
+        "csharp": 4,
+        "workspace": 4,
+        "cardgroup": 4,
+        "featur": 3,
+        "offer": 3,
+        "anthropic": 3,
+        "each": 3,
+        "feature": 3,
+        "rul": 3,
+        "doesn": 3,
+        "chang": 3,
+        "fil": 3,
+        "look": 2,
+        "valu": 2,
+        "list": 2,
+        "report": 2,
+        "java": 2,
+        "reference": 2,
+        "approv": 2,
+        "say": 2,
+        "data": 2,
+        "hold": 2,
+        "review": 2,
+        "apply": 2,
+        "mark": 2,
+        "become": 2,
+        "while": 2
+      },
+      "word_count": 559
+    },
+    {
+      "filename": "docs__en__manage-claude__enterprise-frontier-safeguards__platforms-troubleshooting.md",
+      "id": "docs/en/manage-claude/enterprise-frontier-safeguards/platforms-troubleshooting",
+      "title": "Troubleshooting",
+      "category": "core_documentation",
+      "url": "https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/platforms-troubleshooting",
+      "headings": [
+        {
+          "text": "Anthropic refuses a change to a workspace",
+          "level": 2
+        },
+        {
+          "text": "You can\u2019t download the eligibility list or mark a customer",
+          "level": 2
+        },
+        {
+          "text": "A control is missing in the Claude Console",
+          "level": 2
+        },
+        {
+          "text": "A customer has no status",
+          "level": 2
+        },
+        {
+          "text": "A customer\u2019s feature stays `inactive`",
+          "level": 2
+        },
+        {
+          "text": "A bucket\u2019s activation is refused after you deleted the customer\u2019s user profile",
+          "level": 2
+        },
+        {
+          "text": "You can\u2019t respond to a Safety Case or read a message",
+          "level": 2
+        },
+        {
+          "text": "Registering a webhook endpoint returns a 403 or 404 error",
+          "level": 2
+        },
+        {
+          "text": "Errors",
+          "level": 2
+        },
+        {
+          "text": "`storage_not_approved` and other approval errors",
+          "level": 3
+        },
+        {
+          "text": "`storage_not_ready`",
+          "level": 3
+        },
+        {
+          "text": "`grant_required`",
+          "level": 3
+        },
+        {
+          "text": "`key_profile_mismatch`",
+          "level": 3
+        },
+        {
+          "text": "More on EFS for your customers",
+          "level": 2
+        },
+        {
+          "text": "Reference",
+          "level": 2
+        }
+      ],
+      "terms": {
+        "customer": 37,
+        "mark": 22,
+        "error": 21,
+        "user": 17,
+        "list": 17,
+        "efs": 15,
+        "profile": 15,
+        "workspace": 14,
+        "bucket": 13,
+        "anthropic": 13,
+        "step": 13,
+        "platform": 12,
+        "request": 12,
+        "claude": 11,
+        "fix": 11,
+        "ask": 11,
+        "account": 11,
+        "team": 11,
+        "key": 10,
+        "api": 10,
+        "statu": 10,
+        "title": 9,
+        "organization": 9,
+        "version": 8,
+        "card": 8,
+        "enterprise": 7,
+        "frontier": 7,
+        "safeguard": 7,
+        "still": 7,
+        "check": 7,
+        "read": 7,
+        "eligibility": 6,
+        "turn": 6,
+        "review": 6,
+        "download": 6,
+        "follow": 6,
+        "csharp": 6,
+        "java": 6,
+        "again": 6,
+        "http": 5,
+        "com": 5,
+        "doc": 5,
+        "manage": 5,
+        "refus": 5,
+        "miss": 5,
+        "need": 5,
+        "one": 5,
+        "don": 5,
+        "empty": 5,
+        "term": 5
+      },
+      "word_count": 1481
+    },
+    {
+      "filename": "docs__en__manage-claude__enterprise-frontier-safeguards__platforms-whole-application.md",
+      "id": "docs/en/manage-claude/enterprise-frontier-safeguards/platforms-whole-application",
+      "title": "Whole-application profile",
+      "category": "core_documentation",
+      "url": "https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/platforms-whole-application",
+      "headings": [
+        {
+          "text": "1. Get the user profile approved",
+          "level": 2
+        },
+        {
+          "text": "2. Send the user profile ID on every request",
+          "level": 2
+        },
+        {
+          "text": "Verify",
+          "level": 2
+        },
+        {
+          "text": "Reference",
+          "level": 2
+        }
+      ],
+      "terms": {
+        "user": 15,
+        "profile": 12,
+        "platform": 12,
+        "claude": 9,
+        "efs": 7,
+        "one": 5,
+        "approv": 5,
+        "ask": 5,
+        "whole": 4,
+        "application": 4,
+        "enterprise": 4,
+        "frontier": 4,
+        "safeguard": 4,
+        "send": 4,
+        "request": 4,
+        "workspace": 4,
+        "card": 4,
+        "title": 3,
+        "http": 3,
+        "com": 3,
+        "doc": 3,
+        "manage": 3,
+        "eligibility": 3,
+        "check": 3,
+        "every": 3,
+        "bucket": 3,
+        "create": 3,
+        "approval": 3,
+        "statu": 3,
+        "event": 3,
+        "get": 2,
+        "path": 2,
+        "need": 2,
+        "answer": 2,
+        "question": 2,
+        "about": 2,
+        "end": 2,
+        "key": 2,
+        "mark": 2,
+        "account": 2,
+        "team": 2,
+        "before": 2,
+        "creat": 2,
+        "console": 2,
+        "select": 2,
+        "anthropic": 2,
+        "api": 2,
+        "customer": 2,
+        "cardgroup": 2,
+        "rul": 2
+      },
+      "word_count": 352
+    },
+    {
+      "filename": "docs__en__manage-claude__enterprise-frontier-safeguards__platforms-workspace-rules.md",
+      "id": "docs/en/manage-claude/enterprise-frontier-safeguards/platforms-workspace-rules",
+      "title": "Workspaces and platforms",
+      "category": "core_documentation",
+      "url": "https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/platforms-workspace-rules",
+      "headings": [
+        {
+          "text": "Credentials for onboarding calls",
+          "level": 2
+        },
+        {
+          "text": "The workspace for a request",
+          "level": 2
+        },
+        {
+          "text": "When and where Access Transparency turns on",
+          "level": 2
+        },
+        {
+          "text": "Existing workspaces and Legacy ZDR",
+          "level": 2
+        },
+        {
+          "text": "Traffic that includes PHI",
+          "level": 2
+        },
+        {
+          "text": "Setup on other platforms",
+          "level": 2
+        },
+        {
+          "text": "More on EFS for your customers",
+          "level": 2
+        },
+        {
+          "text": "More reference",
+          "level": 2
+        }
+      ],
+      "terms": {
+        "workspace": 31,
+        "platform": 22,
+        "claude": 21,
+        "efs": 20,
+        "step": 18,
+        "turn": 16,
+        "customer": 15,
+        "acces": 14,
+        "organization": 13,
+        "title": 11,
+        "transparency": 11,
+        "traffic": 11,
+        "enterprise": 10,
+        "frontier": 10,
+        "safeguard": 10,
+        "anthropic": 10,
+        "card": 10,
+        "one": 9,
+        "request": 9,
+        "bucket": 9,
+        "team": 9,
+        "credential": 8,
+        "set": 7,
+        "setup": 7,
+        "account": 7,
+        "rul": 6,
+        "offer": 6,
+        "http": 6,
+        "com": 6,
+        "doc": 6,
+        "manage": 6,
+        "workspac": 6,
+        "user": 6,
+        "carri": 6,
+        "get": 6,
+        "term": 6,
+        "page": 5,
+        "api": 5,
+        "record": 5,
+        "new": 5,
+        "create": 5,
+        "approv": 5,
+        "accept": 5,
+        "icon": 5,
+        "href": 5,
+        "exist": 4,
+        "other": 4,
+        "onboard": 4,
+        "any": 4,
+        "federation": 4
+      },
+      "word_count": 1074
     },
     {
       "filename": "docs__en__manage-claude__enterprise-frontier-safeguards__safety-case-files.md",
@@ -190544,13 +192500,13 @@
       "url": "https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/setup-amazon-bedrock",
       "headings": [],
       "terms": {
-        "bedrock": 8,
-        "efs": 8,
-        "amazon": 5,
+        "bedrock": 9,
+        "efs": 9,
+        "amazon": 6,
+        "enterprise": 5,
+        "frontier": 5,
+        "safeguard": 5,
         "aws": 5,
-        "enterprise": 4,
-        "frontier": 4,
-        "safeguard": 4,
         "claude": 4,
         "setup": 4,
         "guide": 4,
@@ -190558,6 +192514,9 @@
         "set": 2,
         "console": 2,
         "beta": 2,
+        "offer": 2,
+        "own": 2,
+        "follow": 2,
         "even": 2,
         "baa": 2,
         "warn": 2,
@@ -190574,6 +192533,9 @@
         "get": 1,
         "acces": 1,
         "through": 1,
+        "customer": 1,
+        "instead": 1,
+        "page": 1,
         "traffic": 1,
         "includ": 1,
         "protect": 1,
@@ -190587,15 +192549,9 @@
         "provider": 1,
         "company": 1,
         "anthropic": 1,
-        "currently": 1,
-        "available": 1,
-        "organization": 1,
-        "only": 1,
-        "live": 1,
-        "once": 1,
-        "connect": 1
+        "currently": 1
       },
-      "word_count": 201
+      "word_count": 220
     },
     {
       "filename": "docs__en__manage-claude__enterprise-frontier-safeguards__setup-claude-models-on-google-cloud-anthropic-managed.md",
@@ -190638,58 +192594,58 @@
         }
       ],
       "terms": {
+        "anthropic": 44,
+        "organization": 44,
         "bucket": 43,
-        "organization": 42,
-        "anthropic": 41,
         "workspace": 38,
         "claude": 33,
         "efs": 33,
         "key": 31,
         "storage": 26,
-        "enterprise": 23,
-        "frontier": 23,
-        "safeguard": 23,
+        "enterprise": 24,
+        "frontier": 24,
+        "safeguard": 24,
         "turn": 23,
         "cloud": 21,
         "data": 20,
-        "team": 19,
         "console": 18,
         "select": 17,
-        "account": 16,
-        "step": 16,
+        "step": 17,
+        "card": 16,
+        "team": 16,
         "manag": 15,
         "acces": 15,
         "title": 14,
-        "request": 14,
-        "card": 14,
-        "term": 13,
+        "term": 14,
+        "page": 14,
+        "setup": 13,
         "create": 13,
+        "account": 13,
+        "before": 13,
         "safety": 13,
-        "page": 13,
         "google": 12,
-        "setup": 12,
         "warn": 12,
         "under": 12,
         "workspac": 12,
-        "before": 12,
         "own": 12,
+        "customer": 12,
         "accept": 12,
+        "request": 11,
         "send": 11,
-        "don": 11,
         "platform": 10,
         "accordion": 10,
         "review": 10,
+        "show": 10,
+        "only": 9,
         "check": 9,
         "retention": 9,
         "new": 9,
-        "customer": 9,
+        "portal": 9,
         "save": 9,
         "doesn": 8,
-        "read": 8,
-        "compliance": 8,
-        "api": 8
+        "read": 8
       },
-      "word_count": 2294
+      "word_count": 2388
     },
     {
       "filename": "docs__en__manage-claude__enterprise-frontier-safeguards__setup-claude-platform-on-aws.md",
@@ -190740,58 +192696,58 @@
         }
       ],
       "terms": {
+        "anthropic": 56,
         "bucket": 54,
-        "anthropic": 53,
         "workspace": 45,
-        "organization": 42,
+        "organization": 44,
         "key": 40,
         "claude": 39,
         "efs": 36,
         "turn": 32,
         "storage": 32,
-        "account": 28,
-        "team": 26,
-        "enterprise": 25,
-        "frontier": 25,
-        "safeguard": 25,
+        "enterprise": 26,
+        "frontier": 26,
+        "safeguard": 26,
+        "account": 25,
         "console": 24,
         "data": 24,
+        "team": 23,
         "aws": 22,
         "select": 21,
         "acces": 21,
-        "card": 18,
+        "card": 20,
+        "setup": 17,
+        "step": 17,
         "safety": 17,
-        "setup": 16,
-        "step": 16,
-        "page": 16,
+        "page": 17,
         "under": 15,
         "workspac": 15,
+        "need": 15,
+        "customer": 15,
         "own": 15,
-        "need": 14,
+        "term": 14,
         "manag": 14,
         "off": 14,
+        "before": 14,
         "title": 13,
         "platform": 13,
-        "term": 13,
         "new": 13,
         "create": 13,
-        "before": 13,
-        "request": 12,
         "see": 12,
         "send": 12,
-        "customer": 12,
         "review": 12,
         "read": 12,
         "accept": 12,
+        "only": 11,
         "compliance": 11,
         "api": 11,
         "doesn": 11,
+        "set": 10,
         "warn": 10,
         "check": 10,
-        "change": 10,
-        "accordion": 10
+        "change": 10
       },
-      "word_count": 2988
+      "word_count": 3082
     },
     {
       "filename": "docs__en__manage-claude__enterprise-frontier-safeguards__setup-console.md",
@@ -190829,6 +192785,10 @@
           "level": 3
         },
         {
+          "text": "Prepare for the program requirements",
+          "level": 3
+        },
+        {
           "text": "Accept the terms",
           "level": 3
         },
@@ -190858,8 +192818,8 @@
         }
       ],
       "terms": {
-        "organization": 66,
-        "anthropic": 48,
+        "organization": 68,
+        "anthropic": 53,
         "workspace": 45,
         "bucket": 45,
         "key": 42,
@@ -190867,49 +192827,49 @@
         "efs": 37,
         "storage": 31,
         "turn": 30,
-        "enterprise": 27,
-        "frontier": 27,
-        "safeguard": 27,
+        "enterprise": 29,
+        "frontier": 29,
+        "safeguard": 29,
         "acces": 27,
+        "customer": 25,
         "data": 24,
         "safety": 24,
-        "team": 23,
-        "customer": 21,
+        "team": 22,
         "console": 18,
         "phi": 18,
-        "account": 18,
         "select": 18,
         "term": 17,
+        "workspac": 17,
         "see": 17,
-        "workspac": 16,
-        "accept": 16,
+        "accept": 17,
+        "account": 17,
+        "cas": 17,
         "manag": 16,
         "step": 16,
-        "cas": 16,
+        "set": 15,
         "setup": 15,
-        "request": 15,
+        "only": 15,
         "new": 15,
         "own": 15,
         "review": 15,
-        "set": 14,
+        "card": 15,
         "warn": 14,
         "cloud": 14,
+        "before": 14,
         "off": 14,
         "title": 13,
-        "only": 13,
+        "request": 13,
         "one": 13,
-        "card": 13,
         "platform": 12,
         "baa": 12,
         "doesn": 12,
         "send": 12,
         "legacy": 12,
         "zdr": 12,
-        "before": 12,
         "read": 12,
         "under": 11
       },
-      "word_count": 3124
+      "word_count": 3279
     },
     {
       "filename": "docs__en__manage-claude__enterprise-frontier-safeguards__setup-google-cloud-agent-platform.md",
@@ -190917,60 +192877,69 @@
       "title": "Google Cloud's Agent Platform",
       "category": "core_documentation",
       "url": "https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/setup-google-cloud-agent-platform",
-      "headings": [],
+      "headings": [
+        {
+          "text": "Set a project\u2019s keys and buckets",
+          "level": 2
+        },
+        {
+          "text": "Keep an old key or bucket working",
+          "level": 3
+        }
+      ],
       "terms": {
-        "efs": 9,
-        "google": 7,
-        "cloud": 7,
-        "platform": 6,
-        "enterprise": 5,
-        "frontier": 5,
-        "safeguard": 5,
-        "claude": 5,
+        "cloud": 12,
+        "efs": 12,
+        "bucket": 11,
+        "key": 10,
+        "google": 9,
+        "platform": 8,
+        "project": 8,
+        "claude": 7,
+        "set": 6,
+        "data": 6,
+        "setup": 5,
+        "anthropic": 5,
+        "team": 5,
+        "enterprise": 4,
+        "frontier": 4,
+        "safeguard": 4,
+        "agent": 4,
+        "acces": 4,
         "cover": 4,
         "model": 4,
-        "agent": 3,
-        "setup": 3,
-        "acces": 3,
-        "account": 3,
-        "team": 3,
-        "storage": 2,
-        "project": 2,
-        "doesn": 2,
+        "account": 4,
+        "guide": 4,
+        "keep": 4,
+        "api": 3,
+        "storage": 3,
+        "step": 3,
+        "doesn": 3,
+        "need": 3,
+        "after": 3,
+        "java": 3,
+        "php": 3,
+        "csharp": 3,
+        "hold": 2,
+        "beta": 2,
+        "see": 2,
+        "own": 2,
         "request": 2,
+        "manag": 2,
+        "includ": 2,
         "baa": 2,
-        "anthropic": 2,
-        "guide": 2,
-        "data": 2,
+        "provider": 2,
+        "organization": 2,
+        "contact": 2,
+        "only": 2,
+        "list": 2,
+        "console": 2,
         "program": 2,
-        "title": 1,
-        "url": 1,
-        "http": 1,
-        "com": 1,
-        "doc": 1,
-        "manage": 1,
-        "description": 1,
-        "get": 1,
-        "bucket": 1,
-        "hold": 1,
-        "encrypt": 1,
-        "copi": 1,
-        "prompt": 1,
-        "respons": 1,
-        "beta": 1,
-        "support": 1,
-        "enrollment": 1,
-        "step": 1,
-        "see": 1,
-        "documentation": 1,
-        "transparency": 1,
-        "manag": 1,
-        "traffic": 1,
-        "includ": 1,
-        "protect": 1,
-        "health": 1
+        "control": 2,
+        "until": 2,
+        "work": 2
       },
-      "word_count": 222
+      "word_count": 462
     },
     {
       "filename": "docs__en__manage-claude__inference-hooks.md",
@@ -196482,57 +198451,57 @@
       ],
       "terms": {
         "user": 25,
+        "customer": 20,
         "profil": 17,
-        "customer": 16,
-        "end": 14,
+        "end": 17,
         "claude": 8,
+        "anthropic": 8,
         "request": 8,
         "platform": 7,
         "profile": 7,
-        "anthropic": 6,
         "one": 5,
         "organization": 5,
         "through": 5,
         "need": 5,
         "ban": 4,
+        "apply": 4,
         "each": 4,
         "create": 4,
         "send": 4,
+        "check": 4,
         "cloud": 4,
+        "let": 3,
         "traffic": 3,
         "without": 3,
         "restriction": 3,
         "whole": 3,
         "api": 3,
-        "check": 3,
+        "don": 3,
+        "offer": 3,
         "manage": 2,
-        "let": 2,
         "tell": 2,
         "apart": 2,
         "identify": 2,
         "information": 2,
-        "apply": 2,
         "such": 2,
         "usage": 2,
         "own": 2,
-        "don": 2,
         "detail": 2,
         "every": 2,
         "make": 2,
         "eligible": 2,
+        "zero": 2,
+        "data": 2,
+        "retention": 2,
+        "zdr": 2,
         "verification": 2,
         "program": 2,
-        "title": 1,
-        "url": 1,
-        "http": 1,
-        "com": 1,
-        "doc": 1,
-        "description": 1,
-        "requir": 1,
-        "disclose": 1,
-        "call": 1
+        "enterprise": 2,
+        "frontier": 2,
+        "safeguard": 2,
+        "efs": 2
       },
-      "word_count": 438
+      "word_count": 490
     },
     {
       "filename": "docs__en__manage-claude__user-profiles-verification-portal.md",
@@ -196563,17 +198532,17 @@
         }
       ],
       "terms": {
-        "link": 67,
+        "link": 68,
         "user": 43,
         "profile": 41,
-        "customer": 29,
-        "end": 28,
+        "customer": 31,
+        "end": 30,
         "portal": 28,
         "organization": 26,
         "step": 21,
         "account": 19,
         "program": 18,
-        "anthropic": 17,
+        "anthropic": 18,
         "create": 16,
         "verification": 14,
         "one": 14,
@@ -196583,14 +198552,14 @@
         "see": 11,
         "project": 11,
         "claude": 10,
+        "apply": 10,
         "cloud": 10,
         "admin": 10,
         "profil": 9,
+        "own": 9,
         "each": 9,
         "owner": 9,
         "title": 8,
-        "apply": 8,
-        "own": 8,
         "google": 7,
         "creat": 6,
         "don": 6,
@@ -196610,11 +198579,11 @@
         "where": 4,
         "every": 4,
         "before": 4,
+        "field": 4,
         "call": 4,
-        "open": 4,
-        "new": 4
+        "open": 4
       },
-      "word_count": 1799
+      "word_count": 1834
     },
     {
       "filename": "docs__en__manage-claude__user-profiles__attribute-requests.md",
@@ -196811,58 +198780,164 @@
         }
       ],
       "terms": {
-        "end": 59,
-        "customer": 58,
+        "end": 63,
+        "customer": 61,
         "eligible": 32,
-        "list": 30,
+        "list": 31,
+        "anthropic": 30,
         "workspace": 29,
         "check": 28,
         "send": 28,
         "claude": 27,
-        "anthropic": 27,
         "zdr": 27,
         "request": 25,
         "mark": 24,
-        "each": 23,
+        "each": 24,
+        "retention": 23,
         "version": 23,
-        "retention": 22,
         "model": 21,
+        "don": 21,
         "organization": 21,
         "step": 20,
-        "don": 20,
         "account": 20,
         "traffic": 18,
         "term": 18,
         "team": 17,
+        "user": 16,
         "separate": 16,
-        "user": 15,
         "acces": 15,
         "before": 14,
         "match": 14,
         "platform": 13,
         "criteria": 13,
+        "data": 13,
         "one": 13,
         "accept": 13,
         "doesn": 13,
         "api": 13,
-        "data": 12,
+        "error": 13,
         "who": 12,
-        "error": 12,
         "eligibility": 11,
         "only": 11,
+        "ask": 11,
         "google": 11,
         "cloud": 11,
         "through": 11,
         "own": 10,
         "need": 10,
-        "ask": 10,
+        "get": 10,
         "new": 10,
         "day": 10,
         "also": 9,
-        "name": 9,
-        "download": 9
+        "name": 9
       },
-      "word_count": 3907
+      "word_count": 3970
+    },
+    {
+      "filename": "docs__en__manage-claude__user-profiles__end-customer-applications.md",
+      "id": "docs/en/manage-claude/user-profiles/end-customer-applications",
+      "title": "End-customer applications",
+      "category": "core_documentation",
+      "url": "https://platform.claude.com/docs/en/manage-claude/user-profiles/end-customer-applications",
+      "headings": [
+        {
+          "text": "Who can apply",
+          "level": 2
+        },
+        {
+          "text": "Before you begin",
+          "level": 2
+        },
+        {
+          "text": "1. Separate your traffic",
+          "level": 2
+        },
+        {
+          "text": "2. Accept the terms",
+          "level": 2
+        },
+        {
+          "text": "3. Create user profiles",
+          "level": 2
+        },
+        {
+          "text": "4. Send the enrollment link",
+          "level": 2
+        },
+        {
+          "text": "5. Check for approval",
+          "level": 2
+        },
+        {
+          "text": "6. Move the traffic",
+          "level": 2
+        },
+        {
+          "text": "Keep checking approvals",
+          "level": 2
+        },
+        {
+          "text": "Stop offering ZDR to an end customer",
+          "level": 2
+        },
+        {
+          "text": "If you use a cloud platform",
+          "level": 2
+        }
+      ],
+      "terms": {
+        "customer": 39,
+        "end": 36,
+        "zdr": 19,
+        "anthropic": 17,
+        "user": 16,
+        "link": 16,
+        "model": 14,
+        "term": 13,
+        "retention": 12,
+        "send": 11,
+        "approv": 11,
+        "step": 11,
+        "apply": 9,
+        "traffic": 9,
+        "profile": 9,
+        "organization": 9,
+        "accept": 9,
+        "workspace": 9,
+        "claude": 8,
+        "who": 8,
+        "need": 8,
+        "ask": 8,
+        "account": 8,
+        "request": 8,
+        "platform": 7,
+        "application": 7,
+        "each": 7,
+        "check": 7,
+        "cloud": 7,
+        "only": 7,
+        "team": 7,
+        "day": 7,
+        "statu": 7,
+        "move": 6,
+        "cover": 6,
+        "approval": 6,
+        "set": 6,
+        "first": 6,
+        "enterprise": 6,
+        "frontier": 6,
+        "safeguard": 6,
+        "company": 6,
+        "acces": 6,
+        "create": 6,
+        "data": 5,
+        "profil": 5,
+        "follow": 5,
+        "portal": 5,
+        "get": 5,
+        "before": 5
+      },
+      "word_count": 1379
     },
     {
       "filename": "docs__en__manage-claude__user-profiles__how-user-profiles-work.md",
@@ -196885,30 +198960,31 @@
         }
       ],
       "terms": {
-        "user": 31,
-        "customer": 18,
+        "user": 32,
+        "customer": 19,
+        "profil": 15,
         "anthropic": 15,
         "profile": 15,
         "request": 15,
-        "profil": 14,
-        "end": 14,
+        "end": 15,
         "platform": 8,
         "company": 7,
         "send": 7,
         "detail": 6,
         "program": 6,
+        "each": 5,
         "other": 5,
+        "need": 5,
         "one": 5,
         "product": 5,
         "organization": 5,
         "claude": 4,
-        "each": 4,
-        "need": 4,
         "through": 4,
         "create": 4,
         "enforcement": 4,
         "such": 4,
         "who": 4,
+        "offer": 4,
         "work": 3,
         "tell": 3,
         "apart": 3,
@@ -196933,10 +199009,9 @@
         "arrive": 2,
         "under": 2,
         "restriction": 2,
-        "ban": 2,
-        "whole": 2
+        "ban": 2
       },
-      "word_count": 721
+      "word_count": 751
     },
     {
       "filename": "docs__en__manage-claude__user-profiles__manage-profiles.md",
@@ -197161,6 +199236,334 @@
         "earlier": 5
       },
       "word_count": 1904
+    },
+    {
+      "filename": "docs__en__manage-claude__user-profiles__promptable-offerings.md",
+      "id": "docs/en/manage-claude/user-profiles/promptable-offerings",
+      "title": "Promptable offerings",
+      "category": "core_documentation",
+      "url": "https://platform.claude.com/docs/en/manage-claude/user-profiles/promptable-offerings",
+      "headings": [
+        {
+          "text": "When promptable offerings affect you",
+          "level": 2
+        },
+        {
+          "text": "How promptable offerings work",
+          "level": 2
+        },
+        {
+          "text": "Classify an offering",
+          "level": 2
+        },
+        {
+          "text": "Considerations",
+          "level": 2
+        },
+        {
+          "text": "Reference",
+          "level": 2
+        },
+        {
+          "text": "Related topics",
+          "level": 2
+        }
+      ],
+      "terms": {
+        "promptable": 36,
+        "offer": 25,
+        "claude": 23,
+        "end": 16,
+        "non": 14,
+        "offering": 14,
+        "customer": 14,
+        "own": 10,
+        "serve": 9,
+        "instruction": 9,
+        "limit": 9,
+        "product": 9,
+        "platform": 8,
+        "get": 8,
+        "output": 8,
+        "efs": 8,
+        "each": 8,
+        "only": 8,
+        "title": 6,
+        "ask": 6,
+        "step": 6,
+        "card": 6,
+        "com": 5,
+        "user": 5,
+        "profil": 5,
+        "data": 5,
+        "open": 5,
+        "both": 5,
+        "assistant": 5,
+        "one": 5,
+        "eligible": 5,
+        "such": 5,
+        "people": 5,
+        "http": 4,
+        "doc": 4,
+        "manage": 4,
+        "classify": 4,
+        "check": 4,
+        "who": 4,
+        "recap": 4,
+        "chat": 4,
+        "requirement": 4,
+        "make": 4,
+        "answer": 4,
+        "cardgroup": 4,
+        "before": 3,
+        "retention": 3,
+        "cod": 3,
+        "fraud": 3,
+        "could": 3
+      },
+      "word_count": 872
+    },
+    {
+      "filename": "docs__en__manage-claude__user-profiles__promptable-offerings__examples.md",
+      "id": "docs/en/manage-claude/user-profiles/promptable-offerings/examples",
+      "title": "Offering examples",
+      "category": "core_documentation",
+      "url": "https://platform.claude.com/docs/en/manage-claude/user-profiles/promptable-offerings/examples",
+      "headings": [
+        {
+          "text": "Promptable offerings",
+          "level": 2
+        },
+        {
+          "text": "Non-promptable offerings",
+          "level": 2
+        },
+        {
+          "text": "Similar products, different classifications",
+          "level": 2
+        },
+        {
+          "text": "More reference",
+          "level": 2
+        },
+        {
+          "text": "Related topics",
+          "level": 2
+        }
+      ],
+      "terms": {
+        "promptable": 17,
+        "claude": 11,
+        "end": 11,
+        "offering": 9,
+        "customer": 9,
+        "assistant": 9,
+        "non": 8,
+        "product": 8,
+        "answer": 7,
+        "own": 7,
+        "output": 7,
+        "instruction": 6,
+        "limit": 6,
+        "get": 5,
+        "word": 5,
+        "only": 5,
+        "each": 4,
+        "offer": 4,
+        "describe": 4,
+        "any": 4,
+        "catalog": 4,
+        "meet": 4,
+        "declin": 4,
+        "cardgroup": 4,
+        "card": 4,
+        "title": 3,
+        "http": 3,
+        "platform": 3,
+        "com": 3,
+        "doc": 3,
+        "manage": 3,
+        "user": 3,
+        "profil": 3,
+        "description": 3,
+        "classification": 3,
+        "fix": 3,
+        "ask": 3,
+        "written": 3,
+        "agent": 3,
+        "write": 3,
+        "whatever": 3,
+        "open": 3,
+        "document": 3,
+        "data": 3,
+        "recap": 3,
+        "listing": 3,
+        "check": 3,
+        "else": 3,
+        "exampl": 2,
+        "typical": 2
+      },
+      "word_count": 631
+    },
+    {
+      "filename": "docs__en__manage-claude__user-profiles__promptable-offerings__guardrails.md",
+      "id": "docs/en/manage-claude/user-profiles/promptable-offerings/guardrails",
+      "title": "Offering guardrails",
+      "category": "core_documentation",
+      "url": "https://platform.claude.com/docs/en/manage-claude/user-profiles/promptable-offerings/guardrails",
+      "headings": [
+        {
+          "text": "Guardrails that limit output",
+          "level": 2
+        },
+        {
+          "text": "Guardrails that limit instructions",
+          "level": 2
+        },
+        {
+          "text": "Guardrails that keep limits working",
+          "level": 2
+        },
+        {
+          "text": "More reference",
+          "level": 2
+        },
+        {
+          "text": "Related topics",
+          "level": 2
+        }
+      ],
+      "terms": {
+        "promptable": 17,
+        "limit": 14,
+        "claude": 13,
+        "offering": 8,
+        "non": 7,
+        "customer": 7,
+        "guardrail": 6,
+        "offer": 6,
+        "prompt": 6,
+        "card": 6,
+        "instruction": 5,
+        "output": 5,
+        "check": 5,
+        "title": 4,
+        "http": 4,
+        "platform": 4,
+        "com": 4,
+        "doc": 4,
+        "product": 4,
+        "end": 4,
+        "cardgroup": 4,
+        "manage": 3,
+        "user": 3,
+        "profil": 3,
+        "keep": 3,
+        "send": 3,
+        "return": 3,
+        "structur": 3,
+        "model": 3,
+        "repli": 3,
+        "each": 3,
+        "requirement": 3,
+        "icon": 3,
+        "href": 3,
+        "support": 3,
+        "work": 2,
+        "stay": 2,
+        "need": 2,
+        "system": 2,
+        "isn": 2,
+        "own": 2,
+        "data": 2,
+        "text": 2,
+        "look": 2,
+        "chang": 2,
+        "only": 2,
+        "against": 2,
+        "citation": 2,
+        "before": 2,
+        "request": 2
+      },
+      "word_count": 449
+    },
+    {
+      "filename": "docs__en__manage-claude__user-profiles__promptable-offerings__requirements.md",
+      "id": "docs/en/manage-claude/user-profiles/promptable-offerings/requirements",
+      "title": "Offering requirements",
+      "category": "core_documentation",
+      "url": "https://platform.claude.com/docs/en/manage-claude/user-profiles/promptable-offerings/requirements",
+      "headings": [
+        {
+          "text": "End customers you can serve",
+          "level": 2
+        },
+        {
+          "text": "User profiles",
+          "level": 2
+        },
+        {
+          "text": "Organization",
+          "level": 2
+        },
+        {
+          "text": "Reference",
+          "level": 2
+        }
+      ],
+      "terms": {
+        "promptable": 22,
+        "user": 17,
+        "customer": 16,
+        "end": 14,
+        "offer": 14,
+        "claude": 11,
+        "non": 10,
+        "profil": 10,
+        "serve": 10,
+        "platform": 9,
+        "offering": 8,
+        "each": 8,
+        "profile": 7,
+        "kind": 5,
+        "organization": 5,
+        "eligible": 5,
+        "separate": 5,
+        "requirement": 4,
+        "own": 4,
+        "create": 4,
+        "cover": 4,
+        "card": 4,
+        "title": 3,
+        "http": 3,
+        "com": 3,
+        "doc": 3,
+        "manage": 3,
+        "need": 3,
+        "both": 3,
+        "efs": 3,
+        "data": 3,
+        "cloud": 3,
+        "account": 3,
+        "cas": 3,
+        "change": 3,
+        "many": 2,
+        "apply": 2,
+        "retention": 2,
+        "start": 2,
+        "instead": 2,
+        "any": 2,
+        "where": 2,
+        "classification": 2,
+        "set": 2,
+        "only": 2,
+        "who": 2,
+        "safety": 2,
+        "review": 2,
+        "must": 2,
+        "model": 2
+      },
+      "word_count": 475
     },
     {
       "filename": "docs__en__manage-claude__wif-admin-api.md",
@@ -211022,6 +213425,10 @@
       "url": "https://platform.claude.com/docs/en/release-notes/overview",
       "headings": [
         {
+          "text": "December 17, 2026",
+          "level": 3
+        },
+        {
           "text": "December 16, 2026",
           "level": 3
         },
@@ -211063,6 +213470,10 @@
         },
         {
           "text": "November 30, 2026",
+          "level": 3
+        },
+        {
+          "text": "November 24, 2026",
           "level": 3
         },
         {
@@ -211756,15 +214167,15 @@
       ],
       "terms": {
         "claude": 668,
-        "api": 297,
+        "api": 298,
         "model": 201,
-        "beta": 191,
-        "now": 167,
-        "see": 166,
+        "beta": 193,
+        "see": 168,
+        "now": 168,
         "tool": 158,
         "opu": 134,
         "request": 125,
-        "agent": 122,
+        "agent": 123,
         "header": 104,
         "session": 92,
         "manag": 88,
@@ -211775,38 +214186,38 @@
         "launch": 76,
         "return": 76,
         "sdk": 68,
-        "available": 64,
+        "available": 65,
+        "key": 63,
         "error": 62,
-        "key": 60,
-        "add": 60,
+        "add": 61,
         "think": 58,
         "messag": 54,
         "usage": 51,
         "new": 51,
         "code": 49,
         "read": 49,
+        "platform": 48,
         "console": 47,
         "acces": 47,
         "prompt": 47,
-        "platform": 46,
         "call": 45,
+        "anthropic": 45,
         "endpoint": 45,
         "block": 45,
+        "enterprise": 44,
         "each": 44,
-        "anthropic": 44,
         "fable": 43,
+        "set": 42,
         "output": 42,
-        "enterprise": 41,
         "mode": 41,
-        "set": 40,
+        "project": 40,
         "web": 39,
-        "project": 38,
         "send": 38,
         "fast": 38,
         "event": 38,
         "user": 37
       },
-      "word_count": 19008
+      "word_count": 19097
     },
     {
       "filename": "docs__en__release-notes__system-prompts__claude-fable-5.md",
