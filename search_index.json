@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-18T06:20:31.431342Z",
+  "generated_at": "2026-12-18T09:16:51.356346Z",
   "pages": [
     {
       "filename": "changelog.md",
@@ -17030,6 +17030,10 @@
           "level": 3
         },
         {
+          "text": "Test your app with strict sandbox mode on",
+          "level": 3
+        },
+        {
           "text": "Turn off simulator access",
           "level": 3
         },
@@ -17083,45 +17087,46 @@
         }
       ],
       "terms": {
-        "simulator": 128,
-        "claude": 101,
+        "simulator": 131,
+        "claude": 106,
+        "app": 67,
         "pane": 67,
-        "app": 63,
         "device": 56,
-        "xcode": 33,
-        "desktop": 31,
-        "open": 25,
+        "xcode": 34,
+        "desktop": 32,
+        "run": 28,
+        "open": 27,
         "apple": 25,
         "ios": 24,
-        "run": 24,
         "one": 24,
         "screen": 22,
         "session": 22,
+        "setting": 22,
+        "sandbox": 22,
+        "test": 20,
         "iphone": 20,
         "click": 20,
-        "test": 18,
-        "ask": 18,
-        "code": 17,
-        "tool": 17,
-        "setting": 17,
-        "set": 17,
+        "code": 19,
+        "ask": 19,
+        "tool": 18,
+        "set": 18,
+        "see": 17,
+        "off": 17,
         "check": 16,
         "install": 16,
-        "see": 16,
-        "mac": 15,
+        "mac": 16,
+        "build": 15,
         "later": 14,
         "down": 14,
-        "off": 14,
         "key": 14,
-        "build": 13,
         "show": 13,
-        "sandbox": 13,
+        "tap": 12,
         "select": 12,
         "shut": 12,
+        "turn": 12,
         "requir": 12,
         "manag": 12,
         "runn": 11,
-        "tap": 11,
         "devic": 11,
         "duo": 11,
         "pro": 10,
@@ -17131,10 +17136,9 @@
         "example": 10,
         "acces": 10,
         "after": 10,
-        "boot": 10,
-        "attach": 10
+        "boot": 10
       },
-      "word_count": 3740
+      "word_count": 3920
     },
     {
       "filename": "claude-code__desktop-linux.md",
