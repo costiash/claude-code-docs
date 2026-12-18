@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-18T09:16:46.857472Z",
+  "generated_at": "2026-12-18T12:18:10.586677Z",
   "sources": [
     "https://platform.claude.com/sitemap.xml",
     "https://code.claude.com/docs/sitemap.xml",
@@ -1489,8 +1489,8 @@
       "md_url": "https://code.claude.com/docs/en/mcp.md",
       "title": "Connect Claude Code to tools via MCP",
       "category": "claude_code",
-      "sha256": "b6d0c3a1f541d7aeb473b3507a6a7a427e72d80804d8640feaa5ce0c9c7cc0a7",
-      "lastmod": "2026-12-17T05:20:49.024Z",
+      "sha256": "f4bce69c58eba2fbcf3e3bbd3b3a3ca9e7f85179188011a897d11c7d8ceb53bb",
+      "lastmod": "2026-12-18T11:50:55.782Z",
       "fetch_status": "ok"
     },
     {
@@ -2303,8 +2303,8 @@
       "md_url": "https://code.claude.com/docs/en/settings-reference.md",
       "title": "All settings",
       "category": "claude_code",
-      "sha256": "947aabb5e855844c76011d90b692fcdbb7c37a4942ef6725624118f95cf570f1",
-      "lastmod": "2026-12-17T22:49:07.974Z",
+      "sha256": "56986b019a0a4b8866fa7a733606b4da264629c62d8a34253ef565f6b4ab076c",
+      "lastmod": "2026-12-18T11:50:55.782Z",
       "fetch_status": "ok"
     },
     {
@@ -2358,8 +2358,8 @@
       "md_url": "https://code.claude.com/docs/en/skills.md",
       "title": "Extend Claude with skills",
       "category": "claude_code",
-      "sha256": "8ca034d7d3dcebb506643433eb4eaaafaa716bceb0d577a9da32ba22eedde942",
-      "lastmod": "2026-12-16T19:09:02.966Z",
+      "sha256": "7af61d2cbe42bc42b314426ddf04cb15d352b84cf4274bcb536673d3173e642c",
+      "lastmod": "2026-12-18T11:50:55.782Z",
       "fetch_status": "ok"
     },
     {

@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-18T09:16:51.356346Z",
+  "generated_at": "2026-12-18T12:18:17.418658Z",
   "pages": [
     {
       "filename": "changelog.md",
@@ -25006,6 +25006,10 @@
           "level": 3
         },
         {
+          "text": "Keep MCP skills off when the Team and Enterprise default changes",
+          "level": 4
+        },
+        {
           "text": "Turn on MCP skills on cloud providers",
           "level": 4
         },
@@ -25093,10 +25097,10 @@
         "api": 17,
         "get": 17,
         "auto": 17,
-        "true": 16,
+        "true": 17,
+        "login": 16,
         "read": 15,
         "key": 15,
-        "login": 15,
         "search": 14,
         "run": 14,
         "option": 14,
@@ -25122,7 +25126,7 @@
         "block": 11,
         "authorization": 11
       },
-      "word_count": 26671
+      "word_count": 26992
     },
     {
       "filename": "claude-code__mcp-quickstart.md",
@@ -37986,7 +37990,7 @@
         "start": 72,
         "local": 72
       },
-      "word_count": 59524
+      "word_count": 59563
     },
     {
       "filename": "claude-code__setup.md",
@@ -38948,7 +38952,7 @@
         "yaml": 9,
         "doctor": 9
       },
-      "word_count": 14555
+      "word_count": 14563
     },
     {
       "filename": "claude-code__statusline.md",
