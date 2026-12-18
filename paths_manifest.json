@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-18T00:21:26.951185Z",
+  "generated_at": "2026-12-18T03:17:55.002473Z",
   "sources": [
     "https://platform.claude.com/sitemap.xml",
     "https://code.claude.com/docs/sitemap.xml",
@@ -599,8 +599,8 @@
       "title": "Champion kit",
       "category": "claude_code",
       "sha256": "808f2a172e5149968cb3a4ed63f4616019317e8e3c68542308d3e77effa85798",
-      "lastmod": "2026-12-15T22:41:20.762Z",
-      "fetch_status": "ok"
+      "lastmod": null,
+      "fetch_status": "stale"
     },
     {
       "id": "claude-code/changelog",
@@ -609,8 +609,8 @@
       "md_url": "https://code.claude.com/docs/en/changelog.md",
       "title": "Claude Code changelog",
       "category": "claude_code",
-      "sha256": "b139b655d664e1ea138b06d53a94738540ea868aba3b541b7a0a766ca425488b",
-      "lastmod": "2026-12-17T00:19:59.469Z",
+      "sha256": "58ffdbdc9870f953fce3740f766d2c042622c75e2ea292e3d6944034f86a9613",
+      "lastmod": "2026-12-18T00:10:10.237Z",
       "fetch_status": "ok"
     },
     {
