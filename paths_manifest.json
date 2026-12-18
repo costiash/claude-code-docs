@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-18T03:17:55.002473Z",
+  "generated_at": "2026-12-18T06:20:24.452859Z",
   "sources": [
     "https://platform.claude.com/sitemap.xml",
     "https://code.claude.com/docs/sitemap.xml",
@@ -1137,8 +1137,8 @@
       "md_url": "https://code.claude.com/docs/en/devcontainer.md",
       "title": "Development containers",
       "category": "claude_code",
-      "sha256": "3d9bec507ca981aa0e3ad6935ead950f75213e47b253f934828ce376d51d2a73",
-      "lastmod": "2026-11-20T23:33:39.604Z",
+      "sha256": "a62e8faf01782fec4673c4865101b5e645b7434cc5abed9b3cf0b5484ae9e8bb",
+      "lastmod": "2026-12-18T04:02:12.525Z",
       "fetch_status": "ok"
     },
     {
@@ -1478,8 +1478,8 @@
       "md_url": "https://code.claude.com/docs/en/managed-settings.md",
       "title": "Deploy managed settings",
       "category": "claude_code",
-      "sha256": "2bf973c65dd0da7695bf589a4c90435497fe8cfadb21eb4b5dd6065b4cc45c05",
-      "lastmod": "2026-12-16T19:02:36.591Z",
+      "sha256": "9b54d05e6d3e1678271edb842dd93817f008341e2a3d7a9c2811d49056b9e27e",
+      "lastmod": "2026-12-18T04:02:12.525Z",
       "fetch_status": "ok"
     },
     {
@@ -1610,8 +1610,8 @@
       "md_url": "https://code.claude.com/docs/en/permissions.md",
       "title": "Configure permissions",
       "category": "claude_code",
-      "sha256": "e8f4022c4ae71011a6e15ea8bb30156027946d7153f2478e57bc8d58fe15a4b6",
-      "lastmod": "2026-12-17T03:04:15.925Z",
+      "sha256": "735eca59c660ffb0c1016d25a8645ec98585dc45d3eb0071a9829fd8987395be",
+      "lastmod": "2026-12-18T04:02:12.525Z",
       "fetch_status": "ok"
     },
     {
@@ -2259,8 +2259,8 @@
       "md_url": "https://code.claude.com/docs/en/server-managed-settings.md",
       "title": "Configure server-managed settings",
       "category": "claude_code",
-      "sha256": "2473dc372bcd519a9f4231993bf287733b7c0c5f4b2a96474523325402a2a2c0",
-      "lastmod": "2026-12-16T14:39:41.954Z",
+      "sha256": "653a9177ad5387e8d5fc18efcbc40ba755f51872b3197581e326ec8010184f58",
+      "lastmod": "2026-12-18T04:02:12.525Z",
       "fetch_status": "ok"
     },
     {
