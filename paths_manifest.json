@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-18T12:18:10.586677Z",
+  "generated_at": "2026-12-18T15:16:32.049416Z",
   "sources": [
     "https://platform.claude.com/sitemap.xml",
     "https://code.claude.com/docs/sitemap.xml",
@@ -1489,8 +1489,8 @@
       "md_url": "https://code.claude.com/docs/en/mcp.md",
       "title": "Connect Claude Code to tools via MCP",
       "category": "claude_code",
-      "sha256": "f4bce69c58eba2fbcf3e3bbd3b3a3ca9e7f85179188011a897d11c7d8ceb53bb",
-      "lastmod": "2026-12-18T11:50:55.782Z",
+      "sha256": "ed2a43d27102d126c6b6ee14027612e2b85f93d53b9a8aacd1bfbea59f9a82f4",
+      "lastmod": "2026-12-18T13:09:13.297Z",
       "fetch_status": "ok"
     },
     {

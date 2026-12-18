@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-18T12:18:17.418658Z",
+  "generated_at": "2026-12-18T15:16:38.417922Z",
   "pages": [
     {
       "filename": "changelog.md",
@@ -25126,7 +25126,7 @@
         "block": 11,
         "authorization": 11
       },
-      "word_count": 26992
+      "word_count": 27021
     },
     {
       "filename": "claude-code__mcp-quickstart.md",
