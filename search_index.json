@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-19T00:22:27.162385Z",
+  "generated_at": "2026-12-19T03:19:11.534115Z",
   "pages": [
     {
       "filename": "changelog.md",
@@ -9236,13 +9236,13 @@
       ],
       "terms": {
         "classifier": 78,
-        "run": 69,
+        "run": 70,
         "answer": 53,
         "rule": 43,
-        "request": 40,
-        "pull": 37,
+        "request": 38,
+        "pull": 36,
         "read": 35,
-        "one": 30,
+        "one": 29,
         "approval": 27,
         "claude": 24,
         "model": 22,
@@ -9250,15 +9250,15 @@
         "under": 19,
         "file": 18,
         "condition": 17,
+        "example": 16,
         "fil": 16,
         "chang": 16,
-        "review": 15,
-        "example": 15,
-        "open": 15,
+        "open": 14,
         "each": 14,
+        "review": 13,
         "change": 13,
         "write": 13,
-        "start": 12,
+        "start": 13,
         "add": 11,
         "definition": 11,
         "nam": 11,
@@ -9269,9 +9269,9 @@
         "question": 9,
         "limit": 9,
         "only": 9,
-        "comment": 9,
         "after": 9,
         "check": 9,
+        "comment": 8,
         "line": 8,
         "say": 8,
         "set": 8,
@@ -9279,14 +9279,14 @@
         "end": 8,
         "label": 8,
         "result": 7,
+        "let": 7,
         "cost": 7,
         "such": 7,
         "custom": 7,
         "pick": 7,
-        "ask": 7,
-        "key": 7
+        "ask": 7
       },
-      "word_count": 3438
+      "word_count": 3450
     },
     {
       "filename": "claude-code__approvals-github-rules.md",
@@ -10855,58 +10855,58 @@
         }
       ],
       "terms": {
-        "fix": 7765,
-        "session": 3498,
-        "claude": 3125,
-        "now": 2445,
-        "after": 1722,
-        "add": 1685,
-        "chang": 1628,
-        "code": 1499,
-        "improv": 1422,
-        "command": 1244,
-        "tool": 1214,
-        "prompt": 1189,
-        "show": 1156,
-        "being": 1154,
-        "mode": 1143,
-        "vscode": 1126,
+        "fix": 7857,
+        "session": 3529,
+        "claude": 3192,
+        "now": 2455,
+        "after": 1761,
+        "add": 1700,
+        "chang": 1656,
+        "code": 1540,
+        "improv": 1430,
+        "command": 1271,
+        "tool": 1235,
+        "prompt": 1204,
+        "show": 1174,
+        "being": 1167,
+        "mode": 1162,
+        "vscode": 1140,
         "instead": 1033,
-        "fail": 1003,
-        "agent": 970,
-        "plugin": 888,
-        "model": 880,
-        "background": 854,
-        "server": 847,
-        "file": 842,
-        "start": 834,
-        "error": 825,
-        "mcp": 763,
-        "hook": 730,
-        "list": 709,
-        "turn": 700,
-        "setting": 697,
-        "open": 671,
-        "while": 665,
-        "cloud": 663,
-        "read": 650,
-        "terminal": 648,
-        "message": 642,
-        "run": 639,
-        "one": 638,
-        "permission": 636,
-        "window": 631,
-        "runn": 618,
-        "remote": 566,
-        "only": 550,
-        "auto": 546,
-        "text": 532,
-        "request": 520,
-        "fil": 506,
-        "say": 500,
-        "call": 482
+        "fail": 1016,
+        "agent": 976,
+        "plugin": 894,
+        "model": 884,
+        "background": 864,
+        "server": 859,
+        "file": 853,
+        "start": 849,
+        "error": 832,
+        "mcp": 774,
+        "hook": 739,
+        "turn": 719,
+        "list": 716,
+        "setting": 707,
+        "open": 676,
+        "while": 676,
+        "cloud": 670,
+        "terminal": 658,
+        "read": 658,
+        "one": 652,
+        "message": 651,
+        "run": 648,
+        "permission": 642,
+        "window": 639,
+        "runn": 626,
+        "remote": 573,
+        "only": 563,
+        "auto": 557,
+        "text": 538,
+        "request": 524,
+        "fil": 521,
+        "say": 506,
+        "call": 497
       },
-      "word_count": 272254
+      "word_count": 275612
     },
     {
       "filename": "claude-code__channels.md",
@@ -13388,10 +13388,6 @@
           "level": 4
         },
         {
-          "text": "Keep Projects off on a Team plan",
-          "level": 4
-        },
-        {
           "text": "Usage and cost",
           "level": 2
         },
@@ -13457,7 +13453,7 @@
         }
       ],
       "terms": {
-        "project": 340,
+        "project": 338,
         "thread": 302,
         "claude": 187,
         "work": 98,
@@ -13493,13 +13489,13 @@
         "connect": 26,
         "memory": 25,
         "plan": 25,
-        "off": 25,
-        "keep": 25,
         "every": 25,
         "pull": 25,
         "don": 24,
+        "off": 24,
         "chat": 24,
         "acces": 24,
+        "keep": 22,
         "set": 22,
         "context": 22,
         "reach": 22,
@@ -13508,7 +13504,7 @@
         "menu": 21,
         "once": 21
       },
-      "word_count": 10062
+      "word_count": 10046
     },
     {
       "filename": "claude-code__claude-security.md",
@@ -16974,12 +16970,12 @@
         "local": 19,
         "server": 19,
         "tab": 18,
-        "external": 18,
         "check": 18,
         "wsl": 18,
         "script": 18,
         "review": 17,
         "chat": 17,
+        "external": 17,
         "folder": 17,
         "menu": 17,
         "manag": 17,
@@ -16992,7 +16988,7 @@
         "window": 14,
         "select": 14
       },
-      "word_count": 20629
+      "word_count": 20620
     },
     {
       "filename": "claude-code__desktop-ios-simulator.md",
@@ -25178,7 +25174,7 @@
         "block": 11,
         "authorization": 11
       },
-      "word_count": 27021
+      "word_count": 26998
     },
     {
       "filename": "claude-code__mcp-quickstart.md",
@@ -27150,7 +27146,7 @@
         "each": 35,
         "other": 35
       },
-      "word_count": 16239
+      "word_count": 16235
     },
     {
       "filename": "claude-code__permissions.md",
@@ -171183,20 +171179,20 @@
       "terms": {
         "limit": 189,
         "rate": 92,
-        "claude": 91,
-        "token": 65,
-        "request": 57,
+        "claude": 87,
+        "token": 60,
+        "request": 55,
         "tier": 45,
-        "per": 41,
-        "minute": 36,
+        "per": 35,
         "api": 31,
         "maximum": 31,
-        "usage": 30,
-        "input": 30,
-        "organization": 29,
-        "spend": 29,
-        "model": 26,
-        "workspace": 23,
+        "minute": 30,
+        "organization": 28,
+        "spend": 28,
+        "model": 28,
+        "input": 27,
+        "usage": 26,
+        "workspace": 20,
         "tab": 20,
         "see": 19,
         "higher": 18,
@@ -171204,35 +171200,35 @@
         "opu": 18,
         "batch": 18,
         "page": 17,
-        "output": 17,
         "cap": 16,
         "itpm": 16,
         "sup": 16,
-        "aws": 15,
-        "set": 15,
-        "platform": 14,
-        "console": 14,
-        "header": 14,
+        "platform": 15,
+        "output": 15,
+        "aws": 14,
         "count": 14,
+        "header": 14,
+        "step": 14,
         "cache": 14,
         "start": 13,
-        "each": 13,
-        "step": 13,
+        "set": 13,
+        "console": 13,
         "ramp": 13,
         "title": 12,
+        "each": 12,
         "fable": 12,
         "priority": 12,
-        "note": 11,
+        "anthropic": 11,
         "time": 11,
-        "anthropic": 10,
         "fast": 10,
         "rpm": 10,
         "own": 10,
-        "any": 10,
         "only": 10,
-        "cach": 10
+        "cach": 10,
+        "mode": 9,
+        "increase": 9
       },
-      "word_count": 3889
+      "word_count": 3814
     },
     {
       "filename": "docs__en__api__service-tiers.md",
@@ -174569,6 +174565,10 @@
           "level": 3
         },
         {
+          "text": "Spend limits",
+          "level": 3
+        },
+        {
           "text": "Data retention",
           "level": 3
         },
@@ -174598,58 +174598,58 @@
         }
       ],
       "terms": {
-        "claude": 185,
-        "google": 141,
-        "anthropic": 122,
-        "cloud": 116,
+        "claude": 189,
+        "google": 142,
+        "anthropic": 123,
+        "cloud": 117,
         "model": 104,
         "manag": 89,
-        "api": 71,
-        "organization": 57,
-        "console": 53,
+        "api": 72,
+        "organization": 60,
+        "console": 57,
+        "limit": 56,
+        "workspace": 52,
+        "project": 50,
         "step": 50,
-        "project": 47,
-        "workspace": 45,
-        "see": 44,
-        "request": 44,
+        "request": 47,
+        "see": 45,
         "beta": 44,
-        "acces": 38,
-        "limit": 38,
+        "acces": 39,
+        "set": 37,
         "follow": 37,
         "client": 34,
         "account": 33,
-        "set": 30,
-        "one": 26,
+        "one": 30,
         "token": 26,
         "title": 25,
         "tab": 25,
+        "open": 24,
         "data": 24,
         "tool": 24,
-        "open": 23,
-        "need": 22,
+        "need": 23,
+        "iam": 22,
+        "usage": 22,
         "click": 22,
         "setup": 22,
         "credential": 22,
         "support": 22,
         "check": 21,
-        "iam": 21,
         "permission": 20,
         "page": 20,
         "call": 20,
         "featur": 20,
         "cli": 19,
         "key": 19,
-        "usage": 18,
+        "each": 18,
         "sdk": 18,
         "doesn": 18,
-        "each": 17,
         "rate": 17,
         "run": 16,
         "code": 16,
         "app": 16,
         "url": 15
       },
-      "word_count": 7349
+      "word_count": 7599
     },
     {
       "filename": "docs__en__build-with-claude__claude-models-on-google-cloud__google-managed.md",
@@ -176319,12 +176319,12 @@
         "claude": 185,
         "effort": 109,
         "opu": 62,
-        "level": 54,
+        "level": 56,
         "think": 54,
         "model": 51,
         "task": 34,
+        "default": 33,
         "sonnet": 31,
-        "default": 31,
         "fable": 30,
         "token": 28,
         "prompt": 27,
@@ -176345,12 +176345,12 @@
         "message": 15,
         "control": 14,
         "where": 14,
+        "api": 13,
         "most": 13,
         "sensitive": 13,
         "response": 12,
         "conversation": 12,
         "haiku": 11,
-        "api": 11,
         "capability": 11,
         "call": 11,
         "latency": 11,
@@ -176367,7 +176367,7 @@
         "long": 9,
         "only": 9
       },
-      "word_count": 4040
+      "word_count": 4054
     },
     {
       "filename": "docs__en__build-with-claude__effort-per-message.md",
@@ -179414,14 +179414,14 @@
         }
       ],
       "terms": {
-        "model": 60,
+        "model": 59,
         "claude": 54,
         "fable": 40,
         "prompt": 39,
         "task": 31,
         "effort": 25,
         "test": 25,
-        "work": 22,
+        "work": 23,
         "system": 22,
         "anthropic": 22,
         "turn": 21,
@@ -179465,7 +179465,7 @@
         "description": 9,
         "remove": 9
       },
-      "word_count": 4147
+      "word_count": 4149
     },
     {
       "filename": "docs__en__build-with-claude__prompt-engineering__prompting-claude-haiku-5-5.md",
@@ -179518,16 +179518,16 @@
         "haiku": 26,
         "effort": 21,
         "text": 21,
-        "model": 21,
         "request": 21,
         "system": 20,
+        "model": 20,
         "user": 18,
         "search": 17,
         "tool": 13,
         "see": 13,
         "turn": 12,
+        "work": 12,
         "conversation": 12,
-        "work": 11,
         "reason": 10,
         "refusal": 10,
         "keep": 10,
@@ -179563,7 +179563,7 @@
         "own": 5,
         "stopp": 5
       },
-      "word_count": 2148
+      "word_count": 2149
     },
     {
       "filename": "docs__en__build-with-claude__prompt-engineering__prompting-claude-opus-4-8.md",
@@ -180050,14 +180050,14 @@
         }
       ],
       "terms": {
-        "model": 54,
+        "model": 53,
         "think": 49,
         "effort": 47,
         "tool": 45,
         "task": 33,
+        "work": 30,
         "prompt": 29,
         "claude": 29,
-        "work": 29,
         "user": 29,
         "request": 27,
         "sonnet": 24,
@@ -180095,13 +180095,13 @@
         "result": 10,
         "updat": 9,
         "agentic": 9,
-        "help": 9,
         "instruction": 9,
         "progres": 8,
         "longer": 8,
-        "reason": 8
+        "reason": 8,
+        "test": 8
       },
-      "word_count": 3929
+      "word_count": 3930
     },
     {
       "filename": "docs__en__build-with-claude__refusals-and-fallback.md",
@@ -180236,7 +180236,7 @@
         }
       ],
       "terms": {
-        "model": 133,
+        "model": 132,
         "fallback": 119,
         "request": 97,
         "claude": 80,
@@ -180264,16 +180264,16 @@
         "before": 17,
         "mode": 17,
         "fast": 16,
-        "anthropic": 15,
         "nam": 15,
         "only": 15,
+        "spe": 15,
         "turn": 15,
         "fable": 14,
         "mytho": 14,
+        "anthropic": 14,
         "send": 14,
         "list": 14,
         "keep": 14,
-        "spe": 14,
         "set": 13,
         "limit": 13,
         "every": 13,
@@ -180287,7 +180287,7 @@
         "codegroupitem": 12,
         "same": 11
       },
-      "word_count": 7786
+      "word_count": 7780
     },
     {
       "filename": "docs__en__build-with-claude__search-results.md",
@@ -180806,7 +180806,7 @@
     {
       "filename": "docs__en__build-with-claude__structured-outputs.md",
       "id": "docs/en/build-with-claude/structured-outputs",
-      "title": "Structured outputs",
+      "title": "Overview",
       "category": "core_documentation",
       "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs",
       "headings": [
@@ -180912,6 +180912,670 @@
         "phi": 6
       },
       "word_count": 2806
+    },
+    {
+      "filename": "docs__en__build-with-claude__structured-outputs__classify-content.md",
+      "id": "docs/en/build-with-claude/structured-outputs/classify-content",
+      "title": "Classify content",
+      "category": "core_documentation",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs/classify-content",
+      "headings": [
+        {
+          "text": "Classify customer feedback",
+          "level": 2
+        },
+        {
+          "text": "Next steps",
+          "level": 2
+        }
+      ],
+      "terms": {
+        "claude": 30,
+        "output": 9,
+        "schema": 8,
+        "stable": 8,
+        "structur": 7,
+        "opu": 6,
+        "classify": 4,
+        "platform": 4,
+        "feedback": 4,
+        "json": 4,
+        "mytho": 4,
+        "card": 4,
+        "title": 3,
+        "content": 3,
+        "http": 3,
+        "com": 3,
+        "doc": 3,
+        "build": 3,
+        "model": 3,
+        "fable": 3,
+        "sonnet": 3,
+        "bedrock": 3,
+        "google": 3,
+        "send": 3,
+        "request": 3,
+        "token": 3,
+        "category": 2,
+        "tag": 2,
+        "sentiment": 2,
+        "match": 2,
+        "cover": 2,
+        "cach": 2,
+        "tool": 2,
+        "use": 2,
+        "haiku": 2,
+        "api": 2,
+        "amazon": 2,
+        "cloud": 2,
+        "manag": 2,
+        "such": 2,
+        "codegroup": 2,
+        "codegroupitem": 2,
+        "workload": 2,
+        "key": 2,
+        "cardgroup": 2,
+        "rul": 2,
+        "icon": 2,
+        "href": 2,
+        "troubleshoot": 2,
+        "url": 1
+      },
+      "word_count": 1028
+    },
+    {
+      "filename": "docs__en__build-with-claude__structured-outputs__combine-with-strict-tool-use.md",
+      "id": "docs/en/build-with-claude/structured-outputs/combine-with-strict-tool-use",
+      "title": "With strict tool use",
+      "category": "core_documentation",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs/combine-with-strict-tool-use",
+      "headings": [
+        {
+          "text": "Send a schema and a strict tool",
+          "level": 2
+        },
+        {
+          "text": "Next steps",
+          "level": 2
+        }
+      ],
+      "terms": {
+        "claude": 34,
+        "tool": 12,
+        "output": 11,
+        "structur": 9,
+        "stable": 8,
+        "json": 7,
+        "schema": 7,
+        "opu": 6,
+        "strict": 5,
+        "platform": 4,
+        "mytho": 4,
+        "call": 4,
+        "card": 4,
+        "title": 3,
+        "http": 3,
+        "com": 3,
+        "doc": 3,
+        "build": 3,
+        "parameter": 3,
+        "model": 3,
+        "fable": 3,
+        "sonnet": 3,
+        "bedrock": 3,
+        "google": 3,
+        "send": 3,
+        "block": 3,
+        "token": 3,
+        "combine": 2,
+        "valid": 2,
+        "response": 2,
+        "same": 2,
+        "request": 2,
+        "cover": 2,
+        "cach": 2,
+        "use": 2,
+        "haiku": 2,
+        "api": 2,
+        "amazon": 2,
+        "cloud": 2,
+        "manag": 2,
+        "featur": 2,
+        "check": 2,
+        "codegroup": 2,
+        "codegroupitem": 2,
+        "workload": 2,
+        "key": 2,
+        "cardgroup": 2,
+        "rul": 2,
+        "icon": 2,
+        "href": 2
+      },
+      "word_count": 1655
+    },
+    {
+      "filename": "docs__en__build-with-claude__structured-outputs__extract-data.md",
+      "id": "docs/en/build-with-claude/structured-outputs/extract-data",
+      "title": "Extract data",
+      "category": "core_documentation",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs/extract-data",
+      "headings": [
+        {
+          "text": "Extract invoice fields",
+          "level": 2
+        },
+        {
+          "text": "Next steps",
+          "level": 2
+        }
+      ],
+      "terms": {
+        "claude": 30,
+        "output": 9,
+        "schema": 8,
+        "stable": 8,
+        "structur": 7,
+        "opu": 6,
+        "extract": 5,
+        "invoice": 5,
+        "platform": 4,
+        "json": 4,
+        "mytho": 4,
+        "card": 4,
+        "title": 3,
+        "http": 3,
+        "com": 3,
+        "doc": 3,
+        "build": 3,
+        "field": 3,
+        "text": 3,
+        "model": 3,
+        "fable": 3,
+        "sonnet": 3,
+        "bedrock": 3,
+        "google": 3,
+        "send": 3,
+        "request": 3,
+        "token": 3,
+        "data": 2,
+        "unstructur": 2,
+        "match": 2,
+        "cover": 2,
+        "cach": 2,
+        "tool": 2,
+        "use": 2,
+        "haiku": 2,
+        "api": 2,
+        "amazon": 2,
+        "cloud": 2,
+        "manag": 2,
+        "such": 2,
+        "codegroup": 2,
+        "codegroupitem": 2,
+        "workload": 2,
+        "key": 2,
+        "cardgroup": 2,
+        "rul": 2,
+        "icon": 2,
+        "href": 2,
+        "troubleshoot": 2,
+        "url": 1
+      },
+      "word_count": 1456
+    },
+    {
+      "filename": "docs__en__build-with-claude__structured-outputs__format-api-responses.md",
+      "id": "docs/en/build-with-claude/structured-outputs/format-api-responses",
+      "title": "Format API responses",
+      "category": "core_documentation",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs/format-api-responses",
+      "headings": [
+        {
+          "text": "Generate an API-ready response",
+          "level": 2
+        },
+        {
+          "text": "Next steps",
+          "level": 2
+        }
+      ],
+      "terms": {
+        "claude": 31,
+        "output": 9,
+        "schema": 8,
+        "stable": 8,
+        "api": 7,
+        "structur": 7,
+        "opu": 6,
+        "response": 5,
+        "platform": 4,
+        "json": 4,
+        "mytho": 4,
+        "card": 4,
+        "title": 3,
+        "http": 3,
+        "com": 3,
+        "doc": 3,
+        "build": 3,
+        "model": 3,
+        "fable": 3,
+        "sonnet": 3,
+        "bedrock": 3,
+        "google": 3,
+        "send": 3,
+        "request": 3,
+        "token": 3,
+        "respons": 2,
+        "format": 2,
+        "generate": 2,
+        "ready": 2,
+        "body": 2,
+        "match": 2,
+        "cover": 2,
+        "cach": 2,
+        "tool": 2,
+        "use": 2,
+        "haiku": 2,
+        "amazon": 2,
+        "cloud": 2,
+        "manag": 2,
+        "codegroup": 2,
+        "codegroupitem": 2,
+        "workload": 2,
+        "key": 2,
+        "cardgroup": 2,
+        "rul": 2,
+        "icon": 2,
+        "href": 2,
+        "troubleshoot": 2,
+        "formatt": 1,
+        "url": 1
+      },
+      "word_count": 1357
+    },
+    {
+      "filename": "docs__en__build-with-claude__structured-outputs__raw-json-schema.md",
+      "id": "docs/en/build-with-claude/structured-outputs/raw-json-schema",
+      "title": "Raw JSON schema",
+      "category": "core_documentation",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs/raw-json-schema",
+      "headings": [
+        {
+          "text": "Pass the schema in the request",
+          "level": 2
+        },
+        {
+          "text": "Next steps",
+          "level": 2
+        }
+      ],
+      "terms": {
+        "claude": 32,
+        "schema": 24,
+        "tab": 22,
+        "output": 16,
+        "title": 13,
+        "json": 10,
+        "send": 9,
+        "example": 9,
+        "stable": 8,
+        "pas": 8,
+        "previou": 8,
+        "structur": 7,
+        "api": 7,
+        "build": 6,
+        "opu": 6,
+        "response": 6,
+        "return": 5,
+        "sdk": 5,
+        "platform": 4,
+        "com": 4,
+        "description": 4,
+        "model": 4,
+        "mytho": 4,
+        "support": 4,
+        "transform": 4,
+        "card": 4,
+        "http": 3,
+        "doc": 3,
+        "runtime": 3,
+        "fable": 3,
+        "sonnet": 3,
+        "bedrock": 3,
+        "google": 3,
+        "request": 3,
+        "token": 3,
+        "constraint": 3,
+        "through": 3,
+        "helper": 3,
+        "raw": 2,
+        "file": 2,
+        "openapi": 2,
+        "spec": 2,
+        "code": 2,
+        "cover": 2,
+        "cach": 2,
+        "also": 2,
+        "tool": 2,
+        "use": 2,
+        "same": 2,
+        "haiku": 2
+      },
+      "word_count": 1891
+    },
+    {
+      "filename": "docs__en__build-with-claude__structured-outputs__schema-rules.md",
+      "id": "docs/en/build-with-claude/structured-outputs/schema-rules",
+      "title": "Schema rules",
+      "category": "core_documentation",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs/schema-rules",
+      "headings": [
+        {
+          "text": "JSON Schema limitations",
+          "level": 2
+        },
+        {
+          "text": "Supported features",
+          "level": 3
+        },
+        {
+          "text": "Unsupported features",
+          "level": 3
+        },
+        {
+          "text": "Regex patterns",
+          "level": 3
+        },
+        {
+          "text": "Objects with arbitrary keys",
+          "level": 2
+        },
+        {
+          "text": "Property ordering",
+          "level": 2
+        },
+        {
+          "text": "Schema complexity limits",
+          "level": 2
+        },
+        {
+          "text": "Explicit limits",
+          "level": 3
+        },
+        {
+          "text": "Additional internal limits",
+          "level": 3
+        },
+        {
+          "text": "Grammar compilation and caching",
+          "level": 2
+        },
+        {
+          "text": "Next steps",
+          "level": 2
+        }
+      ],
+      "terms": {
+        "schema": 36,
+        "claude": 31,
+        "output": 16,
+        "limit": 16,
+        "grammar": 13,
+        "tool": 12,
+        "structur": 10,
+        "featur": 10,
+        "object": 9,
+        "json": 8,
+        "stable": 8,
+        "strict": 8,
+        "compil": 8,
+        "request": 8,
+        "parameter": 8,
+        "support": 7,
+        "list": 7,
+        "example": 7,
+        "key": 7,
+        "sdk": 7,
+        "order": 6,
+        "cach": 6,
+        "only": 6,
+        "opu": 6,
+        "error": 6,
+        "optional": 6,
+        "complexity": 5,
+        "api": 5,
+        "typ": 5,
+        "array": 5,
+        "complex": 5,
+        "each": 5,
+        "platform": 4,
+        "property": 4,
+        "apply": 4,
+        "model": 4,
+        "use": 4,
+        "mytho": 4,
+        "number": 4,
+        "regex": 4,
+        "pattern": 4,
+        "return": 4,
+        "such": 4,
+        "constraint": 4,
+        "properti": 4,
+        "compilation": 4,
+        "card": 4,
+        "title": 3,
+        "http": 3,
+        "com": 3
+      },
+      "word_count": 1221
+    },
+    {
+      "filename": "docs__en__build-with-claude__structured-outputs__sdk-helpers.md",
+      "id": "docs/en/build-with-claude/structured-outputs/sdk-helpers",
+      "title": "SDK helpers",
+      "category": "core_documentation",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs/sdk-helpers",
+      "headings": [
+        {
+          "text": "How SDK transformation works",
+          "level": 2
+        },
+        {
+          "text": "Java",
+          "level": 2
+        },
+        {
+          "text": "Generic type erasure",
+          "level": 3
+        },
+        {
+          "text": "Conversion errors",
+          "level": 3
+        },
+        {
+          "text": "Local schema validation",
+          "level": 3
+        },
+        {
+          "text": "Streaming",
+          "level": 3
+        },
+        {
+          "text": "JSON schema properties",
+          "level": 3
+        },
+        {
+          "text": "Composition and inheritance",
+          "level": 3
+        },
+        {
+          "text": "Annotations (Jackson and Swagger)",
+          "level": 3
+        },
+        {
+          "text": "PHP",
+          "level": 2
+        },
+        {
+          "text": "Type inference",
+          "level": 3
+        },
+        {
+          "text": "Constraints",
+          "level": 3
+        },
+        {
+          "text": "Ruby",
+          "level": 2
+        },
+        {
+          "text": "Next steps",
+          "level": 2
+        }
+      ],
+      "terms": {
+        "schema": 44,
+        "claude": 30,
+        "json": 26,
+        "field": 21,
+        "sdk": 18,
+        "output": 16,
+        "constraint": 12,
+        "clas": 12,
+        "validation": 11,
+        "type": 10,
+        "getter": 10,
+        "structur": 9,
+        "java": 9,
+        "deriv": 9,
+        "method": 9,
+        "description": 8,
+        "stable": 8,
+        "add": 8,
+        "local": 8,
+        "class": 8,
+        "annotation": 8,
+        "validat": 7,
+        "jackson": 7,
+        "opu": 6,
+        "unsupport": 6,
+        "response": 6,
+        "non": 6,
+        "error": 6,
+        "properti": 6,
+        "helper": 5,
+        "example": 5,
+        "respons": 5,
+        "nest": 5,
+        "property": 5,
+        "platform": 4,
+        "php": 4,
+        "model": 4,
+        "only": 4,
+        "also": 4,
+        "mytho": 4,
+        "support": 4,
+        "check": 4,
+        "stream": 4,
+        "produc": 4,
+        "structure": 4,
+        "card": 4,
+        "title": 3,
+        "http": 3,
+        "com": 3,
+        "doc": 3
+      },
+      "word_count": 1557
+    },
+    {
+      "filename": "docs__en__build-with-claude__structured-outputs__troubleshooting.md",
+      "id": "docs/en/build-with-claude/structured-outputs/troubleshooting",
+      "title": "Troubleshooting",
+      "category": "core_documentation",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs/troubleshooting",
+      "headings": [
+        {
+          "text": "The JSON is cut off",
+          "level": 2
+        },
+        {
+          "text": "Claude refuses the request",
+          "level": 2
+        },
+        {
+          "text": "An enum value has different capitalization",
+          "level": 2
+        },
+        {
+          "text": "A field comes back as an empty object",
+          "level": 2
+        },
+        {
+          "text": "The API rejects the schema with a 400 error",
+          "level": 2
+        },
+        {
+          "text": "The schema is too complex",
+          "level": 2
+        },
+        {
+          "text": "Next steps",
+          "level": 2
+        }
+      ],
+      "terms": {
+        "claude": 35,
+        "schema": 21,
+        "output": 19,
+        "structur": 14,
+        "tool": 9,
+        "stable": 8,
+        "only": 6,
+        "json": 6,
+        "strict": 6,
+        "opu": 6,
+        "might": 6,
+        "request": 6,
+        "model": 5,
+        "think": 5,
+        "platform": 4,
+        "com": 4,
+        "match": 4,
+        "valu": 4,
+        "mytho": 4,
+        "reason": 4,
+        "value": 4,
+        "limit": 4,
+        "enum": 4,
+        "capitalization": 4,
+        "object": 4,
+        "parameter": 4,
+        "card": 4,
+        "title": 3,
+        "http": 3,
+        "doc": 3,
+        "build": 3,
+        "don": 3,
+        "error": 3,
+        "fable": 3,
+        "sonnet": 3,
+        "bedrock": 3,
+        "google": 3,
+        "default": 3,
+        "many": 3,
+        "response": 3,
+        "property": 3,
+        "step": 3,
+        "refusal": 3,
+        "rul": 3,
+        "complexity": 3,
+        "where": 3,
+        "optional": 3,
+        "troubleshoot": 2,
+        "statu": 2,
+        "cover": 2
+      },
+      "word_count": 708
     },
     {
       "filename": "docs__en__build-with-claude__task-budgets.md",
@@ -188510,6 +189174,10 @@
           "level": 2
         },
         {
+          "text": "Consent activities",
+          "level": 2
+        },
+        {
           "text": "Microsoft Purview sensitivity labels (MIP labels)",
           "level": 2
         },
@@ -188519,29 +189187,29 @@
         }
       ],
       "terms": {
+        "activiti": 41,
         "activity": 39,
         "organization": 38,
-        "activiti": 38,
         "compliance": 25,
         "api": 25,
+        "feed": 21,
         "key": 21,
-        "feed": 19,
-        "record": 18,
+        "record": 20,
+        "return": 18,
         "sign": 17,
         "page": 17,
         "claude": 16,
-        "return": 16,
         "see": 15,
+        "domain": 12,
+        "each": 11,
         "chat": 11,
         "doe": 11,
         "copi": 11,
+        "member": 11,
         "session": 11,
-        "each": 10,
         "first": 10,
         "cursor": 10,
         "user": 10,
-        "member": 10,
-        "domain": 10,
         "platform": 9,
         "type": 9,
         "project": 9,
@@ -188556,21 +189224,21 @@
         "parameter": 7,
         "pas": 7,
         "token": 7,
+        "only": 7,
         "one": 7,
         "through": 7,
         "such": 7,
         "sett": 7,
+        "verify": 7,
         "query": 6,
         "filter": 6,
         "note": 6,
         "admin": 6,
+        "some": 6,
         "list": 6,
-        "only": 6,
-        "after": 6,
-        "str": 6,
-        "copy": 6
+        "after": 6
       },
-      "word_count": 2529
+      "word_count": 2594
     },
     {
       "filename": "docs__en__manage-claude__compliance-api.md",
@@ -197604,9 +198272,9 @@
         "anthropic": 33,
         "model": 31,
         "trac": 27,
-        "observability": 27,
+        "agent": 26,
+        "observability": 26,
         "opentelemetry": 25,
-        "agent": 25,
         "session": 25,
         "title": 24,
         "each": 23,
@@ -197637,7 +198305,7 @@
         "hold": 10,
         "under": 10
       },
-      "word_count": 2739
+      "word_count": 2743
     },
     {
       "filename": "docs__en__manage-claude__opentelemetry__api.md",
@@ -198266,7 +198934,7 @@
         }
       ],
       "terms": {
-        "plugin": 328,
+        "plugin": 329,
         "version": 266,
         "organization": 135,
         "marketplace": 111,
@@ -198307,8 +198975,8 @@
         "creat": 33,
         "skill": 32,
         "only": 32,
+        "download": 31,
         "field": 31,
-        "download": 30,
         "setting": 30,
         "report": 29,
         "endpoint": 29,
@@ -198317,7 +198985,7 @@
         "scope": 28,
         "shar": 28
       },
-      "word_count": 19834
+      "word_count": 19799
     },
     {
       "filename": "docs__en__manage-claude__plugins-api__troubleshooting.md",
@@ -200475,8 +201143,8 @@
         "eligible": 33,
         "anthropic": 33,
         "list": 32,
-        "zdr": 30,
         "workspace": 30,
+        "zdr": 29,
         "each": 29,
         "claude": 28,
         "check": 27,
@@ -200500,9 +201168,9 @@
         "platform": 14,
         "data": 14,
         "match": 14,
+        "accept": 14,
         "acces": 14,
         "who": 13,
-        "accept": 13,
         "only": 13,
         "error": 13,
         "api": 12,
@@ -200521,7 +201189,7 @@
         "own": 9,
         "legacy": 9
       },
-      "word_count": 4000
+      "word_count": 4004
     },
     {
       "filename": "docs__en__manage-claude__user-profiles__end-customer-applications.md",
@@ -202448,12 +203116,12 @@
         }
       ],
       "terms": {
-        "workspace": 185,
+        "workspace": 186,
         "api": 68,
         "key": 63,
         "organization": 62,
         "claude": 61,
-        "limit": 60,
+        "limit": 61,
         "workspac": 46,
         "admin": 40,
         "member": 38,
@@ -202493,13 +203161,13 @@
         "work": 10,
         "list": 10,
         "only": 10,
-        "note": 10,
         "manage": 9,
         "team": 9,
         "project": 9,
-        "cannot": 9
+        "cannot": 9,
+        "header": 9
       },
-      "word_count": 5689
+      "word_count": 5687
     },
     {
       "filename": "docs__en__managed-agents__accept-workload-authorization-grants.md",
@@ -204924,29 +205592,28 @@
         }
       ],
       "terms": {
-        "call": 28,
+        "call": 30,
         "api": 21,
-        "fail": 17,
+        "fail": 18,
         "claude": 16,
-        "sandbox": 15,
-        "request": 14,
+        "sandbox": 16,
+        "credential": 14,
+        "vault": 13,
         "agent": 12,
         "error": 12,
         "session": 12,
-        "credential": 11,
+        "request": 12,
+        "key": 11,
         "organization": 10,
-        "key": 10,
         "limit": 9,
-        "vault": 9,
+        "creat": 8,
         "memory": 8,
-        "read": 8,
         "manag": 7,
         "already": 7,
         "other": 7,
-        "date": 7,
+        "updat": 7,
+        "read": 7,
         "tabl": 6,
-        "start": 6,
-        "later": 6,
         "csharp": 6,
         "card": 6,
         "title": 5,
@@ -204955,12 +205622,12 @@
         "com": 5,
         "doc": 5,
         "another": 5,
-        "creat": 5,
-        "updat": 5,
         "apply": 4,
         "affect": 4,
         "list": 4,
         "restriction": 4,
+        "date": 4,
+        "any": 4,
         "environment": 4,
         "deployment": 4,
         "archive": 4,
@@ -204971,11 +205638,12 @@
         "move": 3,
         "event": 3,
         "token": 3,
+        "start": 3,
+        "later": 3,
         "stor": 3,
-        "store": 3,
-        "row": 3
+        "store": 3
       },
-      "word_count": 810
+      "word_count": 856
     },
     {
       "filename": "docs__en__managed-agents__limited-sandbox-api-calls__troubleshooting.md",
@@ -205016,14 +205684,15 @@
         "api": 18,
         "error": 15,
         "limit": 11,
+        "request": 9,
         "agent": 8,
-        "request": 8,
         "manag": 7,
         "move": 7,
+        "start": 7,
         "messag": 6,
         "credit": 6,
         "fail": 6,
-        "start": 6,
+        "vault": 6,
         "memory": 6,
         "card": 6,
         "title": 5,
@@ -205044,13 +205713,12 @@
         "doe": 4,
         "own": 4,
         "fallback": 4,
-        "vault": 4,
+        "credential": 4,
         "cloud": 3,
         "cause": 3,
         "file": 3,
         "check": 3,
         "without": 3,
-        "credential": 3,
         "other": 3,
         "list": 3,
         "because": 3,
@@ -205061,7 +205729,7 @@
         "statu": 2,
         "apply": 2
       },
-      "word_count": 701
+      "word_count": 734
     },
     {
       "filename": "docs__en__managed-agents__mcp-connector.md",
@@ -214764,7 +215432,7 @@
         "sonnet": 105,
         "think": 52,
         "tool": 46,
-        "model": 35,
+        "model": 34,
         "see": 31,
         "block": 25,
         "token": 20,
@@ -214797,12 +215465,12 @@
         "remove": 10,
         "start": 9,
         "cost": 9,
+        "work": 9,
         "set": 9,
         "turn": 9,
         "off": 9,
         "each": 8,
         "list": 8,
-        "work": 8,
         "front": 8,
         "handle": 8,
         "back": 8,
@@ -214811,7 +215479,7 @@
         "computer": 8,
         "toolset": 8
       },
-      "word_count": 5538
+      "word_count": 5539
     },
     {
       "filename": "docs__en__models__sonnet-5-5__overview.md",
@@ -214994,7 +215662,7 @@
       "terms": {
         "claude": 96,
         "sonnet": 55,
-        "model": 46,
+        "model": 45,
         "tool": 34,
         "block": 33,
         "think": 30,
@@ -215043,7 +215711,7 @@
         "keep": 6,
         "before": 6
       },
-      "word_count": 2238
+      "word_count": 2239
     },
     {
       "filename": "docs__en__models__sonnet-5__overview.md",
