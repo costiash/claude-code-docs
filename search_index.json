@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-19T03:19:11.534115Z",
+  "generated_at": "2026-12-19T06:20:14.658656Z",
   "pages": [
     {
       "filename": "changelog.md",
@@ -13890,8 +13890,8 @@
         "code": 80,
         "prompt": 53,
         "flag": 46,
-        "requir": 45,
-        "later": 40,
+        "requir": 44,
+        "later": 41,
         "see": 38,
         "run": 36,
         "mode": 35,
@@ -13936,7 +13936,7 @@
         "every": 12,
         "accept": 11
       },
-      "word_count": 6285
+      "word_count": 6282
     },
     {
       "filename": "claude-code__cloud-environments.md",
@@ -35525,20 +35525,20 @@
         }
       ],
       "terms": {
-        "proxy": 66,
-        "session": 46,
+        "proxy": 69,
+        "session": 47,
         "host": 43,
-        "agent": 32,
+        "agent": 33,
+        "anthropic": 31,
         "request": 30,
-        "anthropic": 30,
-        "claude": 25,
+        "claude": 26,
         "self": 24,
         "credential": 18,
+        "environment": 18,
         "bundle": 17,
         "limit": 16,
-        "environment": 16,
+        "runner": 16,
         "api": 14,
-        "runner": 13,
         "allow": 13,
         "reach": 13,
         "setting": 12,
@@ -35548,9 +35548,9 @@
         "check": 10,
         "send": 10,
         "github": 10,
+        "code": 9,
         "set": 9,
         "cloud": 9,
-        "code": 8,
         "where": 8,
         "call": 8,
         "tag": 8,
@@ -35573,10 +35573,10 @@
         "save": 6,
         "get": 5,
         "file": 5,
-        "run": 5,
-        "own": 5
+        "available": 5,
+        "run": 5
       },
-      "word_count": 1733
+      "word_count": 1779
     },
     {
       "filename": "claude-code__self-hosted-agent-proxy-credentials.md",
@@ -35722,8 +35722,8 @@
         "token": 48,
         "credential": 47,
         "google": 46,
-        "call": 44,
-        "read": 42,
+        "call": 46,
+        "read": 43,
         "aws": 41,
         "agent": 35,
         "account": 34,
@@ -35739,9 +35739,9 @@
         "any": 26,
         "other": 26,
         "type": 26,
+        "block": 26,
+        "add": 25,
         "don": 25,
-        "block": 25,
-        "add": 24,
         "list": 24,
         "limit": 24,
         "grant": 24,
@@ -35762,7 +35762,7 @@
         "api": 13,
         "self": 13
       },
-      "word_count": 6250
+      "word_count": 6273
     },
     {
       "filename": "claude-code__self-hosted-agent-proxy-data.md",
@@ -36010,7 +36010,7 @@
         "before": 10,
         "kubernet": 10
       },
-      "word_count": 4402
+      "word_count": 4397
     },
     {
       "filename": "claude-code__self-hosted-agent-proxy-hooks.md",
@@ -36409,28 +36409,28 @@
         }
       ],
       "terms": {
-        "runner": 204,
-        "proxy": 165,
+        "runner": 209,
+        "proxy": 166,
         "check": 77,
-        "host": 67,
+        "host": 68,
         "session": 66,
         "start": 63,
         "rule": 58,
         "run": 53,
-        "agent": 49,
+        "agent": 50,
         "pod": 46,
         "egres": 46,
         "set": 44,
         "account": 43,
+        "key": 42,
         "each": 42,
         "only": 42,
-        "key": 41,
         "add": 38,
         "secret": 36,
         "own": 35,
         "script": 35,
+        "before": 33,
         "need": 33,
-        "before": 32,
         "addres": 32,
         "api": 31,
         "cloud": 31,
@@ -36439,19 +36439,19 @@
         "allow": 29,
         "anthropic": 28,
         "acces": 28,
+        "claude": 27,
         "network": 27,
-        "claude": 26,
         "path": 26,
         "port": 26,
         "any": 25,
+        "code": 24,
         "other": 24,
-        "code": 23,
         "hook": 23,
+        "environment": 23,
         "root": 23,
         "orchestrator": 23,
+        "first": 22,
         "user": 22,
-        "environment": 22,
-        "first": 21,
         "keep": 21,
         "unit": 21,
         "such": 21,
@@ -36460,7 +36460,7 @@
         "credential": 20,
         "also": 20
       },
-      "word_count": 10205
+      "word_count": 10248
     },
     {
       "filename": "claude-code__self-hosted-agent-proxy-troubleshooting.md",
@@ -36563,14 +36563,14 @@
         }
       ],
       "terms": {
-        "proxy": 200,
-        "agent": 76,
+        "proxy": 203,
+        "agent": 77,
         "key": 70,
-        "runner": 51,
+        "runner": 54,
         "check": 48,
         "session": 46,
         "new": 46,
-        "update": 28,
+        "update": 30,
         "error": 26,
         "request": 26,
         "host": 25,
@@ -36603,6 +36603,7 @@
         "organization": 15,
         "addres": 15,
         "code": 13,
+        "follow": 13,
         "pod": 13,
         "credential": 13,
         "before": 12,
@@ -36610,11 +36611,10 @@
         "keep": 12,
         "setting": 12,
         "add": 12,
-        "follow": 12,
         "reach": 12,
         "back": 11
       },
-      "word_count": 4819
+      "word_count": 4853
     },
     {
       "filename": "claude-code__self-hosted-environments.md",
@@ -37284,7 +37284,7 @@
         "any": 40,
         "wait": 40
       },
-      "word_count": 19706
+      "word_count": 19705
     },
     {
       "filename": "claude-code__self-hosted-environments-identity.md",
@@ -45556,11 +45556,11 @@
           "level": 3
         },
         {
-          "text": "[Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages)",
+          "text": "Claude API, [Claude Platform on AWS](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws), [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed)",
           "level": 4
         },
         {
-          "text": "[Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview)",
+          "text": "[Microsoft Foundry (hosted on Anthropic)](https://platform.claude.com/docs/en/build-with-claude/claude-in-microsoft-foundry)",
           "level": 4
         },
         {
@@ -45924,11 +45924,11 @@
           "level": 3
         },
         {
-          "text": "[Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages)",
+          "text": "Claude API, [Claude Platform on AWS](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws), [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed)",
           "level": 4
         },
         {
-          "text": "[Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview)",
+          "text": "[Microsoft Foundry](https://platform.claude.com/docs/en/build-with-claude/claude-in-microsoft-foundry)",
           "level": 4
         },
         {
@@ -45944,9 +45944,9 @@
         "mcp": 109,
         "tool": 101,
         "server": 70,
-        "claude": 57,
-        "api": 45,
-        "beta": 31,
+        "claude": 54,
+        "api": 48,
+        "beta": 32,
         "tab": 24,
         "configuration": 23,
         "block": 22,
@@ -45956,9 +45956,10 @@
         "each": 18,
         "helper": 18,
         "sdk": 17,
+        "messag": 15,
+        "model": 15,
         "codegroup": 14,
         "connector": 13,
-        "messag": 13,
         "support": 13,
         "description": 12,
         "imag": 12,
@@ -45966,8 +45967,6 @@
         "mcptoolset": 12,
         "send": 12,
         "title": 11,
-        "platform": 11,
-        "model": 11,
         "token": 11,
         "list": 11,
         "doesn": 11,
@@ -45979,9 +45978,9 @@
         "one": 10,
         "image": 10,
         "rust": 10,
+        "agent": 9,
         "connect": 9,
         "data": 9,
-        "anthropic": 9,
         "manag": 9,
         "see": 9,
         "get": 9,
@@ -45990,9 +45989,10 @@
         "enabl": 9,
         "response": 9,
         "includ": 9,
-        "convert": 9
+        "convert": 9,
+        "java": 9
       },
-      "word_count": 8521
+      "word_count": 8525
     },
     {
       "filename": "docs__en__agents-and-tools__mcp-tunnels__claude-enterprise__add-a-server.md",
@@ -48688,11 +48688,7 @@
           "level": 3
         },
         {
-          "text": "[Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages)",
-          "level": 4
-        },
-        {
-          "text": "[Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview)",
+          "text": "Claude API",
           "level": 4
         },
         {
@@ -48707,13 +48703,14 @@
       "terms": {
         "tunnel": 58,
         "mcp": 54,
-        "claude": 44,
+        "claude": 43,
         "server": 31,
         "api": 21,
-        "platform": 16,
         "agent": 15,
+        "platform": 14,
         "card": 14,
         "preview": 11,
+        "model": 11,
         "cloudflare": 11,
         "proxy": 11,
         "research": 10,
@@ -48731,7 +48728,6 @@
         "doc": 8,
         "messag": 8,
         "security": 8,
-        "model": 8,
         "transport": 8,
         "see": 8,
         "provider": 7,
@@ -48756,7 +48752,7 @@
         "stack": 5,
         "component": 5
       },
-      "word_count": 2222
+      "word_count": 2211
     },
     {
       "filename": "docs__en__agents-and-tools__mcp-tunnels__concepts.md",
@@ -49754,11 +49750,15 @@
           "level": 3
         },
         {
-          "text": "[Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages)",
+          "text": "Claude API",
           "level": 4
         },
         {
-          "text": "[Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview)",
+          "text": "[Claude Platform on AWS](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws)",
+          "level": 4
+        },
+        {
+          "text": "[Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed)",
           "level": 4
         },
         {
@@ -49771,14 +49771,14 @@
         }
       ],
       "terms": {
-        "claude": 414,
+        "claude": 412,
         "advisor": 188,
         "opu": 134,
         "fable": 96,
         "mytho": 91,
         "call": 81,
         "tool": 78,
-        "model": 77,
+        "model": 78,
         "executor": 75,
         "sonnet": 64,
         "block": 54,
@@ -49787,13 +49787,13 @@
         "request": 32,
         "task": 30,
         "prompt": 28,
+        "api": 27,
         "output": 25,
         "advice": 24,
         "conversation": 23,
-        "api": 22,
+        "agent": 21,
         "beta": 20,
         "result": 20,
-        "agent": 19,
         "cost": 19,
         "response": 18,
         "anthropic": 18,
@@ -49816,13 +49816,13 @@
         "cod": 13,
         "definition": 13,
         "message": 13,
-        "platform": 12,
         "after": 12,
         "own": 12,
         "codegroup": 12,
-        "cach": 12
+        "cach": 12,
+        "same": 12
       },
-      "word_count": 11809
+      "word_count": 11818
     },
     {
       "filename": "docs__en__agents-and-tools__tool-use__async-tool-errors.md",
@@ -50124,7 +50124,23 @@
           "level": 3
         },
         {
-          "text": "[Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages)",
+          "text": "Claude API, [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed), [Claude Models on Google Cloud (Google managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/google-managed), [Microsoft Foundry (hosted on Anthropic)](https://platform.claude.com/docs/en/build-with-claude/claude-in-microsoft-foundry)",
+          "level": 4
+        },
+        {
+          "text": "[Amazon Bedrock](https://platform.claude.com/docs/en/build-with-claude/claude-in-amazon-bedrock)",
+          "level": 4
+        },
+        {
+          "text": "[Amazon Bedrock (bedrock-runtime)](https://platform.claude.com/docs/en/build-with-claude/claude-on-amazon-bedrock-legacy)",
+          "level": 4
+        },
+        {
+          "text": "[Claude Platform on AWS](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws)",
+          "level": 4
+        },
+        {
+          "text": "[Microsoft Foundry (hosted on Azure)](https://platform.claude.com/docs/en/build-with-claude/claude-in-microsoft-foundry)",
           "level": 4
         },
         {
@@ -50138,22 +50154,24 @@
         "call": 30,
         "result": 24,
         "async": 23,
+        "api": 20,
         "opu": 18,
+        "model": 15,
         "fable": 14,
         "sonnet": 12,
-        "model": 11,
         "runn": 11,
-        "api": 10,
         "mytho": 10,
         "send": 9,
-        "available": 9,
         "answer": 8,
         "slow": 8,
+        "messag": 8,
         "work": 8,
         "stable": 8,
         "message": 8,
+        "available": 8,
         "run": 8,
         "user": 8,
+        "statu": 7,
         "thread": 7,
         "conversation": 7,
         "until": 7,
@@ -50164,16 +50182,15 @@
         "block": 6,
         "wait": 6,
         "keep": 5,
-        "cloud": 5,
         "manag": 5,
         "other": 5,
         "return": 5,
         "end": 5,
-        "platform": 4,
         "own": 4,
         "retention": 4,
         "amazon": 4,
         "aws": 4,
+        "cloud": 4,
         "anthropic": 4,
         "later": 4,
         "build": 4,
@@ -50181,10 +50198,9 @@
         "loop": 4,
         "one": 4,
         "arriv": 4,
-        "app": 4,
-        "want": 4
+        "app": 4
       },
-      "word_count": 1230
+      "word_count": 1295
     },
     {
       "filename": "docs__en__agents-and-tools__tool-use__async-tools-with-other-features.md",
@@ -50372,7 +50388,7 @@
           "level": 3
         },
         {
-          "text": "[Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages)",
+          "text": "Claude API, [Amazon Bedrock](https://platform.claude.com/docs/en/build-with-claude/claude-in-amazon-bedrock), [Amazon Bedrock (bedrock-runtime)](https://platform.claude.com/docs/en/build-with-claude/claude-on-amazon-bedrock-legacy), [Claude Platform on AWS](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws), [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed), [Claude Models on Google Cloud (Google managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/google-managed), [Microsoft Foundry](https://platform.claude.com/docs/en/build-with-claude/claude-in-microsoft-foundry)",
           "level": 4
         },
         {
@@ -50381,19 +50397,19 @@
         }
       ],
       "terms": {
-        "claude": 59,
+        "claude": 63,
         "tool": 56,
         "command": 49,
         "session": 31,
         "run": 28,
         "bash": 22,
+        "model": 18,
         "codegroup": 18,
         "shell": 16,
         "application": 16,
         "accordion": 16,
         "title": 15,
         "return": 14,
-        "model": 14,
         "see": 14,
         "step": 14,
         "request": 13,
@@ -50403,6 +50419,7 @@
         "proces": 9,
         "call": 9,
         "stable": 8,
+        "api": 8,
         "start": 8,
         "every": 8,
         "block": 7,
@@ -50411,9 +50428,9 @@
         "exclude": 7,
         "error": 7,
         "token": 7,
-        "platform": 6,
         "opu": 6,
-        "api": 6,
+        "bedrock": 6,
+        "google": 6,
         "state": 6,
         "work": 6,
         "fil": 6,
@@ -50421,18 +50438,17 @@
         "data": 6,
         "input": 6,
         "file": 6,
+        "platform": 5,
         "result": 5,
         "client": 5,
         "mytho": 5,
         "sonnet": 5,
+        "manag": 5,
         "keep": 5,
         "any": 5,
-        "text": 5,
-        "handle": 5,
-        "runn": 5,
-        "example": 5
+        "text": 5
       },
-      "word_count": 8041
+      "word_count": 8068
     },
     {
       "filename": "docs__en__agents-and-tools__tool-use__browser-use-sdk.md",
@@ -50566,16 +50582,24 @@
           "level": 3
         },
         {
-          "text": "[Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages)",
+          "text": "Claude API, [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed), [Claude Models on Google Cloud (Google managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/google-managed), [Microsoft Foundry (hosted on Anthropic)](https://platform.claude.com/docs/en/build-with-claude/claude-in-microsoft-foundry)",
           "level": 4
         },
         {
-          "text": "[Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview)",
+          "text": "[Amazon Bedrock](https://platform.claude.com/docs/en/build-with-claude/claude-in-amazon-bedrock)",
+          "level": 4
+        },
+        {
+          "text": "[Claude Platform on AWS](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws)",
+          "level": 4
+        },
+        {
+          "text": "[Microsoft Foundry (hosted on Azure)](https://platform.claude.com/docs/en/build-with-claude/claude-in-microsoft-foundry)",
           "level": 4
         }
       ],
       "terms": {
-        "claude": 148,
+        "claude": 124,
         "call": 86,
         "browser": 83,
         "tool": 70,
@@ -50593,6 +50617,7 @@
         "every": 28,
         "check": 27,
         "shell": 27,
+        "api": 26,
         "codegroup": 26,
         "doesn": 26,
         "read": 23,
@@ -50602,31 +50627,30 @@
         "host": 23,
         "text": 23,
         "page": 22,
-        "opu": 21,
         "see": 21,
         "only": 20,
         "error": 20,
         "request": 20,
-        "platform": 19,
-        "api": 19,
         "such": 19,
         "return": 19,
         "download": 19,
+        "platform": 18,
         "doc": 18,
         "implement": 18,
         "http": 17,
-        "fable": 17,
         "runner": 17,
         "write": 17,
-        "beta": 16,
         "card": 16,
         "input": 16,
         "block": 16,
         "com": 15,
         "desktop": 15,
-        "start": 15
+        "opu": 15,
+        "start": 15,
+        "report": 15,
+        "path": 15
       },
-      "word_count": 9165
+      "word_count": 9128
     },
     {
       "filename": "docs__en__agents-and-tools__tool-use__browser-use-tool.md",
@@ -50764,11 +50788,23 @@
           "level": 3
         },
         {
-          "text": "[Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages)",
+          "text": "Claude API, [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed), [Claude Models on Google Cloud (Google managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/google-managed), [Microsoft Foundry (hosted on Anthropic)](https://platform.claude.com/docs/en/build-with-claude/claude-in-microsoft-foundry)",
           "level": 4
         },
         {
-          "text": "[Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview)",
+          "text": "[Amazon Bedrock](https://platform.claude.com/docs/en/build-with-claude/claude-in-amazon-bedrock)",
+          "level": 4
+        },
+        {
+          "text": "[Amazon Bedrock (bedrock-runtime)](https://platform.claude.com/docs/en/build-with-claude/claude-on-amazon-bedrock-legacy)",
+          "level": 4
+        },
+        {
+          "text": "[Claude Platform on AWS](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws)",
+          "level": 4
+        },
+        {
+          "text": "[Microsoft Foundry (hosted on Azure)](https://platform.claude.com/docs/en/build-with-claude/claude-in-microsoft-foundry)",
           "level": 4
         },
         {
@@ -50777,7 +50813,7 @@
         }
       ],
       "terms": {
-        "claude": 180,
+        "claude": 156,
         "result": 96,
         "tool": 82,
         "member": 82,
@@ -50788,9 +50824,9 @@
         "call": 56,
         "one": 53,
         "return": 49,
+        "api": 46,
         "page": 42,
         "each": 39,
-        "api": 37,
         "toolset": 33,
         "read": 30,
         "entry": 27,
@@ -50800,35 +50836,35 @@
         "run": 26,
         "element": 26,
         "executor": 26,
-        "opu": 24,
         "screenshot": 24,
         "error": 24,
         "every": 22,
         "url": 21,
+        "model": 21,
         "other": 21,
-        "fable": 20,
         "request": 20,
         "render": 20,
         "click": 19,
+        "opu": 18,
         "input": 18,
         "image": 18,
         "title": 17,
-        "model": 17,
         "action": 17,
         "content": 17,
-        "sonnet": 17,
         "see": 17,
         "such": 17,
         "carri": 17,
-        "mytho": 16,
         "turn": 16,
         "open": 16,
         "batch": 16,
         "line": 16,
         "computer": 15,
-        "reference": 15
+        "reference": 15,
+        "default": 15,
+        "before": 15,
+        "example": 15
       },
-      "word_count": 11559
+      "word_count": 11539
     },
     {
       "filename": "docs__en__agents-and-tools__tool-use__build-a-tool-using-agent.md",
@@ -51072,7 +51108,7 @@
           "level": 3
         },
         {
-          "text": "[Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages)",
+          "text": "Claude API, [Claude Platform on AWS](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws), [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed), [Microsoft Foundry (hosted on Anthropic)](https://platform.claude.com/docs/en/build-with-claude/claude-in-microsoft-foundry)",
           "level": 4
         },
         {
@@ -51087,8 +51123,8 @@
         "execution": 65,
         "container": 44,
         "fil": 41,
+        "api": 39,
         "request": 39,
-        "api": 38,
         "file": 38,
         "run": 26,
         "call": 24,
@@ -51097,7 +51133,7 @@
         "python": 20,
         "version": 20,
         "result": 19,
-        "model": 14,
+        "model": 16,
         "data": 13,
         "support": 13,
         "includ": 13,
@@ -51117,22 +51153,22 @@
         "error": 9,
         "provid": 9,
         "generat": 9,
-        "platform": 8,
         "anthropic": 8,
-        "available": 8,
         "codegroup": 8,
         "reuse": 8,
         "format": 8,
         "download": 8,
         "credential": 8,
         "card": 8,
+        "platform": 7,
         "day": 7,
         "every": 7,
         "state": 7,
+        "available": 7,
         "also": 7,
         "limit": 7
       },
-      "word_count": 6879
+      "word_count": 6882
     },
     {
       "filename": "docs__en__agents-and-tools__tool-use__computer-use-tool.md",
@@ -51262,11 +51298,23 @@
           "level": 3
         },
         {
-          "text": "[Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages)",
+          "text": "Claude API, [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed), [Claude Models on Google Cloud (Google managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/google-managed), [Microsoft Foundry (hosted on Anthropic)](https://platform.claude.com/docs/en/build-with-claude/claude-in-microsoft-foundry)",
           "level": 4
         },
         {
-          "text": "[Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview)",
+          "text": "[Amazon Bedrock](https://platform.claude.com/docs/en/build-with-claude/claude-in-amazon-bedrock)",
+          "level": 4
+        },
+        {
+          "text": "[Amazon Bedrock (bedrock-runtime)](https://platform.claude.com/docs/en/build-with-claude/claude-on-amazon-bedrock-legacy)",
+          "level": 4
+        },
+        {
+          "text": "[Claude Platform on AWS](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws)",
+          "level": 4
+        },
+        {
+          "text": "[Microsoft Foundry (hosted on Azure)](https://platform.claude.com/docs/en/build-with-claude/claude-in-microsoft-foundry)",
           "level": 4
         },
         {
@@ -51279,36 +51327,35 @@
         }
       ],
       "terms": {
-        "claude": 243,
+        "claude": 232,
         "tool": 127,
         "computer": 67,
         "action": 61,
         "screenshot": 59,
-        "opu": 54,
-        "model": 49,
+        "opu": 55,
+        "model": 53,
+        "api": 45,
         "block": 45,
         "toolset": 42,
         "member": 39,
         "return": 38,
         "each": 32,
         "request": 32,
-        "sonnet": 31,
-        "api": 31,
         "prompt": 31,
         "environment": 29,
+        "sonnet": 29,
         "one": 27,
         "result": 26,
         "step": 26,
+        "beta": 25,
         "loop": 25,
         "call": 24,
         "batch": 24,
         "text": 24,
-        "fable": 23,
         "before": 23,
         "agent": 22,
         "such": 22,
         "every": 22,
-        "beta": 21,
         "see": 21,
         "run": 21,
         "limit": 21,
@@ -51318,19 +51365,20 @@
         "header": 20,
         "example": 20,
         "title": 19,
-        "mytho": 19,
         "application": 19,
+        "fable": 17,
         "task": 17,
         "display": 17,
         "token": 17,
-        "platform": 16,
         "only": 16,
         "earlier": 16,
         "turn": 16,
         "need": 16,
-        "codegroup": 16
+        "codegroup": 16,
+        "think": 16,
+        "haiku": 15
       },
-      "word_count": 13209
+      "word_count": 13255
     },
     {
       "filename": "docs__en__agents-and-tools__tool-use__define-tools.md",
@@ -51400,29 +51448,28 @@
           "level": 3
         },
         {
-          "text": "[Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages)",
+          "text": "Claude API, [Amazon Bedrock](https://platform.claude.com/docs/en/build-with-claude/claude-in-amazon-bedrock), [Claude Platform on AWS](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws), [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed)",
           "level": 4
         },
         {
-          "text": "[Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview)",
+          "text": "[Amazon Bedrock (bedrock-runtime)](https://platform.claude.com/docs/en/build-with-claude/claude-on-amazon-bedrock-legacy), [Claude Models on Google Cloud (Google managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/google-managed), [Microsoft Foundry](https://platform.claude.com/docs/en/build-with-claude/claude-in-microsoft-foundry)",
           "level": 4
         }
       ],
       "terms": {
         "tool": 130,
-        "claude": 70,
+        "claude": 71,
         "call": 26,
+        "model": 16,
+        "api": 15,
         "example": 14,
         "description": 13,
         "parameter": 13,
-        "api": 11,
         "input": 11,
-        "model": 10,
+        "agent": 10,
         "see": 10,
         "definition": 10,
         "prompt": 10,
-        "platform": 9,
-        "agent": 9,
         "schema": 9,
         "stable": 9,
         "think": 9,
@@ -51431,6 +51478,7 @@
         "exampl": 8,
         "response": 8,
         "title": 7,
+        "manag": 7,
         "client": 7,
         "each": 7,
         "must": 7,
@@ -51438,11 +51486,13 @@
         "optional": 7,
         "return": 7,
         "forc": 7,
+        "platform": 6,
         "mytho": 6,
+        "bedrock": 6,
+        "google": 6,
         "anthropic": 6,
         "request": 6,
         "send": 6,
-        "available": 6,
         "any": 6,
         "accordion": 6,
         "provide": 6,
@@ -51452,15 +51502,13 @@
         "one": 6,
         "card": 6,
         "fable": 5,
-        "cloud": 5,
-        "manag": 5,
-        "support": 5,
-        "usage": 5,
+        "messag": 5,
         "work": 5,
         "using": 5,
-        "set": 5
+        "set": 5,
+        "user": 5
       },
-      "word_count": 4180
+      "word_count": 4206
     },
     {
       "filename": "docs__en__agents-and-tools__tool-use__fine-grained-tool-streaming.md",
@@ -51494,7 +51542,7 @@
           "level": 3
         },
         {
-          "text": "[Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages)",
+          "text": "Claude API, [Amazon Bedrock](https://platform.claude.com/docs/en/build-with-claude/claude-in-amazon-bedrock), [Amazon Bedrock (bedrock-runtime)](https://platform.claude.com/docs/en/build-with-claude/claude-on-amazon-bedrock-legacy), [Claude Platform on AWS](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws), [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed), [Claude Models on Google Cloud (Google managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/google-managed), [Microsoft Foundry](https://platform.claude.com/docs/en/build-with-claude/claude-in-microsoft-foundry)",
           "level": 4
         },
         {
@@ -51504,24 +51552,27 @@
       ],
       "terms": {
         "tool": 45,
-        "claude": 37,
+        "claude": 41,
         "stream": 31,
         "input": 18,
         "fragment": 15,
         "fine": 13,
         "grain": 13,
         "json": 12,
+        "api": 10,
+        "model": 9,
         "each": 9,
-        "platform": 8,
         "buffer": 8,
         "stable": 8,
-        "api": 8,
         "card": 8,
+        "platform": 7,
         "parameter": 7,
         "block": 7,
         "request": 7,
         "str": 7,
         "opu": 6,
+        "bedrock": 6,
+        "google": 6,
         "invalid": 6,
         "accumulat": 6,
         "sdk": 6,
@@ -51530,7 +51581,7 @@
         "com": 5,
         "doc": 5,
         "without": 5,
-        "model": 5,
+        "anthropic": 5,
         "messag": 5,
         "event": 5,
         "parse": 5,
@@ -51539,7 +51590,9 @@
         "server": 4,
         "eligible": 4,
         "mytho": 4,
-        "anthropic": 4,
+        "amazon": 4,
+        "cloud": 4,
+        "manag": 4,
         "respons": 4,
         "need": 4,
         "field": 4,
@@ -51547,14 +51600,9 @@
         "reference": 4,
         "codegroup": 4,
         "arriv": 4,
-        "delta": 4,
-        "result": 4,
-        "object": 4,
-        "build": 4,
-        "codegroupitem": 4,
-        "context": 4
+        "delta": 4
       },
-      "word_count": 3810
+      "word_count": 3837
     },
     {
       "filename": "docs__en__agents-and-tools__tool-use__handle-async-tool-output-safely.md",
@@ -52288,7 +52336,7 @@
           "level": 3
         },
         {
-          "text": "[Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages)",
+          "text": "Claude API, [Amazon Bedrock](https://platform.claude.com/docs/en/build-with-claude/claude-in-amazon-bedrock), [Amazon Bedrock (bedrock-runtime)](https://platform.claude.com/docs/en/build-with-claude/claude-on-amazon-bedrock-legacy), [Claude Platform on AWS](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws), [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed), [Claude Models on Google Cloud (Google managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/google-managed), [Microsoft Foundry](https://platform.claude.com/docs/en/build-with-claude/claude-in-microsoft-foundry)",
           "level": 4
         },
         {
@@ -52348,7 +52396,7 @@
         "follow": 4,
         "character": 4
       },
-      "word_count": 5067
+      "word_count": 5096
     },
     {
       "filename": "docs__en__agents-and-tools__tool-use__overview.md",
@@ -52492,24 +52540,24 @@
           "level": 3
         },
         {
-          "text": "[Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages)",
+          "text": "Claude API, [Claude Platform on AWS](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws), [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed)",
           "level": 4
         },
         {
-          "text": "[Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview)",
+          "text": "[Amazon Bedrock](https://platform.claude.com/docs/en/build-with-claude/claude-in-amazon-bedrock), [Amazon Bedrock (bedrock-runtime)](https://platform.claude.com/docs/en/build-with-claude/claude-on-amazon-bedrock-legacy), [Claude Models on Google Cloud (Google managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/google-managed), [Microsoft Foundry](https://platform.claude.com/docs/en/build-with-claude/claude-in-microsoft-foundry)",
           "level": 4
         }
       ],
       "terms": {
         "tool": 82,
+        "claude": 45,
         "call": 45,
-        "claude": 44,
         "parallel": 26,
+        "model": 15,
         "run": 13,
         "message": 11,
-        "platform": 9,
-        "agent": 9,
-        "model": 9,
+        "agent": 10,
+        "api": 10,
         "single": 9,
         "result": 9,
         "return": 8,
@@ -52528,16 +52576,19 @@
         "user": 7,
         "sdk": 7,
         "title": 6,
-        "api": 6,
+        "platform": 6,
+        "bedrock": 6,
+        "google": 6,
         "anthropic": 6,
+        "manag": 6,
         "need": 6,
+        "messag": 6,
         "most": 6,
         "request": 6,
         "shell": 6,
         "card": 6,
         "format": 5,
         "fable": 5,
-        "cloud": 5,
         "turn": 5,
         "sequentially": 5,
         "appear": 5,
@@ -52547,12 +52598,9 @@
         "later": 5,
         "runner": 5,
         "error": 5,
-        "end": 5,
-        "http": 4,
-        "com": 4,
-        "doc": 4
+        "end": 5
       },
-      "word_count": 6529
+      "word_count": 6561
     },
     {
       "filename": "docs__en__agents-and-tools__tool-use__programmatic-tool-calling.md",
@@ -52762,11 +52810,15 @@
           "level": 3
         },
         {
-          "text": "[Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages)",
+          "text": "Claude API",
           "level": 4
         },
         {
-          "text": "[Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview)",
+          "text": "[Claude Platform on AWS](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws)",
+          "level": 4
+        },
+        {
+          "text": "[Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed), [Microsoft Foundry (hosted on Anthropic)](https://platform.claude.com/docs/en/build-with-claude/claude-in-microsoft-foundry)",
           "level": 4
         },
         {
@@ -52776,37 +52828,36 @@
       ],
       "terms": {
         "tool": 187,
-        "claude": 149,
+        "claude": 133,
         "call": 108,
         "code": 83,
         "programmatic": 56,
         "execution": 54,
         "result": 40,
-        "opu": 30,
         "container": 27,
-        "model": 20,
+        "opu": 24,
+        "model": 22,
+        "api": 19,
         "request": 18,
         "data": 17,
         "response": 17,
         "return": 16,
         "token": 15,
-        "fable": 15,
-        "sonnet": 15,
         "only": 15,
-        "mytho": 14,
-        "api": 14,
         "run": 14,
         "block": 14,
         "each": 13,
+        "fable": 12,
+        "sonnet": 12,
         "field": 12,
         "process": 12,
         "output": 12,
+        "mytho": 11,
         "anthropic": 10,
         "see": 10,
         "step": 10,
         "paus": 10,
         "error": 10,
-        "platform": 9,
         "workflow": 9,
         "note": 9,
         "manag": 9,
@@ -52816,6 +52867,7 @@
         "example": 9,
         "where": 9,
         "whose": 9,
+        "platform": 8,
         "version": 8,
         "send": 8,
         "function": 8,
@@ -52823,10 +52875,10 @@
         "same": 8,
         "after": 8,
         "message": 8,
-        "available": 8,
-        "card": 8
+        "card": 8,
+        "agent": 7
       },
-      "word_count": 7000
+      "word_count": 6975
     },
     {
       "filename": "docs__en__agents-and-tools__tool-use__server-tools.md",
@@ -52966,7 +53018,7 @@
           "level": 3
         },
         {
-          "text": "[Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages)",
+          "text": "Claude API, [Amazon Bedrock](https://platform.claude.com/docs/en/build-with-claude/claude-in-amazon-bedrock), [Amazon Bedrock (bedrock-runtime)](https://platform.claude.com/docs/en/build-with-claude/claude-on-amazon-bedrock-legacy), [Claude Platform on AWS](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws), [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed), [Claude Models on Google Cloud (Google managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/google-managed), [Microsoft Foundry](https://platform.claude.com/docs/en/build-with-claude/claude-in-microsoft-foundry)",
           "level": 4
         },
         {
@@ -52976,20 +53028,23 @@
       ],
       "terms": {
         "tool": 55,
-        "claude": 38,
+        "claude": 42,
         "schema": 20,
         "strict": 16,
         "json": 11,
         "title": 10,
+        "model": 10,
         "step": 9,
-        "platform": 8,
         "agent": 8,
         "stable": 8,
-        "model": 8,
         "card": 8,
+        "platform": 7,
         "prompt": 7,
         "cach": 7,
+        "api": 7,
         "opu": 6,
+        "bedrock": 6,
+        "google": 6,
         "definition": 6,
         "codegroup": 6,
         "phi": 6,
@@ -52998,7 +53053,6 @@
         "doc": 5,
         "cover": 5,
         "output": 5,
-        "api": 5,
         "guarante": 5,
         "validat": 5,
         "parameter": 5,
@@ -53008,6 +53062,9 @@
         "use": 4,
         "same": 4,
         "mytho": 4,
+        "amazon": 4,
+        "cloud": 4,
+        "manag": 4,
         "see": 4,
         "define": 4,
         "function": 4,
@@ -53019,14 +53076,9 @@
         "eligible": 4,
         "content": 4,
         "icon": 4,
-        "href": 4,
-        "statu": 3,
-        "apply": 3,
-        "only": 3,
-        "hour": 3,
-        "since": 3
+        "href": 4
       },
-      "word_count": 4036
+      "word_count": 4056
     },
     {
       "filename": "docs__en__agents-and-tools__tool-use__text-editor-tool.md",
@@ -53104,7 +53156,7 @@
           "level": 3
         },
         {
-          "text": "[Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages)",
+          "text": "Claude API, [Amazon Bedrock](https://platform.claude.com/docs/en/build-with-claude/claude-in-amazon-bedrock), [Amazon Bedrock (bedrock-runtime)](https://platform.claude.com/docs/en/build-with-claude/claude-on-amazon-bedrock-legacy), [Claude Platform on AWS](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws), [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed), [Claude Models on Google Cloud (Google managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/google-managed), [Microsoft Foundry](https://platform.claude.com/docs/en/build-with-claude/claude-in-microsoft-foundry)",
           "level": 4
         },
         {
@@ -53164,7 +53216,7 @@
         "sonnet": 3,
         "bedrock": 3
       },
-      "word_count": 9646
+      "word_count": 9673
     },
     {
       "filename": "docs__en__agents-and-tools__tool-use__tool-combinations.md",
@@ -53402,11 +53454,11 @@
           "level": 3
         },
         {
-          "text": "[Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages)",
+          "text": "Claude API, [Claude Platform on AWS](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws)",
           "level": 4
         },
         {
-          "text": "[Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview)",
+          "text": "[Amazon Bedrock](https://platform.claude.com/docs/en/build-with-claude/claude-in-amazon-bedrock), [Amazon Bedrock (bedrock-runtime)](https://platform.claude.com/docs/en/build-with-claude/claude-on-amazon-bedrock-legacy), [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed), [Claude Models on Google Cloud (Google managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/google-managed), [Microsoft Foundry](https://platform.claude.com/docs/en/build-with-claude/claude-in-microsoft-foundry)",
           "level": 4
         }
       ],
@@ -53414,8 +53466,8 @@
         "tool": 151,
         "tab": 109,
         "runner": 78,
+        "claude": 55,
         "title": 53,
-        "claude": 53,
         "result": 44,
         "message": 44,
         "call": 39,
@@ -53429,40 +53481,40 @@
         "note": 16,
         "get": 16,
         "modify": 16,
+        "beta": 15,
+        "api": 15,
         "request": 15,
         "java": 15,
         "each": 15,
-        "beta": 14,
         "state": 14,
         "before": 14,
         "typescript": 13,
         "schema": 13,
         "history": 13,
-        "api": 12,
+        "model": 12,
         "python": 12,
         "define": 12,
         "block": 12,
         "function": 12,
         "rust": 12,
-        "platform": 11,
         "instead": 11,
         "run": 11,
         "ruby": 11,
         "json": 11,
         "inside": 11,
+        "messag": 11,
         "next": 11,
         "type": 10,
+        "manag": 10,
         "conversation": 10,
         "parameter": 10,
         "follow": 10,
         "doesn": 10,
-        "messag": 10,
         "assistant": 10,
         "content": 9,
-        "input": 9,
-        "support": 9
+        "input": 9
       },
-      "word_count": 7512
+      "word_count": 7546
     },
     {
       "filename": "docs__en__agents-and-tools__tool-use__tool-search-tool.md",
@@ -53572,11 +53624,11 @@
           "level": 3
         },
         {
-          "text": "[Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages)",
+          "text": "Claude API, [Amazon Bedrock](https://platform.claude.com/docs/en/build-with-claude/claude-in-amazon-bedrock), [Claude Platform on AWS](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws), [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed), [Claude Models on Google Cloud (Google managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/google-managed), [Microsoft Foundry](https://platform.claude.com/docs/en/build-with-claude/claude-in-microsoft-foundry)",
           "level": 4
         },
         {
-          "text": "[Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview)",
+          "text": "[Amazon Bedrock (bedrock-runtime)](https://platform.claude.com/docs/en/build-with-claude/claude-on-amazon-bedrock-legacy)",
           "level": 4
         },
         {
@@ -53588,10 +53640,10 @@
         "tool": 193,
         "search": 80,
         "claude": 68,
-        "api": 26,
+        "api": 29,
         "definition": 25,
+        "model": 17,
         "load": 16,
-        "model": 16,
         "deferr": 16,
         "description": 15,
         "discover": 14,
@@ -53600,13 +53652,13 @@
         "every": 13,
         "request": 12,
         "block": 12,
-        "platform": 11,
         "call": 11,
-        "available": 11,
         "pattern": 11,
+        "platform": 10,
         "note": 10,
         "server": 10,
         "response": 10,
+        "available": 10,
         "see": 10,
         "expand": 10,
         "card": 10,
@@ -53636,7 +53688,7 @@
         "only": 6,
         "need": 6
       },
-      "word_count": 3849
+      "word_count": 3860
     },
     {
       "filename": "docs__en__agents-and-tools__tool-use__tool-use-with-prompt-caching.md",
@@ -53934,11 +53986,15 @@
           "level": 3
         },
         {
-          "text": "[Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages)",
+          "text": "Claude API, [Claude Platform on AWS](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws), [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed)",
           "level": 4
         },
         {
-          "text": "[Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview)",
+          "text": "[Microsoft Foundry (hosted on Azure)](https://platform.claude.com/docs/en/build-with-claude/claude-in-microsoft-foundry)",
+          "level": 4
+        },
+        {
+          "text": "[Microsoft Foundry (hosted on Anthropic)](https://platform.claude.com/docs/en/build-with-claude/claude-in-microsoft-foundry)",
           "level": 4
         },
         {
@@ -53949,11 +54005,11 @@
       "terms": {
         "fetch": 94,
         "tool": 90,
-        "claude": 73,
+        "claude": 70,
         "web": 57,
         "url": 40,
         "content": 38,
-        "api": 33,
+        "api": 38,
         "filter": 30,
         "result": 28,
         "request": 26,
@@ -53965,14 +54021,15 @@
         "response": 17,
         "see": 17,
         "limit": 17,
+        "model": 16,
         "pdf": 16,
         "return": 15,
         "data": 15,
-        "available": 14,
+        "agent": 14,
         "appear": 14,
         "search": 14,
-        "agent": 13,
         "token": 13,
+        "available": 13,
         "turn": 12,
         "support": 12,
         "user": 12,
@@ -53980,25 +54037,24 @@
         "later": 11,
         "set": 11,
         "such": 11,
-        "anthropic": 11,
         "document": 11,
         "parameter": 11,
         "domain": 11,
         "page": 11,
-        "platform": 10,
-        "model": 10,
         "default": 10,
+        "anthropic": 10,
         "manag": 10,
         "cache": 10,
+        "messag": 10,
         "run": 10,
         "text": 10,
         "block": 10,
         "execution": 10,
-        "usage": 9,
         "also": 9,
-        "side": 9
+        "side": 9,
+        "message": 9
       },
-      "word_count": 5058
+      "word_count": 5082
     },
     {
       "filename": "docs__en__agents-and-tools__tool-use__web-search-tool.md",
@@ -54092,11 +54148,15 @@
           "level": 3
         },
         {
-          "text": "[Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages)",
+          "text": "Claude API, [Claude Platform on AWS](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws), [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed)",
           "level": 4
         },
         {
-          "text": "[Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview)",
+          "text": "[Claude Models on Google Cloud (Google managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/google-managed), [Microsoft Foundry (hosted on Azure)](https://platform.claude.com/docs/en/build-with-claude/claude-in-microsoft-foundry)",
+          "level": 4
+        },
+        {
+          "text": "[Microsoft Foundry (hosted on Anthropic)](https://platform.claude.com/docs/en/build-with-claude/claude-in-microsoft-foundry)",
           "level": 4
         },
         {
@@ -54106,20 +54166,20 @@
       ],
       "terms": {
         "search": 86,
-        "claude": 69,
+        "claude": 66,
         "tool": 60,
         "web": 53,
-        "api": 35,
+        "api": 40,
         "filter": 29,
         "request": 27,
         "result": 24,
         "dynamic": 22,
+        "model": 22,
         "code": 19,
         "turn": 18,
         "error": 17,
-        "model": 16,
+        "agent": 14,
         "response": 14,
-        "agent": 13,
         "content": 13,
         "domain": 13,
         "call": 13,
@@ -54127,25 +54187,24 @@
         "manag": 12,
         "see": 12,
         "execution": 12,
-        "platform": 11,
         "note": 11,
         "return": 11,
         "run": 11,
-        "google": 10,
-        "available": 10,
-        "cloud": 9,
+        "google": 9,
+        "available": 9,
         "limit": 9,
+        "platform": 8,
         "zdr": 8,
         "default": 8,
-        "anthropic": 8,
         "without": 8,
-        "usage": 8,
         "server": 8,
         "block": 8,
         "stable": 7,
         "eligible": 7,
         "set": 7,
+        "anthropic": 7,
         "support": 7,
+        "messag": 7,
         "add": 7,
         "includ": 7,
         "token": 7,
@@ -54153,10 +54212,11 @@
         "version": 6,
         "mytho": 6,
         "opu": 6,
-        "availability": 6,
-        "only": 6
+        "cloud": 6,
+        "only": 6,
+        "basic": 6
       },
-      "word_count": 3668
+      "word_count": 3692
     },
     {
       "filename": "docs__en__api__beta.md",
@@ -171270,11 +171330,7 @@
           "level": 3
         },
         {
-          "text": "[Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages)",
-          "level": 4
-        },
-        {
-          "text": "[Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview)",
+          "text": "Claude API",
           "level": 4
         }
       ],
@@ -171287,13 +171343,12 @@
         "capacity": 15,
         "service": 11,
         "per": 11,
+        "api": 10,
         "commitment": 9,
         "model": 9,
-        "api": 8,
         "opu": 8,
-        "available": 8,
+        "available": 7,
         "standard": 7,
-        "availability": 6,
         "only": 6,
         "cache": 6,
         "other": 5,
@@ -171301,6 +171356,7 @@
         "input": 5,
         "minute": 5,
         "output": 5,
+        "availability": 4,
         "warn": 4,
         "organization": 4,
         "exist": 4,
@@ -171314,7 +171370,6 @@
         "later": 3,
         "limit": 3,
         "support": 3,
-        "platform": 2,
         "allow": 2,
         "statu": 2,
         "stable": 2,
@@ -171327,10 +171382,11 @@
         "even": 2,
         "see": 2,
         "sufficient": 2,
-        "usage": 2,
-        "read": 2
+        "read": 2,
+        "writ": 2,
+        "written": 2
       },
-      "word_count": 1162
+      "word_count": 1157
     },
     {
       "filename": "docs__en__api__skills.md",
@@ -173795,11 +173851,7 @@
           "level": 3
         },
         {
-          "text": "[Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages)",
-          "level": 4
-        },
-        {
-          "text": "[Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview)",
+          "text": "Claude API, [Claude Platform on AWS](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws), [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed)",
           "level": 4
         },
         {
@@ -173815,17 +173867,17 @@
         "batch": 159,
         "request": 84,
         "claude": 58,
-        "api": 53,
+        "api": 54,
         "mtok": 46,
         "process": 44,
         "message": 44,
         "result": 44,
         "messag": 20,
+        "model": 19,
         "accordion": 18,
-        "model": 17,
         "limit": 17,
-        "available": 16,
         "opu": 15,
+        "available": 15,
         "large": 14,
         "each": 14,
         "codegroup": 14,
@@ -173858,12 +173910,12 @@
         "token": 8,
         "list": 8,
         "cancel": 8,
-        "platform": 7,
         "mytho": 7,
-        "cloud": 7,
-        "time": 7
+        "time": 7,
+        "provid": 7,
+        "example": 7
       },
-      "word_count": 7620
+      "word_count": 7621
     },
     {
       "filename": "docs__en__build-with-claude__cache-diagnostics.md",
@@ -173921,11 +173973,7 @@
           "level": 3
         },
         {
-          "text": "[Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages)",
-          "level": 4
-        },
-        {
-          "text": "[Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview)",
+          "text": "Claude API, [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed)",
           "level": 4
         },
         {
@@ -173941,10 +173989,10 @@
         "response": 17,
         "turn": 17,
         "diagnostic": 15,
-        "model": 11,
+        "model": 13,
         "fingerprint": 11,
         "comparison": 11,
-        "api": 10,
+        "api": 11,
         "only": 9,
         "object": 9,
         "where": 8,
@@ -173959,7 +174007,6 @@
         "opu": 6,
         "anthropic": 6,
         "codegroup": 6,
-        "available": 6,
         "count": 5,
         "next": 5,
         "cach": 5,
@@ -173974,18 +174021,19 @@
         "every": 5,
         "same": 5,
         "differ": 5,
+        "available": 5,
         "stable": 4,
         "apply": 4,
         "hash": 4,
         "estimat": 4,
         "against": 4,
         "mytho": 4,
-        "cloud": 4,
         "manag": 4,
         "byte": 4,
-        "two": 4
+        "two": 4,
+        "tell": 4
       },
-      "word_count": 4705
+      "word_count": 4706
     },
     {
       "filename": "docs__en__build-with-claude__citations.md",
@@ -174063,11 +174111,7 @@
           "level": 3
         },
         {
-          "text": "[Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages)",
-          "level": 4
-        },
-        {
-          "text": "[Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview)",
+          "text": "Claude API, [Amazon Bedrock](https://platform.claude.com/docs/en/build-with-claude/claude-in-amazon-bedrock), [Amazon Bedrock (bedrock-runtime)](https://platform.claude.com/docs/en/build-with-claude/claude-on-amazon-bedrock-legacy), [Claude Platform on AWS](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws), [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed), [Claude Models on Google Cloud (Google managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/google-managed), [Microsoft Foundry](https://platform.claude.com/docs/en/build-with-claude/claude-in-microsoft-foundry)",
           "level": 4
         },
         {
@@ -174078,11 +174122,11 @@
       "terms": {
         "citation": 62,
         "document": 57,
-        "claude": 48,
+        "claude": 52,
         "text": 34,
         "content": 32,
         "block": 27,
-        "api": 20,
+        "api": 22,
         "chunk": 19,
         "title": 17,
         "each": 16,
@@ -174091,8 +174135,9 @@
         "plain": 14,
         "codegroup": 14,
         "tab": 14,
-        "support": 13,
         "index": 13,
+        "support": 12,
+        "model": 12,
         "fil": 12,
         "prompt": 11,
         "cite": 10,
@@ -174103,13 +174148,12 @@
         "field": 9,
         "upload": 9,
         "file": 9,
-        "platform": 8,
         "stable": 8,
-        "model": 8,
         "include": 8,
         "list": 8,
         "accordion": 8,
         "card": 8,
+        "platform": 7,
         "response": 7,
         "token": 7,
         "provid": 7,
@@ -174120,14 +174164,14 @@
         "data": 7,
         "source": 6,
         "opu": 6,
+        "bedrock": 6,
+        "google": 6,
         "tip": 6,
         "follow": 6,
         "see": 6,
-        "format": 6,
-        "line": 6,
-        "http": 5
+        "format": 6
       },
-      "word_count": 7228
+      "word_count": 7253
     },
     {
       "filename": "docs__en__build-with-claude__claude-in-amazon-bedrock.md",
@@ -175357,7 +175401,23 @@
           "level": 3
         },
         {
-          "text": "[Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages)",
+          "text": "Claude API",
+          "level": 4
+        },
+        {
+          "text": "[Amazon Bedrock](https://platform.claude.com/docs/en/build-with-claude/claude-in-amazon-bedrock)",
+          "level": 4
+        },
+        {
+          "text": "[Claude Platform on AWS](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws)",
+          "level": 4
+        },
+        {
+          "text": "[Claude Models on Google Cloud (Google managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/google-managed), [Microsoft Foundry (hosted on Anthropic)](https://platform.claude.com/docs/en/build-with-claude/claude-in-microsoft-foundry)",
+          "level": 4
+        },
+        {
+          "text": "[Microsoft Foundry (hosted on Azure)](https://platform.claude.com/docs/en/build-with-claude/claude-in-microsoft-foundry)",
           "level": 4
         },
         {
@@ -175371,33 +175431,33 @@
         "opu": 27,
         "compaction": 22,
         "history": 19,
+        "messag": 17,
         "sonnet": 16,
         "while": 15,
         "beta": 15,
         "fable": 14,
+        "api": 14,
         "mytho": 13,
-        "messag": 13,
         "swap": 12,
         "summary": 10,
         "block": 10,
+        "model": 10,
         "loop": 10,
         "run": 9,
         "turn": 9,
         "conversation": 8,
         "background": 7,
         "full": 6,
+        "statu": 6,
         "haiku": 6,
-        "model": 6,
         "send": 6,
         "think": 6,
         "program": 6,
         "codegroupitem": 6,
         "arriv": 5,
-        "api": 5,
         "keep": 5,
         "start": 5,
         "after": 5,
-        "platform": 4,
         "google": 4,
         "wait": 4,
         "response": 4,
@@ -175405,9 +175465,9 @@
         "language": 4,
         "check": 4,
         "pend": 4,
+        "platform": 3,
         "continu": 3,
         "compact": 3,
-        "cloud": 3,
         "microsoft": 3,
         "foundry": 3,
         "until": 3,
@@ -175417,7 +175477,7 @@
         "each": 3,
         "new": 3
       },
-      "word_count": 3284
+      "word_count": 3348
     },
     {
       "filename": "docs__en__build-with-claude__compaction-keep-recent-turns.md",
@@ -175447,7 +175507,23 @@
           "level": 3
         },
         {
-          "text": "[Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages)",
+          "text": "Claude API",
+          "level": 4
+        },
+        {
+          "text": "[Amazon Bedrock](https://platform.claude.com/docs/en/build-with-claude/claude-in-amazon-bedrock)",
+          "level": 4
+        },
+        {
+          "text": "[Claude Platform on AWS](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws)",
+          "level": 4
+        },
+        {
+          "text": "[Claude Models on Google Cloud (Google managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/google-managed), [Microsoft Foundry (hosted on Anthropic)](https://platform.claude.com/docs/en/build-with-claude/claude-in-microsoft-foundry)",
+          "level": 4
+        },
+        {
+          "text": "[Microsoft Foundry (hosted on Azure)](https://platform.claude.com/docs/en/build-with-claude/claude-in-microsoft-foundry)",
           "level": 4
         },
         {
@@ -175461,23 +175537,24 @@
         "turn": 26,
         "beta": 16,
         "sonnet": 16,
+        "api": 16,
         "keep": 14,
         "fable": 14,
         "compaction": 13,
         "mytho": 13,
         "request": 13,
+        "messag": 11,
         "kept": 11,
         "send": 10,
+        "model": 10,
         "history": 8,
-        "api": 7,
         "loop": 7,
-        "messag": 7,
         "block": 7,
         "cut": 7,
         "message": 7,
         "word": 6,
+        "statu": 6,
         "haiku": 6,
-        "model": 6,
         "where": 6,
         "think": 6,
         "older": 5,
@@ -175485,15 +175562,14 @@
         "summary": 5,
         "compact": 5,
         "recent": 4,
-        "platform": 4,
         "google": 4,
         "two": 4,
         "header": 4,
         "program": 4,
         "shell": 4,
         "codegroupitem": 4,
+        "platform": 3,
         "conversation": 3,
-        "cloud": 3,
         "microsoft": 3,
         "foundry": 3,
         "tail": 3,
@@ -175507,7 +175583,7 @@
         "return": 3,
         "new": 3
       },
-      "word_count": 3005
+      "word_count": 3069
     },
     {
       "filename": "docs__en__build-with-claude__compaction-on-demand.md",
@@ -175581,7 +175657,23 @@
           "level": 3
         },
         {
-          "text": "[Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages)",
+          "text": "Claude API",
+          "level": 4
+        },
+        {
+          "text": "[Amazon Bedrock](https://platform.claude.com/docs/en/build-with-claude/claude-in-amazon-bedrock)",
+          "level": 4
+        },
+        {
+          "text": "[Claude Platform on AWS](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws)",
+          "level": 4
+        },
+        {
+          "text": "[Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed), [Claude Models on Google Cloud (Google managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/google-managed), [Microsoft Foundry (hosted on Anthropic)](https://platform.claude.com/docs/en/build-with-claude/claude-in-microsoft-foundry)",
+          "level": 4
+        },
+        {
+          "text": "[Microsoft Foundry (hosted on Azure)](https://platform.claude.com/docs/en/build-with-claude/claude-in-microsoft-foundry)",
           "level": 4
         },
         {
@@ -175590,32 +175682,32 @@
         }
       ],
       "terms": {
-        "claude": 110,
+        "claude": 95,
         "request": 59,
         "block": 57,
         "compaction": 43,
         "summary": 33,
-        "opu": 32,
+        "api": 29,
         "send": 29,
-        "beta": 25,
+        "opu": 27,
+        "model": 26,
         "message": 25,
+        "beta": 24,
         "turn": 24,
+        "messag": 23,
         "tool": 23,
         "call": 23,
-        "model": 22,
-        "api": 20,
-        "sonnet": 19,
-        "messag": 19,
         "return": 18,
         "conversation": 17,
-        "fable": 17,
         "think": 17,
-        "mytho": 16,
+        "sonnet": 16,
         "one": 16,
         "error": 16,
         "compact": 15,
+        "fable": 14,
         "summariz": 14,
         "after": 14,
+        "mytho": 13,
         "header": 12,
         "later": 11,
         "prompt": 11,
@@ -175635,13 +175727,13 @@
         "php": 8,
         "see": 8,
         "runner": 8,
-        "haiku": 7,
         "parameter": 7,
         "reply": 7,
         "exactly": 7,
-        "same": 7
+        "same": 7,
+        "run": 7
       },
-      "word_count": 5968
+      "word_count": 5982
     },
     {
       "filename": "docs__en__build-with-claude__compaction-thinking-blocks.md",
@@ -175679,7 +175771,19 @@
           "level": 3
         },
         {
-          "text": "[Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages)",
+          "text": "Claude API, [Claude Models on Google Cloud (Google managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/google-managed), [Microsoft Foundry (hosted on Anthropic)](https://platform.claude.com/docs/en/build-with-claude/claude-in-microsoft-foundry)",
+          "level": 4
+        },
+        {
+          "text": "[Amazon Bedrock](https://platform.claude.com/docs/en/build-with-claude/claude-in-amazon-bedrock)",
+          "level": 4
+        },
+        {
+          "text": "[Claude Platform on AWS](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws)",
+          "level": 4
+        },
+        {
+          "text": "[Microsoft Foundry (hosted on Azure)](https://platform.claude.com/docs/en/build-with-claude/claude-in-microsoft-foundry)",
           "level": 4
         },
         {
@@ -175695,11 +175799,11 @@
         "kept": 27,
         "request": 26,
         "compaction": 24,
+        "api": 20,
         "message": 20,
+        "model": 18,
         "beta": 17,
-        "model": 15,
         "after": 13,
-        "api": 13,
         "send": 12,
         "summary": 11,
         "check": 11,
@@ -175710,6 +175814,7 @@
         "hold": 8,
         "every": 8,
         "summariz": 8,
+        "messag": 8,
         "first": 8,
         "preserv": 7,
         "stay": 7,
@@ -175728,18 +175833,17 @@
         "fail": 6,
         "without": 6,
         "new": 6,
+        "statu": 5,
         "opu": 5,
         "follow": 5,
-        "messag": 5,
         "don": 5,
         "again": 5,
         "system": 5,
         "chang": 5,
         "instruction": 5,
-        "entri": 5,
-        "platform": 4
+        "entri": 5
       },
-      "word_count": 4141
+      "word_count": 4188
     },
     {
       "filename": "docs__en__build-with-claude__compaction-threshold.md",
@@ -175861,11 +175965,31 @@
           "level": 3
         },
         {
-          "text": "[Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages)",
+          "text": "Claude API",
           "level": 4
         },
         {
-          "text": "[Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview)",
+          "text": "[Amazon Bedrock](https://platform.claude.com/docs/en/build-with-claude/claude-in-amazon-bedrock)",
+          "level": 4
+        },
+        {
+          "text": "[Amazon Bedrock (bedrock-runtime)](https://platform.claude.com/docs/en/build-with-claude/claude-on-amazon-bedrock-legacy)",
+          "level": 4
+        },
+        {
+          "text": "[Claude Platform on AWS](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws)",
+          "level": 4
+        },
+        {
+          "text": "[Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed)",
+          "level": 4
+        },
+        {
+          "text": "[Claude Models on Google Cloud (Google managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/google-managed), [Microsoft Foundry (hosted on Anthropic)](https://platform.claude.com/docs/en/build-with-claude/claude-in-microsoft-foundry)",
+          "level": 4
+        },
+        {
+          "text": "[Microsoft Foundry (hosted on Azure)](https://platform.claude.com/docs/en/build-with-claude/claude-in-microsoft-foundry)",
           "level": 4
         },
         {
@@ -175878,22 +176002,22 @@
         }
       ],
       "terms": {
-        "claude": 191,
+        "claude": 188,
         "block": 87,
         "compaction": 72,
+        "api": 56,
         "opu": 54,
         "summary": 51,
         "request": 48,
-        "api": 43,
+        "messag": 38,
         "sonnet": 34,
         "call": 34,
         "thread": 32,
         "fable": 31,
-        "messag": 31,
+        "model": 30,
         "beta": 28,
         "conversation": 27,
         "mytho": 27,
-        "model": 26,
         "tool": 26,
         "response": 24,
         "keep": 24,
@@ -175920,16 +176044,16 @@
         "edit": 13,
         "error": 13,
         "reach": 12,
-        "anthropic": 12,
         "start": 12,
         "contain": 12,
         "continue": 12,
         "async": 12,
         "still": 12,
         "new": 12,
-        "compact": 11
+        "compact": 11,
+        "anthropic": 11
       },
-      "word_count": 14044
+      "word_count": 14117
     },
     {
       "filename": "docs__en__build-with-claude__context-editing.md",
@@ -176071,7 +176195,7 @@
           "level": 3
         },
         {
-          "text": "[Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages)",
+          "text": "Claude API, [Amazon Bedrock](https://platform.claude.com/docs/en/build-with-claude/claude-in-amazon-bedrock), [Amazon Bedrock (bedrock-runtime)](https://platform.claude.com/docs/en/build-with-claude/claude-on-amazon-bedrock-legacy), [Claude Platform on AWS](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws), [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed), [Claude Models on Google Cloud (Google managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/google-managed), [Microsoft Foundry](https://platform.claude.com/docs/en/build-with-claude/claude-in-microsoft-foundry)",
           "level": 4
         },
         {
@@ -176091,25 +176215,25 @@
         "note": 79,
         "server": 67,
         "sdk": 62,
+        "claude": 60,
         "clear": 60,
-        "claude": 56,
         "title": 54,
         "context": 53,
         "runner": 51,
         "token": 50,
         "edit": 46,
         "instead": 40,
-        "support": 39,
+        "support": 38,
         "client": 36,
         "threshold": 36,
         "doe": 36,
         "think": 32,
         "request": 31,
+        "model": 28,
         "parameter": 28,
         "result": 27,
         "block": 26,
         "work": 26,
-        "model": 24,
         "prompt": 24,
         "summary": 21,
         "includ": 21,
@@ -176117,14 +176241,14 @@
         "pass": 20,
         "turn": 19,
         "conversation": 18,
+        "api": 16,
         "codegroup": 16,
         "beta": 15,
-        "api": 14,
         "default": 14,
         "call": 14,
+        "anthropic": 13,
         "keep": 13,
         "handl": 13,
-        "anthropic": 12,
         "using": 12,
         "history": 11,
         "python": 11,
@@ -176135,7 +176259,7 @@
         "cache": 10,
         "configuration": 10
       },
-      "word_count": 9898
+      "word_count": 9925
     },
     {
       "filename": "docs__en__build-with-claude__context-windows.md",
@@ -176303,11 +176427,31 @@
           "level": 3
         },
         {
-          "text": "[Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages)",
+          "text": "Claude API",
           "level": 4
         },
         {
-          "text": "[Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview)",
+          "text": "[Amazon Bedrock](https://platform.claude.com/docs/en/build-with-claude/claude-in-amazon-bedrock)",
+          "level": 4
+        },
+        {
+          "text": "[Amazon Bedrock (bedrock-runtime)](https://platform.claude.com/docs/en/build-with-claude/claude-on-amazon-bedrock-legacy)",
+          "level": 4
+        },
+        {
+          "text": "[Claude Platform on AWS](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws)",
+          "level": 4
+        },
+        {
+          "text": "[Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed)",
+          "level": 4
+        },
+        {
+          "text": "[Claude Models on Google Cloud (Google managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/google-managed), [Microsoft Foundry (hosted on Anthropic)](https://platform.claude.com/docs/en/build-with-claude/claude-in-microsoft-foundry)",
+          "level": 4
+        },
+        {
+          "text": "[Microsoft Foundry (hosted on Azure)](https://platform.claude.com/docs/en/build-with-claude/claude-in-microsoft-foundry)",
           "level": 4
         },
         {
@@ -176316,58 +176460,58 @@
         }
       ],
       "terms": {
-        "claude": 185,
+        "claude": 263,
         "effort": 109,
-        "opu": 62,
+        "opu": 93,
+        "model": 57,
         "level": 56,
         "think": 54,
-        "model": 51,
+        "sonnet": 47,
+        "fable": 44,
         "task": 34,
+        "mytho": 33,
         "default": 33,
-        "sonnet": 31,
-        "fable": 30,
         "token": 28,
+        "api": 27,
         "prompt": 27,
-        "support": 26,
+        "support": 25,
         "set": 25,
         "work": 24,
-        "mytho": 23,
         "also": 22,
         "agentic": 21,
         "cost": 20,
         "see": 19,
         "tool": 18,
         "cod": 18,
+        "haiku": 17,
         "request": 17,
         "start": 17,
         "per": 16,
-        "platform": 15,
+        "available": 15,
         "message": 15,
         "control": 14,
         "where": 14,
-        "api": 13,
+        "messag": 13,
         "most": 13,
         "sensitive": 13,
+        "platform": 12,
         "response": 12,
         "conversation": 12,
-        "haiku": 11,
         "capability": 11,
         "call": 11,
         "latency": 11,
         "eval": 11,
         "quality": 11,
+        "manag": 10,
+        "agent": 10,
         "lower": 10,
         "reason": 10,
         "step": 10,
         "chang": 10,
         "cache": 10,
-        "value": 9,
-        "adaptive": 9,
-        "available": 9,
-        "long": 9,
-        "only": 9
+        "statu": 9
       },
-      "word_count": 4054
+      "word_count": 4421
     },
     {
       "filename": "docs__en__build-with-claude__effort-per-message.md",
@@ -176405,11 +176549,23 @@
           "level": 3
         },
         {
-          "text": "[Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages)",
+          "text": "Claude API, [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed), [Claude Models on Google Cloud (Google managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/google-managed), [Microsoft Foundry (hosted on Anthropic)](https://platform.claude.com/docs/en/build-with-claude/claude-in-microsoft-foundry)",
           "level": 4
         },
         {
-          "text": "[Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview)",
+          "text": "[Amazon Bedrock](https://platform.claude.com/docs/en/build-with-claude/claude-in-amazon-bedrock)",
+          "level": 4
+        },
+        {
+          "text": "[Amazon Bedrock (bedrock-runtime)](https://platform.claude.com/docs/en/build-with-claude/claude-on-amazon-bedrock-legacy)",
+          "level": 4
+        },
+        {
+          "text": "[Claude Platform on AWS](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws)",
+          "level": 4
+        },
+        {
+          "text": "[Microsoft Foundry (hosted on Azure)](https://platform.claude.com/docs/en/build-with-claude/claude-in-microsoft-foundry)",
           "level": 4
         },
         {
@@ -176418,49 +176574,49 @@
         }
       ],
       "terms": {
-        "claude": 51,
-        "beta": 24,
-        "model": 23,
+        "claude": 50,
+        "beta": 22,
+        "model": 21,
         "message": 18,
         "level": 17,
+        "api": 17,
         "effort": 15,
-        "google": 15,
-        "api": 11,
-        "cloud": 11,
-        "manag": 11,
-        "bedrock": 10,
+        "opu": 12,
+        "fable": 11,
         "new": 10,
         "per": 9,
         "change": 9,
-        "opu": 9,
-        "anthropic": 9,
-        "fable": 8,
-        "amazon": 8,
+        "bedrock": 9,
         "turn": 8,
-        "microsoft": 7,
-        "foundry": 7,
+        "amazon": 7,
         "top": 7,
+        "statu": 6,
+        "mytho": 6,
         "value": 6,
         "request": 6,
+        "google": 6,
         "header": 6,
-        "host": 6,
-        "platform": 5,
+        "messag": 6,
         "conversation": 5,
-        "mytho": 5,
-        "availability": 5,
+        "sonnet": 5,
+        "haiku": 5,
         "send": 5,
+        "manag": 5,
         "follow": 5,
         "error": 5,
-        "sonnet": 4,
-        "haiku": 4,
+        "cloud": 4,
         "after": 4,
         "think": 4,
         "start": 4,
         "input": 4,
+        "platform": 3,
         "keep": 3,
+        "availability": 3,
         "array": 3,
         "body": 3,
-        "aws": 3,
+        "anthropic": 3,
+        "microsoft": 3,
+        "foundry": 3,
         "set": 3,
         "later": 3,
         "chang": 3,
@@ -176469,7 +176625,7 @@
         "block": 3,
         "return": 3
       },
-      "word_count": 1968
+      "word_count": 1971
     },
     {
       "filename": "docs__en__build-with-claude__embeddings.md",
@@ -176625,67 +176781,71 @@
           "level": 3
         },
         {
-          "text": "[Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages)",
+          "text": "Claude API",
           "level": 4
         },
         {
-          "text": "[Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview)",
+          "text": "[Amazon Bedrock](https://platform.claude.com/docs/en/build-with-claude/claude-in-amazon-bedrock), [Microsoft Foundry (hosted on Azure)](https://platform.claude.com/docs/en/build-with-claude/claude-in-microsoft-foundry)",
+          "level": 4
+        },
+        {
+          "text": "[Amazon Bedrock (bedrock-runtime)](https://platform.claude.com/docs/en/build-with-claude/claude-on-amazon-bedrock-legacy), [Claude Platform on AWS](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws), [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed), [Claude Models on Google Cloud (Google managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/google-managed), [Microsoft Foundry (hosted on Anthropic)](https://platform.claude.com/docs/en/build-with-claude/claude-in-microsoft-foundry)",
           "level": 4
         }
       ],
       "terms": {
         "think": 90,
-        "claude": 62,
-        "model": 31,
+        "claude": 71,
+        "model": 35,
         "budget": 26,
         "manual": 21,
         "mode": 20,
         "turn": 18,
+        "opu": 17,
         "adaptive": 16,
+        "api": 16,
         "request": 16,
         "extend": 15,
-        "opu": 15,
         "interleav": 14,
         "tool": 13,
+        "platform": 12,
         "token": 12,
-        "platform": 11,
-        "sonnet": 11,
+        "sonnet": 12,
+        "google": 9,
         "set": 9,
         "prompt": 9,
         "cach": 9,
         "support": 8,
-        "api": 8,
         "stable": 8,
+        "bedrock": 8,
+        "manag": 8,
         "header": 8,
+        "haiku": 7,
+        "deprecat": 7,
         "block": 7,
         "see": 7,
         "where": 7,
         "only": 7,
+        "messag": 7,
         "reason": 7,
         "cache": 7,
         "effort": 7,
         "migrate": 6,
-        "google": 6,
-        "manag": 6,
-        "deprecat": 6,
+        "amazon": 6,
+        "cloud": 6,
         "each": 6,
         "start": 6,
         "task": 6,
         "between": 6,
         "card": 6,
-        "haiku": 5,
-        "bedrock": 5,
+        "anthropic": 5,
         "return": 5,
         "page": 5,
         "response": 5,
         "beta": 5,
-        "chang": 5,
-        "level": 5,
-        "title": 4,
-        "http": 4,
-        "com": 4
+        "chang": 5
       },
-      "word_count": 2496
+      "word_count": 2598
     },
     {
       "filename": "docs__en__build-with-claude__fallback-credit.md",
@@ -176735,11 +176895,27 @@
           "level": 3
         },
         {
-          "text": "[Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages)",
+          "text": "Claude API, [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed), [Microsoft Foundry (hosted on Anthropic)](https://platform.claude.com/docs/en/build-with-claude/claude-in-microsoft-foundry)",
           "level": 4
         },
         {
-          "text": "[Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview)",
+          "text": "[Amazon Bedrock](https://platform.claude.com/docs/en/build-with-claude/claude-in-amazon-bedrock)",
+          "level": 4
+        },
+        {
+          "text": "[Amazon Bedrock (bedrock-runtime)](https://platform.claude.com/docs/en/build-with-claude/claude-on-amazon-bedrock-legacy)",
+          "level": 4
+        },
+        {
+          "text": "[Claude Platform on AWS](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws)",
+          "level": 4
+        },
+        {
+          "text": "[Claude Models on Google Cloud (Google managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/google-managed)",
+          "level": 4
+        },
+        {
+          "text": "[Microsoft Foundry (hosted on Azure)](https://platform.claude.com/docs/en/build-with-claude/claude-in-microsoft-foundry)",
           "level": 4
         },
         {
@@ -176748,36 +176924,35 @@
         }
       ],
       "terms": {
-        "claude": 103,
+        "claude": 97,
         "retry": 51,
-        "model": 42,
-        "token": 34,
-        "beta": 29,
+        "model": 49,
+        "token": 36,
+        "google": 32,
         "fallback": 28,
-        "google": 28,
+        "beta": 28,
+        "api": 27,
         "header": 27,
         "request": 25,
-        "opu": 24,
-        "fable": 23,
+        "opu": 22,
+        "fable": 20,
+        "cloud": 20,
         "refusal": 20,
         "title": 19,
-        "cloud": 19,
+        "bedrock": 19,
+        "manag": 19,
         "credit": 18,
         "step": 18,
-        "bedrock": 17,
-        "manag": 17,
+        "amazon": 16,
         "accordion": 16,
         "refus": 15,
-        "api": 15,
         "field": 15,
-        "platform": 14,
-        "amazon": 14,
         "body": 14,
+        "platform": 13,
         "shape": 11,
         "redeem": 11,
         "one": 11,
         "cache": 10,
-        "mytho": 10,
         "only": 10,
         "server": 10,
         "send": 10,
@@ -176785,21 +176960,22 @@
         "message": 10,
         "reject": 10,
         "block": 10,
-        "sonnet": 9,
+        "caller": 9,
         "must": 9,
         "error": 9,
         "match": 9,
         "prompt": 8,
+        "mytho": 8,
+        "sonnet": 8,
         "need": 8,
         "tool": 8,
         "run": 8,
+        "messag": 8,
         "card": 8,
         "build": 7,
-        "availability": 7,
-        "note": 7,
-        "caller": 7
+        "statu": 7
       },
-      "word_count": 4165
+      "word_count": 4264
     },
     {
       "filename": "docs__en__build-with-claude__fast-mode.md",
@@ -176857,11 +177033,23 @@
           "level": 3
         },
         {
-          "text": "[Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages)",
+          "text": "Claude API",
           "level": 4
         },
         {
-          "text": "[Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview)",
+          "text": "[Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed)",
+          "level": 4
+        },
+        {
+          "text": "[Claude Models on Google Cloud (Google managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/google-managed)",
+          "level": 4
+        },
+        {
+          "text": "[Microsoft Foundry (hosted on Azure)](https://platform.claude.com/docs/en/build-with-claude/claude-in-microsoft-foundry)",
+          "level": 4
+        },
+        {
+          "text": "[Microsoft Foundry (hosted on Anthropic)](https://platform.claude.com/docs/en/build-with-claude/claude-in-microsoft-foundry)",
           "level": 4
         },
         {
@@ -176879,57 +177067,57 @@
       ],
       "terms": {
         "claude": 62,
-        "fast": 54,
-        "mode": 51,
-        "model": 41,
-        "request": 24,
-        "api": 21,
+        "fast": 56,
+        "mode": 53,
+        "model": 44,
+        "api": 28,
+        "request": 25,
         "limit": 20,
-        "opu": 17,
+        "opu": 19,
         "spe": 16,
         "token": 15,
-        "google": 15,
-        "cloud": 14,
+        "messag": 14,
         "rate": 14,
+        "google": 13,
+        "manag": 13,
         "header": 13,
         "pric": 13,
         "available": 13,
         "error": 13,
-        "manag": 12,
-        "platform": 10,
         "output": 10,
+        "cloud": 10,
         "set": 10,
         "standard": 10,
+        "fable": 9,
+        "mytho": 9,
+        "microsoft": 9,
+        "foundry": 9,
+        "deployment": 9,
+        "platform": 8,
         "support": 8,
-        "messag": 8,
-        "microsoft": 8,
-        "foundry": 8,
-        "deployment": 8,
-        "usage": 8,
+        "statu": 8,
+        "agent": 8,
         "usd": 8,
         "mtok": 8,
         "card": 8,
-        "fable": 7,
-        "mytho": 7,
-        "anthropic": 7,
-        "availability": 7,
         "beta": 7,
         "return": 7,
         "build": 6,
         "per": 6,
+        "usage": 6,
         "codegroup": 6,
         "title": 5,
         "http": 5,
         "com": 5,
         "doc": 5,
-        "statu": 5,
+        "anthropic": 5,
+        "availability": 5,
+        "own": 5,
         "see": 5,
-        "agent": 5,
         "capacity": 5,
-        "tier": 5,
-        "input": 5
+        "tier": 5
       },
-      "word_count": 3192
+      "word_count": 3280
     },
     {
       "filename": "docs__en__build-with-claude__files.md",
@@ -177051,11 +177239,11 @@
           "level": 3
         },
         {
-          "text": "[Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages)",
+          "text": "Claude API, [Claude Platform on AWS](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws), [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed)",
           "level": 4
         },
         {
-          "text": "[Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview)",
+          "text": "[Microsoft Foundry (hosted on Anthropic)](https://platform.claude.com/docs/en/build-with-claude/claude-in-microsoft-foundry)",
           "level": 4
         },
         {
@@ -177066,8 +177254,8 @@
       "terms": {
         "fil": 78,
         "file": 70,
-        "claude": 45,
-        "api": 44,
+        "api": 47,
+        "claude": 42,
         "upload": 35,
         "content": 23,
         "request": 22,
@@ -177076,13 +177264,14 @@
         "workspace": 18,
         "block": 17,
         "tool": 16,
-        "platform": 15,
         "code": 15,
         "codegroup": 14,
         "execution": 13,
+        "model": 13,
         "support": 13,
         "list": 13,
-        "cloud": 12,
+        "platform": 12,
+        "messag": 12,
         "type": 12,
         "text": 12,
         "namespace": 12,
@@ -177091,31 +177280,30 @@
         "acces": 11,
         "limit": 11,
         "return": 11,
-        "messag": 10,
         "see": 10,
         "sdk": 10,
         "reference": 9,
-        "model": 9,
-        "anthropic": 9,
+        "cloud": 9,
         "pdf": 9,
         "data": 9,
         "response": 9,
         "creat": 8,
         "stable": 8,
+        "anthropic": 8,
         "each": 8,
         "using": 8,
         "user": 8,
         "read": 8,
         "skill": 7,
         "note": 7,
+        "agent": 7,
         "document": 7,
         "typ": 7,
         "storage": 7,
         "delete": 7,
-        "every": 7,
-        "only": 7
+        "every": 7
       },
-      "word_count": 4779
+      "word_count": 4783
     },
     {
       "filename": "docs__en__build-with-claude__handling-stop-reasons.md",
@@ -177375,7 +177563,7 @@
           "level": 3
         },
         {
-          "text": "[Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages)",
+          "text": "Claude API, [Claude Platform on AWS](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws), [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed), [Microsoft Foundry](https://platform.claude.com/docs/en/build-with-claude/claude-in-microsoft-foundry)",
           "level": 4
         },
         {
@@ -177393,7 +177581,7 @@
         "send": 67,
         "turn": 67,
         "conversation": 61,
-        "api": 53,
+        "api": 54,
         "response": 53,
         "new": 51,
         "helper": 46,
@@ -177402,7 +177590,7 @@
         "error": 41,
         "continue": 40,
         "message": 36,
-        "model": 30,
+        "model": 32,
         "block": 30,
         "messag": 29,
         "every": 28,
@@ -177439,7 +177627,7 @@
         "might": 14,
         "prompt": 13
       },
-      "word_count": 7554
+      "word_count": 7557
     },
     {
       "filename": "docs__en__build-with-claude__mid-conversation-effort-example.md",
@@ -177615,11 +177803,27 @@
           "level": 3
         },
         {
-          "text": "[Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages)",
+          "text": "Claude API, [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed)",
           "level": 4
         },
         {
-          "text": "[Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview)",
+          "text": "[Amazon Bedrock](https://platform.claude.com/docs/en/build-with-claude/claude-in-amazon-bedrock)",
+          "level": 4
+        },
+        {
+          "text": "[Amazon Bedrock (bedrock-runtime)](https://platform.claude.com/docs/en/build-with-claude/claude-on-amazon-bedrock-legacy)",
+          "level": 4
+        },
+        {
+          "text": "[Claude Platform on AWS](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws)",
+          "level": 4
+        },
+        {
+          "text": "[Claude Models on Google Cloud (Google managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/google-managed), [Microsoft Foundry (hosted on Anthropic)](https://platform.claude.com/docs/en/build-with-claude/claude-in-microsoft-foundry)",
+          "level": 4
+        },
+        {
+          "text": "[Microsoft Foundry (hosted on Azure)](https://platform.claude.com/docs/en/build-with-claude/claude-in-microsoft-foundry)",
           "level": 4
         },
         {
@@ -177628,58 +177832,58 @@
         }
       ],
       "terms": {
-        "claude": 126,
+        "claude": 134,
         "message": 103,
         "tool": 76,
         "turn": 64,
         "system": 50,
         "conversation": 46,
         "block": 43,
+        "messag": 40,
+        "model": 37,
         "after": 36,
         "request": 35,
-        "messag": 34,
-        "model": 34,
         "user": 33,
+        "api": 28,
         "follow": 28,
         "cach": 27,
+        "opu": 27,
         "cache": 25,
         "mid": 24,
-        "opu": 24,
         "instruction": 23,
+        "fable": 23,
         "only": 23,
         "one": 23,
         "level": 22,
         "prompt": 22,
         "field": 21,
-        "fable": 20,
         "send": 20,
         "server": 19,
         "chang": 17,
-        "platform": 17,
-        "api": 17,
         "later": 17,
         "beta": 17,
+        "mytho": 16,
         "append": 16,
         "every": 16,
         "header": 16,
         "content": 16,
-        "available": 15,
+        "sonnet": 15,
+        "platform": 14,
         "change": 14,
         "prefix": 14,
-        "sonnet": 14,
+        "haiku": 14,
         "top": 14,
         "still": 14,
         "keep": 14,
         "error": 14,
         "render": 14,
+        "available": 14,
         "scop": 14,
         "clear": 14,
-        "mytho": 13,
-        "haiku": 13,
         "see": 13,
         "first": 13
       },
-      "word_count": 12047
+      "word_count": 12138
     },
     {
       "filename": "docs__en__build-with-claude__multilingual-support.md",
@@ -177721,32 +177925,35 @@
           "level": 3
         },
         {
-          "text": "[Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages)",
+          "text": "Claude API, [Claude Platform on AWS](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws), [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed)",
           "level": 4
         },
         {
-          "text": "[Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview)",
+          "text": "[Amazon Bedrock](https://platform.claude.com/docs/en/build-with-claude/claude-in-amazon-bedrock), [Amazon Bedrock (bedrock-runtime)](https://platform.claude.com/docs/en/build-with-claude/claude-on-amazon-bedrock-legacy), [Claude Models on Google Cloud (Google managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/google-managed), [Microsoft Foundry](https://platform.claude.com/docs/en/build-with-claude/claude-in-microsoft-foundry)",
           "level": 4
         }
       ],
       "terms": {
-        "claude": 47,
+        "claude": 48,
+        "model": 17,
         "languag": 12,
-        "model": 11,
         "language": 11,
-        "support": 10,
-        "platform": 10,
+        "support": 9,
         "stable": 9,
+        "api": 8,
         "card": 8,
         "multilingual": 7,
+        "platform": 7,
         "opu": 7,
         "prompt": 7,
+        "bedrock": 6,
+        "google": 6,
+        "manag": 6,
         "overview": 6,
         "title": 5,
         "http": 5,
         "com": 5,
         "doc": 5,
-        "cloud": 5,
         "table": 5,
         "output": 5,
         "build": 4,
@@ -177754,20 +177961,20 @@
         "fable": 4,
         "mytho": 4,
         "sonnet": 4,
-        "api": 4,
-        "google": 4,
-        "manag": 4,
+        "amazon": 4,
+        "cloud": 4,
         "test": 4,
         "quality": 4,
         "icon": 4,
         "href": 4,
         "customer": 4,
+        "available": 4,
         "acros": 3,
         "strong": 3,
         "english": 3,
         "statu": 3,
         "haiku": 3,
-        "bedrock": 3,
+        "runtime": 3,
         "capabiliti": 3,
         "follow": 3,
         "scor": 3,
@@ -177776,12 +177983,9 @@
         "most": 3,
         "native": 3,
         "general": 3,
-        "engineer": 3,
-        "availability": 3,
-        "available": 3,
-        "task": 2
+        "engineer": 3
       },
-      "word_count": 1265
+      "word_count": 1299
     },
     {
       "filename": "docs__en__build-with-claude__overview.md",
@@ -177937,11 +178141,19 @@
           "level": 3
         },
         {
-          "text": "[Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages)",
+          "text": "Claude API, [Claude Platform on AWS](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws), [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed)",
           "level": 4
         },
         {
-          "text": "[Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview)",
+          "text": "[Amazon Bedrock](https://platform.claude.com/docs/en/build-with-claude/claude-in-amazon-bedrock)",
+          "level": 4
+        },
+        {
+          "text": "[Amazon Bedrock (bedrock-runtime)](https://platform.claude.com/docs/en/build-with-claude/claude-on-amazon-bedrock-legacy), [Claude Models on Google Cloud (Google managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/google-managed)",
+          "level": 4
+        },
+        {
+          "text": "[Microsoft Foundry](https://platform.claude.com/docs/en/build-with-claude/claude-in-microsoft-foundry)",
           "level": 4
         },
         {
@@ -177951,32 +178163,30 @@
       ],
       "terms": {
         "pdf": 53,
-        "claude": 52,
-        "api": 22,
+        "claude": 49,
+        "api": 29,
+        "model": 20,
         "document": 19,
         "request": 13,
-        "platform": 12,
         "text": 12,
         "support": 11,
-        "model": 11,
         "token": 11,
         "page": 11,
         "base": 10,
         "fil": 10,
         "codegroup": 10,
         "step": 10,
+        "platform": 9,
         "image": 9,
         "url": 8,
         "content": 8,
         "stable": 8,
-        "availability": 8,
+        "messag": 8,
         "sup": 8,
         "title": 7,
         "note": 7,
-        "bedrock": 7,
         "sourc": 7,
-        "google": 7,
-        "cloud": 7,
+        "manag": 7,
         "each": 7,
         "process": 7,
         "send": 7,
@@ -177985,8 +178195,11 @@
         "proces": 6,
         "extract": 6,
         "visual": 6,
+        "statu": 6,
         "opu": 6,
-        "manag": 6,
+        "bedrock": 6,
+        "availability": 6,
+        "google": 6,
         "limit": 6,
         "see": 6,
         "other": 6,
@@ -177994,14 +178207,13 @@
         "vision": 6,
         "option": 6,
         "card": 6,
-        "amazon": 5,
         "only": 5,
-        "anthropic": 5,
         "standard": 5,
         "reference": 5,
-        "file": 5
+        "file": 5,
+        "encod": 5
       },
-      "word_count": 5897
+      "word_count": 5946
     },
     {
       "filename": "docs__en__build-with-claude__preserved-thinking.md",
@@ -178079,11 +178291,23 @@
           "level": 3
         },
         {
-          "text": "[Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages)",
+          "text": "Claude API, [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed)",
           "level": 4
         },
         {
-          "text": "[Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview)",
+          "text": "[Amazon Bedrock](https://platform.claude.com/docs/en/build-with-claude/claude-in-amazon-bedrock)",
+          "level": 4
+        },
+        {
+          "text": "[Amazon Bedrock (bedrock-runtime)](https://platform.claude.com/docs/en/build-with-claude/claude-on-amazon-bedrock-legacy), [Claude Models on Google Cloud (Google managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/google-managed), [Microsoft Foundry (hosted on Anthropic)](https://platform.claude.com/docs/en/build-with-claude/claude-in-microsoft-foundry)",
+          "level": 4
+        },
+        {
+          "text": "[Claude Platform on AWS](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws)",
+          "level": 4
+        },
+        {
+          "text": "[Microsoft Foundry (hosted on Azure)](https://platform.claude.com/docs/en/build-with-claude/claude-in-microsoft-foundry)",
           "level": 4
         },
         {
@@ -178092,42 +178316,42 @@
         }
       ],
       "terms": {
-        "claude": 122,
-        "model": 82,
+        "claude": 119,
+        "model": 84,
         "think": 49,
         "block": 34,
         "fable": 30,
         "opu": 25,
+        "api": 24,
         "read": 20,
         "mytho": 19,
-        "platform": 18,
         "check": 18,
         "switch": 18,
         "sonnet": 17,
         "account": 17,
         "haiku": 16,
         "request": 16,
-        "api": 15,
-        "cloud": 14,
+        "platform": 15,
+        "messag": 14,
         "preserv": 13,
         "prefix": 12,
         "fail": 12,
         "conversation": 12,
         "message": 12,
         "earlier": 11,
-        "google": 11,
+        "cloud": 11,
         "send": 10,
+        "google": 10,
         "code": 10,
         "error": 10,
         "back": 9,
+        "manag": 9,
         "reason": 9,
         "keep": 9,
         "doesn": 9,
-        "messag": 9,
         "accept": 9,
         "turn": 8,
         "stable": 8,
-        "manag": 8,
         "only": 8,
         "see": 8,
         "tool": 8,
@@ -178140,10 +178364,10 @@
         "change": 7,
         "history": 7,
         "system": 7,
-        "follow": 6,
-        "drop": 6
+        "statu": 6,
+        "follow": 6
       },
-      "word_count": 2075
+      "word_count": 2117
     },
     {
       "filename": "docs__en__build-with-claude__preserved-thinking__change-tools-or-instructions.md",
@@ -178723,11 +178947,11 @@
           "level": 3
         },
         {
-          "text": "[Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages)",
+          "text": "Claude API, [Claude Platform on AWS](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws), [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed)",
           "level": 4
         },
         {
-          "text": "[Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview)",
+          "text": "[Amazon Bedrock](https://platform.claude.com/docs/en/build-with-claude/claude-in-amazon-bedrock), [Amazon Bedrock (bedrock-runtime)](https://platform.claude.com/docs/en/build-with-claude/claude-on-amazon-bedrock-legacy), [Claude Models on Google Cloud (Google managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/google-managed), [Microsoft Foundry](https://platform.claude.com/docs/en/build-with-claude/claude-in-microsoft-foundry)",
           "level": 4
         },
         {
@@ -178741,11 +178965,11 @@
         "block": 119,
         "prompt": 118,
         "mtok": 110,
+        "claude": 109,
         "request": 109,
-        "claude": 108,
         "breakpoint": 104,
         "token": 89,
-        "model": 60,
+        "model": 62,
         "tool": 54,
         "content": 50,
         "system": 48,
@@ -178755,9 +178979,9 @@
         "message": 38,
         "prefix": 37,
         "think": 37,
+        "api": 36,
         "conversation": 34,
         "input": 34,
-        "api": 32,
         "last": 29,
         "opu": 28,
         "entry": 28,
@@ -178785,9 +179009,9 @@
         "different": 20,
         "after": 19,
         "same": 19,
-        "codegroup": 18
+        "google": 18
       },
-      "word_count": 18275
+      "word_count": 18290
     },
     {
       "filename": "docs__en__build-with-claude__prompt-engineering__claude-prompting-best-practices.md",
@@ -180227,32 +180451,51 @@
           "level": 3
         },
         {
-          "text": "[Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages)",
+          "text": "Claude API",
           "level": 4
         },
         {
-          "text": "[Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview)",
+          "text": "[Amazon Bedrock](https://platform.claude.com/docs/en/build-with-claude/claude-in-amazon-bedrock)",
+          "level": 4
+        },
+        {
+          "text": "[Amazon Bedrock (bedrock-runtime)](https://platform.claude.com/docs/en/build-with-claude/claude-on-amazon-bedrock-legacy)",
+          "level": 4
+        },
+        {
+          "text": "[Claude Platform on AWS](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws)",
+          "level": 4
+        },
+        {
+          "text": "[Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed), [Claude Models on Google Cloud (Google managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/google-managed), [Microsoft Foundry (hosted on Anthropic)](https://platform.claude.com/docs/en/build-with-claude/claude-in-microsoft-foundry)",
+          "level": 4
+        },
+        {
+          "text": "[Microsoft Foundry (hosted on Azure)](https://platform.claude.com/docs/en/build-with-claude/claude-in-microsoft-foundry)",
           "level": 4
         }
       ],
       "terms": {
-        "model": 132,
+        "model": 138,
+        "claude": 127,
         "fallback": 119,
         "request": 97,
-        "claude": 80,
         "refusal": 59,
         "retry": 40,
         "block": 38,
+        "api": 37,
         "side": 29,
+        "fable": 28,
         "server": 28,
-        "api": 25,
         "one": 25,
         "declin": 25,
         "middleware": 24,
         "any": 24,
         "output": 24,
         "attempt": 24,
+        "opu": 22,
         "bill": 22,
+        "mytho": 21,
         "category": 21,
         "credit": 21,
         "each": 21,
@@ -180263,31 +180506,28 @@
         "sdk": 17,
         "before": 17,
         "mode": 17,
+        "anthropic": 16,
         "fast": 16,
+        "haiku": 15,
         "nam": 15,
         "only": 15,
         "spe": 15,
         "turn": 15,
-        "fable": 14,
-        "mytho": 14,
-        "anthropic": 14,
         "send": 14,
         "list": 14,
         "keep": 14,
+        "sonnet": 13,
+        "google": 13,
+        "beta": 13,
         "set": 13,
         "limit": 13,
         "every": 13,
-        "platform": 12,
+        "manag": 12,
         "error": 12,
-        "beta": 12,
         "field": 12,
-        "reason": 12,
-        "tool": 12,
-        "back": 12,
-        "codegroupitem": 12,
-        "same": 11
+        "reason": 12
       },
-      "word_count": 7780
+      "word_count": 8052
     },
     {
       "filename": "docs__en__build-with-claude__search-results.md",
@@ -180393,11 +180633,11 @@
           "level": 3
         },
         {
-          "text": "[Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages)",
+          "text": "Claude API, [Claude Platform on AWS](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws), [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed)",
           "level": 4
         },
         {
-          "text": "[Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview)",
+          "text": "[Amazon Bedrock](https://platform.claude.com/docs/en/build-with-claude/claude-in-amazon-bedrock), [Amazon Bedrock (bedrock-runtime)](https://platform.claude.com/docs/en/build-with-claude/claude-on-amazon-bedrock-legacy), [Claude Models on Google Cloud (Google managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/google-managed), [Microsoft Foundry](https://platform.claude.com/docs/en/build-with-claude/claude-in-microsoft-foundry)",
           "level": 4
         },
         {
@@ -180408,16 +180648,17 @@
       "terms": {
         "result": 70,
         "search": 66,
-        "claude": 49,
+        "claude": 50,
         "block": 42,
         "citation": 36,
         "content": 32,
         "tool": 29,
         "text": 17,
-        "messag": 14,
+        "messag": 16,
+        "model": 14,
+        "api": 13,
         "cit": 13,
         "return": 12,
-        "platform": 11,
         "user": 11,
         "method": 11,
         "source": 10,
@@ -180426,15 +180667,14 @@
         "card": 10,
         "title": 9,
         "stable": 9,
-        "api": 9,
         "see": 9,
         "str": 9,
         "must": 9,
+        "platform": 8,
         "application": 8,
-        "model": 8,
         "same": 8,
         "example": 8,
-        "support": 7,
+        "manag": 7,
         "only": 7,
         "each": 7,
         "both": 7,
@@ -180443,6 +180683,9 @@
         "com": 6,
         "doc": 6,
         "opu": 6,
+        "bedrock": 6,
+        "google": 6,
+        "support": 6,
         "directly": 6,
         "need": 6,
         "call": 6,
@@ -180452,12 +180695,9 @@
         "codegroup": 6,
         "conversation": 6,
         "build": 5,
-        "rag": 5,
-        "cloud": 5,
-        "manag": 5,
-        "web": 5
+        "rag": 5
       },
-      "word_count": 8650
+      "word_count": 8678
     },
     {
       "filename": "docs__en__build-with-claude__skills-guide.md",
@@ -180745,7 +180985,11 @@
           "level": 3
         },
         {
-          "text": "[Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages)",
+          "text": "Claude API, [Amazon Bedrock](https://platform.claude.com/docs/en/build-with-claude/claude-in-amazon-bedrock), [Claude Platform on AWS](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws), [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed), [Claude Models on Google Cloud (Google managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/google-managed), [Microsoft Foundry](https://platform.claude.com/docs/en/build-with-claude/claude-in-microsoft-foundry)",
+          "level": 4
+        },
+        {
+          "text": "[Amazon Bedrock (bedrock-runtime)](https://platform.claude.com/docs/en/build-with-claude/claude-on-amazon-bedrock-legacy)",
           "level": 4
         }
       ],
@@ -180754,13 +180998,13 @@
         "claude": 46,
         "event": 45,
         "block": 19,
+        "model": 18,
         "sdk": 17,
         "think": 16,
+        "api": 15,
         "tool": 15,
         "response": 15,
-        "model": 14,
         "request": 14,
-        "api": 12,
         "delta": 12,
         "each": 12,
         "codegroup": 12,
@@ -180769,12 +181013,12 @@
         "message": 10,
         "error": 10,
         "http": 9,
-        "platform": 8,
         "text": 8,
         "stable": 8,
         "bedrock": 8,
         "partial": 8,
         "card": 8,
+        "platform": 7,
         "json": 7,
         "sent": 6,
         "opu": 6,
@@ -180785,23 +181029,23 @@
         "typ": 6,
         "handle": 6,
         "title": 5,
+        "messag": 5,
         "com": 5,
         "doc": 5,
         "build": 5,
         "mytho": 5,
-        "cloud": 5,
         "multiple": 5,
         "where": 5,
         "contain": 5,
         "might": 5,
         "reason": 5,
-        "messag": 4,
         "includ": 4,
+        "cloud": 4,
         "manag": 4,
         "using": 4,
         "php": 4
       },
-      "word_count": 5164
+      "word_count": 5187
     },
     {
       "filename": "docs__en__build-with-claude__structured-outputs.md",
@@ -180843,11 +181087,7 @@
           "level": 3
         },
         {
-          "text": "[Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages)",
-          "level": 4
-        },
-        {
-          "text": "[Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview)",
+          "text": "Claude API, [Amazon Bedrock](https://platform.claude.com/docs/en/build-with-claude/claude-in-amazon-bedrock), [Amazon Bedrock (bedrock-runtime)](https://platform.claude.com/docs/en/build-with-claude/claude-on-amazon-bedrock-legacy), [Claude Platform on AWS](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws), [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed), [Claude Models on Google Cloud (Google managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/google-managed), [Microsoft Foundry](https://platform.claude.com/docs/en/build-with-claude/claude-in-microsoft-foundry)",
           "level": 4
         },
         {
@@ -180860,7 +181100,7 @@
         }
       ],
       "terms": {
-        "claude": 58,
+        "claude": 62,
         "output": 55,
         "schema": 55,
         "structur": 37,
@@ -180869,11 +181109,11 @@
         "title": 20,
         "tool": 19,
         "card": 18,
+        "api": 17,
         "sdk": 17,
         "response": 16,
-        "api": 15,
-        "platform": 13,
-        "model": 13,
+        "model": 15,
+        "platform": 12,
         "com": 11,
         "respons": 11,
         "field": 11,
@@ -180903,15 +181143,15 @@
         "pas": 7,
         "use": 6,
         "opu": 6,
+        "bedrock": 6,
+        "google": 6,
         "error": 6,
         "helper": 6,
         "key": 6,
         "clas": 6,
-        "support": 6,
-        "citation": 6,
-        "phi": 6
+        "citation": 6
       },
-      "word_count": 2806
+      "word_count": 2824
     },
     {
       "filename": "docs__en__build-with-claude__structured-outputs__classify-content.md",
@@ -181645,11 +181885,19 @@
           "level": 3
         },
         {
-          "text": "[Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages)",
+          "text": "Claude API",
           "level": 4
         },
         {
-          "text": "[Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview)",
+          "text": "[Claude Platform on AWS](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws)",
+          "level": 4
+        },
+        {
+          "text": "[Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed), [Claude Models on Google Cloud (Google managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/google-managed), [Microsoft Foundry (hosted on Anthropic)](https://platform.claude.com/docs/en/build-with-claude/claude-in-microsoft-foundry)",
+          "level": 4
+        },
+        {
+          "text": "[Microsoft Foundry (hosted on Azure)](https://platform.claude.com/docs/en/build-with-claude/claude-in-microsoft-foundry)",
           "level": 4
         },
         {
@@ -181658,58 +181906,58 @@
         }
       ],
       "terms": {
-        "claude": 115,
+        "claude": 103,
         "budget": 70,
         "request": 38,
         "task": 31,
         "token": 31,
         "tool": 26,
-        "opu": 23,
+        "model": 20,
         "agentic": 19,
+        "opu": 19,
         "loop": 18,
         "result": 18,
-        "model": 17,
-        "beta": 17,
+        "beta": 16,
+        "api": 16,
         "think": 16,
-        "fable": 15,
         "count": 15,
-        "mytho": 14,
         "countdown": 14,
         "turn": 14,
+        "fable": 12,
         "acros": 12,
         "side": 12,
         "history": 12,
         "full": 11,
+        "mytho": 11,
         "each": 11,
         "client": 11,
         "compaction": 11,
+        "messag": 11,
         "call": 10,
         "work": 10,
         "server": 9,
         "message": 9,
-        "platform": 8,
-        "api": 8,
         "before": 8,
         "spend": 8,
         "effort": 8,
-        "usage": 8,
         "against": 8,
         "prompt": 8,
         "card": 8,
+        "platform": 7,
         "manag": 7,
         "rather": 7,
         "cap": 7,
-        "messag": 7,
         "cach": 7,
-        "sonnet": 6,
-        "haiku": 6,
         "google": 6,
         "output": 6,
         "total": 6,
         "codegroup": 6,
-        "current": 6
+        "current": 6,
+        "usage": 6,
+        "resend": 6,
+        "every": 6
       },
-      "word_count": 3741
+      "word_count": 3744
     },
     {
       "filename": "docs__en__build-with-claude__text-watermark.md",
@@ -181897,11 +182145,11 @@
           "level": 3
         },
         {
-          "text": "[Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages)",
+          "text": "Claude API, [Claude Platform on AWS](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws), [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed)",
           "level": 4
         },
         {
-          "text": "[Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview)",
+          "text": "[Amazon Bedrock](https://platform.claude.com/docs/en/build-with-claude/claude-in-amazon-bedrock), [Amazon Bedrock (bedrock-runtime)](https://platform.claude.com/docs/en/build-with-claude/claude-on-amazon-bedrock-legacy), [Claude Models on Google Cloud (Google managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/google-managed), [Microsoft Foundry](https://platform.claude.com/docs/en/build-with-claude/claude-in-microsoft-foundry)",
           "level": 4
         },
         {
@@ -181911,15 +182159,15 @@
       ],
       "terms": {
         "think": 275,
-        "claude": 153,
+        "claude": 154,
         "block": 149,
-        "model": 113,
+        "model": 119,
         "turn": 109,
         "tool": 85,
         "error": 61,
         "text": 50,
+        "api": 45,
         "response": 44,
-        "api": 41,
         "off": 39,
         "see": 37,
         "adaptive": 36,
@@ -181948,7 +182196,6 @@
         "each": 20,
         "fable": 19,
         "pas": 19,
-        "platform": 18,
         "window": 18,
         "summary": 18,
         "event": 18,
@@ -181958,10 +182205,11 @@
         "empty": 17,
         "progres": 17,
         "follow": 16,
+        "platform": 15,
         "cach": 15,
         "value": 15
       },
-      "word_count": 9043
+      "word_count": 9073
     },
     {
       "filename": "docs__en__build-with-claude__thinking-steering-and-cost.md",
@@ -182337,11 +182585,11 @@
           "level": 3
         },
         {
-          "text": "[Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages)",
+          "text": "Claude API, [Amazon Bedrock](https://platform.claude.com/docs/en/build-with-claude/claude-in-amazon-bedrock), [Claude Platform on AWS](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws), [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed), [Claude Models on Google Cloud (Google managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/google-managed), [Microsoft Foundry](https://platform.claude.com/docs/en/build-with-claude/claude-in-microsoft-foundry)",
           "level": 4
         },
         {
-          "text": "[Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview)",
+          "text": "[Amazon Bedrock (bedrock-runtime)](https://platform.claude.com/docs/en/build-with-claude/claude-on-amazon-bedrock-legacy)",
           "level": 4
         },
         {
@@ -182353,18 +182601,18 @@
         "claude": 54,
         "count": 48,
         "token": 44,
-        "model": 27,
+        "model": 28,
+        "api": 19,
         "note": 16,
-        "api": 16,
         "prompt": 14,
+        "messag": 12,
         "opu": 11,
         "tool": 11,
-        "messag": 11,
         "limit": 10,
         "request": 10,
         "codegroup": 10,
-        "platform": 9,
         "mytho": 9,
+        "platform": 8,
         "message": 8,
         "stable": 8,
         "bedrock": 8,
@@ -182378,30 +182626,30 @@
         "send": 6,
         "amazon": 6,
         "google": 6,
-        "cloud": 6,
         "usage": 6,
         "endpoint": 6,
         "cach": 6,
         "http": 5,
         "com": 5,
         "doc": 5,
-        "availability": 5,
+        "cloud": 5,
         "manag": 5,
         "same": 5,
         "pdf": 5,
         "server": 5,
         "context": 5,
         "window": 5,
-        "available": 5,
         "build": 4,
         "cost": 4,
+        "statu": 4,
         "eligible": 4,
         "sonnet": 4,
         "see": 4,
         "block": 4,
-        "bill": 4
+        "bill": 4,
+        "only": 4
       },
-      "word_count": 4506
+      "word_count": 4517
     },
     {
       "filename": "docs__en__build-with-claude__vision.md",
@@ -182479,67 +182727,79 @@
           "level": 3
         },
         {
-          "text": "[Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages)",
+          "text": "Claude API, [Claude Platform on AWS](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws), [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed)",
           "level": 4
         },
         {
-          "text": "[Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview)",
+          "text": "[Amazon Bedrock](https://platform.claude.com/docs/en/build-with-claude/claude-in-amazon-bedrock)",
+          "level": 4
+        },
+        {
+          "text": "[Amazon Bedrock (bedrock-runtime)](https://platform.claude.com/docs/en/build-with-claude/claude-on-amazon-bedrock-legacy)",
+          "level": 4
+        },
+        {
+          "text": "[Claude Models on Google Cloud (Google managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/google-managed)",
+          "level": 4
+        },
+        {
+          "text": "[Microsoft Foundry](https://platform.claude.com/docs/en/build-with-claude/claude-in-microsoft-foundry)",
           "level": 4
         }
       ],
       "terms": {
-        "claude": 90,
-        "image": 73,
+        "claude": 87,
+        "image": 75,
         "imag": 64,
-        "api": 34,
-        "request": 32,
-        "limit": 26,
-        "model": 24,
-        "base": 18,
+        "api": 43,
+        "model": 35,
+        "request": 33,
+        "limit": 27,
+        "base": 20,
         "token": 18,
         "accordion": 18,
         "each": 17,
         "resiz": 17,
         "upload": 15,
-        "google": 14,
+        "size": 14,
         "see": 14,
         "turn": 14,
         "cost": 13,
-        "size": 13,
+        "per": 13,
+        "google": 13,
         "resolution": 13,
         "title": 12,
-        "per": 12,
+        "only": 12,
+        "encod": 12,
+        "manag": 12,
         "example": 12,
-        "platform": 11,
-        "only": 11,
-        "encod": 11,
-        "cloud": 11,
-        "manag": 11,
         "before": 11,
         "text": 11,
-        "bedrock": 10,
+        "messag": 11,
+        "sourc": 10,
+        "available": 10,
         "tier": 10,
-        "sourc": 9,
+        "bedrock": 9,
         "block": 9,
         "high": 9,
         "url": 8,
+        "platform": 8,
         "stable": 8,
-        "amazon": 8,
-        "available": 8,
+        "cloud": 8,
         "codegroup": 8,
         "support": 8,
+        "sup": 8,
         "send": 7,
         "opu": 7,
+        "amazon": 7,
         "note": 7,
+        "lower": 7,
         "follow": 7,
         "return": 7,
         "fil": 7,
-        "such": 7,
-        "visual": 7,
-        "availability": 6,
-        "lower": 6
+        "such": 7
       },
-      "word_count": 5092
+      "word_count": 5185
     },
     {
       "filename": "docs__en__build-with-claude__vision-coordinates.md",
@@ -182667,21 +182927,25 @@
           "level": 3
         },
         {
+          "text": "Claude API, [Amazon Bedrock](https://platform.claude.com/docs/en/build-with-claude/claude-in-amazon-bedrock), [Amazon Bedrock (bedrock-runtime)](https://platform.claude.com/docs/en/build-with-claude/claude-on-amazon-bedrock-legacy), [Claude Platform on AWS](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws), [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed), [Claude Models on Google Cloud (Google managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/google-managed), [Microsoft Foundry](https://platform.claude.com/docs/en/build-with-claude/claude-in-microsoft-foundry)",
+          "level": 4
+        },
+        {
           "text": "Data handling",
           "level": 3
         }
       ],
       "terms": {
-        "claude": 62,
-        "api": 28,
+        "claude": 66,
+        "api": 29,
+        "model": 27,
         "prefill": 25,
-        "model": 23,
         "response": 21,
         "request": 19,
         "messag": 14,
         "see": 14,
+        "platform": 13,
         "tool": 13,
-        "platform": 12,
         "example": 12,
         "card": 12,
         "conversation": 10,
@@ -182695,6 +182959,7 @@
         "think": 9,
         "com": 8,
         "stable": 8,
+        "manag": 8,
         "agent": 8,
         "prompt": 8,
         "block": 8,
@@ -182705,7 +182970,8 @@
         "error": 7,
         "follow": 7,
         "only": 7,
-        "manag": 6,
+        "bedrock": 6,
+        "google": 6,
         "start": 6,
         "return": 6,
         "field": 6,
@@ -182719,11 +182985,9 @@
         "mytho": 5,
         "sonnet": 5,
         "page": 5,
-        "each": 5,
-        "support": 5,
-        "refusal": 5
+        "each": 5
       },
-      "word_count": 5111
+      "word_count": 5154
     },
     {
       "filename": "docs__en__claude_api_primer.md",
@@ -183571,15 +183835,15 @@
           "level": 3
         },
         {
-          "text": "[Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages)",
+          "text": "Claude API",
           "level": 4
         }
       ],
       "terms": {
         "claude": 47,
-        "model": 43,
+        "model": 45,
         "app": 34,
-        "api": 29,
+        "api": 30,
         "request": 20,
         "apple": 17,
         "package": 16,
@@ -183607,12 +183871,12 @@
         "key": 7,
         "accept": 7,
         "opu": 6,
-        "available": 6,
         "client": 6,
         "ship": 6,
         "proxy": 6,
         "back": 6,
         "developer": 6,
+        "available": 5,
         "bill": 5,
         "acces": 5,
         "xcode": 5,
@@ -183627,7 +183891,7 @@
         "work": 4,
         "anthropic": 4
       },
-      "word_count": 2103
+      "word_count": 2106
     },
     {
       "filename": "docs__en__cli-sdks-libraries__libraries__openai-sdk.md",
@@ -183709,7 +183973,7 @@
           "level": 3
         },
         {
-          "text": "[Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages)",
+          "text": "Claude API",
           "level": 4
         }
       ],
@@ -183718,11 +183982,11 @@
         "claude": 54,
         "fully": 44,
         "field": 35,
-        "api": 30,
+        "api": 31,
         "ignor": 29,
         "openai": 22,
+        "model": 21,
         "tab": 20,
-        "model": 19,
         "return": 18,
         "error": 18,
         "compatibility": 17,
@@ -183765,7 +184029,7 @@
         "output": 5,
         "omit": 5
       },
-      "word_count": 2597
+      "word_count": 2600
     },
     {
       "filename": "docs__en__cli-sdks-libraries__middleware.md",
@@ -183803,67 +184067,67 @@
           "level": 3
         },
         {
-          "text": "[Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages)",
+          "text": "Claude API, [Claude Platform on AWS](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws), [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed)",
           "level": 4
         },
         {
-          "text": "[Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview)",
+          "text": "[Amazon Bedrock](https://platform.claude.com/docs/en/build-with-claude/claude-in-amazon-bedrock), [Amazon Bedrock (bedrock-runtime)](https://platform.claude.com/docs/en/build-with-claude/claude-on-amazon-bedrock-legacy), [Claude Models on Google Cloud (Google managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/google-managed), [Microsoft Foundry](https://platform.claude.com/docs/en/build-with-claude/claude-in-microsoft-foundry)",
           "level": 4
         }
       ],
       "terms": {
         "middleware": 63,
         "request": 40,
-        "claude": 27,
+        "claude": 28,
         "sdk": 25,
         "client": 20,
         "run": 17,
+        "model": 14,
         "codegroupitem": 14,
         "code": 12,
         "handler": 11,
         "http": 10,
+        "api": 10,
         "fallback": 10,
         "each": 9,
         "add": 9,
-        "model": 8,
         "before": 8,
         "after": 8,
         "logg": 8,
         "register": 8,
         "call": 8,
-        "platform": 7,
-        "api": 7,
         "stable": 7,
         "anthropic": 7,
+        "manag": 7,
         "tim": 7,
         "one": 7,
         "refusal": 7,
         "opu": 6,
+        "bedrock": 6,
+        "google": 6,
         "next": 6,
         "list": 6,
         "order": 6,
         "package": 6,
         "cli": 5,
-        "cloud": 5,
-        "manag": 5,
         "send": 5,
         "way": 5,
         "java": 5,
         "php": 5,
         "language": 5,
         "example": 5,
+        "platform": 4,
         "mytho": 4,
-        "google": 4,
+        "amazon": 4,
+        "cloud": 4,
         "typescript": 4,
         "csharp": 4,
         "ruby": 4,
         "codegroup": 4,
         "feature": 4,
-        "equivalent": 4,
-        "option": 4,
-        "sign": 4
+        "equivalent": 4
       },
-      "word_count": 2267
+      "word_count": 2294
     },
     {
       "filename": "docs__en__cli-sdks-libraries__overview.md",
@@ -191160,11 +191424,15 @@
           "level": 3
         },
         {
-          "text": "[Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages)",
+          "text": "Claude API",
           "level": 4
         },
         {
-          "text": "[Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview)",
+          "text": "[Claude Platform on AWS](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws)",
+          "level": 4
+        },
+        {
+          "text": "[Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed)",
           "level": 4
         },
         {
@@ -191173,48 +191441,47 @@
         }
       ],
       "terms": {
-        "claude": 128,
+        "claude": 126,
         "workspace": 53,
         "geo": 44,
-        "model": 31,
+        "model": 32,
         "opu": 30,
         "data": 26,
         "inference": 25,
-        "api": 20,
+        "api": 25,
         "pric": 20,
+        "agent": 19,
         "request": 19,
         "fable": 18,
         "sonnet": 18,
-        "agent": 17,
+        "manag": 18,
         "residency": 16,
-        "platform": 16,
-        "manag": 16,
-        "available": 16,
         "note": 15,
         "mytho": 15,
+        "available": 14,
+        "platform": 13,
         "control": 11,
         "session": 11,
         "set": 11,
         "google": 10,
-        "cloud": 10,
         "only": 10,
         "run": 9,
-        "availability": 9,
         "console": 9,
         "where": 8,
+        "cloud": 8,
         "setting": 8,
         "support": 8,
         "default": 8,
         "parameter": 8,
         "haiku": 7,
-        "aws": 7,
+        "availability": 7,
         "configurable": 7,
         "anthropic": 7,
-        "usage": 7,
         "each": 7,
         "create": 7,
         "allow": 7,
         "token": 7,
+        "aws": 6,
         "pin": 6,
         "level": 6,
         "standard": 6,
@@ -191222,9 +191489,10 @@
         "appli": 6,
         "card": 6,
         "sup": 6,
-        "manage": 5
+        "manage": 5,
+        "stor": 5
       },
-      "word_count": 2427
+      "word_count": 2436
     },
     {
       "filename": "docs__en__manage-claude__enterprise-admin-api-key-scopes.md",
@@ -192642,14 +192910,26 @@
           "level": 3
         },
         {
-          "text": "[Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages)",
+          "text": "Claude API, [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed)",
+          "level": 4
+        },
+        {
+          "text": "[Amazon Bedrock (bedrock-runtime)](https://platform.claude.com/docs/en/build-with-claude/claude-on-amazon-bedrock-legacy)",
+          "level": 4
+        },
+        {
+          "text": "[Claude Platform on AWS](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws)",
+          "level": 4
+        },
+        {
+          "text": "[Claude Models on Google Cloud (Google managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/google-managed)",
           "level": 4
         }
       ],
       "terms": {
         "claude": 79,
         "customer": 54,
-        "platform": 41,
+        "platform": 40,
         "efs": 31,
         "card": 22,
         "bucket": 21,
@@ -192658,10 +192938,9 @@
         "safeguard": 20,
         "anthropic": 18,
         "safety": 18,
+        "model": 17,
         "google": 15,
         "manage": 14,
-        "model": 13,
-        "cloud": 13,
         "team": 13,
         "hold": 13,
         "key": 13,
@@ -192669,9 +192948,11 @@
         "http": 12,
         "com": 12,
         "doc": 12,
+        "beta": 12,
         "fable": 12,
         "opu": 12,
-        "beta": 11,
+        "api": 12,
+        "cloud": 12,
         "bedrock": 11,
         "data": 11,
         "user": 11,
@@ -192689,16 +192970,15 @@
         "workspace": 9,
         "profile": 9,
         "offer": 8,
+        "statu": 8,
         "term": 8,
         "request": 8,
         "cardgroup": 8,
         "own": 7,
         "review": 7,
-        "eligible": 7,
-        "sonnet": 6,
-        "get": 6
+        "eligible": 7
       },
-      "word_count": 1489
+      "word_count": 1543
     },
     {
       "filename": "docs__en__manage-claude__enterprise-frontier-safeguards__platforms-amazon-bedrock.md",
@@ -194380,13 +194660,13 @@
           "level": 3
         },
         {
-          "text": "[Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages)",
+          "text": "Claude API, [Claude Platform on AWS](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws), [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed)",
           "level": 4
         }
       ],
       "terms": {
         "safety": 75,
-        "api": 41,
+        "api": 42,
         "claude": 41,
         "read": 35,
         "cas": 33,
@@ -194399,16 +194679,17 @@
         "response": 20,
         "list": 19,
         "one": 19,
-        "cloud": 18,
+        "cloud": 17,
         "where": 17,
         "return": 14,
         "aws": 13,
         "get": 13,
         "every": 12,
-        "platform": 11,
         "respond": 11,
+        "platform": 10,
         "messag": 10,
         "request": 10,
+        "model": 9,
         "notice": 9,
         "console": 9,
         "admin": 9,
@@ -194428,7 +194709,6 @@
         "clos": 8,
         "error": 8,
         "url": 7,
-        "model": 7,
         "such": 7,
         "create": 7,
         "limit": 7,
@@ -194436,7 +194716,7 @@
         "caller": 7,
         "field": 7
       },
-      "word_count": 3688
+      "word_count": 3691
     },
     {
       "filename": "docs__en__manage-claude__enterprise-frontier-safeguards__safety-cases-api-troubleshooting.md",
@@ -196337,7 +196617,7 @@
           "level": 3
         },
         {
-          "text": "[Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages)",
+          "text": "Claude API",
           "level": 4
         },
         {
@@ -196353,7 +196633,7 @@
         "organization": 37,
         "pay": 26,
         "link": 22,
-        "api": 19,
+        "api": 20,
         "app": 17,
         "anthropic": 16,
         "beta": 14,
@@ -196376,7 +196656,7 @@
         "set": 7,
         "acces": 7,
         "connection": 7,
-        "platform": 6,
+        "model": 7,
         "term": 6,
         "opu": 6,
         "service": 6,
@@ -196386,6 +196666,7 @@
         "way": 6,
         "some": 6,
         "yes": 6,
+        "platform": 5,
         "oauth": 5,
         "who": 5,
         "whose": 5,
@@ -196394,10 +196675,9 @@
         "token": 5,
         "count": 5,
         "other": 5,
-        "doesn": 5,
-        "one": 5
+        "doesn": 5
       },
-      "word_count": 1777
+      "word_count": 1780
     },
     {
       "filename": "docs__en__manage-claude__oauth-apps__linked-billing__credential-for-each-customer.md",
@@ -198245,24 +198525,24 @@
           "level": 3
         },
         {
-          "text": "[Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages)",
+          "text": "Claude API, [Claude Platform on AWS](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws), [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed)",
           "level": 4
         },
         {
-          "text": "[Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview)",
+          "text": "[Amazon Bedrock](https://platform.claude.com/docs/en/build-with-claude/claude-in-amazon-bedrock), [Amazon Bedrock (bedrock-runtime)](https://platform.claude.com/docs/en/build-with-claude/claude-on-amazon-bedrock-legacy), [Claude Models on Google Cloud (Google managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/google-managed), [Microsoft Foundry](https://platform.claude.com/docs/en/build-with-claude/claude-in-microsoft-foundry)",
           "level": 4
         }
       ],
       "terms": {
-        "claude": 106,
+        "claude": 107,
         "span": 97,
-        "platform": 81,
+        "platform": 78,
         "doc": 64,
         "http": 63,
         "request": 58,
         "com": 57,
+        "api": 51,
         "tool": 51,
-        "api": 48,
         "card": 44,
         "sdk": 39,
         "partner": 39,
@@ -198270,7 +198550,7 @@
         "logo": 36,
         "svg": 36,
         "anthropic": 33,
-        "model": 31,
+        "model": 33,
         "trac": 27,
         "agent": 26,
         "observability": 26,
@@ -198285,19 +198565,19 @@
         "turn": 19,
         "image": 19,
         "imageheight": 18,
+        "messag": 17,
+        "manag": 17,
         "send": 17,
         "imagedark": 17,
         "dark": 17,
-        "messag": 16,
-        "manag": 16,
         "token": 15,
         "set": 14,
         "client": 14,
         "one": 12,
         "server": 12,
         "runner": 12,
-        "cloud": 11,
         "see": 11,
+        "cloud": 10,
         "application": 10,
         "full": 10,
         "start": 10,
@@ -198305,7 +198585,7 @@
         "hold": 10,
         "under": 10
       },
-      "word_count": 2743
+      "word_count": 2755
     },
     {
       "filename": "docs__en__manage-claude__opentelemetry__api.md",
@@ -198383,11 +198663,7 @@
           "level": 3
         },
         {
-          "text": "[Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages)",
-          "level": 4
-        },
-        {
-          "text": "[Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview)",
+          "text": "Claude API, [Claude Platform on AWS](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws), [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed)",
           "level": 4
         },
         {
@@ -198398,11 +198674,11 @@
       "terms": {
         "api": 59,
         "destination": 55,
-        "claude": 52,
+        "claude": 49,
         "span": 49,
         "request": 39,
-        "platform": 33,
         "endpoint": 31,
+        "platform": 30,
         "header": 28,
         "send": 27,
         "delivery": 25,
@@ -198418,36 +198694,36 @@
         "sdk": 14,
         "console": 14,
         "opentelemetry": 13,
-        "manag": 13,
         "fail": 13,
         "set": 12,
+        "manag": 12,
+        "model": 12,
         "organization": 12,
         "select": 12,
         "example": 12,
-        "anthropic": 11,
         "under": 11,
-        "aws": 11,
         "each": 11,
         "otlp": 11,
         "admin": 11,
         "change": 11,
         "show": 11,
         "content": 11,
-        "statu": 10,
-        "model": 10,
         "after": 10,
         "data": 10,
+        "anthropic": 10,
+        "aws": 10,
         "agent": 9,
-        "cloud": 9,
+        "statu": 9,
         "credential": 9,
         "click": 9,
         "cli": 9,
         "same": 8,
         "sign": 8,
         "disabl": 8,
-        "session": 7
+        "session": 7,
+        "cover": 7
       },
-      "word_count": 4573
+      "word_count": 4551
     },
     {
       "filename": "docs__en__manage-claude__opentelemetry__sdk.md",
@@ -198505,25 +198781,24 @@
           "level": 3
         },
         {
-          "text": "[Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages)",
+          "text": "Claude API, [Claude Platform on AWS](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws), [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed)",
           "level": 4
         },
         {
-          "text": "[Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview)",
+          "text": "[Amazon Bedrock](https://platform.claude.com/docs/en/build-with-claude/claude-in-amazon-bedrock), [Amazon Bedrock (bedrock-runtime)](https://platform.claude.com/docs/en/build-with-claude/claude-on-amazon-bedrock-legacy), [Claude Models on Google Cloud (Google managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/google-managed), [Microsoft Foundry](https://platform.claude.com/docs/en/build-with-claude/claude-in-microsoft-foundry)",
           "level": 4
         }
       ],
       "terms": {
         "sdk": 53,
         "span": 53,
-        "claude": 35,
+        "claude": 36,
         "tab": 24,
+        "api": 23,
         "exporter": 22,
         "opentelemetry": 21,
-        "api": 20,
         "send": 19,
         "tool": 18,
-        "platform": 16,
         "request": 16,
         "trac": 15,
         "doesn": 15,
@@ -198533,9 +198808,11 @@
         "tracer": 14,
         "provider": 14,
         "set": 13,
+        "platform": 13,
         "trace": 13,
         "application": 13,
         "typescript": 13,
+        "model": 12,
         "each": 12,
         "console": 11,
         "java": 11,
@@ -198544,6 +198821,7 @@
         "rust": 10,
         "one": 10,
         "context": 10,
+        "manag": 9,
         "yet": 9,
         "next": 9,
         "print": 9,
@@ -198555,17 +198833,15 @@
         "codegroup": 8,
         "baggage": 8,
         "stream": 8,
-        "manag": 7,
         "run": 7,
         "see": 7,
         "csharp": 7,
         "header": 7,
         "read": 7,
         "http": 6,
-        "opu": 6,
-        "model": 6
+        "opu": 6
       },
-      "word_count": 3932
+      "word_count": 3959
     },
     {
       "filename": "docs__en__manage-claude__organization-webhooks.md",
@@ -203319,7 +203595,7 @@
           "level": 3
         },
         {
-          "text": "[Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview)",
+          "text": "Claude API, [Amazon Bedrock](https://platform.claude.com/docs/en/build-with-claude/claude-in-amazon-bedrock), [Claude Platform on AWS](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws), [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed)",
           "level": 4
         },
         {
@@ -203354,18 +203630,18 @@
         "pin": 11,
         "beta": 10,
         "see": 10,
-        "platform": 9,
         "configuration": 9,
         "key": 9,
         "updat": 9,
         "default": 9,
         "omit": 9,
         "clear": 9,
+        "platform": 8,
+        "api": 8,
         "example": 8,
         "codegroupitem": 8,
         "card": 8,
         "opu": 7,
-        "api": 7,
         "ruby": 7,
         "value": 7,
         "chang": 7,
@@ -203383,7 +203659,7 @@
         "workflow": 6,
         "level": 6
       },
-      "word_count": 4332
+      "word_count": 4328
     },
     {
       "filename": "docs__en__managed-agents__amazon-bedrock.md",
@@ -203519,7 +203795,11 @@
           "level": 3
         },
         {
-          "text": "[Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview)",
+          "text": "Claude API, [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed)",
+          "level": 4
+        },
+        {
+          "text": "[Claude Platform on AWS](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws)",
           "level": 4
         },
         {
@@ -203534,11 +203814,11 @@
       "terms": {
         "claude": 43,
         "tool": 35,
-        "agent": 30,
+        "agent": 32,
         "call": 21,
         "async": 20,
         "script": 19,
-        "manag": 12,
+        "manag": 14,
         "session": 12,
         "run": 11,
         "beta": 10,
@@ -203546,20 +203826,21 @@
         "fable": 9,
         "opu": 9,
         "work": 7,
+        "api": 7,
         "result": 7,
         "while": 6,
         "eligible": 6,
         "mytho": 6,
         "sonnet": 6,
-        "platform": 5,
+        "model": 6,
         "zdr": 5,
-        "api": 5,
-        "model": 5,
         "answer": 5,
         "client": 5,
         "wait": 5,
         "output": 5,
+        "platform": 4,
         "keep": 4,
+        "statu": 4,
         "start": 4,
         "want": 4,
         "end": 4,
@@ -203571,19 +203852,18 @@
         "respond": 3,
         "messag": 3,
         "overview": 3,
-        "statu": 3,
         "except": 3,
         "self": 3,
         "host": 3,
         "haiku": 3,
-        "cloud": 3,
         "anthropic": 3,
         "deploy": 3,
         "tak": 3,
         "one": 3,
-        "arriv": 3
+        "arriv": 3,
+        "need": 3
       },
-      "word_count": 1006
+      "word_count": 1020
     },
     {
       "filename": "docs__en__managed-agents__async-tools-errors.md",
@@ -204307,11 +204587,7 @@
           "level": 3
         },
         {
-          "text": "[Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages)",
-          "level": 4
-        },
-        {
-          "text": "[Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview)",
+          "text": "Claude API, [Claude Platform on AWS](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws), [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed)",
           "level": 4
         },
         {
@@ -204332,8 +204608,8 @@
         "java": 27,
         "php": 27,
         "claude": 26,
+        "model": 23,
         "event": 23,
-        "model": 21,
         "cost": 21,
         "request": 20,
         "paus": 19,
@@ -204342,7 +204618,7 @@
         "agent": 13,
         "each": 13,
         "one": 13,
-        "platform": 11,
+        "platform": 10,
         "manag": 10,
         "new": 10,
         "beta": 9,
@@ -204357,25 +204633,25 @@
         "consum": 8,
         "work": 8,
         "error": 8,
+        "api": 7,
         "pric": 7,
         "accept": 7,
         "see": 7,
         "reject": 7,
         "report": 7,
         "while": 7,
-        "usage": 7,
         "remove": 7,
         "interrupt": 7,
         "eligible": 6,
         "opu": 6,
-        "api": 6,
         "past": 6,
         "codegroup": 6,
         "any": 6,
         "time": 6,
-        "per": 6
+        "per": 6,
+        "runn": 6
       },
-      "word_count": 3297
+      "word_count": 3296
     },
     {
       "filename": "docs__en__managed-agents__choosing-an-environment.md",
@@ -204625,7 +204901,7 @@
           "level": 3
         },
         {
-          "text": "[Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview)",
+          "text": "Claude API, [Claude Platform on AWS](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws), [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed)",
           "level": 4
         },
         {
@@ -204649,16 +204925,17 @@
         "beta": 10,
         "grader": 10,
         "start": 9,
-        "platform": 8,
         "fil": 8,
         "codegroup": 8,
+        "platform": 7,
+        "api": 7,
         "work": 7,
         "after": 7,
         "title": 6,
         "until": 6,
         "eligible": 6,
         "opu": 6,
-        "api": 6,
+        "model": 6,
         "iteration": 6,
         "create": 6,
         "csharp": 6,
@@ -204682,14 +204959,13 @@
         "outcom": 4,
         "statu": 4,
         "mytho": 4,
-        "model": 4,
         "toward": 4,
         "criteria": 4,
         "next": 4,
         "writ": 4,
         "data": 4
       },
-      "word_count": 3788
+      "word_count": 3791
     },
     {
       "filename": "docs__en__managed-agents__dreams.md",
@@ -204759,7 +205035,7 @@
           "level": 3
         },
         {
-          "text": "[Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview)",
+          "text": "Claude API",
           "level": 4
         },
         {
@@ -204783,7 +205059,7 @@
         "codegroup": 12,
         "pipeline": 11,
         "archiv": 11,
-        "api": 9,
+        "api": 10,
         "agent": 8,
         "transcript": 8,
         "opu": 8,
@@ -204823,7 +205099,7 @@
         "produc": 3,
         "array": 3
       },
-      "word_count": 2834
+      "word_count": 2830
     },
     {
       "filename": "docs__en__managed-agents__environments.md",
@@ -204897,7 +205173,7 @@
           "level": 3
         },
         {
-          "text": "[Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview)",
+          "text": "Claude API, [Claude Platform on AWS](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws), [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed)",
           "level": 4
         },
         {
@@ -204921,7 +205197,7 @@
         "network": 24,
         "session": 21,
         "list": 17,
-        "api": 15,
+        "api": 16,
         "allow": 14,
         "tool": 14,
         "see": 13,
@@ -204930,8 +205206,8 @@
         "set": 12,
         "acces": 12,
         "only": 12,
-        "cloud": 11,
         "sit": 11,
+        "cloud": 10,
         "codegroup": 10,
         "package": 10,
         "doe": 10,
@@ -204942,13 +205218,13 @@
         "reach": 8,
         "call": 8,
         "limit": 8,
-        "platform": 7,
         "model": 7,
         "create": 7,
         "manager": 7,
         "other": 7,
         "before": 7,
         "any": 7,
+        "platform": 6,
         "eligible": 6,
         "opu": 6,
         "codegroupitem": 6,
@@ -204961,7 +205237,7 @@
         "fil": 6,
         "such": 6
       },
-      "word_count": 4125
+      "word_count": 4121
     },
     {
       "filename": "docs__en__managed-agents__event-deltas.md",
@@ -205011,7 +205287,7 @@
           "level": 3
         },
         {
-          "text": "[Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview)",
+          "text": "Claude API, [Amazon Bedrock](https://platform.claude.com/docs/en/build-with-claude/claude-in-amazon-bedrock), [Claude Platform on AWS](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws), [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed)",
           "level": 4
         },
         {
@@ -205026,24 +205302,25 @@
       "terms": {
         "event": 51,
         "preview": 33,
+        "claude": 28,
         "stream": 28,
-        "claude": 25,
         "session": 21,
         "thread": 20,
         "delta": 19,
         "buffer": 16,
         "agent": 14,
         "each": 14,
-        "manag": 12,
+        "manag": 13,
+        "model": 13,
         "text": 12,
-        "model": 12,
         "beta": 12,
         "connection": 11,
         "only": 10,
         "request": 8,
-        "platform": 7,
+        "platform": 6,
         "eligible": 6,
         "opu": 6,
+        "api": 6,
         "shell": 6,
         "never": 6,
         "com": 5,
@@ -205072,10 +205349,9 @@
         "note": 4,
         "under": 4,
         "mytho": 4,
-        "api": 4,
-        "one": 4
+        "anthropic": 4
       },
-      "word_count": 4520
+      "word_count": 4528
     },
     {
       "filename": "docs__en__managed-agents__events-and-streaming.md",
@@ -205329,7 +205605,7 @@
           "level": 3
         },
         {
-          "text": "[Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview)",
+          "text": "Claude API, [Claude Platform on AWS](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws), [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed)",
           "level": 4
         },
         {
@@ -205352,13 +205628,15 @@
         "codegroup": 10,
         "csharp": 10,
         "beta": 9,
-        "platform": 8,
         "repositori": 8,
         "mcp": 8,
+        "platform": 7,
         "create": 7,
         "http": 6,
         "eligible": 6,
         "opu": 6,
+        "api": 6,
+        "model": 6,
         "mount": 6,
         "requir": 6,
         "card": 6,
@@ -205367,7 +205645,6 @@
         "com": 5,
         "doc": 5,
         "zdr": 5,
-        "api": 5,
         "server": 5,
         "java": 5,
         "php": 5,
@@ -205376,7 +205653,6 @@
         "request": 4,
         "resourc": 4,
         "mytho": 4,
-        "model": 4,
         "private": 4,
         "permission": 4,
         "acces": 4,
@@ -205388,12 +205664,12 @@
         "under": 3,
         "fable": 3,
         "sonnet": 3,
-        "cloud": 3,
         "file": 3,
         "fail": 3,
-        "check": 3
+        "check": 3,
+        "without": 3
       },
-      "word_count": 2887
+      "word_count": 2890
     },
     {
       "filename": "docs__en__managed-agents__limited-sandbox-api-calls.md",
@@ -205921,7 +206197,19 @@
           "level": 3
         },
         {
-          "text": "[Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview)",
+          "text": "Claude API",
+          "level": 4
+        },
+        {
+          "text": "[Amazon Bedrock](https://platform.claude.com/docs/en/build-with-claude/claude-in-amazon-bedrock)",
+          "level": 4
+        },
+        {
+          "text": "[Claude Platform on AWS](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws)",
+          "level": 4
+        },
+        {
+          "text": "[Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed)",
           "level": 4
         },
         {
@@ -205937,8 +206225,8 @@
         "memory": 82,
         "store": 62,
         "session": 38,
+        "agent": 34,
         "claude": 34,
-        "agent": 31,
         "codegroup": 28,
         "csharp": 27,
         "stor": 26,
@@ -205947,13 +206235,15 @@
         "beta": 17,
         "read": 16,
         "one": 16,
+        "manag": 15,
         "mount": 15,
+        "model": 15,
         "return": 14,
         "each": 14,
         "reference": 14,
         "memori": 14,
         "list": 14,
-        "manag": 12,
+        "api": 12,
         "full": 12,
         "writ": 11,
         "content": 11,
@@ -205976,16 +206266,14 @@
         "typescript": 9,
         "rust": 9,
         "new": 9,
-        "platform": 8,
-        "api": 8,
         "send": 8,
         "error": 8,
         "header": 8,
         "sandbox": 8,
-        "cloud": 8,
-        "any": 8
+        "any": 8,
+        "path": 8
       },
-      "word_count": 5408
+      "word_count": 5471
     },
     {
       "filename": "docs__en__managed-agents__migration.md",
@@ -206197,7 +206485,11 @@
           "level": 3
         },
         {
-          "text": "[Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview)",
+          "text": "Claude API, [Claude Platform on AWS](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws), [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed)",
+          "level": 4
+        },
+        {
+          "text": "[Amazon Bedrock](https://platform.claude.com/docs/en/build-with-claude/claude-in-amazon-bedrock)",
           "level": 4
         },
         {
@@ -206210,7 +206502,7 @@
         }
       ],
       "terms": {
-        "agent": 230,
+        "agent": 231,
         "list": 81,
         "csharp": 75,
         "run": 67,
@@ -206218,7 +206510,7 @@
         "advisor": 56,
         "workflow": 49,
         "thread": 43,
-        "model": 33,
+        "model": 37,
         "one": 32,
         "subagent": 31,
         "claude": 30,
@@ -206253,15 +206545,15 @@
         "follow": 13,
         "delegate": 13,
         "enabl": 13,
+        "manag": 12,
         "every": 12,
         "mcp": 12,
         "codegroup": 12,
         "start": 12,
-        "manag": 11,
         "beta": 11,
-        "advice": 11
+        "api": 11
       },
-      "word_count": 8541
+      "word_count": 8564
     },
     {
       "filename": "docs__en__managed-agents__onboarding.md",
@@ -206291,7 +206583,7 @@
           "level": 3
         },
         {
-          "text": "[Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview)",
+          "text": "Claude API, [Claude Platform on AWS](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws)",
           "level": 4
         },
         {
@@ -206309,15 +206601,15 @@
         "console": 9,
         "manag": 8,
         "beta": 8,
-        "api": 6,
+        "api": 7,
         "eligible": 6,
         "opu": 6,
-        "platform": 5,
+        "model": 6,
         "code": 5,
         "zdr": 5,
         "session": 5,
+        "platform": 4,
         "mytho": 4,
-        "model": 4,
         "url": 3,
         "test": 3,
         "overview": 3,
@@ -206355,7 +206647,7 @@
         "configur": 2,
         "before": 2
       },
-      "word_count": 660
+      "word_count": 663
     },
     {
       "filename": "docs__en__managed-agents__overview.md",
@@ -206393,6 +206685,10 @@
           "level": 3
         },
         {
+          "text": "Claude API, [Amazon Bedrock](https://platform.claude.com/docs/en/build-with-claude/claude-in-amazon-bedrock), [Claude Platform on AWS](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws), [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed)",
+          "level": 4
+        },
+        {
           "text": "Required beta headers",
           "level": 3
         },
@@ -206413,18 +206709,18 @@
         "model": 11,
         "tool": 11,
         "title": 10,
-        "platform": 10,
         "sandbox": 10,
         "data": 10,
+        "platform": 9,
         "infrastructure": 9,
         "self": 8,
         "host": 8,
         "acces": 8,
         "event": 8,
         "eligible": 7,
-        "cloud": 7,
         "runn": 6,
         "opu": 6,
+        "cloud": 6,
         "anthropic": 6,
         "own": 6,
         "card": 6,
@@ -206453,7 +206749,7 @@
         "loop": 4,
         "where": 4
       },
-      "word_count": 1116
+      "word_count": 1111
     },
     {
       "filename": "docs__en__managed-agents__permission-policies.md",
@@ -206515,7 +206811,11 @@
           "level": 3
         },
         {
-          "text": "[Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview)",
+          "text": "Claude API, [Claude Platform on AWS](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws), [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed)",
+          "level": 4
+        },
+        {
+          "text": "[Amazon Bedrock](https://platform.claude.com/docs/en/build-with-claude/claude-in-amazon-bedrock)",
           "level": 4
         },
         {
@@ -206530,7 +206830,7 @@
       "terms": {
         "call": 68,
         "tool": 57,
-        "agent": 43,
+        "agent": 45,
         "csharp": 33,
         "claude": 30,
         "server": 30,
@@ -206542,8 +206842,8 @@
         "java": 21,
         "php": 21,
         "permission": 17,
+        "manag": 17,
         "allow": 16,
-        "manag": 15,
         "mcp": 15,
         "under": 15,
         "custom": 14,
@@ -206557,18 +206857,19 @@
         "send": 10,
         "codegroupitem": 10,
         "file": 10,
+        "api": 9,
         "default": 9,
         "before": 9,
+        "model": 8,
         "wait": 8,
         "evaluat": 8,
         "polici": 7,
-        "platform": 7,
-        "api": 7,
         "amazon": 7,
         "bedrock": 7,
         "outcome": 7,
         "approval": 7,
         "confirmation": 7,
+        "platform": 6,
         "eligible": 6,
         "opu": 6,
         "without": 6,
@@ -206576,10 +206877,9 @@
         "follow": 6,
         "still": 6,
         "stream": 6,
-        "zdr": 5,
-        "request": 5
+        "zdr": 5
       },
-      "word_count": 5908
+      "word_count": 5935
     },
     {
       "filename": "docs__en__managed-agents__quickstart.md",
@@ -206801,7 +207101,7 @@
           "level": 3
         },
         {
-          "text": "[Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview)",
+          "text": "Claude API, [Claude Platform on AWS](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws), [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed)",
           "level": 4
         },
         {
@@ -206823,8 +207123,8 @@
         "codegroup": 16,
         "manag": 15,
         "model": 14,
+        "api": 11,
         "each": 11,
-        "api": 10,
         "event": 10,
         "set": 10,
         "trigger": 10,
@@ -206836,21 +207136,21 @@
         "record": 8,
         "paus": 8,
         "fail": 8,
-        "platform": 7,
         "allow": 7,
         "start": 7,
         "role": 7,
         "next": 7,
         "budget": 7,
+        "platform": 6,
         "cron": 6,
         "eligible": 6,
         "opu": 6,
         "aws": 6,
-        "cloud": 6,
         "support": 6,
         "lifecycle": 6,
         "zdr": 5,
         "note": 5,
+        "cloud": 5,
         "see": 5,
         "creat": 5,
         "environment": 5,
@@ -206865,7 +207165,7 @@
         "tool": 5,
         "retir": 5
       },
-      "word_count": 3511
+      "word_count": 3507
     },
     {
       "filename": "docs__en__managed-agents__secure-deployment.md",
@@ -207389,7 +207689,11 @@
           "level": 3
         },
         {
-          "text": "[Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview)",
+          "text": "Claude API, [Claude Platform on AWS](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws)",
+          "level": 4
+        },
+        {
+          "text": "[Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed)",
           "level": 4
         },
         {
@@ -207405,24 +207709,24 @@
         "worker": 53,
         "claude": 50,
         "host": 45,
-        "agent": 39,
+        "agent": 40,
         "sandbox": 32,
         "self": 31,
+        "manag": 30,
         "environment": 30,
-        "manag": 29,
         "session": 28,
-        "platform": 26,
+        "platform": 25,
         "title": 23,
         "step": 21,
         "tab": 20,
         "run": 19,
         "own": 19,
         "tool": 17,
-        "cloud": 16,
-        "model": 15,
+        "model": 16,
+        "api": 15,
+        "cloud": 15,
         "anthropic": 14,
         "card": 14,
-        "api": 13,
         "cli": 13,
         "call": 12,
         "work": 12,
@@ -207453,7 +207757,7 @@
         "start": 6,
         "need": 6
       },
-      "word_count": 2946
+      "word_count": 2959
     },
     {
       "filename": "docs__en__managed-agents__self-hosted-sandboxes-custom-tools.md",
@@ -207617,7 +207921,7 @@
           "level": 3
         },
         {
-          "text": "[Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview)",
+          "text": "Claude API",
           "level": 4
         },
         {
@@ -207681,7 +207985,7 @@
         "user": 6,
         "creat": 6
       },
-      "word_count": 2539
+      "word_count": 2542
     },
     {
       "filename": "docs__en__managed-agents__self-hosted-sandboxes-operations.md",
@@ -208095,7 +208399,7 @@
           "level": 3
         },
         {
-          "text": "[Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview)",
+          "text": "Claude API, [Claude Platform on AWS](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws)",
           "level": 4
         },
         {
@@ -208128,10 +208432,10 @@
         "own": 12,
         "step": 12,
         "doe": 11,
-        "platform": 9,
         "choose": 9,
         "typescript": 9,
         "title": 8,
+        "platform": 8,
         "claim": 8,
         "beta": 8,
         "yes": 8,
@@ -208143,6 +208447,7 @@
         "pattern": 7,
         "each": 7,
         "start": 7,
+        "model": 7,
         "eligible": 6,
         "opu": 6,
         "poll": 6,
@@ -208156,10 +208461,9 @@
         "card": 6,
         "com": 5,
         "doc": 5,
-        "alway": 5,
-        "trigger": 5
+        "alway": 5
       },
-      "word_count": 2436
+      "word_count": 2439
     },
     {
       "filename": "docs__en__managed-agents__self-hosted__accept-workload-authorization-grants.md",
@@ -211773,7 +212077,7 @@
           "level": 3
         },
         {
-          "text": "[Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview)",
+          "text": "Claude API, [Claude Platform on AWS](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws)",
           "level": 4
         },
         {
@@ -211788,22 +212092,22 @@
       "terms": {
         "session": 70,
         "claude": 30,
-        "agent": 24,
+        "agent": 25,
         "usage": 22,
         "event": 16,
+        "manag": 14,
         "cost": 14,
         "thread": 14,
-        "manag": 13,
         "see": 11,
         "tool": 11,
         "list": 10,
+        "model": 10,
         "one": 10,
-        "platform": 9,
         "token": 9,
+        "api": 9,
         "stream": 9,
+        "platform": 8,
         "beta": 8,
-        "api": 8,
-        "model": 8,
         "request": 8,
         "csharp": 7,
         "page": 7,
@@ -211837,7 +212141,7 @@
         "overview": 4,
         "transcript": 4
       },
-      "word_count": 1534
+      "word_count": 1541
     },
     {
       "filename": "docs__en__managed-agents__session-operations.md",
@@ -211973,7 +212277,7 @@
           "level": 3
         },
         {
-          "text": "[Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview)",
+          "text": "Claude API, [Amazon Bedrock](https://platform.claude.com/docs/en/build-with-claude/claude-in-amazon-bedrock), [Claude Platform on AWS](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws), [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed)",
           "level": 4
         },
         {
@@ -211993,8 +212297,8 @@
         "claude": 26,
         "run": 25,
         "primary": 25,
+        "agent": 23,
         "java": 23,
-        "agent": 22,
         "php": 21,
         "tool": 20,
         "stream": 20,
@@ -212004,17 +212308,18 @@
         "codegroup": 14,
         "interrupt": 13,
         "workflow": 12,
-        "beta": 11,
+        "manag": 11,
         "each": 11,
-        "manag": 10,
+        "beta": 10,
         "child": 10,
+        "model": 9,
         "see": 9,
         "archive": 8,
         "under": 8,
         "own": 8,
         "server": 8,
         "permission": 7,
-        "model": 7,
+        "api": 7,
         "work": 7,
         "send": 7,
         "doesn": 7,
@@ -212022,7 +212327,6 @@
         "eligible": 6,
         "preview": 6,
         "opu": 6,
-        "api": 6,
         "activity": 6,
         "don": 6,
         "includ": 6,
@@ -212030,14 +212334,14 @@
         "need": 6,
         "post": 6,
         "tab": 6,
-        "platform": 5,
         "zdr": 5,
         "one": 5,
         "wait": 5,
         "count": 5,
-        "return": 5
+        "return": 5,
+        "archiv": 5
       },
-      "word_count": 3690
+      "word_count": 3693
     },
     {
       "filename": "docs__en__managed-agents__sessions.md",
@@ -212267,7 +212571,11 @@
           "level": 3
         },
         {
-          "text": "[Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview)",
+          "text": "Claude API, [Claude Platform on AWS](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws)",
+          "level": 4
+        },
+        {
+          "text": "[Amazon Bedrock](https://platform.claude.com/docs/en/build-with-claude/claude-in-amazon-bedrock)",
           "level": 4
         },
         {
@@ -212282,9 +212590,9 @@
       "terms": {
         "tool": 65,
         "claude": 40,
-        "agent": 37,
+        "agent": 38,
         "web": 19,
-        "manag": 16,
+        "manag": 17,
         "csharp": 15,
         "search": 14,
         "session": 13,
@@ -212292,18 +212600,20 @@
         "entry": 11,
         "beta": 10,
         "file": 10,
-        "platform": 9,
-        "available": 9,
         "fetch": 9,
         "run": 9,
         "call": 9,
         "each": 9,
+        "platform": 8,
+        "available": 8,
         "amazon": 8,
         "bedrock": 8,
         "set": 8,
         "card": 8,
+        "api": 7,
         "return": 7,
         "mcp": 7,
+        "model": 7,
         "only": 7,
         "title": 6,
         "http": 6,
@@ -212316,9 +212626,9 @@
         "toolset": 6,
         "description": 5,
         "zdr": 5,
-        "api": 5,
         "sandbox": 5,
         "typ": 5,
+        "statu": 4,
         "mytho": 4,
         "aws": 4,
         "built": 4,
@@ -212327,11 +212637,9 @@
         "result": 4,
         "include": 4,
         "name": 4,
-        "content": 4,
-        "java": 4,
-        "php": 4
+        "content": 4
       },
-      "word_count": 2639
+      "word_count": 2662
     },
     {
       "filename": "docs__en__managed-agents__tools-web-restrictions.md",
@@ -212401,11 +212709,11 @@
           "level": 3
         },
         {
-          "text": "[Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages)",
+          "text": "Claude API, [Claude Platform on AWS](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws), [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed)",
           "level": 4
         },
         {
-          "text": "[Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview)",
+          "text": "[Claude Models on Google Cloud (Google managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/google-managed), [Microsoft Foundry](https://platform.claude.com/docs/en/build-with-claude/claude-in-microsoft-foundry)",
           "level": 4
         },
         {
@@ -212414,42 +212722,41 @@
         }
       ],
       "terms": {
-        "agent": 54,
+        "agent": 55,
         "list": 53,
         "csharp": 49,
         "domain": 48,
         "java": 42,
         "php": 42,
-        "claude": 37,
         "tool": 36,
+        "claude": 34,
         "session": 28,
-        "api": 20,
+        "api": 23,
         "set": 19,
         "web": 18,
         "manag": 17,
         "host": 16,
         "search": 13,
         "setting": 13,
-        "platform": 11,
-        "cloud": 11,
+        "model": 11,
         "also": 11,
         "error": 11,
         "entry": 11,
         "result": 10,
         "each": 10,
         "reach": 9,
-        "model": 9,
+        "messag": 9,
         "call": 9,
         "card": 9,
         "path": 9,
         "fetch": 8,
         "url": 8,
+        "platform": 8,
+        "cloud": 8,
         "same": 8,
         "environment": 8,
         "allow": 8,
         "doe": 8,
-        "google": 7,
-        "messag": 7,
         "own": 7,
         "see": 7,
         "return": 7,
@@ -212460,12 +212767,13 @@
         "com": 6,
         "doc": 6,
         "opu": 6,
+        "google": 6,
         "entri": 6,
         "only": 6,
         "organization": 6,
         "both": 6
       },
-      "word_count": 3280
+      "word_count": 3277
     },
     {
       "filename": "docs__en__managed-agents__vaults.md",
@@ -212511,7 +212819,7 @@
           "level": 3
         },
         {
-          "text": "[Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview)",
+          "text": "Claude API, [Claude Platform on AWS](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws), [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed)",
           "level": 4
         },
         {
@@ -212538,9 +212846,9 @@
         "codegroup": 14,
         "refresh": 14,
         "field": 13,
+        "api": 12,
         "key": 12,
         "environment": 12,
-        "api": 11,
         "client": 11,
         "manag": 10,
         "mcp": 10,
@@ -212571,11 +212879,11 @@
         "return": 6,
         "body": 6,
         "title": 5,
-        "platform": 5,
         "zdr": 5,
-        "delete": 5
+        "delete": 5,
+        "authentication": 5
       },
-      "word_count": 4787
+      "word_count": 4783
     },
     {
       "filename": "docs__en__managed-agents__webhooks.md",
@@ -212613,7 +212921,7 @@
           "level": 3
         },
         {
-          "text": "[Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview)",
+          "text": "Claude API, [Claude Platform on AWS](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws)",
           "level": 4
         },
         {
@@ -212664,6 +212972,7 @@
         "attempt": 7,
         "eligible": 6,
         "opu": 6,
+        "api": 6,
         "retri": 6,
         "error": 6,
         "only": 6,
@@ -212673,11 +212982,10 @@
         "emit": 6,
         "header": 6,
         "url": 5,
-        "platform": 5,
         "zdr": 5,
         "delete": 5
       },
-      "word_count": 2887
+      "word_count": 2890
     },
     {
       "filename": "docs__en__managed-agents__workflow-runs.md",
@@ -212743,7 +213051,7 @@
           "level": 3
         },
         {
-          "text": "[Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview)",
+          "text": "Claude API, [Claude Platform on AWS](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws), [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed)",
           "level": 4
         },
         {
@@ -212792,10 +213100,10 @@
         "wait": 19,
         "runn": 19,
         "paus": 19,
+        "model": 18,
         "doesn": 18,
         "request": 17,
         "stream": 17,
-        "model": 16,
         "return": 16,
         "see": 16,
         "other": 16,
@@ -212807,7 +213115,7 @@
         "until": 13,
         "turn": 13
       },
-      "word_count": 8246
+      "word_count": 8249
     },
     {
       "filename": "docs__en__managed-agents__workload-authorization-grants.md",
@@ -212873,7 +213181,7 @@
           "level": 3
         },
         {
-          "text": "[Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview)",
+          "text": "Claude API",
           "level": 4
         },
         {
@@ -212914,13 +213222,13 @@
         "anthropic": 9,
         "issuer": 9,
         "title": 8,
+        "api": 8,
         "identity": 8,
         "see": 8,
         "codegroupitem": 8,
         "field": 8,
         "java": 8,
         "php": 8,
-        "api": 7,
         "organization": 7,
         "create": 7,
         "new": 7,
@@ -212941,7 +213249,7 @@
         "header": 5,
         "same": 5
       },
-      "word_count": 2058
+      "word_count": 2061
     },
     {
       "filename": "docs__en__models__fable-5-1__overview.md",
@@ -217928,36 +218236,39 @@
           "level": 3
         },
         {
-          "text": "[Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages)",
+          "text": "Claude API, [Claude Platform on AWS](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws)",
           "level": 4
         },
         {
-          "text": "[Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview)",
+          "text": "[Amazon Bedrock](https://platform.claude.com/docs/en/build-with-claude/claude-in-amazon-bedrock), [Amazon Bedrock (bedrock-runtime)](https://platform.claude.com/docs/en/build-with-claude/claude-on-amazon-bedrock-legacy), [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed), [Claude Models on Google Cloud (Google managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/google-managed), [Microsoft Foundry](https://platform.claude.com/docs/en/build-with-claude/claude-in-microsoft-foundry)",
           "level": 4
         }
       ],
       "terms": {
-        "claude": 46,
+        "claude": 48,
         "refusal": 42,
+        "model": 24,
         "stream": 21,
         "refus": 18,
         "fallback": 18,
-        "model": 17,
-        "api": 13,
+        "api": 17,
         "retry": 12,
-        "platform": 10,
         "request": 10,
         "turn": 9,
         "response": 9,
+        "messag": 8,
         "card": 8,
         "handle": 7,
+        "platform": 7,
         "mytho": 7,
         "stable": 7,
+        "manag": 7,
         "http": 6,
         "detect": 6,
         "respons": 6,
         "opu": 6,
-        "messag": 6,
+        "bedrock": 6,
+        "google": 6,
         "event": 6,
         "another": 6,
         "server": 6,
@@ -217968,7 +218279,7 @@
         "doc": 5,
         "reason": 5,
         "haiku": 5,
-        "support": 5,
+        "anthropic": 5,
         "arriv": 5,
         "see": 5,
         "user": 5,
@@ -217979,16 +218290,13 @@
         "error": 5,
         "credit": 5,
         "stop": 4,
+        "amazon": 4,
         "cloud": 4,
-        "anthropic": 4,
-        "manag": 4,
-        "usage": 4,
+        "support": 4,
         "end": 4,
-        "classifier": 4,
-        "tip": 4,
-        "note": 4
+        "classifier": 4
       },
-      "word_count": 1814
+      "word_count": 1851
     },
     {
       "filename": "docs__en__test-and-evaluate__strengthen-guardrails__increase-consistency.md",
