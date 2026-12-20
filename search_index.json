@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-19T18:18:48.807895Z",
+  "generated_at": "2026-12-20T03:19:20.839375Z",
   "pages": [
     {
       "filename": "changelog.md",
@@ -54254,10 +54254,6 @@
           "level": 3
         },
         {
-          "text": "Beta CMEK Not Approved Error Details",
-          "level": 3
-        },
-        {
           "text": "Beta CMEK Not Ruled Out Error Details",
           "level": 3
         },
@@ -54360,10 +54356,6 @@
         {
           "text": "Errors",
           "level": 2
-        },
-        {
-          "text": "cmek_not_approved",
-          "level": 3
         },
         {
           "text": "cmek_not_ruled_out",
@@ -58130,34 +58122,6 @@
           "level": 5
         },
         {
-          "text": "Delete Admin API Key",
-          "level": 3
-        },
-        {
-          "text": "Path parameters",
-          "level": 4
-        },
-        {
-          "text": "Headers",
-          "level": 4
-        },
-        {
-          "text": "Returns",
-          "level": 4
-        },
-        {
-          "text": "Errors",
-          "level": 4
-        },
-        {
-          "text": "Example",
-          "level": 4
-        },
-        {
-          "text": "Response (200)",
-          "level": 5
-        },
-        {
           "text": "Beta \u203a Organization \u203a External Keys",
           "level": 2
         },
@@ -61898,6 +61862,34 @@
           "level": 5
         },
         {
+          "text": "Beta \u203a Organization \u203a Academy \u203a Enrollments",
+          "level": 2
+        },
+        {
+          "text": "List Academy Enrollments",
+          "level": 3
+        },
+        {
+          "text": "Query parameters",
+          "level": 4
+        },
+        {
+          "text": "Headers",
+          "level": 4
+        },
+        {
+          "text": "Returns",
+          "level": 4
+        },
+        {
+          "text": "Example",
+          "level": 4
+        },
+        {
+          "text": "Response (200)",
+          "level": 5
+        },
+        {
           "text": "Beta \u203a Organization \u203a Connectors",
           "level": 2
         },
@@ -64597,56 +64589,56 @@
       "terms": {
         "tool": 7099,
         "call": 3873,
-        "session": 2796,
-        "user": 2611,
-        "request": 2551,
+        "session": 2797,
+        "user": 2614,
+        "request": 2550,
         "agent": 2495,
-        "default": 2428,
-        "organization": 2391,
+        "default": 2439,
+        "organization": 2402,
         "server": 2283,
-        "model": 2240,
-        "member": 2213,
-        "time": 2067,
-        "format": 2023,
-        "version": 1906,
-        "claude": 1849,
+        "model": 2234,
+        "member": 2231,
+        "time": 2075,
+        "format": 2031,
+        "version": 1907,
+        "claude": 1855,
         "content": 1848,
-        "return": 1833,
-        "only": 1690,
+        "return": 1834,
+        "only": 1691,
         "workspace": 1658,
-        "api": 1643,
+        "api": 1633,
         "result": 1605,
         "event": 1600,
-        "key": 1577,
         "judg": 1573,
-        "whether": 1512,
-        "error": 1487,
+        "key": 1568,
+        "whether": 1513,
+        "error": 1484,
+        "null": 1428,
         "each": 1426,
-        "null": 1424,
-        "one": 1377,
-        "value": 1356,
-        "date": 1352,
-        "list": 1347,
+        "one": 1379,
+        "date": 1361,
+        "value": 1359,
+        "list": 1351,
         "reach": 1305,
         "name": 1295,
         "limit": 1286,
         "example": 1286,
         "block": 1270,
-        "must": 1266,
+        "must": 1265,
         "execution": 1263,
-        "enabl": 1228,
-        "per": 1228,
+        "enabl": 1229,
+        "per": 1229,
         "read": 1190,
         "confirmation": 1190,
         "high": 1185,
         "input": 1185,
         "evaluat": 1162,
-        "send": 1116,
-        "allow": 1112,
-        "deny": 1111,
-        "set": 1107
+        "send": 1115,
+        "set": 1113,
+        "allow": 1111,
+        "deny": 1111
       },
-      "word_count": 650400
+      "word_count": 651160
     },
     {
       "filename": "docs__en__api__beta-headers.md",
@@ -72646,16 +72638,16 @@
       "terms": {
         "tool": 314,
         "member": 251,
-        "model": 165,
+        "model": 163,
         "default": 162,
         "block": 147,
         "toolset": 109,
         "per": 105,
         "request": 101,
         "enabl": 98,
+        "token": 79,
         "schema": 79,
-        "return": 78,
-        "token": 78,
+        "return": 75,
         "result": 75,
         "load": 75,
         "whose": 73,
@@ -72667,20 +72659,19 @@
         "value": 65,
         "only": 62,
         "minimum": 61,
-        "whether": 59,
+        "whether": 60,
         "cache": 59,
         "time": 57,
         "serv": 57,
         "response": 56,
         "false": 55,
         "call": 54,
-        "must": 54,
         "number": 53,
+        "must": 53,
         "overrid": 52,
-        "anthropic": 51,
         "true": 51,
-        "api": 50,
         "message": 50,
+        "anthropic": 49,
         "resolv": 49,
         "defer": 49,
         "used": 48,
@@ -72689,13 +72680,14 @@
         "offer": 48,
         "documentation": 48,
         "withheld": 48,
-        "includ": 43,
+        "api": 47,
+        "includ": 44,
         "server": 43,
         "entry": 43,
         "search": 42,
         "null": 39
       },
-      "word_count": 19740
+      "word_count": 19758
     },
     {
       "filename": "docs__en__api__beta__compliance__review.md",
@@ -72856,16 +72848,16 @@
       "terms": {
         "tool": 314,
         "member": 251,
-        "model": 165,
+        "model": 163,
         "default": 162,
         "block": 147,
         "toolset": 109,
         "per": 105,
         "request": 101,
         "enabl": 98,
+        "token": 79,
         "schema": 79,
-        "return": 78,
-        "token": 78,
+        "return": 75,
         "result": 75,
         "load": 75,
         "whose": 73,
@@ -72877,20 +72869,19 @@
         "value": 65,
         "only": 62,
         "minimum": 61,
-        "whether": 59,
+        "whether": 60,
         "cache": 59,
         "time": 57,
         "serv": 57,
         "response": 56,
         "false": 55,
         "call": 54,
-        "must": 54,
         "number": 53,
+        "must": 53,
         "overrid": 52,
-        "anthropic": 51,
         "true": 51,
-        "api": 50,
         "message": 50,
+        "anthropic": 49,
         "resolv": 49,
         "defer": 49,
         "used": 48,
@@ -72899,13 +72890,14 @@
         "offer": 48,
         "documentation": 48,
         "withheld": 48,
-        "includ": 43,
+        "api": 47,
+        "includ": 44,
         "server": 43,
         "entry": 43,
         "search": 42,
         "null": 39
       },
-      "word_count": 19762
+      "word_count": 19780
     },
     {
       "filename": "docs__en__api__beta__compliance__review__cases.md",
@@ -73470,7 +73462,7 @@
       "terms": {
         "tool": 1884,
         "member": 1504,
-        "model": 982,
+        "model": 970,
         "default": 912,
         "block": 882,
         "toolset": 654,
@@ -73478,7 +73470,7 @@
         "enabl": 588,
         "request": 563,
         "schema": 474,
-        "token": 468,
+        "token": 469,
         "load": 450,
         "result": 438,
         "input": 408,
@@ -73489,10 +73481,10 @@
         "whose": 360,
         "cache": 354,
         "serv": 342,
-        "whether": 336,
+        "whether": 337,
         "value": 330,
         "false": 330,
-        "must": 314,
+        "must": 313,
         "overrid": 312,
         "true": 306,
         "number": 306,
@@ -73508,9 +73500,9 @@
         "only": 268,
         "server": 258,
         "entry": 258,
+        "includ": 253,
         "search": 252,
-        "includ": 252,
-        "return": 239,
+        "return": 236,
         "reference": 228,
         "name": 228,
         "prompt": 228,
@@ -73519,7 +73511,7 @@
         "code": 190,
         "output": 180
       },
-      "word_count": 93113
+      "word_count": 93081
     },
     {
       "filename": "docs__en__api__beta__compliance__review__items__retrieve.md",
@@ -73556,15 +73548,15 @@
       "terms": {
         "tool": 314,
         "member": 251,
-        "model": 164,
+        "model": 162,
         "default": 152,
         "block": 147,
         "toolset": 109,
         "per": 103,
         "enabl": 98,
         "request": 95,
+        "token": 79,
         "schema": 79,
-        "token": 78,
         "load": 75,
         "result": 73,
         "same": 68,
@@ -73574,11 +73566,11 @@
         "minimum": 61,
         "whose": 60,
         "cache": 59,
+        "whether": 57,
         "serv": 57,
-        "whether": 56,
         "value": 55,
         "false": 55,
-        "must": 54,
+        "must": 53,
         "overrid": 52,
         "true": 51,
         "number": 51,
@@ -73592,20 +73584,20 @@
         "documentation": 48,
         "withheld": 48,
         "only": 45,
-        "return": 43,
+        "includ": 43,
         "server": 43,
         "entry": 43,
         "search": 42,
-        "includ": 42,
+        "return": 40,
         "reference": 38,
         "name": 38,
         "nam": 38,
         "prompt": 38,
         "create": 37,
-        "api": 34,
-        "message": 34
+        "message": 34,
+        "code": 32
       },
-      "word_count": 16184
+      "word_count": 16202
     },
     {
       "filename": "docs__en__api__beta__compliance__review__notices.md",
@@ -82984,7 +82976,7 @@
       "terms": {
         "tool": 8109,
         "member": 6792,
-        "model": 3686,
+        "model": 3670,
         "block": 3520,
         "default": 3094,
         "toolset": 2934,
@@ -82996,7 +82988,7 @@
         "same": 1677,
         "result": 1670,
         "every": 1664,
-        "request": 1514,
+        "request": 1515,
         "call": 1503,
         "whether": 1484,
         "serv": 1462,
@@ -83033,7 +83025,7 @@
         "number": 811,
         "pattern": 731
       },
-      "word_count": 384739
+      "word_count": 384697
     },
     {
       "filename": "docs__en__api__beta__messages__batches.md",
@@ -83255,7 +83247,7 @@
         "tool": 1598,
         "member": 1263,
         "default": 824,
-        "model": 822,
+        "model": 814,
         "block": 734,
         "request": 575,
         "toolset": 554,
@@ -83303,7 +83295,7 @@
         "entry": 193,
         "reference": 191
       },
-      "word_count": 84406
+      "word_count": 84366
     },
     {
       "filename": "docs__en__api__beta__messages__batches__cancel.md",
@@ -83701,7 +83693,7 @@
         "tool": 314,
         "member": 251,
         "default": 175,
-        "model": 162,
+        "model": 160,
         "block": 145,
         "toolset": 109,
         "request": 103,
@@ -83749,7 +83741,7 @@
         "create": 36,
         "code": 33
       },
-      "word_count": 15971
+      "word_count": 15961
     },
     {
       "filename": "docs__en__api__beta__messages__batches__retrieve.md",
@@ -83978,10 +83970,10 @@
       "terms": {
         "tool": 671,
         "member": 508,
-        "model": 355,
+        "model": 353,
         "block": 338,
         "default": 252,
-        "request": 238,
+        "request": 239,
         "toolset": 227,
         "per": 213,
         "enabl": 199,
@@ -84027,7 +84019,7 @@
         "entry": 77,
         "reference": 76
       },
-      "word_count": 35606
+      "word_count": 35634
     },
     {
       "filename": "docs__en__api__beta__models.md",
@@ -84552,34 +84544,6 @@
         },
         {
           "text": "Body parameters",
-          "level": 4
-        },
-        {
-          "text": "Returns",
-          "level": 4
-        },
-        {
-          "text": "Errors",
-          "level": 4
-        },
-        {
-          "text": "Example",
-          "level": 4
-        },
-        {
-          "text": "Response (200)",
-          "level": 5
-        },
-        {
-          "text": "Delete Admin API Key",
-          "level": 3
-        },
-        {
-          "text": "Path parameters",
-          "level": 4
-        },
-        {
-          "text": "Headers",
           "level": 4
         },
         {
@@ -88339,6 +88303,34 @@
           "level": 5
         },
         {
+          "text": "Organization \u203a Academy \u203a Enrollments",
+          "level": 2
+        },
+        {
+          "text": "List Academy Enrollments",
+          "level": 3
+        },
+        {
+          "text": "Query parameters",
+          "level": 4
+        },
+        {
+          "text": "Headers",
+          "level": 4
+        },
+        {
+          "text": "Returns",
+          "level": 4
+        },
+        {
+          "text": "Example",
+          "level": 4
+        },
+        {
+          "text": "Response (200)",
+          "level": 5
+        },
+        {
           "text": "Organization \u203a Connectors",
           "level": 2
         },
@@ -90104,58 +90096,364 @@
         }
       ],
       "terms": {
-        "organization": 1591,
-        "claude": 1349,
-        "key": 1091,
-        "request": 1024,
-        "api": 993,
-        "default": 852,
+        "organization": 1601,
+        "claude": 1354,
+        "key": 1084,
+        "request": 1023,
+        "api": 986,
+        "default": 863,
         "workspace": 830,
-        "version": 824,
-        "return": 751,
-        "user": 687,
-        "member": 624,
-        "one": 622,
-        "null": 621,
-        "only": 616,
-        "time": 584,
-        "value": 560,
-        "http": 554,
+        "version": 825,
+        "return": 755,
+        "user": 688,
+        "member": 642,
+        "one": 625,
+        "null": 625,
+        "only": 617,
+        "time": 592,
+        "value": 559,
+        "http": 552,
         "group": 550,
-        "date": 533,
+        "date": 542,
         "plugin": 510,
-        "list": 499,
-        "read": 482,
+        "list": 503,
+        "read": 483,
+        "format": 477,
         "channel": 475,
-        "format": 469,
         "response": 464,
-        "statu": 462,
-        "header": 446,
-        "set": 445,
+        "statu": 461,
+        "set": 450,
+        "header": 447,
         "usage": 445,
         "limit": 441,
-        "account": 404,
+        "account": 403,
         "bucket": 400,
-        "per": 396,
+        "per": 397,
         "connector": 393,
-        "error": 380,
+        "error": 378,
         "setting": 361,
-        "endpoint": 359,
+        "endpoint": 360,
         "name": 352,
-        "code": 351,
+        "code": 350,
         "day": 338,
         "row": 338,
-        "alway": 333,
-        "scope": 320,
+        "alway": 332,
+        "scope": 321,
         "example": 315,
         "each": 314,
-        "send": 313,
-        "any": 311,
+        "send": 312,
         "own": 310,
+        "any": 309,
         "parameter": 301,
-        "acces": 296
+        "acces": 294
       },
-      "word_count": 182436
+      "word_count": 183128
+    },
+    {
+      "filename": "docs__en__api__beta__organization__academy.md",
+      "id": "docs/en/api/beta/organization/academy",
+      "title": "Academy (Beta)",
+      "category": "api_reference",
+      "url": "https://platform.claude.com/docs/en/api/beta/organization/academy",
+      "headings": [
+        {
+          "text": "Academy",
+          "level": 1
+        },
+        {
+          "text": "Academy \u203a Enrollments",
+          "level": 2
+        },
+        {
+          "text": "List Academy Enrollments",
+          "level": 3
+        },
+        {
+          "text": "Query parameters",
+          "level": 4
+        },
+        {
+          "text": "Headers",
+          "level": 4
+        },
+        {
+          "text": "Returns",
+          "level": 4
+        },
+        {
+          "text": "Example",
+          "level": 4
+        },
+        {
+          "text": "Response (200)",
+          "level": 5
+        }
+      ],
+      "terms": {
+        "member": 18,
+        "enrollment": 17,
+        "timestamp": 14,
+        "default": 12,
+        "academy": 10,
+        "organization": 10,
+        "date": 9,
+        "claude": 8,
+        "course": 8,
+        "rfc": 8,
+        "gte": 8,
+        "format": 8,
+        "time": 8,
+        "return": 6,
+        "set": 5,
+        "before": 5,
+        "list": 4,
+        "enroll": 4,
+        "filter": 4,
+        "too": 4,
+        "combine": 4,
+        "lte": 4,
+        "also": 4,
+        "updat": 4,
+        "slightly": 4,
+        "version": 4,
+        "null": 4,
+        "complet": 4,
+        "api": 3,
+        "one": 3,
+        "sort": 3,
+        "prefix": 3,
+        "title": 2,
+        "platform": 2,
+        "beta": 2,
+        "progres": 2,
+        "only": 2,
+        "current": 2,
+        "count": 2,
+        "toward": 2,
+        "data": 2,
+        "available": 2,
+        "page": 2,
+        "first": 2,
+        "field": 2,
+        "token": 2,
+        "response": 2,
+        "header": 2,
+        "want": 2,
+        "read": 2
+      },
+      "word_count": 886
+    },
+    {
+      "filename": "docs__en__api__beta__organization__academy__enrollments.md",
+      "id": "docs/en/api/beta/organization/academy/enrollments",
+      "title": "Enrollments (Beta)",
+      "category": "api_reference",
+      "url": "https://platform.claude.com/docs/en/api/beta/organization/academy/enrollments",
+      "headings": [
+        {
+          "text": "Enrollments",
+          "level": 1
+        },
+        {
+          "text": "List Academy Enrollments",
+          "level": 2
+        },
+        {
+          "text": "Query parameters",
+          "level": 3
+        },
+        {
+          "text": "Headers",
+          "level": 3
+        },
+        {
+          "text": "Returns",
+          "level": 3
+        },
+        {
+          "text": "Example",
+          "level": 3
+        },
+        {
+          "text": "Response (200)",
+          "level": 4
+        },
+        {
+          "text": "Domain types",
+          "level": 2
+        },
+        {
+          "text": "Beta Academy Enrollment",
+          "level": 3
+        },
+        {
+          "text": "Beta Academy Enrollment Actor",
+          "level": 3
+        },
+        {
+          "text": "Beta Academy Enrollment Completed Status",
+          "level": 3
+        },
+        {
+          "text": "Beta Academy Enrollment Enrolled Status",
+          "level": 3
+        },
+        {
+          "text": "Beta Academy Enrollment In Progress Status",
+          "level": 3
+        },
+        {
+          "text": "Beta Academy Enrollment Status",
+          "level": 3
+        },
+        {
+          "text": "Beta Academy Enrollment User Actor",
+          "level": 3
+        },
+        {
+          "text": "Beta Academy Enrollment Withdrawn Status",
+          "level": 3
+        }
+      ],
+      "terms": {
+        "member": 46,
+        "enrollment": 35,
+        "default": 28,
+        "course": 22,
+        "timestamp": 20,
+        "academy": 18,
+        "date": 18,
+        "complet": 15,
+        "rfc": 14,
+        "format": 14,
+        "time": 14,
+        "organization": 12,
+        "enroll": 12,
+        "null": 12,
+        "claude": 10,
+        "beta": 10,
+        "user": 9,
+        "withdrawn": 9,
+        "one": 8,
+        "gte": 8,
+        "prefix": 8,
+        "progres": 6,
+        "return": 6,
+        "before": 6,
+        "tagg": 6,
+        "whose": 6,
+        "actor": 6,
+        "set": 5,
+        "statu": 5,
+        "list": 4,
+        "filter": 4,
+        "too": 4,
+        "combine": 4,
+        "lte": 4,
+        "also": 4,
+        "updat": 4,
+        "slightly": 4,
+        "version": 4,
+        "other": 4,
+        "email": 4,
+        "addres": 4,
+        "verifi": 4,
+        "badge": 4,
+        "start": 4,
+        "lesson": 4,
+        "known": 4,
+        "title": 3,
+        "api": 3,
+        "current": 3,
+        "sort": 3
+      },
+      "word_count": 1475
+    },
+    {
+      "filename": "docs__en__api__beta__organization__academy__enrollments__list.md",
+      "id": "docs/en/api/beta/organization/academy/enrollments/list",
+      "title": "List Academy Enrollments (Beta)",
+      "category": "api_reference",
+      "url": "https://platform.claude.com/docs/en/api/beta/organization/academy/enrollments/list",
+      "headings": [
+        {
+          "text": "List Academy Enrollments",
+          "level": 1
+        },
+        {
+          "text": "Query parameters",
+          "level": 2
+        },
+        {
+          "text": "Headers",
+          "level": 2
+        },
+        {
+          "text": "Returns",
+          "level": 2
+        },
+        {
+          "text": "Example",
+          "level": 2
+        },
+        {
+          "text": "Response (200)",
+          "level": 3
+        }
+      ],
+      "terms": {
+        "enrollment": 18,
+        "member": 18,
+        "timestamp": 14,
+        "default": 12,
+        "organization": 10,
+        "date": 9,
+        "academy": 8,
+        "claude": 8,
+        "course": 8,
+        "rfc": 8,
+        "gte": 8,
+        "format": 8,
+        "time": 8,
+        "list": 6,
+        "return": 6,
+        "set": 5,
+        "before": 5,
+        "enroll": 4,
+        "filter": 4,
+        "too": 4,
+        "combine": 4,
+        "lte": 4,
+        "also": 4,
+        "updat": 4,
+        "slightly": 4,
+        "version": 4,
+        "null": 4,
+        "complet": 4,
+        "api": 3,
+        "one": 3,
+        "sort": 3,
+        "prefix": 3,
+        "title": 2,
+        "platform": 2,
+        "beta": 2,
+        "progres": 2,
+        "only": 2,
+        "current": 2,
+        "count": 2,
+        "toward": 2,
+        "data": 2,
+        "available": 2,
+        "page": 2,
+        "first": 2,
+        "field": 2,
+        "token": 2,
+        "response": 2,
+        "header": 2,
+        "want": 2,
+        "read": 2
+      },
+      "word_count": 882
     },
     {
       "filename": "docs__en__api__beta__organization__analytics.md",
@@ -93751,34 +94049,6 @@
           "level": 4
         },
         {
-          "text": "Delete Admin API Key",
-          "level": 2
-        },
-        {
-          "text": "Path parameters",
-          "level": 3
-        },
-        {
-          "text": "Headers",
-          "level": 3
-        },
-        {
-          "text": "Returns",
-          "level": 3
-        },
-        {
-          "text": "Errors",
-          "level": 3
-        },
-        {
-          "text": "Example",
-          "level": 3
-        },
-        {
-          "text": "Response (200)",
-          "level": 4
-        },
-        {
           "text": "Domain types",
           "level": 2
         },
@@ -93809,40 +94079,33 @@
         {
           "text": "Beta API Key Workspace Scope",
           "level": 3
-        },
-        {
-          "text": "Beta Deleted API Key",
-          "level": 3
         }
       ],
       "terms": {
-        "api": 154,
-        "key": 153,
+        "api": 141,
+        "key": 141,
         "workspace": 52,
-        "type": 46,
-        "default": 37,
-        "user": 28,
-        "service": 27,
-        "account": 27,
+        "type": 44,
+        "default": 35,
+        "user": 27,
         "principal": 27,
-        "alway": 26,
+        "service": 26,
+        "account": 26,
         "actor": 26,
         "creat": 24,
+        "alway": 24,
         "organization": 23,
-        "object": 21,
-        "admin": 21,
-        "act": 21,
+        "act": 20,
+        "object": 19,
+        "admin": 17,
         "scope": 17,
         "belong": 14,
         "bound": 13,
-        "version": 12,
-        "statu": 11,
-        "return": 10,
-        "delet": 10,
-        "beta": 9,
+        "statu": 10,
+        "version": 9,
         "indicat": 9,
-        "http": 8,
-        "claude": 8,
+        "beta": 8,
+        "return": 8,
         "rfc": 8,
         "datetime": 8,
         "str": 8,
@@ -93850,114 +94113,27 @@
         "date": 8,
         "time": 8,
         "expir": 8,
-        "only": 7,
-        "request": 7,
-        "response": 7,
+        "http": 6,
+        "claude": 6,
         "page": 6,
-        "sandbox": 6,
+        "only": 6,
         "list": 5,
-        "parameter": 5,
         "filter": 5,
-        "about": 5,
         "never": 5,
         "name": 5,
         "one": 5,
         "includ": 5,
-        "error": 5,
-        "value": 4,
-        "header": 4
+        "request": 5,
+        "response": 5,
+        "parameter": 4,
+        "about": 4,
+        "creator": 4,
+        "record": 4,
+        "legacy": 4,
+        "workload": 4,
+        "identity": 4
       },
-      "word_count": 3055
-    },
-    {
-      "filename": "docs__en__api__beta__organization__api_keys__delete.md",
-      "id": "docs/en/api/beta/organization/api_keys/delete",
-      "title": "Delete Admin API Key (Beta)",
-      "category": "api_reference",
-      "url": "https://platform.claude.com/docs/en/api/beta/organization/api_keys/delete",
-      "headings": [
-        {
-          "text": "Delete Admin API Key",
-          "level": 1
-        },
-        {
-          "text": "Path parameters",
-          "level": 2
-        },
-        {
-          "text": "Headers",
-          "level": 2
-        },
-        {
-          "text": "Returns",
-          "level": 2
-        },
-        {
-          "text": "Errors",
-          "level": 2
-        },
-        {
-          "text": "Example",
-          "level": 2
-        },
-        {
-          "text": "Response (200)",
-          "level": 3
-        }
-      ],
-      "terms": {
-        "api": 12,
-        "key": 10,
-        "delet": 5,
-        "delete": 4,
-        "admin": 4,
-        "http": 3,
-        "claude": 3,
-        "version": 3,
-        "sandbox": 3,
-        "any": 2,
-        "return": 2,
-        "error": 2,
-        "response": 2,
-        "request": 2,
-        "network": 2,
-        "acces": 2,
-        "title": 1,
-        "url": 1,
-        "platform": 1,
-        "com": 1,
-        "doc": 1,
-        "beta": 1,
-        "organization": 1,
-        "only": 1,
-        "archive": 1,
-        "other": 1,
-        "instead": 1,
-        "requir": 1,
-        "act": 1,
-        "user": 1,
-        "service": 1,
-        "account": 1,
-        "path": 1,
-        "parameter": 1,
-        "header": 1,
-        "want": 1,
-        "read": 1,
-        "about": 1,
-        "our": 1,
-        "history": 1,
-        "here": 1,
-        "object": 1,
-        "type": 1,
-        "alway": 1,
-        "default": 1,
-        "method": 1,
-        "also": 1,
-        "general": 1,
-        "each": 1,
-        "code": 1
-      },
-      "word_count": 197
+      "word_count": 2835
     },
     {
       "filename": "docs__en__api__beta__organization__api_keys__list.md",
@@ -125295,7 +125471,7 @@
       "terms": {
         "tool": 2889,
         "call": 1974,
-        "session": 1329,
+        "session": 1330,
         "agent": 1306,
         "server": 1019,
         "judg": 956,
@@ -125344,7 +125520,7 @@
         "execute": 324,
         "minlength": 321
       },
-      "word_count": 145261
+      "word_count": 145282
     },
     {
       "filename": "docs__en__api__beta__sessions__archive.md",
@@ -126771,13 +126947,13 @@
         "format": 61,
         "time": 44,
         "memory": 43,
+        "session": 32,
         "workspace": 32,
-        "session": 30,
         "timestamp": 30,
         "rfc": 30,
         "date": 30,
+        "resource": 29,
         "name": 28,
-        "resource": 27,
         "agent": 26,
         "maxlength": 24,
         "mount": 22,
@@ -126810,15 +126986,15 @@
         "response": 8,
         "per": 8,
         "max": 8,
+        "value": 7,
         "return": 7,
         "branch": 7,
         "full": 7,
         "commit": 7,
         "sha": 7,
-        "caller": 7,
-        "organization": 7
+        "caller": 7
       },
-      "word_count": 3703
+      "word_count": 3743
     },
     {
       "filename": "docs__en__api__beta__sessions__resources__add.md",
@@ -126944,9 +127120,9 @@
       ],
       "terms": {
         "delete": 5,
+        "session": 5,
+        "resource": 5,
         "workspace": 5,
-        "session": 4,
-        "resource": 4,
         "header": 3,
         "version": 3,
         "claude": 2,
@@ -126954,6 +127130,7 @@
         "beta": 2,
         "request": 2,
         "must": 2,
+        "value": 2,
         "example": 2,
         "credential": 2,
         "title": 1,
@@ -126975,7 +127152,6 @@
         "send": 1,
         "optional": 1,
         "select": 1,
-        "value": 1,
         "only": 1,
         "need": 1,
         "act": 1,
@@ -126988,9 +127164,13 @@
         "return": 1,
         "confirmation": 1,
         "deletion": 1,
-        "response": 1
+        "delet": 1,
+        "deprecat": 1,
+        "instead": 1,
+        "alway": 1,
+        "same": 1
       },
-      "word_count": 281
+      "word_count": 302
     },
     {
       "filename": "docs__en__api__beta__sessions__resources__list.md",
@@ -131391,10 +131571,10 @@
         }
       ],
       "terms": {
-        "profile": 345,
+        "profile": 347,
         "platform": 263,
         "key": 251,
-        "user": 223,
+        "user": 225,
         "anthropic": 222,
         "region": 162,
         "entity": 160,
@@ -131428,21 +131608,21 @@
         "check": 60,
         "every": 59,
         "account": 58,
+        "value": 54,
         "statu": 53,
         "suppli": 53,
         "feature": 53,
-        "value": 52,
         "must": 51,
         "profil": 50,
         "under": 49,
         "response": 48,
         "mean": 48,
         "report": 46,
+        "alway": 42,
         "each": 41,
-        "control": 41,
-        "name": 40
+        "control": 41
       },
-      "word_count": 22160
+      "word_count": 22204
     },
     {
       "filename": "docs__en__api__beta__user_profiles__action_urls.md",
@@ -131849,9 +132029,9 @@
         }
       ],
       "terms": {
+        "user": 8,
         "delete": 7,
-        "user": 7,
-        "profile": 6,
+        "profile": 7,
         "workspace": 5,
         "version": 4,
         "example": 3,
@@ -131862,7 +132042,12 @@
         "profil": 2,
         "want": 2,
         "optional": 2,
+        "value": 2,
         "credential": 2,
+        "alway": 2,
+        "identifier": 2,
+        "delet": 2,
+        "prefix": 2,
         "title": 1,
         "url": 1,
         "http": 1,
@@ -131890,17 +132075,12 @@
         "specify": 1,
         "select": 1,
         "request": 1,
-        "value": 1,
         "only": 1,
         "need": 1,
         "act": 1,
-        "one": 1,
-        "belong": 1,
-        "specific": 1,
-        "omit": 1,
-        "sent": 1
+        "one": 1
       },
-      "word_count": 317
+      "word_count": 340
     },
     {
       "filename": "docs__en__api__beta__user_profiles__eligibility_lists.md",
@@ -133619,13 +133799,13 @@
         }
       ],
       "terms": {
-        "credential": 180,
+        "credential": 181,
         "token": 86,
-        "vault": 79,
+        "vault": 81,
         "request": 73,
         "format": 66,
         "workspace": 65,
-        "value": 49,
+        "value": 52,
         "secret": 48,
         "header": 47,
         "endpoint": 43,
@@ -133644,13 +133824,13 @@
         "return": 28,
         "authentication": 28,
         "client": 28,
+        "unique": 27,
         "acces": 26,
         "one": 25,
         "parameter": 25,
         "only": 24,
         "match": 24,
         "maxlength": 24,
-        "unique": 24,
         "archiv": 24,
         "identifier": 23,
         "minlength": 22,
@@ -133670,7 +133850,7 @@
         "api": 16,
         "beta": 16
       },
-      "word_count": 8342
+      "word_count": 8409
     },
     {
       "filename": "docs__en__api__beta__vaults__archive.md",
@@ -134181,7 +134361,7 @@
         }
       ],
       "terms": {
-        "credential": 255,
+        "credential": 257,
         "token": 184,
         "request": 106,
         "secret": 104,
@@ -134193,8 +134373,8 @@
         "client": 66,
         "authentication": 59,
         "host": 59,
+        "value": 57,
         "maxlength": 57,
-        "value": 55,
         "server": 53,
         "minlength": 53,
         "acces": 51,
@@ -134232,7 +134412,7 @@
         "example": 23,
         "sent": 23
       },
-      "word_count": 9984
+      "word_count": 10028
     },
     {
       "filename": "docs__en__api__beta__vaults__credentials__archive.md",
@@ -134443,21 +134623,22 @@
         }
       ],
       "terms": {
-        "credential": 10,
+        "credential": 11,
         "delete": 6,
         "workspace": 5,
+        "unique": 3,
         "header": 3,
         "version": 3,
+        "delet": 3,
         "claude": 2,
         "api": 2,
         "beta": 2,
         "vault": 2,
         "identifier": 2,
-        "unique": 2,
         "request": 2,
         "must": 2,
+        "value": 2,
         "example": 2,
-        "delet": 2,
         "title": 1,
         "url": 1,
         "http": 1,
@@ -134477,7 +134658,6 @@
         "send": 1,
         "optional": 1,
         "select": 1,
-        "value": 1,
         "only": 1,
         "need": 1,
         "act": 1,
@@ -134489,9 +134669,12 @@
         "match": 1,
         "return": 1,
         "confirmation": 1,
-        "response": 1
+        "deprecat": 1,
+        "instead": 1,
+        "alway": 1,
+        "same": 1
       },
-      "word_count": 304
+      "word_count": 327
     },
     {
       "filename": "docs__en__api__beta__vaults__credentials__list.md",
@@ -134878,20 +135061,21 @@
         }
       ],
       "terms": {
-        "vault": 7,
+        "vault": 8,
         "delete": 6,
         "workspace": 5,
+        "unique": 3,
         "header": 3,
         "version": 3,
+        "delet": 3,
         "claude": 2,
         "api": 2,
         "beta": 2,
-        "unique": 2,
         "request": 2,
         "must": 2,
+        "value": 2,
         "example": 2,
         "credential": 2,
-        "delet": 2,
         "title": 1,
         "url": 1,
         "http": 1,
@@ -134911,7 +135095,6 @@
         "send": 1,
         "optional": 1,
         "select": 1,
-        "value": 1,
         "only": 1,
         "need": 1,
         "act": 1,
@@ -134923,9 +135106,13 @@
         "match": 1,
         "return": 1,
         "confirmation": 1,
+        "deprecat": 1,
+        "instead": 1,
+        "alway": 1,
+        "same": 1,
         "response": 1
       },
-      "word_count": 294
+      "word_count": 317
     },
     {
       "filename": "docs__en__api__beta__vaults__list.md",
@@ -136974,58 +137161,58 @@
         }
       ],
       "terms": {
-        "default": 11933,
-        "actor": 7902,
-        "organization": 6100,
-        "activity": 4378,
-        "assert": 3538,
-        "account": 3085,
-        "format": 3034,
-        "provider": 2922,
-        "issuer": 2873,
-        "party": 2835,
-        "user": 2714,
-        "api": 2539,
-        "anthropic": 2267,
-        "email": 2247,
-        "verifi": 2181,
-        "bound": 2175,
-        "federation": 2165,
-        "customer": 2163,
-        "oidc": 2156,
-        "attest": 2148,
-        "aws": 2142,
-        "federat": 2127,
-        "null": 1822,
-        "credential": 1705,
-        "identifier": 1614,
-        "token": 1573,
-        "external": 1538,
-        "identity": 1534,
-        "service": 1527,
-        "without": 1506,
-        "via": 1502,
-        "system": 1472,
-        "device": 1461,
-        "present": 1457,
-        "register": 1441,
-        "act": 1440,
-        "authenticat": 1430,
-        "perform": 1428,
-        "automat": 1428,
-        "gcp": 1422,
-        "occurr": 1417,
-        "azure": 1415,
-        "project": 1410,
-        "claude": 1381,
-        "request": 1297,
-        "key": 1039,
-        "admin": 1033,
-        "app": 992,
-        "time": 992,
-        "name": 972
+        "default": 11954,
+        "actor": 7915,
+        "organization": 6107,
+        "activity": 4384,
+        "assert": 3543,
+        "account": 3089,
+        "format": 3039,
+        "provider": 2926,
+        "issuer": 2877,
+        "party": 2839,
+        "user": 2717,
+        "api": 2542,
+        "anthropic": 2270,
+        "email": 2250,
+        "verifi": 2186,
+        "bound": 2178,
+        "customer": 2169,
+        "federation": 2168,
+        "oidc": 2159,
+        "attest": 2151,
+        "aws": 2145,
+        "federat": 2130,
+        "null": 1824,
+        "credential": 1713,
+        "identifier": 1617,
+        "token": 1578,
+        "external": 1540,
+        "identity": 1536,
+        "service": 1529,
+        "without": 1508,
+        "via": 1504,
+        "system": 1474,
+        "device": 1463,
+        "present": 1459,
+        "register": 1446,
+        "act": 1442,
+        "authenticat": 1432,
+        "perform": 1430,
+        "automat": 1430,
+        "gcp": 1424,
+        "occurr": 1419,
+        "azure": 1417,
+        "project": 1411,
+        "claude": 1383,
+        "request": 1300,
+        "key": 1057,
+        "admin": 1034,
+        "time": 995,
+        "app": 993,
+        "name": 973
       },
-      "word_count": 514019
+      "word_count": 515090
     },
     {
       "filename": "docs__en__api__compliance__activities.md",
@@ -137072,58 +137259,58 @@
         }
       ],
       "terms": {
-        "default": 23513,
-        "actor": 15775,
-        "organization": 11160,
-        "activity": 8666,
-        "assert": 7070,
-        "account": 6046,
-        "provider": 5814,
-        "issuer": 5736,
-        "format": 5716,
-        "party": 5664,
-        "user": 4970,
-        "api": 4636,
-        "anthropic": 4456,
-        "email": 4408,
-        "verifi": 4326,
-        "federation": 4310,
-        "bound": 4306,
-        "customer": 4304,
-        "oidc": 4296,
-        "aws": 4280,
-        "attest": 4274,
-        "federat": 4252,
-        "credential": 3328,
-        "null": 3326,
-        "identifier": 3060,
-        "token": 3048,
-        "external": 3036,
-        "identity": 3024,
-        "service": 3016,
-        "via": 2935,
-        "system": 2924,
-        "without": 2900,
-        "present": 2899,
-        "device": 2898,
-        "register": 2872,
-        "act": 2868,
-        "perform": 2852,
-        "authenticat": 2849,
-        "automat": 2844,
-        "gcp": 2842,
-        "occurr": 2832,
-        "azure": 2830,
-        "project": 2406,
-        "request": 2032,
-        "claude": 2000,
-        "admin": 1902,
-        "key": 1842,
-        "app": 1828,
-        "name": 1818,
-        "event": 1658
+        "default": 23555,
+        "actor": 15801,
+        "organization": 11174,
+        "activity": 8678,
+        "assert": 7080,
+        "account": 6054,
+        "provider": 5822,
+        "issuer": 5744,
+        "format": 5726,
+        "party": 5672,
+        "user": 4976,
+        "api": 4642,
+        "anthropic": 4462,
+        "email": 4414,
+        "verifi": 4336,
+        "federation": 4316,
+        "customer": 4314,
+        "bound": 4312,
+        "oidc": 4302,
+        "aws": 4286,
+        "attest": 4280,
+        "federat": 4258,
+        "credential": 3344,
+        "null": 3330,
+        "identifier": 3066,
+        "token": 3056,
+        "external": 3040,
+        "identity": 3028,
+        "service": 3020,
+        "via": 2939,
+        "system": 2928,
+        "without": 2904,
+        "present": 2903,
+        "device": 2902,
+        "register": 2880,
+        "act": 2872,
+        "perform": 2856,
+        "authenticat": 2853,
+        "automat": 2848,
+        "gcp": 2846,
+        "occurr": 2836,
+        "azure": 2834,
+        "project": 2408,
+        "request": 2038,
+        "claude": 2004,
+        "admin": 1904,
+        "key": 1870,
+        "app": 1830,
+        "name": 1820,
+        "event": 1660
       },
-      "word_count": 945303
+      "word_count": 947361
     },
     {
       "filename": "docs__en__api__compliance__activities__list.md",
@@ -137158,58 +137345,58 @@
         }
       ],
       "terms": {
-        "default": 11769,
-        "actor": 7902,
-        "organization": 5885,
-        "activity": 4361,
-        "assert": 3535,
-        "account": 3060,
-        "provider": 2917,
-        "issuer": 2873,
-        "format": 2863,
-        "party": 2833,
-        "user": 2569,
-        "api": 2368,
-        "anthropic": 2252,
-        "email": 2218,
-        "verifi": 2172,
-        "federation": 2165,
-        "oidc": 2156,
-        "customer": 2155,
-        "bound": 2155,
-        "aws": 2142,
-        "attest": 2139,
-        "federat": 2127,
-        "credential": 1704,
-        "null": 1670,
-        "token": 1546,
-        "external": 1538,
-        "identifier": 1533,
-        "identity": 1528,
-        "service": 1523,
-        "via": 1483,
-        "system": 1469,
-        "without": 1459,
-        "device": 1458,
-        "present": 1451,
-        "register": 1441,
-        "act": 1440,
-        "perform": 1428,
-        "authenticat": 1426,
-        "automat": 1424,
-        "gcp": 1422,
-        "occurr": 1417,
-        "azure": 1415,
-        "project": 1274,
-        "claude": 1209,
-        "request": 1080,
-        "admin": 1030,
-        "key": 953,
-        "app": 952,
-        "name": 922,
-        "event": 846
+        "default": 11790,
+        "actor": 7915,
+        "organization": 5892,
+        "activity": 4367,
+        "assert": 3540,
+        "account": 3064,
+        "provider": 2921,
+        "issuer": 2877,
+        "format": 2868,
+        "party": 2837,
+        "user": 2572,
+        "api": 2371,
+        "anthropic": 2255,
+        "email": 2221,
+        "verifi": 2177,
+        "federation": 2168,
+        "customer": 2161,
+        "oidc": 2159,
+        "bound": 2158,
+        "aws": 2145,
+        "attest": 2142,
+        "federat": 2130,
+        "credential": 1712,
+        "null": 1672,
+        "token": 1551,
+        "external": 1540,
+        "identifier": 1536,
+        "identity": 1530,
+        "service": 1525,
+        "via": 1485,
+        "system": 1471,
+        "without": 1461,
+        "device": 1460,
+        "present": 1453,
+        "register": 1446,
+        "act": 1442,
+        "perform": 1430,
+        "authenticat": 1428,
+        "automat": 1426,
+        "gcp": 1424,
+        "occurr": 1419,
+        "azure": 1417,
+        "project": 1275,
+        "claude": 1211,
+        "request": 1083,
+        "admin": 1031,
+        "key": 971,
+        "app": 953,
+        "name": 923,
+        "event": 847
       },
-      "word_count": 485065
+      "word_count": 486132
     },
     {
       "filename": "docs__en__api__compliance__apps.md",
@@ -143517,7 +143704,7 @@
         "enabl": 13,
         "single": 13
       },
-      "word_count": 5741
+      "word_count": 5745
     },
     {
       "filename": "docs__en__api__compliance__organizations__list.md",
@@ -144415,7 +144602,7 @@
         "force": 8,
         "role": 8
       },
-      "word_count": 4062
+      "word_count": 4070
     },
     {
       "filename": "docs__en__api__compliance__organizations__settings__retrieve.md",
@@ -144501,7 +144688,7 @@
         "version": 5,
         "time": 5
       },
-      "word_count": 2149
+      "word_count": 2153
     },
     {
       "filename": "docs__en__api__compliance__organizations__user_preferences.md",
@@ -147746,13 +147933,13 @@
         "member": 2052,
         "default": 1439,
         "block": 1317,
-        "model": 1233,
+        "model": 1226,
         "toolset": 867,
         "result": 840,
         "per": 830,
         "enabl": 778,
         "content": 728,
-        "request": 657,
+        "request": 658,
         "pattern": 647,
         "call": 565,
         "cache": 543,
@@ -147793,7 +147980,7 @@
         "directly": 285,
         "srvtoolu": 271
       },
-      "word_count": 151685
+      "word_count": 151688
     },
     {
       "filename": "docs__en__api__messages__batches.md",
@@ -148016,7 +148203,7 @@
         "tool": 410,
         "request": 317,
         "member": 264,
-        "model": 258,
+        "model": 254,
         "result": 213,
         "block": 192,
         "message": 184,
@@ -148063,7 +148250,7 @@
         "see": 59,
         "whether": 58
       },
-      "word_count": 31017
+      "word_count": 30997
     },
     {
       "filename": "docs__en__api__messages__batches__cancel.md",
@@ -148463,7 +148650,7 @@
         "tool": 45,
         "error": 41,
         "result": 40,
-        "model": 31,
+        "model": 30,
         "token": 24,
         "code": 23,
         "block": 23,
@@ -148498,18 +148685,18 @@
         "intelligence": 10,
         "human": 10,
         "claude": 9,
-        "learn": 9,
         "cit": 9,
         "count": 9,
         "srvtoolu": 9,
+        "work": 9,
         "agent": 9,
         "broad": 9,
         "word": 9,
         "don": 9,
-        "guide": 8,
-        "workspace": 8
+        "learn": 8,
+        "guide": 8
       },
-      "word_count": 3958
+      "word_count": 3953
     },
     {
       "filename": "docs__en__api__messages__batches__retrieve.md",
@@ -148738,10 +148925,10 @@
       "terms": {
         "tool": 285,
         "member": 256,
-        "model": 171,
+        "model": 170,
         "block": 145,
         "default": 137,
-        "request": 118,
+        "request": 119,
         "toolset": 107,
         "per": 102,
         "content": 100,
@@ -148760,18 +148947,18 @@
         "whose": 55,
         "false": 54,
         "serv": 53,
-        "http": 51,
+        "http": 52,
         "create": 50,
         "overrid": 50,
         "offer": 49,
         "documentation": 49,
         "resolv": 49,
+        "statu": 49,
         "control": 48,
         "config": 48,
         "defer": 48,
         "resolve": 48,
         "withheld": 48,
-        "statu": 48,
         "token": 47,
         "return": 46,
         "used": 45,
@@ -148787,7 +148974,7 @@
         "number": 36,
         "maxlength": 36
       },
-      "word_count": 17605
+      "word_count": 17638
     },
     {
       "filename": "docs__en__api__migration-2026-10-21.md",
@@ -149596,34 +149783,6 @@
         },
         {
           "text": "Body parameters",
-          "level": 4
-        },
-        {
-          "text": "Returns",
-          "level": 4
-        },
-        {
-          "text": "Errors",
-          "level": 4
-        },
-        {
-          "text": "Example",
-          "level": 4
-        },
-        {
-          "text": "Response (200)",
-          "level": 5
-        },
-        {
-          "text": "Delete Admin API Key",
-          "level": 3
-        },
-        {
-          "text": "Path parameters",
-          "level": 4
-        },
-        {
-          "text": "Headers",
           "level": 4
         },
         {
@@ -152645,61 +152804,395 @@
         {
           "text": "Response (200)",
           "level": 5
+        },
+        {
+          "text": "Organization \u203a Academy \u203a Enrollments",
+          "level": 2
+        },
+        {
+          "text": "List Academy Enrollments",
+          "level": 3
+        },
+        {
+          "text": "Query parameters",
+          "level": 4
+        },
+        {
+          "text": "Headers",
+          "level": 4
+        },
+        {
+          "text": "Returns",
+          "level": 4
+        },
+        {
+          "text": "Example",
+          "level": 4
+        },
+        {
+          "text": "Response (200)",
+          "level": 5
         }
       ],
       "terms": {
-        "organization": 806,
-        "key": 620,
-        "api": 616,
+        "organization": 816,
+        "key": 613,
+        "api": 609,
         "version": 529,
         "workspace": 526,
-        "claude": 511,
+        "claude": 516,
         "plugin": 486,
-        "request": 446,
-        "default": 421,
-        "user": 408,
-        "member": 403,
-        "return": 362,
-        "date": 317,
-        "only": 310,
+        "request": 445,
+        "default": 432,
+        "member": 421,
+        "user": 409,
+        "return": 366,
+        "date": 326,
+        "only": 311,
         "group": 295,
-        "null": 289,
+        "null": 293,
         "limit": 276,
-        "account": 273,
-        "read": 265,
-        "one": 265,
-        "time": 260,
+        "account": 272,
+        "time": 268,
+        "one": 268,
+        "read": 266,
         "response": 256,
         "day": 254,
-        "value": 251,
+        "value": 250,
         "destination": 250,
-        "list": 233,
-        "per": 230,
-        "format": 228,
-        "error": 211,
-        "service": 211,
+        "list": 237,
+        "format": 236,
+        "per": 231,
+        "service": 210,
+        "error": 209,
         "name": 208,
         "rbac": 198,
-        "http": 196,
-        "count": 188,
+        "http": 194,
+        "count": 190,
         "own": 188,
         "example": 185,
         "rule": 182,
-        "alway": 179,
-        "same": 179,
-        "scope": 174,
-        "acces": 173,
-        "while": 171,
-        "tagg": 170,
+        "same": 180,
+        "alway": 178,
+        "scope": 175,
+        "tagg": 172,
+        "while": 172,
+        "acces": 171,
         "header": 168,
-        "any": 168,
-        "statu": 164,
+        "any": 166,
+        "statu": 163,
         "parameter": 161,
-        "number": 154,
-        "sandbox": 153,
-        "set": 152
+        "set": 157,
+        "number": 155,
+        "creat": 151
       },
-      "word_count": 86405
+      "word_count": 86968
+    },
+    {
+      "filename": "docs__en__api__organization__academy.md",
+      "id": "docs/en/api/organization/academy",
+      "title": "Academy",
+      "category": "api_reference",
+      "url": "https://platform.claude.com/docs/en/api/organization/academy",
+      "headings": [
+        {
+          "text": "Academy",
+          "level": 1
+        },
+        {
+          "text": "Academy \u203a Enrollments",
+          "level": 2
+        },
+        {
+          "text": "List Academy Enrollments",
+          "level": 3
+        },
+        {
+          "text": "Query parameters",
+          "level": 4
+        },
+        {
+          "text": "Headers",
+          "level": 4
+        },
+        {
+          "text": "Returns",
+          "level": 4
+        },
+        {
+          "text": "Example",
+          "level": 4
+        },
+        {
+          "text": "Response (200)",
+          "level": 5
+        }
+      ],
+      "terms": {
+        "member": 18,
+        "enrollment": 17,
+        "timestamp": 14,
+        "default": 12,
+        "academy": 10,
+        "organization": 10,
+        "date": 9,
+        "claude": 8,
+        "course": 8,
+        "rfc": 8,
+        "gte": 8,
+        "format": 8,
+        "time": 8,
+        "return": 6,
+        "set": 5,
+        "before": 5,
+        "list": 4,
+        "enroll": 4,
+        "filter": 4,
+        "too": 4,
+        "combine": 4,
+        "lte": 4,
+        "also": 4,
+        "updat": 4,
+        "slightly": 4,
+        "null": 4,
+        "complet": 4,
+        "api": 3,
+        "one": 3,
+        "sort": 3,
+        "version": 3,
+        "prefix": 3,
+        "title": 2,
+        "platform": 2,
+        "progres": 2,
+        "only": 2,
+        "current": 2,
+        "count": 2,
+        "toward": 2,
+        "data": 2,
+        "available": 2,
+        "page": 2,
+        "first": 2,
+        "field": 2,
+        "token": 2,
+        "response": 2,
+        "read": 2,
+        "tagg": 2,
+        "whose": 2,
+        "other": 2
+      },
+      "word_count": 757
+    },
+    {
+      "filename": "docs__en__api__organization__academy__enrollments.md",
+      "id": "docs/en/api/organization/academy/enrollments",
+      "title": "Enrollments",
+      "category": "api_reference",
+      "url": "https://platform.claude.com/docs/en/api/organization/academy/enrollments",
+      "headings": [
+        {
+          "text": "Enrollments",
+          "level": 1
+        },
+        {
+          "text": "List Academy Enrollments",
+          "level": 2
+        },
+        {
+          "text": "Query parameters",
+          "level": 3
+        },
+        {
+          "text": "Headers",
+          "level": 3
+        },
+        {
+          "text": "Returns",
+          "level": 3
+        },
+        {
+          "text": "Example",
+          "level": 3
+        },
+        {
+          "text": "Response (200)",
+          "level": 4
+        },
+        {
+          "text": "Domain types",
+          "level": 2
+        },
+        {
+          "text": "Academy Enrollment",
+          "level": 3
+        },
+        {
+          "text": "Academy Enrollment Actor",
+          "level": 3
+        },
+        {
+          "text": "Academy Enrollment Completed Status",
+          "level": 3
+        },
+        {
+          "text": "Academy Enrollment Enrolled Status",
+          "level": 3
+        },
+        {
+          "text": "Academy Enrollment In Progress Status",
+          "level": 3
+        },
+        {
+          "text": "Academy Enrollment Status",
+          "level": 3
+        },
+        {
+          "text": "Academy Enrollment User Actor",
+          "level": 3
+        },
+        {
+          "text": "Academy Enrollment Withdrawn Status",
+          "level": 3
+        }
+      ],
+      "terms": {
+        "member": 46,
+        "enrollment": 35,
+        "default": 28,
+        "course": 22,
+        "timestamp": 20,
+        "academy": 18,
+        "date": 18,
+        "complet": 15,
+        "rfc": 14,
+        "format": 14,
+        "time": 14,
+        "organization": 12,
+        "enroll": 12,
+        "null": 12,
+        "claude": 10,
+        "user": 9,
+        "withdrawn": 9,
+        "one": 8,
+        "gte": 8,
+        "prefix": 8,
+        "progres": 6,
+        "return": 6,
+        "before": 6,
+        "tagg": 6,
+        "whose": 6,
+        "actor": 6,
+        "set": 5,
+        "statu": 5,
+        "list": 4,
+        "filter": 4,
+        "too": 4,
+        "combine": 4,
+        "lte": 4,
+        "also": 4,
+        "updat": 4,
+        "slightly": 4,
+        "other": 4,
+        "email": 4,
+        "addres": 4,
+        "verifi": 4,
+        "badge": 4,
+        "start": 4,
+        "lesson": 4,
+        "known": 4,
+        "title": 3,
+        "api": 3,
+        "current": 3,
+        "sort": 3,
+        "first": 3,
+        "field": 3
+      },
+      "word_count": 1338
+    },
+    {
+      "filename": "docs__en__api__organization__academy__enrollments__list.md",
+      "id": "docs/en/api/organization/academy/enrollments/list",
+      "title": "List Academy Enrollments",
+      "category": "api_reference",
+      "url": "https://platform.claude.com/docs/en/api/organization/academy/enrollments/list",
+      "headings": [
+        {
+          "text": "List Academy Enrollments",
+          "level": 1
+        },
+        {
+          "text": "Query parameters",
+          "level": 2
+        },
+        {
+          "text": "Headers",
+          "level": 2
+        },
+        {
+          "text": "Returns",
+          "level": 2
+        },
+        {
+          "text": "Example",
+          "level": 2
+        },
+        {
+          "text": "Response (200)",
+          "level": 3
+        }
+      ],
+      "terms": {
+        "enrollment": 18,
+        "member": 18,
+        "timestamp": 14,
+        "default": 12,
+        "organization": 10,
+        "date": 9,
+        "academy": 8,
+        "claude": 8,
+        "course": 8,
+        "rfc": 8,
+        "gte": 8,
+        "format": 8,
+        "time": 8,
+        "list": 6,
+        "return": 6,
+        "set": 5,
+        "before": 5,
+        "enroll": 4,
+        "filter": 4,
+        "too": 4,
+        "combine": 4,
+        "lte": 4,
+        "also": 4,
+        "updat": 4,
+        "slightly": 4,
+        "null": 4,
+        "complet": 4,
+        "api": 3,
+        "one": 3,
+        "sort": 3,
+        "version": 3,
+        "prefix": 3,
+        "title": 2,
+        "platform": 2,
+        "progres": 2,
+        "only": 2,
+        "current": 2,
+        "count": 2,
+        "toward": 2,
+        "data": 2,
+        "available": 2,
+        "page": 2,
+        "first": 2,
+        "field": 2,
+        "token": 2,
+        "response": 2,
+        "read": 2,
+        "tagg": 2,
+        "whose": 2,
+        "other": 2
+      },
+      "word_count": 753
     },
     {
       "filename": "docs__en__api__organization__analytics.md",
@@ -154675,34 +155168,6 @@
           "level": 4
         },
         {
-          "text": "Delete Admin API Key",
-          "level": 2
-        },
-        {
-          "text": "Path parameters",
-          "level": 3
-        },
-        {
-          "text": "Headers",
-          "level": 3
-        },
-        {
-          "text": "Returns",
-          "level": 3
-        },
-        {
-          "text": "Errors",
-          "level": 3
-        },
-        {
-          "text": "Example",
-          "level": 3
-        },
-        {
-          "text": "Response (200)",
-          "level": 4
-        },
-        {
           "text": "Domain types",
           "level": 2
         },
@@ -154735,10 +155200,6 @@
           "level": 3
         },
         {
-          "text": "Deleted API Key",
-          "level": 3
-        },
-        {
           "text": "Org API Key Limit Exceeded Error Details",
           "level": 3
         },
@@ -154760,32 +155221,30 @@
         }
       ],
       "terms": {
-        "api": 160,
-        "key": 159,
+        "api": 147,
+        "key": 147,
         "workspace": 55,
-        "type": 46,
-        "default": 37,
-        "user": 28,
-        "service": 27,
-        "account": 27,
+        "type": 44,
+        "default": 35,
+        "user": 27,
         "principal": 27,
-        "alway": 26,
+        "service": 26,
+        "account": 26,
         "actor": 26,
         "organization": 24,
         "creat": 24,
-        "object": 21,
-        "admin": 21,
-        "act": 21,
+        "alway": 24,
+        "act": 20,
+        "object": 19,
+        "admin": 17,
         "scope": 17,
         "belong": 14,
-        "statu": 13,
         "bound": 13,
-        "version": 12,
-        "http": 10,
-        "return": 10,
-        "delet": 10,
+        "statu": 12,
+        "version": 9,
         "indicat": 9,
-        "claude": 8,
+        "http": 8,
+        "return": 8,
         "rfc": 8,
         "datetime": 8,
         "str": 8,
@@ -154793,115 +155252,27 @@
         "date": 8,
         "time": 8,
         "expir": 8,
-        "error": 8,
         "limit": 8,
-        "only": 7,
-        "request": 7,
-        "response": 7,
+        "claude": 6,
         "page": 6,
-        "sandbox": 6,
+        "only": 6,
+        "error": 6,
         "list": 5,
-        "parameter": 5,
         "filter": 5,
-        "about": 5,
         "never": 5,
         "name": 5,
         "one": 5,
         "includ": 5,
-        "value": 4,
-        "header": 4
+        "request": 5,
+        "response": 5,
+        "parameter": 4,
+        "about": 4,
+        "creator": 4,
+        "record": 4,
+        "legacy": 4,
+        "workload": 4
       },
-      "word_count": 3125
-    },
-    {
-      "filename": "docs__en__api__organization__api_keys__delete.md",
-      "id": "docs/en/api/organization/api_keys/delete",
-      "title": "Delete Admin API Key",
-      "category": "api_reference",
-      "url": "https://platform.claude.com/docs/en/api/organization/api_keys/delete",
-      "headings": [
-        {
-          "text": "Delete Admin API Key",
-          "level": 1
-        },
-        {
-          "text": "Path parameters",
-          "level": 2
-        },
-        {
-          "text": "Headers",
-          "level": 2
-        },
-        {
-          "text": "Returns",
-          "level": 2
-        },
-        {
-          "text": "Errors",
-          "level": 2
-        },
-        {
-          "text": "Example",
-          "level": 2
-        },
-        {
-          "text": "Response (200)",
-          "level": 3
-        }
-      ],
-      "terms": {
-        "api": 12,
-        "key": 10,
-        "delet": 5,
-        "delete": 4,
-        "admin": 4,
-        "http": 3,
-        "claude": 3,
-        "version": 3,
-        "sandbox": 3,
-        "any": 2,
-        "return": 2,
-        "error": 2,
-        "response": 2,
-        "request": 2,
-        "network": 2,
-        "acces": 2,
-        "title": 1,
-        "url": 1,
-        "platform": 1,
-        "com": 1,
-        "doc": 1,
-        "organization": 1,
-        "only": 1,
-        "archive": 1,
-        "other": 1,
-        "instead": 1,
-        "requir": 1,
-        "act": 1,
-        "user": 1,
-        "service": 1,
-        "account": 1,
-        "path": 1,
-        "parameter": 1,
-        "header": 1,
-        "want": 1,
-        "read": 1,
-        "about": 1,
-        "our": 1,
-        "history": 1,
-        "here": 1,
-        "object": 1,
-        "type": 1,
-        "alway": 1,
-        "default": 1,
-        "method": 1,
-        "also": 1,
-        "general": 1,
-        "each": 1,
-        "code": 1,
-        "below": 1
-      },
-      "word_count": 197
+      "word_count": 2906
     },
     {
       "filename": "docs__en__api__organization__api_keys__list.md",
@@ -173006,8 +173377,8 @@
         }
       ],
       "terms": {
-        "profile": 339,
-        "user": 232,
+        "profile": 341,
+        "user": 234,
         "platform": 219,
         "anthropic": 173,
         "entity": 163,
@@ -173042,12 +173413,12 @@
         "rfc": 41,
         "review": 40,
         "response": 38,
+        "alway": 36,
+        "value": 35,
         "company": 35,
         "report": 35,
         "must": 34,
         "check": 34,
-        "alway": 34,
-        "value": 33,
         "beta": 33,
         "earlier": 32,
         "data": 31,
@@ -173057,7 +173428,7 @@
         "name": 28,
         "clear": 28
       },
-      "word_count": 14158
+      "word_count": 14202
     },
     {
       "filename": "docs__en__api__user_profiles__action_urls.md",
@@ -173378,9 +173749,9 @@
         }
       ],
       "terms": {
+        "user": 8,
         "delete": 7,
-        "user": 7,
-        "profile": 6,
+        "profile": 7,
         "workspace": 5,
         "example": 3,
         "version": 3,
@@ -173388,7 +173759,12 @@
         "api": 2,
         "profil": 2,
         "header": 2,
+        "value": 2,
         "credential": 2,
+        "alway": 2,
+        "identifier": 2,
+        "delet": 2,
+        "prefix": 2,
         "title": 1,
         "url": 1,
         "http": 1,
@@ -173417,19 +173793,14 @@
         "optional": 1,
         "select": 1,
         "request": 1,
-        "value": 1,
         "only": 1,
         "need": 1,
         "act": 1,
         "one": 1,
         "belong": 1,
-        "specific": 1,
-        "omit": 1,
-        "sent": 1,
-        "must": 1,
-        "match": 1
+        "specific": 1
       },
-      "word_count": 188
+      "word_count": 211
     },
     {
       "filename": "docs__en__api__user_profiles__list.md",
