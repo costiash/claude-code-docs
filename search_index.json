@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-20T21:18:23.810945Z",
+  "generated_at": "2026-12-21T03:19:07.223173Z",
   "pages": [
     {
       "filename": "changelog.md",
@@ -51516,13 +51516,13 @@
         "prompt": 10,
         "schema": 9,
         "stable": 9,
-        "think": 9,
         "opu": 8,
-        "block": 8,
+        "think": 8,
         "exampl": 8,
         "response": 8,
         "title": 7,
         "manag": 7,
+        "block": 7,
         "client": 7,
         "each": 7,
         "must": 7,
@@ -51552,7 +51552,7 @@
         "set": 5,
         "user": 5
       },
-      "word_count": 4206
+      "word_count": 4203
     },
     {
       "filename": "docs__en__agents-and-tools__tool-use__fine-grained-tool-streaming.md",
@@ -52053,10 +52053,10 @@
         }
       ],
       "terms": {
-        "call": 40,
+        "call": 39,
         "result": 39,
         "claude": 26,
-        "tool": 22,
+        "tool": 21,
         "send": 18,
         "runn": 18,
         "block": 13,
@@ -52104,7 +52104,7 @@
         "own": 3,
         "application": 3
       },
-      "word_count": 1200
+      "word_count": 1193
     },
     {
       "filename": "docs__en__agents-and-tools__tool-use__manage-tool-context.md",
@@ -53774,7 +53774,7 @@
         "tool": 53,
         "cach": 27,
         "cache": 26,
-        "prompt": 17,
+        "prompt": 15,
         "definition": 11,
         "breakpoint": 11,
         "messag": 11,
@@ -53918,11 +53918,11 @@
         "every": 3,
         "before": 3,
         "cach": 3,
-        "prompt": 3,
         "first": 3,
         "search": 3,
         "any": 3,
-        "handle": 3
+        "handle": 3,
+        "wait": 3
       },
       "word_count": 1183
     },
@@ -145215,7 +145215,7 @@
         }
       ],
       "terms": {
-        "error": 118,
+        "error": 117,
         "request": 53,
         "api": 47,
         "see": 46,
@@ -145224,7 +145224,7 @@
         "code": 37,
         "every": 36,
         "response": 35,
-        "think": 33,
+        "think": 35,
         "sdk": 32,
         "catch": 31,
         "return": 27,
@@ -145234,10 +145234,10 @@
         "also": 22,
         "message": 22,
         "connection": 22,
+        "block": 20,
         "support": 20,
         "clas": 20,
         "limit": 19,
-        "block": 19,
         "tab": 18,
         "statu": 17,
         "event": 17,
@@ -145248,10 +145248,10 @@
         "header": 15,
         "timeout": 15,
         "send": 14,
-        "first": 14,
         "own": 14,
         "platform": 13,
         "aws": 13,
+        "first": 13,
         "row": 13,
         "title": 12,
         "example": 12,
@@ -145266,7 +145266,7 @@
         "specific": 10,
         "failure": 10
       },
-      "word_count": 5882
+      "word_count": 5884
     },
     {
       "filename": "docs__en__api__files.md",
@@ -174280,13 +174280,13 @@
       ],
       "terms": {
         "batch": 159,
-        "request": 84,
+        "request": 85,
         "claude": 58,
         "api": 54,
         "mtok": 46,
         "process": 44,
-        "message": 44,
         "result": 44,
+        "message": 43,
         "messag": 20,
         "model": 19,
         "accordion": 18,
@@ -175072,7 +175072,7 @@
         "step": 50,
         "request": 47,
         "see": 45,
-        "beta": 44,
+        "beta": 45,
         "acces": 39,
         "set": 37,
         "follow": 37,
@@ -175108,7 +175108,7 @@
         "app": 16,
         "url": 15
       },
-      "word_count": 7599
+      "word_count": 7610
     },
     {
       "filename": "docs__en__build-with-claude__claude-models-on-google-cloud__google-managed.md",
@@ -176722,10 +176722,10 @@
       ],
       "terms": {
         "context": 73,
-        "think": 71,
         "turn": 71,
+        "think": 69,
         "window": 51,
-        "model": 46,
+        "model": 47,
         "token": 43,
         "claude": 41,
         "input": 40,
@@ -176772,7 +176772,7 @@
         "next": 5,
         "system": 5
       },
-      "word_count": 2331
+      "word_count": 2328
     },
     {
       "filename": "docs__en__build-with-claude__effort.md",
@@ -176894,24 +176894,25 @@
         "work": 24,
         "also": 22,
         "agentic": 21,
-        "cost": 20,
         "see": 19,
         "tool": 18,
         "cod": 18,
+        "cost": 18,
         "haiku": 17,
         "request": 17,
         "start": 17,
         "per": 16,
         "available": 15,
         "message": 15,
-        "control": 14,
         "where": 14,
+        "control": 13,
         "messag": 13,
         "most": 13,
         "sensitive": 13,
         "platform": 12,
         "response": 12,
         "conversation": 12,
+        "adaptive": 11,
         "capability": 11,
         "call": 11,
         "latency": 11,
@@ -176923,8 +176924,7 @@
         "reason": 10,
         "step": 10,
         "chang": 10,
-        "cache": 10,
-        "statu": 9
+        "cache": 10
       },
       "word_count": 4421
     },
@@ -177147,44 +177147,40 @@
     {
       "filename": "docs__en__build-with-claude__extended-thinking.md",
       "id": "docs/en/build-with-claude/extended-thinking",
-      "title": "Extended thinking (legacy)",
+      "title": "Overview",
       "category": "core_documentation",
       "url": "https://platform.claude.com/docs/en/build-with-claude/extended-thinking",
       "headings": [
         {
-          "text": "Supported models",
+          "text": "When to use extended thinking",
           "level": 2
         },
         {
-          "text": "How to use extended thinking",
+          "text": "What extended thinking does",
           "level": 2
         },
         {
-          "text": "Budget rules and tuning",
+          "text": "Set a thinking budget",
           "level": 2
         },
         {
-          "text": "Interleaved thinking in manual mode",
+          "text": "Tune the budget",
           "level": 2
         },
         {
-          "text": "Turn structure in manual mode",
+          "text": "Move to adaptive thinking",
           "level": 2
         },
         {
-          "text": "Prompt caching in manual mode",
+          "text": "Considerations",
           "level": 2
         },
         {
-          "text": "Shared mechanics",
+          "text": "More on extended thinking",
           "level": 2
         },
         {
-          "text": "Migrating to adaptive thinking",
-          "level": 2
-        },
-        {
-          "text": "Next steps",
+          "text": "Reference",
           "level": 2
         },
         {
@@ -177209,88 +177205,402 @@
         }
       ],
       "terms": {
-        "think": 90,
-        "claude": 71,
-        "model": 35,
-        "budget": 26,
-        "manual": 21,
-        "mode": 20,
-        "turn": 18,
-        "opu": 17,
-        "adaptive": 16,
-        "api": 16,
-        "request": 16,
-        "extend": 15,
-        "interleav": 14,
-        "tool": 13,
-        "platform": 12,
-        "token": 12,
-        "sonnet": 12,
-        "google": 9,
+        "think": 42,
+        "claude": 37,
+        "extend": 20,
+        "model": 19,
+        "budget": 18,
+        "api": 12,
         "set": 9,
-        "prompt": 9,
-        "cach": 9,
-        "support": 8,
-        "stable": 8,
-        "bedrock": 8,
-        "manag": 8,
-        "header": 8,
-        "haiku": 7,
-        "deprecat": 7,
-        "block": 7,
-        "see": 7,
-        "where": 7,
-        "only": 7,
+        "adaptive": 8,
+        "available": 7,
+        "stable": 7,
+        "manag": 7,
+        "request": 7,
         "messag": 7,
-        "reason": 7,
-        "cache": 7,
-        "effort": 7,
-        "migrate": 6,
-        "amazon": 6,
-        "cloud": 6,
-        "each": 6,
-        "start": 6,
-        "task": 6,
-        "between": 6,
+        "platform": 6,
+        "opu": 6,
+        "bedrock": 6,
+        "google": 6,
         "card": 6,
-        "anthropic": 5,
-        "return": 5,
-        "page": 5,
-        "response": 5,
-        "beta": 5,
-        "chang": 5
+        "deprecat": 5,
+        "token": 5,
+        "migration": 5,
+        "effort": 5,
+        "tool": 5,
+        "title": 4,
+        "http": 4,
+        "com": 4,
+        "doc": 4,
+        "build": 4,
+        "haiku": 4,
+        "amazon": 4,
+        "cloud": 4,
+        "agent": 4,
+        "reference": 4,
+        "cardgroup": 4,
+        "fix": 3,
+        "sonnet": 3,
+        "anthropic": 3,
+        "microsoft": 3,
+        "foundry": 3,
+        "support": 3,
+        "return": 3,
+        "error": 3,
+        "start": 3,
+        "need": 3,
+        "only": 3,
+        "turn": 3,
+        "cach": 3,
+        "between": 3,
+        "call": 3,
+        "icon": 3
       },
-      "word_count": 2598
+      "word_count": 1573
+    },
+    {
+      "filename": "docs__en__build-with-claude__extended-thinking__migration.md",
+      "id": "docs/en/build-with-claude/extended-thinking/migration",
+      "title": "Migration",
+      "category": "core_documentation",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/extended-thinking/migration",
+      "headings": [
+        {
+          "text": "Who needs to migrate",
+          "level": 2
+        },
+        {
+          "text": "Replace the budget with adaptive thinking",
+          "level": 2
+        },
+        {
+          "text": "Choose an effort level",
+          "level": 2
+        },
+        {
+          "text": "Remove the interleaved thinking beta",
+          "level": 2
+        },
+        {
+          "text": "Handle responses with no thinking",
+          "level": 2
+        },
+        {
+          "text": "Test before you move traffic",
+          "level": 2
+        },
+        {
+          "text": "Checklist",
+          "level": 2
+        },
+        {
+          "text": "Earlier versions",
+          "level": 2
+        },
+        {
+          "text": "More on extended thinking",
+          "level": 2
+        },
+        {
+          "text": "Reference",
+          "level": 2
+        }
+      ],
+      "terms": {
+        "think": 33,
+        "claude": 32,
+        "model": 18,
+        "extend": 12,
+        "set": 9,
+        "request": 8,
+        "budget": 7,
+        "effort": 7,
+        "opu": 7,
+        "stable": 7,
+        "level": 7,
+        "adaptive": 6,
+        "card": 6,
+        "platform": 5,
+        "beta": 5,
+        "block": 5,
+        "title": 4,
+        "http": 4,
+        "com": 4,
+        "doc": 4,
+        "build": 4,
+        "call": 4,
+        "later": 4,
+        "remove": 4,
+        "change": 4,
+        "codegroup": 4,
+        "start": 4,
+        "interleav": 4,
+        "turn": 4,
+        "tool": 4,
+        "earlier": 4,
+        "cardgroup": 4,
+        "move": 3,
+        "haiku": 3,
+        "sonnet": 3,
+        "bedrock": 3,
+        "google": 3,
+        "migrate": 3,
+        "check": 3,
+        "deprecat": 3,
+        "return": 3,
+        "error": 3,
+        "depth": 3,
+        "miss": 3,
+        "respons": 3,
+        "between": 3,
+        "icon": 3,
+        "href": 3,
+        "reference": 3,
+        "migration": 2
+      },
+      "word_count": 2224
+    },
+    {
+      "filename": "docs__en__build-with-claude__extended-thinking__reference.md",
+      "id": "docs/en/build-with-claude/extended-thinking/reference",
+      "title": "Extended thinking reference",
+      "category": "core_documentation",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/extended-thinking/reference",
+      "headings": [
+        {
+          "text": "Request fields",
+          "level": 2
+        },
+        {
+          "text": "Budget limits",
+          "level": 2
+        },
+        {
+          "text": "Models",
+          "level": 2
+        },
+        {
+          "text": "Interleaving by model",
+          "level": 2
+        },
+        {
+          "text": "Turn structure",
+          "level": 2
+        },
+        {
+          "text": "Other request fields",
+          "level": 2
+        },
+        {
+          "text": "Prompt caching",
+          "level": 2
+        },
+        {
+          "text": "More on extended thinking",
+          "level": 2
+        }
+      ],
+      "terms": {
+        "claude": 41,
+        "think": 34,
+        "model": 17,
+        "extend": 13,
+        "yes": 12,
+        "opu": 10,
+        "interleav": 9,
+        "sonnet": 8,
+        "platform": 7,
+        "budget": 7,
+        "stable": 7,
+        "adaptive": 7,
+        "request": 7,
+        "google": 6,
+        "error": 6,
+        "card": 6,
+        "turn": 5,
+        "bedrock": 5,
+        "deprecat": 5,
+        "limit": 5,
+        "value": 5,
+        "tool": 5,
+        "title": 4,
+        "http": 4,
+        "com": 4,
+        "doc": 4,
+        "build": 4,
+        "cach": 4,
+        "api": 4,
+        "amazon": 4,
+        "cloud": 4,
+        "manag": 4,
+        "block": 4,
+        "return": 4,
+        "only": 4,
+        "beta": 4,
+        "reference": 3,
+        "rul": 3,
+        "haiku": 3,
+        "field": 3,
+        "larger": 3,
+        "set": 3,
+        "assistant": 3,
+        "effect": 3,
+        "prefill": 3,
+        "cache": 3,
+        "icon": 3,
+        "href": 3,
+        "structure": 2,
+        "mytho": 2
+      },
+      "word_count": 770
+    },
+    {
+      "filename": "docs__en__build-with-claude__extended-thinking__troubleshooting.md",
+      "id": "docs/en/build-with-claude/extended-thinking/troubleshooting",
+      "title": "Troubleshooting",
+      "category": "core_documentation",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/extended-thinking/troubleshooting",
+      "headings": [
+        {
+          "text": "Claude doesn\u2019t think after tool results",
+          "level": 2
+        },
+        {
+          "text": "A response has no thinking block, and there was no error",
+          "level": 2
+        },
+        {
+          "text": "Changing effort doesn\u2019t change the thinking",
+          "level": 2
+        },
+        {
+          "text": "Cache hits drop to zero",
+          "level": 2
+        },
+        {
+          "text": "Errors",
+          "level": 2
+        },
+        {
+          "text": "Extended thinking not supported",
+          "level": 3
+        },
+        {
+          "text": "Budget not less than `max_tokens`",
+          "level": 3
+        },
+        {
+          "text": "Budget under the minimum",
+          "level": 3
+        },
+        {
+          "text": "Budget larger than the context window",
+          "level": 3
+        },
+        {
+          "text": "Forced tool use",
+          "level": 3
+        },
+        {
+          "text": "More on extended thinking",
+          "level": 2
+        },
+        {
+          "text": "Reference",
+          "level": 2
+        }
+      ],
+      "terms": {
+        "think": 27,
+        "claude": 21,
+        "extend": 14,
+        "budget": 13,
+        "model": 8,
+        "stable": 7,
+        "card": 6,
+        "platform": 5,
+        "tool": 5,
+        "set": 5,
+        "title": 4,
+        "http": 4,
+        "com": 4,
+        "doc": 4,
+        "build": 4,
+        "error": 4,
+        "opu": 4,
+        "beta": 4,
+        "interleav": 4,
+        "reference": 4,
+        "turn": 4,
+        "cardgroup": 4,
+        "bedrock": 3,
+        "google": 3,
+        "doesn": 3,
+        "start": 3,
+        "adaptive": 3,
+        "block": 3,
+        "whole": 3,
+        "request": 3,
+        "effort": 3,
+        "change": 3,
+        "cach": 3,
+        "migration": 3,
+        "larger": 3,
+        "context": 3,
+        "window": 3,
+        "icon": 3,
+        "href": 3,
+        "troubleshoot": 2,
+        "fix": 2,
+        "api": 2,
+        "amazon": 2,
+        "cloud": 2,
+        "manag": 2,
+        "send": 2,
+        "where": 2,
+        "work": 2,
+        "response": 2,
+        "drop": 2
+      },
+      "word_count": 496
     },
     {
       "filename": "docs__en__build-with-claude__fallback-credit.md",
       "id": "docs/en/build-with-claude/fallback-credit",
-      "title": "Fallback credit",
+      "title": "Overview",
       "category": "core_documentation",
       "url": "https://platform.claude.com/docs/en/build-with-claude/fallback-credit",
       "headings": [
         {
-          "text": "The basic flow",
+          "text": "When to use fallback credit",
           "level": 2
         },
         {
-          "text": "Example",
+          "text": "What fallback credit does",
           "level": 2
         },
         {
-          "text": "Where it works",
+          "text": "Basic usage",
           "level": 2
         },
         {
-          "text": "Permitted fallback targets",
-          "level": 3
-        },
-        {
-          "text": "Checking that the credit applied",
+          "text": "Continue a partial response",
           "level": 2
         },
         {
-          "text": "When a retry is rejected",
+          "text": "Check that the credit applied",
+          "level": 2
+        },
+        {
+          "text": "Serve the retry when the token fails",
+          "level": 2
+        },
+        {
+          "text": "Considerations",
+          "level": 2
+        },
+        {
+          "text": "More on fallback credit",
           "level": 2
         },
         {
@@ -177298,7 +177608,11 @@
           "level": 2
         },
         {
-          "text": "Next steps",
+          "text": "Examples",
+          "level": 2
+        },
+        {
+          "text": "Related topics",
           "level": 2
         },
         {
@@ -177339,58 +177653,428 @@
         }
       ],
       "terms": {
-        "claude": 97,
-        "retry": 51,
-        "model": 49,
-        "token": 36,
-        "google": 32,
+        "claude": 73,
+        "model": 34,
+        "credit": 30,
         "fallback": 28,
-        "beta": 28,
-        "api": 27,
-        "header": 27,
-        "request": 25,
-        "opu": 22,
-        "fable": 20,
-        "cloud": 20,
-        "refusal": 20,
-        "title": 19,
-        "bedrock": 19,
-        "manag": 19,
-        "credit": 18,
-        "step": 18,
-        "amazon": 16,
-        "accordion": 16,
-        "refus": 15,
-        "field": 15,
-        "body": 14,
-        "platform": 13,
-        "shape": 11,
-        "redeem": 11,
-        "one": 11,
-        "cache": 10,
-        "only": 10,
-        "server": 10,
-        "send": 10,
-        "same": 10,
-        "message": 10,
-        "reject": 10,
-        "block": 10,
-        "caller": 9,
-        "must": 9,
-        "error": 9,
-        "match": 9,
-        "prompt": 8,
-        "mytho": 8,
-        "sonnet": 8,
-        "need": 8,
-        "tool": 8,
-        "run": 8,
+        "token": 23,
+        "beta": 22,
+        "retry": 21,
+        "google": 21,
+        "api": 20,
+        "fable": 16,
+        "bedrock": 15,
+        "manag": 14,
+        "opu": 13,
+        "cloud": 13,
+        "amazon": 12,
+        "platform": 11,
+        "card": 10,
+        "refusal": 8,
         "messag": 8,
-        "card": 8,
-        "build": 7,
-        "statu": 7
+        "tool": 8,
+        "cardgroup": 8,
+        "request": 7,
+        "statu": 7,
+        "mytho": 7,
+        "title": 6,
+        "http": 6,
+        "com": 6,
+        "doc": 6,
+        "build": 6,
+        "cache": 6,
+        "sonnet": 6,
+        "bound": 6,
+        "caller": 6,
+        "identity": 6,
+        "workspac": 6,
+        "anthropic": 6,
+        "send": 6,
+        "prompt": 6,
+        "sup": 6,
+        "without": 5,
+        "availability": 5,
+        "cost": 5,
+        "bill": 5,
+        "server": 5,
+        "read": 5,
+        "run": 5,
+        "icon": 5,
+        "href": 5,
+        "header": 5,
+        "refus": 4
       },
-      "word_count": 4264
+      "word_count": 2836
+    },
+    {
+      "filename": "docs__en__build-with-claude__fallback-credit__pricing.md",
+      "id": "docs/en/build-with-claude/fallback-credit/pricing",
+      "title": "Pricing",
+      "category": "core_documentation",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/fallback-credit/pricing",
+      "headings": [
+        {
+          "text": "Rates",
+          "level": 2
+        },
+        {
+          "text": "How usage is counted",
+          "level": 2
+        },
+        {
+          "text": "Worked example",
+          "level": 2
+        },
+        {
+          "text": "Controlling spend",
+          "level": 2
+        },
+        {
+          "text": "More on fallback credit",
+          "level": 2
+        },
+        {
+          "text": "Reference",
+          "level": 2
+        },
+        {
+          "text": "Examples",
+          "level": 2
+        }
+      ],
+      "terms": {
+        "claude": 27,
+        "credit": 21,
+        "fallback": 19,
+        "token": 17,
+        "retry": 14,
+        "model": 12,
+        "beta": 10,
+        "cache": 10,
+        "bill": 9,
+        "google": 9,
+        "card": 8,
+        "platform": 7,
+        "bedrock": 6,
+        "request": 6,
+        "read": 6,
+        "price": 6,
+        "refusal": 6,
+        "cardgroup": 6,
+        "title": 5,
+        "pric": 5,
+        "http": 5,
+        "com": 5,
+        "doc": 5,
+        "build": 5,
+        "amazon": 5,
+        "cloud": 5,
+        "manag": 5,
+        "refus": 5,
+        "opu": 4,
+        "tool": 4,
+        "reject": 4,
+        "icon": 4,
+        "href": 4,
+        "fable": 3,
+        "availability": 3,
+        "note": 3,
+        "bound": 3,
+        "caller": 3,
+        "identity": 3,
+        "workspac": 3,
+        "write": 3,
+        "count": 3,
+        "amount": 3,
+        "only": 3,
+        "prompt": 3,
+        "normal": 3,
+        "server": 3,
+        "col": 3,
+        "where": 2,
+        "response": 2
+      },
+      "word_count": 640
+    },
+    {
+      "filename": "docs__en__build-with-claude__fallback-credit__redemption.md",
+      "id": "docs/en/build-with-claude/fallback-credit/redemption",
+      "title": "Credit redemption",
+      "category": "core_documentation",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/fallback-credit/redemption",
+      "headings": [
+        {
+          "text": "Betas",
+          "level": 2
+        },
+        {
+          "text": "When a refusal has a token",
+          "level": 2
+        },
+        {
+          "text": "The token field",
+          "level": 2
+        },
+        {
+          "text": "Retry forms",
+          "level": 2
+        },
+        {
+          "text": "Content to send back",
+          "level": 3
+        },
+        {
+          "text": "Fields that must match",
+          "level": 2
+        },
+        {
+          "text": "Betas that must match",
+          "level": 3
+        },
+        {
+          "text": "Redemption modes",
+          "level": 2
+        },
+        {
+          "text": "Outcome",
+          "level": 2
+        },
+        {
+          "text": "Scope and lifetime",
+          "level": 2
+        },
+        {
+          "text": "Message threads",
+          "level": 2
+        },
+        {
+          "text": "Cloud platforms",
+          "level": 2
+        },
+        {
+          "text": "More on fallback credit",
+          "level": 2
+        },
+        {
+          "text": "Examples",
+          "level": 2
+        }
+      ],
+      "terms": {
+        "token": 37,
+        "claude": 34,
+        "retry": 24,
+        "model": 24,
+        "request": 21,
+        "fallback": 20,
+        "credit": 19,
+        "google": 19,
+        "beta": 15,
+        "platform": 13,
+        "cloud": 12,
+        "error": 12,
+        "api": 11,
+        "field": 11,
+        "bedrock": 10,
+        "manag": 10,
+        "refusal": 9,
+        "amazon": 9,
+        "send": 9,
+        "response": 9,
+        "only": 8,
+        "card": 8,
+        "must": 7,
+        "refus": 7,
+        "leave": 7,
+        "message": 7,
+        "reject": 7,
+        "bound": 6,
+        "return": 6,
+        "value": 6,
+        "continue": 6,
+        "redeem": 6,
+        "server": 6,
+        "tool": 6,
+        "thread": 6,
+        "title": 5,
+        "http": 5,
+        "com": 5,
+        "doc": 5,
+        "build": 5,
+        "caller": 5,
+        "identity": 5,
+        "one": 5,
+        "don": 5,
+        "yes": 5,
+        "both": 5,
+        "noth": 5,
+        "unchang": 5,
+        "continu": 5,
+        "block": 5
+      },
+      "word_count": 1575
+    },
+    {
+      "filename": "docs__en__build-with-claude__fallback-credit__troubleshooting.md",
+      "id": "docs/en/build-with-claude/fallback-credit/troubleshooting",
+      "title": "Troubleshooting",
+      "category": "core_documentation",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/fallback-credit/troubleshooting",
+      "headings": [
+        {
+          "text": "The refusal has no token",
+          "level": 2
+        },
+        {
+          "text": "The retry succeeded, and the cache was still billed as a write",
+          "level": 2
+        },
+        {
+          "text": "The bodies match, and the API says that they don\u2019t",
+          "level": 2
+        },
+        {
+          "text": "Both forms of the retry are rejected",
+          "level": 2
+        },
+        {
+          "text": "Errors",
+          "level": 2
+        },
+        {
+          "text": "Request doesn\u2019t match",
+          "level": 3
+        },
+        {
+          "text": "Token expired",
+          "level": 3
+        },
+        {
+          "text": "Model isn\u2019t permitted",
+          "level": 3
+        },
+        {
+          "text": "Response must be continued",
+          "level": 3
+        },
+        {
+          "text": "Output format rules out continuing",
+          "level": 3
+        },
+        {
+          "text": "Forced tool choice rules out continuing",
+          "level": 3
+        },
+        {
+          "text": "Fields must be left out",
+          "level": 3
+        },
+        {
+          "text": "Combined with `fallbacks`",
+          "level": 3
+        },
+        {
+          "text": "Token is malformed",
+          "level": 3
+        },
+        {
+          "text": "Wrong workspace",
+          "level": 3
+        },
+        {
+          "text": "Wrong organization",
+          "level": 3
+        },
+        {
+          "text": "Wrong platform",
+          "level": 3
+        },
+        {
+          "text": "Already redeemed",
+          "level": 3
+        },
+        {
+          "text": "Restricted sandbox",
+          "level": 3
+        },
+        {
+          "text": "Object form needs the beta",
+          "level": 3
+        },
+        {
+          "text": "Redemption is unavailable",
+          "level": 3
+        },
+        {
+          "text": "Debugging tips",
+          "level": 2
+        },
+        {
+          "text": "More on fallback credit",
+          "level": 2
+        },
+        {
+          "text": "Reference",
+          "level": 2
+        },
+        {
+          "text": "Examples",
+          "level": 2
+        }
+      ],
+      "terms": {
+        "token": 28,
+        "claude": 26,
+        "retry": 23,
+        "credit": 18,
+        "fallback": 17,
+        "request": 17,
+        "beta": 14,
+        "model": 14,
+        "without": 13,
+        "google": 11,
+        "platform": 10,
+        "send": 10,
+        "refusal": 9,
+        "card": 8,
+        "bedrock": 7,
+        "message": 7,
+        "amazon": 6,
+        "cloud": 6,
+        "manag": 6,
+        "same": 6,
+        "tool": 6,
+        "response": 6,
+        "cardgroup": 6,
+        "title": 5,
+        "http": 5,
+        "com": 5,
+        "doc": 5,
+        "build": 5,
+        "error": 5,
+        "match": 5,
+        "caller": 4,
+        "field": 4,
+        "read": 4,
+        "cache": 4,
+        "bill": 4,
+        "both": 4,
+        "reject": 4,
+        "resend": 4,
+        "refus": 4,
+        "another": 4,
+        "icon": 4,
+        "href": 4,
+        "fable": 3,
+        "api": 3,
+        "availability": 3,
+        "note": 3,
+        "bound": 3,
+        "identity": 3,
+        "workspac": 3,
+        "one": 3
+      },
+      "word_count": 1144
     },
     {
       "filename": "docs__en__build-with-claude__fast-mode.md",
@@ -177486,7 +178170,7 @@
         "mode": 53,
         "model": 44,
         "api": 28,
-        "request": 25,
+        "request": 24,
         "limit": 20,
         "opu": 19,
         "spe": 16,
@@ -177532,7 +178216,7 @@
         "capacity": 5,
         "tier": 5
       },
-      "word_count": 3280
+      "word_count": 3279
     },
     {
       "filename": "docs__en__build-with-claude__files.md",
@@ -177876,7 +178560,7 @@
         "codegroupitem": 4,
         "note": 4
       },
-      "word_count": 13563
+      "word_count": 13562
     },
     {
       "filename": "docs__en__build-with-claude__message-threads.md",
@@ -178423,29 +179107,29 @@
         }
       ],
       "terms": {
-        "tool": 64,
-        "claude": 53,
+        "tool": 66,
+        "claude": 55,
         "agent": 30,
-        "model": 24,
+        "model": 25,
         "run": 22,
         "request": 21,
         "session": 21,
         "api": 20,
         "let": 19,
-        "call": 17,
+        "call": 19,
+        "think": 18,
         "sdk": 16,
-        "each": 14,
+        "each": 15,
         "conversation": 14,
         "prompt": 14,
-        "think": 14,
         "server": 12,
         "code": 12,
         "mcp": 12,
         "messag": 11,
         "own": 11,
         "response": 11,
+        "result": 11,
         "compaction": 11,
-        "result": 10,
         "token": 10,
         "send": 10,
         "search": 10,
@@ -178455,17 +179139,17 @@
         "read": 9,
         "cache": 9,
         "cach": 9,
+        "before": 9,
+        "writ": 9,
         "sandbox": 9,
         "memory": 9,
         "one": 8,
+        "turn": 8,
         "helper": 8,
-        "before": 8,
         "block": 8,
         "stream": 8,
-        "writ": 8,
         "skill": 7,
         "message": 7,
-        "turn": 7,
         "keep": 7,
         "system": 7,
         "manag": 7,
@@ -178474,7 +179158,7 @@
         "data": 6,
         "chang": 6
       },
-      "word_count": 2659
+      "word_count": 2716
     },
     {
       "filename": "docs__en__build-with-claude__pdf-support.md",
@@ -178751,21 +179435,21 @@
         "preserv": 13,
         "prefix": 12,
         "fail": 12,
-        "conversation": 12,
         "message": 12,
+        "send": 11,
         "earlier": 11,
         "cloud": 11,
-        "send": 10,
+        "conversation": 11,
+        "back": 10,
         "google": 10,
         "code": 10,
         "error": 10,
-        "back": 9,
+        "turn": 9,
         "manag": 9,
         "reason": 9,
         "keep": 9,
         "doesn": 9,
         "accept": 9,
-        "turn": 8,
         "stable": 8,
         "only": 8,
         "see": 8,
@@ -178782,7 +179466,7 @@
         "statu": 6,
         "follow": 6
       },
-      "word_count": 2117
+      "word_count": 2118
     },
     {
       "filename": "docs__en__build-with-claude__preserved-thinking__change-tools-or-instructions.md",
@@ -179015,11 +179699,11 @@
         }
       ],
       "terms": {
-        "think": 68,
+        "think": 69,
         "block": 49,
         "error": 47,
+        "request": 31,
         "claude": 30,
-        "request": 30,
         "code": 25,
         "change": 25,
         "send": 22,
@@ -179028,8 +179712,8 @@
         "model": 16,
         "header": 15,
         "dropp": 15,
+        "message": 14,
         "every": 14,
-        "message": 13,
         "step": 13,
         "fix": 12,
         "each": 12,
@@ -179066,7 +179750,7 @@
         "such": 7,
         "title": 6
       },
-      "word_count": 3695
+      "word_count": 3699
     },
     {
       "filename": "docs__en__build-with-claude__preserved-thinking__prefix-checks.md",
@@ -179378,7 +180062,7 @@
         "cache": 264,
         "cach": 173,
         "block": 119,
-        "prompt": 118,
+        "prompt": 114,
         "mtok": 110,
         "claude": 109,
         "request": 109,
@@ -179407,6 +180091,7 @@
         "each": 26,
         "hit": 26,
         "turn": 25,
+        "context": 25,
         "see": 25,
         "chang": 24,
         "title": 23,
@@ -179415,7 +180100,6 @@
         "ttl": 22,
         "follow": 22,
         "cost": 21,
-        "context": 21,
         "explicit": 20,
         "lifetime": 20,
         "response": 20,
@@ -179664,7 +180348,7 @@
         "fac": 7,
         "section": 7
       },
-      "word_count": 10546
+      "word_count": 10544
     },
     {
       "filename": "docs__en__build-with-claude__prompt-engineering__overview.md",
@@ -179816,13 +180500,13 @@
         "tool": 17,
         "prompt": 14,
         "instruction": 14,
+        "model": 13,
         "run": 12,
-        "model": 12,
         "user": 12,
         "effort": 10,
         "work": 10,
-        "think": 10,
         "subagent": 10,
+        "think": 9,
         "context": 9,
         "see": 8,
         "reason": 8,
@@ -179947,12 +180631,12 @@
         "run": 19,
         "work": 17,
         "see": 16,
-        "block": 16,
         "task": 15,
-        "think": 15,
+        "block": 15,
         "call": 14,
         "long": 14,
         "ask": 14,
+        "think": 14,
         "system": 14,
         "each": 13,
         "message": 13,
@@ -179960,12 +180644,12 @@
         "cost": 11,
         "agent": 11,
         "chang": 10,
-        "keep": 10,
         "conversation": 9,
         "test": 9,
         "edit": 9,
         "level": 9,
         "one": 9,
+        "keep": 9,
         "append": 9,
         "only": 9,
         "whole": 9,
@@ -179986,7 +180670,7 @@
         "positiv": 7,
         "without": 7
       },
-      "word_count": 6980
+      "word_count": 6977
     },
     {
       "filename": "docs__en__build-with-claude__prompt-engineering__prompting-claude-fable-5-2.md",
@@ -180072,18 +180756,18 @@
         "earlier": 18,
         "where": 17,
         "code": 16,
-        "keep": 16,
         "cod": 15,
         "own": 15,
-        "think": 15,
+        "keep": 15,
         "token": 15,
         "see": 14,
         "run": 14,
         "long": 14,
         "need": 14,
         "ask": 14,
-        "block": 14,
+        "think": 14,
         "add": 13,
+        "block": 13,
         "report": 12,
         "such": 12,
         "about": 12,
@@ -180104,7 +180788,7 @@
         "description": 9,
         "remove": 9
       },
-      "word_count": 4149
+      "word_count": 4146
     },
     {
       "filename": "docs__en__build-with-claude__prompt-engineering__prompting-claude-haiku-5-5.md",
@@ -180153,8 +180837,8 @@
       "terms": {
         "prompt": 36,
         "claude": 30,
-        "think": 27,
         "haiku": 26,
+        "think": 26,
         "effort": 21,
         "text": 21,
         "request": 21,
@@ -180169,19 +180853,19 @@
         "conversation": 12,
         "reason": 10,
         "refusal": 10,
-        "keep": 10,
         "also": 10,
         "output": 9,
         "mid": 9,
         "chang": 9,
         "level": 9,
         "agent": 9,
+        "keep": 9,
         "return": 9,
-        "block": 9,
         "anthropic": 9,
         "test": 9,
         "off": 8,
         "add": 8,
+        "block": 8,
         "early": 7,
         "without": 7,
         "need": 7,
@@ -180202,7 +180886,7 @@
         "own": 5,
         "stopp": 5
       },
-      "word_count": 2149
+      "word_count": 2143
     },
     {
       "filename": "docs__en__build-with-claude__prompt-engineering__prompting-claude-opus-4-8.md",
@@ -180357,8 +181041,8 @@
       "terms": {
         "claude": 35,
         "opu": 27,
-        "think": 21,
         "prompt": 20,
+        "think": 20,
         "model": 20,
         "task": 15,
         "instruction": 13,
@@ -180406,7 +181090,7 @@
         "step": 4,
         "document": 4
       },
-      "word_count": 1815
+      "word_count": 1812
     },
     {
       "filename": "docs__en__build-with-claude__prompt-engineering__prompting-claude-opus-5-5.md",
@@ -180467,10 +181151,10 @@
       "terms": {
         "claude": 55,
         "opu": 50,
-        "model": 46,
-        "think": 43,
+        "model": 47,
+        "think": 42,
         "prompt": 35,
-        "tool": 29,
+        "tool": 28,
         "work": 27,
         "task": 25,
         "effort": 24,
@@ -180479,14 +181163,14 @@
         "user": 20,
         "instruction": 20,
         "see": 17,
-        "block": 17,
+        "block": 16,
         "updat": 15,
         "text": 15,
         "end": 14,
         "one": 14,
-        "keep": 14,
         "system": 13,
         "test": 13,
+        "keep": 13,
         "agent": 12,
         "long": 12,
         "progres": 11,
@@ -180497,7 +181181,6 @@
         "own": 11,
         "message": 11,
         "add": 11,
-        "call": 11,
         "chang": 10,
         "level": 10,
         "run": 10,
@@ -180506,6 +181189,7 @@
         "rather": 10,
         "still": 10,
         "reason": 10,
+        "call": 10,
         "input": 9,
         "token": 9,
         "without": 9,
@@ -180516,7 +181200,7 @@
         "also": 9,
         "need": 9
       },
-      "word_count": 4105
+      "word_count": 4100
     },
     {
       "filename": "docs__en__build-with-claude__prompt-engineering__prompting-claude-sonnet-5.md",
@@ -180690,7 +181374,7 @@
       ],
       "terms": {
         "model": 53,
-        "think": 49,
+        "think": 48,
         "effort": 47,
         "tool": 45,
         "task": 33,
@@ -180700,8 +181384,8 @@
         "user": 29,
         "request": 27,
         "sonnet": 24,
-        "block": 23,
         "json": 22,
+        "block": 22,
         "turn": 21,
         "without": 20,
         "text": 20,
@@ -180727,9 +181411,9 @@
         "adaptive": 12,
         "only": 12,
         "before": 11,
-        "keep": 11,
         "mid": 10,
         "check": 10,
+        "keep": 10,
         "first": 10,
         "result": 10,
         "updat": 9,
@@ -180740,121 +181424,65 @@
         "reason": 8,
         "test": 8
       },
-      "word_count": 3930
+      "word_count": 3927
     },
     {
       "filename": "docs__en__build-with-claude__refusals-and-fallback.md",
       "id": "docs/en/build-with-claude/refusals-and-fallback",
-      "title": "Refusals and fallback",
+      "title": "Overview",
       "category": "core_documentation",
       "url": "https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback",
       "headings": [
         {
-          "text": "What a refusal looks like",
+          "text": "When refusals and fallback affect you",
           "level": 2
         },
         {
-          "text": "Keep reasoning in thinking blocks",
-          "level": 3
-        },
-        {
-          "text": "How refusals are billed",
+          "text": "What refusals and fallback do",
           "level": 2
         },
         {
-          "text": "Picking a fallback approach",
+          "text": "What you\u2019ll see",
           "level": 2
         },
         {
-          "text": "Server-side fallback",
+          "text": "What to do",
           "level": 2
         },
         {
-          "text": "Making the request",
-          "level": 3
-        },
-        {
-          "text": "Naming your own fallback models",
-          "level": 3
-        },
-        {
-          "text": "What the response contains",
-          "level": 3
-        },
-        {
-          "text": "Continuing the conversation",
-          "level": 3
-        },
-        {
-          "text": "Streaming",
-          "level": 3
-        },
-        {
-          "text": "Non-streaming responses",
-          "level": 3
-        },
-        {
-          "text": "Declines during tool use",
-          "level": 3
-        },
-        {
-          "text": "Billing and rate limits",
-          "level": 3
-        },
-        {
-          "text": "Sticky routing",
-          "level": 3
-        },
-        {
-          "text": "Client-side fallback with the SDK middleware",
+          "text": "Managed Agents",
           "level": 2
         },
         {
-          "text": "Setting it up",
-          "level": 3
-        },
-        {
-          "text": "How it behaves",
-          "level": 3
-        },
-        {
-          "text": "Writing the retry yourself",
+          "text": "Best practices",
           "level": 2
         },
         {
-          "text": "Fallback for fast mode requests",
+          "text": "Considerations",
           "level": 2
         },
         {
-          "text": "With server-side fallback",
-          "level": 3
-        },
-        {
-          "text": "With the SDK middleware",
-          "level": 3
-        },
-        {
-          "text": "With a manual retry",
-          "level": 3
-        },
-        {
-          "text": "Claude Models on Google Cloud (Google managed) and Microsoft Foundry",
-          "level": 3
-        },
-        {
-          "text": "Which speed ran",
-          "level": 3
-        },
-        {
-          "text": "Refusals in Message Batches",
+          "text": "More on refusals and fallback",
           "level": 2
         },
         {
-          "text": "Common pitfalls",
+          "text": "Reference",
           "level": 2
         },
         {
-          "text": "Next steps",
+          "text": "Examples",
+          "level": 2
+        },
+        {
+          "text": "Learn more",
+          "level": 2
+        },
+        {
+          "text": "Related topics",
+          "level": 2
+        },
+        {
+          "text": "Footnotes",
           "level": 2
         },
         {
@@ -180891,58 +181519,1988 @@
         }
       ],
       "terms": {
-        "model": 138,
-        "claude": 127,
-        "fallback": 119,
-        "request": 97,
-        "refusal": 59,
-        "retry": 40,
-        "block": 38,
-        "api": 37,
-        "side": 29,
-        "fable": 28,
-        "server": 28,
-        "one": 25,
-        "declin": 25,
-        "middleware": 24,
-        "any": 24,
-        "output": 24,
-        "attempt": 24,
-        "opu": 22,
-        "bill": 22,
-        "mytho": 21,
-        "category": 21,
-        "credit": 21,
-        "each": 21,
-        "entry": 20,
-        "stream": 18,
-        "refus": 18,
-        "response": 17,
-        "sdk": 17,
-        "before": 17,
-        "mode": 17,
-        "anthropic": 16,
-        "fast": 16,
-        "haiku": 15,
-        "nam": 15,
-        "only": 15,
-        "spe": 15,
-        "turn": 15,
-        "send": 14,
-        "list": 14,
-        "keep": 14,
-        "sonnet": 13,
-        "google": 13,
-        "beta": 13,
-        "set": 13,
-        "limit": 13,
-        "every": 13,
-        "manag": 12,
-        "error": 12,
-        "field": 12,
-        "reason": 12
+        "claude": 103,
+        "refusal": 38,
+        "fallback": 37,
+        "model": 37,
+        "fable": 25,
+        "request": 19,
+        "api": 19,
+        "opu": 18,
+        "card": 18,
+        "mytho": 13,
+        "platform": 12,
+        "http": 11,
+        "com": 11,
+        "title": 10,
+        "another": 10,
+        "haiku": 10,
+        "manag": 10,
+        "cardgroup": 10,
+        "doc": 9,
+        "build": 9,
+        "answer": 9,
+        "sonnet": 9,
+        "retry": 9,
+        "icon": 9,
+        "href": 9,
+        "response": 8,
+        "each": 8,
+        "messag": 8,
+        "declin": 7,
+        "stable": 7,
+        "statu": 7,
+        "agent": 7,
+        "available": 7,
+        "bedrock": 6,
+        "google": 6,
+        "own": 6,
+        "refus": 6,
+        "bill": 6,
+        "respons": 5,
+        "one": 5,
+        "reason": 5,
+        "beta": 5,
+        "col": 5,
+        "reference": 5,
+        "get": 4,
+        "amazon": 4,
+        "cloud": 4,
+        "need": 4,
+        "usually": 4,
+        "fall": 4
       },
-      "word_count": 8052
+      "word_count": 1970
+    },
+    {
+      "filename": "docs__en__build-with-claude__refusals-and-fallback__client-side-fallback.md",
+      "id": "docs/en/build-with-claude/refusals-and-fallback/client-side-fallback",
+      "title": "Overview",
+      "category": "core_documentation",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/client-side-fallback",
+      "headings": [
+        {
+          "text": "When to use client-side fallback",
+          "level": 2
+        },
+        {
+          "text": "What client-side fallback does",
+          "level": 2
+        },
+        {
+          "text": "Basic usage",
+          "level": 2
+        },
+        {
+          "text": "Keep a conversation on the fallback model",
+          "level": 2
+        },
+        {
+          "text": "Stream through a fallback",
+          "level": 2
+        },
+        {
+          "text": "Considerations",
+          "level": 2
+        },
+        {
+          "text": "More on client-side fallback",
+          "level": 2
+        },
+        {
+          "text": "Reference",
+          "level": 2
+        },
+        {
+          "text": "Learn more",
+          "level": 2
+        },
+        {
+          "text": "Related topics",
+          "level": 2
+        },
+        {
+          "text": "Footnotes",
+          "level": 2
+        },
+        {
+          "text": "Availability",
+          "level": 2
+        },
+        {
+          "text": "API support",
+          "level": 3
+        },
+        {
+          "text": "Claude API, [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed), [Claude Models on Google Cloud (Google managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/google-managed), [Microsoft Foundry (hosted on Anthropic)](https://platform.claude.com/docs/en/build-with-claude/claude-in-microsoft-foundry)",
+          "level": 4
+        },
+        {
+          "text": "[Amazon Bedrock](https://platform.claude.com/docs/en/build-with-claude/claude-in-amazon-bedrock)",
+          "level": 4
+        },
+        {
+          "text": "[Amazon Bedrock (bedrock-runtime)](https://platform.claude.com/docs/en/build-with-claude/claude-on-amazon-bedrock-legacy)",
+          "level": 4
+        },
+        {
+          "text": "[Claude Platform on AWS](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws)",
+          "level": 4
+        },
+        {
+          "text": "[Microsoft Foundry (hosted on Azure)](https://platform.claude.com/docs/en/build-with-claude/claude-in-microsoft-foundry)",
+          "level": 4
+        }
+      ],
+      "terms": {
+        "claude": 68,
+        "fallback": 36,
+        "model": 26,
+        "client": 22,
+        "side": 20,
+        "beta": 17,
+        "fable": 16,
+        "api": 16,
+        "refusal": 12,
+        "sdk": 12,
+        "retry": 12,
+        "request": 12,
+        "opu": 12,
+        "middleware": 11,
+        "mytho": 10,
+        "platform": 8,
+        "messag": 8,
+        "cardgroup": 8,
+        "card": 8,
+        "haiku": 7,
+        "reference": 7,
+        "http": 6,
+        "statu": 6,
+        "sonnet": 6,
+        "bedrock": 6,
+        "google": 6,
+        "manag": 6,
+        "each": 6,
+        "stream": 6,
+        "codegroup": 6,
+        "title": 5,
+        "com": 5,
+        "list": 5,
+        "one": 5,
+        "doc": 4,
+        "refus": 4,
+        "amazon": 4,
+        "cloud": 4,
+        "call": 4,
+        "code": 4,
+        "retri": 4,
+        "answer": 4,
+        "every": 4,
+        "send": 4,
+        "conversation": 4,
+        "bill": 4,
+        "col": 4,
+        "icon": 4,
+        "href": 4,
+        "build": 3
+      },
+      "word_count": 2293
+    },
+    {
+      "filename": "docs__en__build-with-claude__refusals-and-fallback__client-side-fallback__reference.md",
+      "id": "docs/en/build-with-claude/refusals-and-fallback/client-side-fallback/reference",
+      "title": "Client-side fallback",
+      "category": "core_documentation",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/client-side-fallback/reference",
+      "headings": [
+        {
+          "text": "Names",
+          "level": 2
+        },
+        {
+          "text": "Options",
+          "level": 2
+        },
+        {
+          "text": "Requests that it handles",
+          "level": 2
+        },
+        {
+          "text": "Entries",
+          "level": 2
+        },
+        {
+          "text": "Non-streaming",
+          "level": 2
+        },
+        {
+          "text": "Streaming",
+          "level": 2
+        },
+        {
+          "text": "History",
+          "level": 2
+        },
+        {
+          "text": "Message threads",
+          "level": 2
+        },
+        {
+          "text": "State",
+          "level": 2
+        },
+        {
+          "text": "More on client-side fallback",
+          "level": 2
+        }
+      ],
+      "terms": {
+        "request": 22,
+        "claude": 21,
+        "fallback": 19,
+        "retry": 16,
+        "entry": 16,
+        "refusal": 15,
+        "model": 15,
+        "middleware": 14,
+        "token": 13,
+        "beta": 12,
+        "error": 12,
+        "block": 12,
+        "client": 11,
+        "sdk": 11,
+        "each": 9,
+        "state": 9,
+        "php": 9,
+        "list": 9,
+        "one": 8,
+        "side": 7,
+        "typescript": 7,
+        "send": 7,
+        "stream": 7,
+        "python": 6,
+        "java": 6,
+        "ruby": 6,
+        "every": 6,
+        "before": 6,
+        "through": 6,
+        "without": 6,
+        "other": 6,
+        "get": 6,
+        "fail": 6,
+        "platform": 5,
+        "option": 5,
+        "set": 5,
+        "message": 5,
+        "retri": 5,
+        "rais": 5,
+        "sent": 5,
+        "field": 5,
+        "return": 5,
+        "keep": 5,
+        "last": 5,
+        "com": 4,
+        "build": 4,
+        "api": 4,
+        "bedrock": 4,
+        "turn": 4,
+        "credit": 4
+      },
+      "word_count": 1316
+    },
+    {
+      "filename": "docs__en__build-with-claude__refusals-and-fallback__client-side-fallback__troubleshooting.md",
+      "id": "docs/en/build-with-claude/refusals-and-fallback/client-side-fallback/troubleshooting",
+      "title": "Troubleshooting",
+      "category": "core_documentation",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/client-side-fallback/troubleshooting",
+      "headings": [
+        {
+          "text": "The middleware never retries",
+          "level": 2
+        },
+        {
+          "text": "A stream ended in a refusal, with fallback models left",
+          "level": 2
+        },
+        {
+          "text": "Every turn goes to the first model again",
+          "level": 2
+        },
+        {
+          "text": "The SDK says that `fallbacks` isn\u2019t supported with the middleware",
+          "level": 2
+        },
+        {
+          "text": "The retry fails with a 400 error",
+          "level": 2
+        },
+        {
+          "text": "An entry\u2019s settings are ignored in a stream",
+          "level": 2
+        },
+        {
+          "text": "The SDK says that the state\u2019s index is out of bounds",
+          "level": 2
+        },
+        {
+          "text": "Debugging tips",
+          "level": 2
+        },
+        {
+          "text": "More on client-side fallback",
+          "level": 2
+        },
+        {
+          "text": "Reference",
+          "level": 2
+        }
+      ],
+      "terms": {
+        "claude": 20,
+        "fallback": 17,
+        "client": 11,
+        "beta": 10,
+        "side": 9,
+        "middleware": 9,
+        "model": 8,
+        "sdk": 8,
+        "refusal": 7,
+        "retry": 7,
+        "stream": 7,
+        "request": 7,
+        "reference": 5,
+        "each": 5,
+        "platform": 4,
+        "error": 4,
+        "list": 4,
+        "state": 4,
+        "cardgroup": 4,
+        "card": 4,
+        "title": 3,
+        "http": 3,
+        "com": 3,
+        "doc": 3,
+        "build": 3,
+        "fable": 3,
+        "mytho": 3,
+        "bedrock": 3,
+        "google": 3,
+        "turn": 3,
+        "send": 3,
+        "entry": 3,
+        "read": 3,
+        "troubleshoot": 2,
+        "fix": 2,
+        "opu": 2,
+        "amazon": 2,
+        "cloud": 2,
+        "manag": 2,
+        "call": 2,
+        "pas": 2,
+        "off": 2,
+        "without": 2,
+        "credit": 2,
+        "every": 2,
+        "same": 2,
+        "say": 2,
+        "remove": 2,
+        "nam": 2,
+        "value": 2
+      },
+      "word_count": 462
+    },
+    {
+      "filename": "docs__en__build-with-claude__refusals-and-fallback__examples.md",
+      "id": "docs/en/build-with-claude/refusals-and-fallback/examples",
+      "title": "All examples",
+      "category": "core_documentation",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/examples",
+      "headings": [],
+      "terms": {
+        "fallback": 13,
+        "claude": 12,
+        "card": 10,
+        "refusal": 8,
+        "request": 7,
+        "model": 7,
+        "title": 6,
+        "exampl": 6,
+        "http": 6,
+        "platform": 6,
+        "com": 6,
+        "retry": 6,
+        "refus": 6,
+        "doc": 5,
+        "build": 5,
+        "another": 5,
+        "icon": 5,
+        "href": 5,
+        "server": 4,
+        "batch": 4,
+        "stream": 3,
+        "reject": 3,
+        "credit": 3,
+        "result": 2,
+        "cardgroup": 2,
+        "detect": 2,
+        "send": 2,
+        "second": 2,
+        "response": 2,
+        "side": 2,
+        "find": 2,
+        "recover": 2,
+        "bill": 2,
+        "fable": 2,
+        "url": 1,
+        "description": 1,
+        "see": 1,
+        "handl": 1,
+        "sample": 1,
+        "col": 1,
+        "arrow": 1,
+        "clockwise": 1,
+        "own": 1,
+        "code": 1,
+        "keep": 1,
+        "conversation": 1,
+        "lightn": 1,
+        "show": 1,
+        "text": 1,
+        "mark": 1
+      },
+      "word_count": 168
+    },
+    {
+      "filename": "docs__en__build-with-claude__refusals-and-fallback__examples__recovering-from-a-rejected-fallback-credit-retry.md",
+      "id": "docs/en/build-with-claude/refusals-and-fallback/examples/recovering-from-a-rejected-fallback-credit-retry",
+      "title": "Recover a rejected retry",
+      "category": "core_documentation",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/examples/recovering-from-a-rejected-fallback-credit-retry",
+      "headings": [
+        {
+          "text": "Try three retries in order",
+          "level": 2
+        },
+        {
+          "text": "What you\u2019ll notice",
+          "level": 2
+        },
+        {
+          "text": "More on fallback credit",
+          "level": 2
+        },
+        {
+          "text": "Reference",
+          "level": 2
+        }
+      ],
+      "terms": {
+        "claude": 25,
+        "credit": 18,
+        "fallback": 14,
+        "retry": 10,
+        "token": 10,
+        "google": 9,
+        "platform": 8,
+        "beta": 8,
+        "card": 8,
+        "model": 7,
+        "bedrock": 6,
+        "cloud": 6,
+        "title": 5,
+        "http": 5,
+        "com": 5,
+        "doc": 5,
+        "build": 5,
+        "amazon": 5,
+        "manag": 5,
+        "error": 5,
+        "reject": 4,
+        "retri": 4,
+        "tool": 4,
+        "cardgroup": 4,
+        "icon": 4,
+        "href": 4,
+        "refusal": 3,
+        "step": 3,
+        "api": 3,
+        "server": 3,
+        "fable": 3,
+        "availability": 3,
+        "note": 3,
+        "bound": 3,
+        "caller": 3,
+        "identity": 3,
+        "workspac": 3,
+        "pric": 3,
+        "response": 3,
+        "redemption": 3,
+        "recover": 2,
+        "down": 2,
+        "through": 2,
+        "simpler": 2,
+        "without": 2,
+        "twice": 2,
+        "mytho": 2,
+        "opu": 2,
+        "bill": 2,
+        "another": 2
+      },
+      "word_count": 1921
+    },
+    {
+      "filename": "docs__en__build-with-claude__refusals-and-fallback__examples__retrying-a-refused-request-on-another-model.md",
+      "id": "docs/en/build-with-claude/refusals-and-fallback/examples/retrying-a-refused-request-on-another-model",
+      "title": "Retry on another model",
+      "category": "core_documentation",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/examples/retrying-a-refused-request-on-another-model",
+      "headings": [
+        {
+          "text": "Try each model in order",
+          "level": 2
+        },
+        {
+          "text": "Result",
+          "level": 2
+        },
+        {
+          "text": "What you\u2019ll notice",
+          "level": 2
+        },
+        {
+          "text": "More on refusals and fallback",
+          "level": 2
+        },
+        {
+          "text": "Reference",
+          "level": 2
+        }
+      ],
+      "terms": {
+        "claude": 31,
+        "refusal": 22,
+        "model": 21,
+        "fallback": 20,
+        "card": 14,
+        "request": 9,
+        "platform": 9,
+        "title": 8,
+        "http": 8,
+        "com": 8,
+        "doc": 8,
+        "build": 8,
+        "stable": 7,
+        "icon": 7,
+        "href": 7,
+        "retry": 6,
+        "another": 5,
+        "second": 5,
+        "reference": 5,
+        "declin": 4,
+        "each": 4,
+        "cardgroup": 4,
+        "file": 4,
+        "refus": 3,
+        "own": 3,
+        "fable": 3,
+        "mytho": 3,
+        "bedrock": 3,
+        "google": 3,
+        "manag": 3,
+        "return": 3,
+        "answer": 3,
+        "respons": 3,
+        "send": 2,
+        "opu": 2,
+        "haiku": 2,
+        "amazon": 2,
+        "cloud": 2,
+        "need": 2,
+        "prompt": 2,
+        "codegroup": 2,
+        "show": 2,
+        "setting": 2,
+        "change": 2,
+        "cache": 2,
+        "col": 2,
+        "pric": 2,
+        "troubleshoot": 2,
+        "categori": 2,
+        "fast": 2
+      },
+      "word_count": 1035
+    },
+    {
+      "filename": "docs__en__build-with-claude__refusals-and-fallback__examples__retrying-refused-batch-requests.md",
+      "id": "docs/en/build-with-claude/refusals-and-fallback/examples/retrying-refused-batch-requests",
+      "title": "Retry batch requests",
+      "category": "core_documentation",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/examples/retrying-refused-batch-requests",
+      "headings": [
+        {
+          "text": "Resubmit the refused requests",
+          "level": 2
+        },
+        {
+          "text": "What you\u2019ll notice",
+          "level": 2
+        }
+      ],
+      "terms": {
+        "claude": 16,
+        "request": 10,
+        "batch": 8,
+        "stable": 7,
+        "model": 6,
+        "retry": 4,
+        "refus": 4,
+        "refusal": 4,
+        "fallback": 3,
+        "result": 3,
+        "send": 3,
+        "another": 3,
+        "fable": 3,
+        "mytho": 3,
+        "bedrock": 3,
+        "google": 3,
+        "platform": 2,
+        "com": 2,
+        "second": 2,
+        "opu": 2,
+        "api": 2,
+        "amazon": 2,
+        "cloud": 2,
+        "manag": 2,
+        "one": 2,
+        "reason": 2,
+        "codegroup": 2,
+        "credit": 2,
+        "setting": 2,
+        "title": 1,
+        "url": 1,
+        "http": 1,
+        "doc": 1,
+        "build": 1,
+        "exampl": 1,
+        "description": 1,
+        "find": 1,
+        "featuremetadata": 1,
+        "supportedmodel": 1,
+        "sonnet": 1,
+        "haiku": 1,
+        "supportedplatform": 1,
+        "runtime": 1,
+        "aws": 1,
+        "anthropic": 1,
+        "microsoft": 1,
+        "foundry": 1,
+        "process": 1,
+        "run": 1,
+        "many": 1
+      },
+      "word_count": 989
+    },
+    {
+      "filename": "docs__en__build-with-claude__refusals-and-fallback__examples__streaming-a-response-with-server-side-fallback.md",
+      "id": "docs/en/build-with-claude/refusals-and-fallback/examples/streaming-a-response-with-server-side-fallback",
+      "title": "Stream with fallback",
+      "category": "core_documentation",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/examples/streaming-a-response-with-server-side-fallback",
+      "headings": [
+        {
+          "text": "Track the model through the stream",
+          "level": 2
+        },
+        {
+          "text": "Result",
+          "level": 2
+        },
+        {
+          "text": "What you\u2019ll notice",
+          "level": 2
+        },
+        {
+          "text": "More on server-side fallback",
+          "level": 2
+        },
+        {
+          "text": "Reference",
+          "level": 2
+        }
+      ],
+      "terms": {
+        "fallback": 26,
+        "claude": 22,
+        "server": 15,
+        "side": 15,
+        "model": 15,
+        "card": 10,
+        "refusal": 8,
+        "stream": 7,
+        "title": 6,
+        "response": 6,
+        "http": 6,
+        "platform": 6,
+        "com": 6,
+        "doc": 6,
+        "build": 6,
+        "request": 6,
+        "text": 5,
+        "icon": 5,
+        "href": 5,
+        "cardgroup": 4,
+        "another": 3,
+        "beta": 3,
+        "fable": 3,
+        "api": 3,
+        "after": 3,
+        "already": 3,
+        "each": 3,
+        "block": 3,
+        "respons": 3,
+        "where": 2,
+        "tak": 2,
+        "answer": 2,
+        "mytho": 2,
+        "opu": 2,
+        "refus": 2,
+        "arriv": 2,
+        "handover": 2,
+        "through": 2,
+        "codegroup": 2,
+        "col": 2,
+        "pric": 2,
+        "attempt": 2,
+        "troubleshoot": 2,
+        "back": 2,
+        "field": 2,
+        "file": 2,
+        "url": 1,
+        "exampl": 1,
+        "description": 1,
+        "show": 1
+      },
+      "word_count": 1062
+    },
+    {
+      "filename": "docs__en__build-with-claude__refusals-and-fallback__pricing.md",
+      "id": "docs/en/build-with-claude/refusals-and-fallback/pricing",
+      "title": "Pricing",
+      "category": "core_documentation",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/pricing",
+      "headings": [
+        {
+          "text": "Rates",
+          "level": 2
+        },
+        {
+          "text": "How usage is counted",
+          "level": 2
+        },
+        {
+          "text": "Worked example",
+          "level": 2
+        },
+        {
+          "text": "Controlling spend",
+          "level": 2
+        },
+        {
+          "text": "More on refusals and fallback",
+          "level": 2
+        },
+        {
+          "text": "Reference",
+          "level": 2
+        },
+        {
+          "text": "Examples",
+          "level": 2
+        }
+      ],
+      "terms": {
+        "claude": 32,
+        "refusal": 30,
+        "fallback": 25,
+        "model": 23,
+        "card": 14,
+        "platform": 10,
+        "com": 9,
+        "bill": 9,
+        "title": 8,
+        "http": 8,
+        "doc": 8,
+        "build": 8,
+        "retry": 8,
+        "any": 8,
+        "request": 8,
+        "output": 8,
+        "stable": 7,
+        "token": 7,
+        "icon": 7,
+        "href": 7,
+        "pric": 6,
+        "another": 6,
+        "cardgroup": 6,
+        "input": 5,
+        "before": 5,
+        "each": 5,
+        "reference": 5,
+        "opu": 4,
+        "charge": 4,
+        "categori": 4,
+        "file": 4,
+        "fable": 3,
+        "mytho": 3,
+        "bedrock": 3,
+        "google": 3,
+        "manag": 3,
+        "category": 3,
+        "one": 3,
+        "conversation": 3,
+        "credit": 3,
+        "side": 3,
+        "attempt": 3,
+        "declin": 3,
+        "answer": 3,
+        "per": 3,
+        "million": 3,
+        "send": 3,
+        "fix": 3,
+        "col": 3,
+        "respons": 3
+      },
+      "word_count": 680
+    },
+    {
+      "filename": "docs__en__build-with-claude__refusals-and-fallback__reference.md",
+      "id": "docs/en/build-with-claude/refusals-and-fallback/reference",
+      "title": "Overview",
+      "category": "core_documentation",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/reference",
+      "headings": [],
+      "terms": {
+        "fallback": 27,
+        "claude": 18,
+        "refusal": 17,
+        "card": 16,
+        "platform": 10,
+        "title": 9,
+        "http": 9,
+        "com": 9,
+        "doc": 9,
+        "build": 9,
+        "reference": 8,
+        "icon": 8,
+        "file": 8,
+        "href": 8,
+        "side": 6,
+        "each": 5,
+        "credit": 4,
+        "respons": 4,
+        "model": 4,
+        "request": 4,
+        "server": 4,
+        "field": 3,
+        "rul": 3,
+        "mode": 3,
+        "handle": 2,
+        "cardgroup": 2,
+        "categori": 2,
+        "fast": 2,
+        "attempt": 2,
+        "back": 2,
+        "client": 2,
+        "retry": 2,
+        "redemption": 2,
+        "url": 1,
+        "description": 1,
+        "look": 1,
+        "limit": 1,
+        "see": 1,
+        "col": 1,
+        "arriv": 1,
+        "show": 1,
+        "batch": 1,
+        "thread": 1,
+        "compaction": 1,
+        "manag": 1,
+        "agent": 1,
+        "value": 1,
+        "category": 1,
+        "cover": 1,
+        "return": 1
+      },
+      "word_count": 241
+    },
+    {
+      "filename": "docs__en__build-with-claude__refusals-and-fallback__reference__categories.md",
+      "id": "docs/en/build-with-claude/refusals-and-fallback/reference/categories",
+      "title": "Categories",
+      "category": "core_documentation",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/reference/categories",
+      "headings": [
+        {
+          "text": "Values",
+          "level": 2
+        },
+        {
+          "text": "Handling by category",
+          "level": 2
+        },
+        {
+          "text": "Categories by model",
+          "level": 2
+        },
+        {
+          "text": "Security and life sciences work",
+          "level": 2
+        },
+        {
+          "text": "Cryptography research",
+          "level": 2
+        },
+        {
+          "text": "Reasoning extraction",
+          "level": 2
+        },
+        {
+          "text": "More on refusals and fallback",
+          "level": 2
+        },
+        {
+          "text": "More reference",
+          "level": 2
+        },
+        {
+          "text": "Examples",
+          "level": 2
+        }
+      ],
+      "terms": {
+        "claude": 54,
+        "refusal": 25,
+        "fallback": 22,
+        "model": 21,
+        "card": 14,
+        "platform": 9,
+        "com": 9,
+        "request": 9,
+        "title": 8,
+        "http": 8,
+        "doc": 8,
+        "build": 8,
+        "category": 8,
+        "fable": 8,
+        "opu": 8,
+        "mytho": 7,
+        "stable": 7,
+        "icon": 7,
+        "href": 7,
+        "reference": 6,
+        "reason": 6,
+        "cardgroup": 6,
+        "categori": 5,
+        "retry": 5,
+        "program": 5,
+        "manag": 4,
+        "own": 4,
+        "refus": 4,
+        "work": 4,
+        "another": 4,
+        "each": 3,
+        "sonnet": 3,
+        "haiku": 3,
+        "bedrock": 3,
+        "google": 3,
+        "valu": 3,
+        "block": 3,
+        "prompt": 3,
+        "show": 3,
+        "safeguard": 3,
+        "pric": 3,
+        "verification": 3,
+        "cryptography": 3,
+        "ask": 3,
+        "think": 3,
+        "word": 3,
+        "answer": 3,
+        "tool": 3,
+        "exampl": 3,
+        "col": 3
+      },
+      "word_count": 818
+    },
+    {
+      "filename": "docs__en__build-with-claude__refusals-and-fallback__reference__fallback-models.md",
+      "id": "docs/en/build-with-claude/refusals-and-fallback/reference/fallback-models",
+      "title": "Fallback models",
+      "category": "core_documentation",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/reference/fallback-models",
+      "headings": [
+        {
+          "text": "Permitted fallback models",
+          "level": 2
+        },
+        {
+          "text": "Look up the list",
+          "level": 2
+        },
+        {
+          "text": "Thinking blocks",
+          "level": 2
+        },
+        {
+          "text": "Settings to change in your own retry",
+          "level": 2
+        },
+        {
+          "text": "Later turns",
+          "level": 2
+        },
+        {
+          "text": "More on refusals and fallback",
+          "level": 2
+        },
+        {
+          "text": "More reference",
+          "level": 2
+        },
+        {
+          "text": "Examples",
+          "level": 2
+        }
+      ],
+      "terms": {
+        "claude": 56,
+        "model": 41,
+        "fallback": 37,
+        "refusal": 23,
+        "request": 15,
+        "retry": 15,
+        "card": 14,
+        "platform": 12,
+        "credit": 10,
+        "sonnet": 9,
+        "token": 9,
+        "title": 8,
+        "http": 8,
+        "com": 8,
+        "doc": 8,
+        "build": 8,
+        "fable": 7,
+        "opu": 7,
+        "stable": 7,
+        "list": 7,
+        "only": 7,
+        "leave": 7,
+        "icon": 7,
+        "href": 7,
+        "reference": 6,
+        "api": 6,
+        "google": 6,
+        "send": 6,
+        "read": 6,
+        "cardgroup": 6,
+        "haiku": 5,
+        "cloud": 5,
+        "manag": 5,
+        "permitt": 5,
+        "side": 5,
+        "return": 5,
+        "field": 5,
+        "think": 5,
+        "block": 5,
+        "keep": 5,
+        "refus": 4,
+        "change": 4,
+        "bedrock": 4,
+        "accept": 4,
+        "declin": 4,
+        "own": 4,
+        "fast": 4,
+        "mode": 4,
+        "message": 4,
+        "another": 4
+      },
+      "word_count": 1024
+    },
+    {
+      "filename": "docs__en__build-with-claude__refusals-and-fallback__reference__fast-mode.md",
+      "id": "docs/en/build-with-claude/refusals-and-fallback/reference/fast-mode",
+      "title": "Fast mode",
+      "category": "core_documentation",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/reference/fast-mode",
+      "headings": [
+        {
+          "text": "Server-side fallback",
+          "level": 2
+        },
+        {
+          "text": "Client-side fallback",
+          "level": 2
+        },
+        {
+          "text": "Your own retry",
+          "level": 2
+        },
+        {
+          "text": "Cloud platforms",
+          "level": 2
+        },
+        {
+          "text": "Which speed ran",
+          "level": 2
+        },
+        {
+          "text": "More on refusals and fallback",
+          "level": 2
+        },
+        {
+          "text": "More reference",
+          "level": 2
+        },
+        {
+          "text": "Examples",
+          "level": 2
+        }
+      ],
+      "terms": {
+        "claude": 33,
+        "fallback": 23,
+        "model": 22,
+        "refusal": 21,
+        "fast": 16,
+        "card": 14,
+        "request": 12,
+        "mode": 11,
+        "platform": 11,
+        "spe": 11,
+        "title": 8,
+        "http": 8,
+        "com": 8,
+        "doc": 8,
+        "build": 8,
+        "standard": 8,
+        "retry": 8,
+        "stable": 7,
+        "entry": 7,
+        "icon": 7,
+        "href": 7,
+        "set": 6,
+        "cardgroup": 6,
+        "reference": 5,
+        "run": 5,
+        "google": 5,
+        "refus": 5,
+        "send": 5,
+        "attempt": 4,
+        "each": 4,
+        "opu": 4,
+        "cloud": 4,
+        "manag": 4,
+        "return": 4,
+        "error": 4,
+        "own": 4,
+        "keep": 4,
+        "another": 4,
+        "fable": 3,
+        "mytho": 3,
+        "bedrock": 3,
+        "side": 3,
+        "limit": 3,
+        "beta": 3,
+        "only": 3,
+        "get": 3,
+        "client": 3,
+        "field": 3,
+        "col": 3,
+        "respons": 3
+      },
+      "word_count": 1210
+    },
+    {
+      "filename": "docs__en__build-with-claude__refusals-and-fallback__reference__responses.md",
+      "id": "docs/en/build-with-claude/refusals-and-fallback/reference/responses",
+      "title": "Responses",
+      "category": "core_documentation",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/reference/responses",
+      "headings": [
+        {
+          "text": "Stop details",
+          "level": 2
+        },
+        {
+          "text": "When a refusal arrives",
+          "level": 2
+        },
+        {
+          "text": "Kinds of decline",
+          "level": 2
+        },
+        {
+          "text": "Continuing after a refusal",
+          "level": 2
+        },
+        {
+          "text": "Batch requests",
+          "level": 2
+        },
+        {
+          "text": "Message threads",
+          "level": 2
+        },
+        {
+          "text": "Compaction",
+          "level": 2
+        },
+        {
+          "text": "Structured outputs",
+          "level": 2
+        },
+        {
+          "text": "Managed Agents",
+          "level": 2
+        },
+        {
+          "text": "More on refusals and fallback",
+          "level": 2
+        },
+        {
+          "text": "More reference",
+          "level": 2
+        },
+        {
+          "text": "Examples",
+          "level": 2
+        }
+      ],
+      "terms": {
+        "refusal": 37,
+        "claude": 32,
+        "fallback": 26,
+        "request": 19,
+        "model": 17,
+        "card": 14,
+        "reference": 10,
+        "platform": 9,
+        "com": 9,
+        "refus": 9,
+        "title": 8,
+        "http": 8,
+        "doc": 8,
+        "build": 8,
+        "thread": 7,
+        "stable": 7,
+        "one": 7,
+        "declin": 7,
+        "turn": 7,
+        "icon": 7,
+        "href": 7,
+        "api": 6,
+        "another": 6,
+        "cardgroup": 6,
+        "batch": 5,
+        "manag": 5,
+        "see": 5,
+        "error": 5,
+        "retry": 5,
+        "agent": 4,
+        "response": 4,
+        "don": 4,
+        "each": 4,
+        "keep": 4,
+        "tool": 4,
+        "summary": 4,
+        "respons": 3,
+        "arriv": 3,
+        "compaction": 3,
+        "fable": 3,
+        "mytho": 3,
+        "bedrock": 3,
+        "google": 3,
+        "categori": 3,
+        "reason": 3,
+        "credit": 3,
+        "only": 3,
+        "before": 3,
+        "output": 3,
+        "block": 3
+      },
+      "word_count": 979
+    },
+    {
+      "filename": "docs__en__build-with-claude__refusals-and-fallback__server-side-fallback.md",
+      "id": "docs/en/build-with-claude/refusals-and-fallback/server-side-fallback",
+      "title": "Overview",
+      "category": "core_documentation",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/server-side-fallback",
+      "headings": [
+        {
+          "text": "When to use server-side fallback",
+          "level": 2
+        },
+        {
+          "text": "What server-side fallback does",
+          "level": 2
+        },
+        {
+          "text": "Basic usage",
+          "level": 2
+        },
+        {
+          "text": "Name your own fallback models",
+          "level": 2
+        },
+        {
+          "text": "Check which model answered",
+          "level": 2
+        },
+        {
+          "text": "Continue the conversation",
+          "level": 2
+        },
+        {
+          "text": "Considerations",
+          "level": 2
+        },
+        {
+          "text": "More on server-side fallback",
+          "level": 2
+        },
+        {
+          "text": "Reference",
+          "level": 2
+        },
+        {
+          "text": "Examples",
+          "level": 2
+        },
+        {
+          "text": "Learn more",
+          "level": 2
+        },
+        {
+          "text": "Availability",
+          "level": 2
+        },
+        {
+          "text": "API support",
+          "level": 3
+        },
+        {
+          "text": "Claude API, [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed)",
+          "level": 4
+        },
+        {
+          "text": "Required beta headers",
+          "level": 3
+        }
+      ],
+      "terms": {
+        "fallback": 54,
+        "model": 47,
+        "claude": 37,
+        "side": 27,
+        "server": 25,
+        "request": 22,
+        "api": 14,
+        "refusal": 12,
+        "card": 12,
+        "beta": 11,
+        "response": 9,
+        "fable": 9,
+        "http": 8,
+        "platform": 8,
+        "com": 8,
+        "answer": 8,
+        "cardgroup": 8,
+        "title": 7,
+        "send": 7,
+        "each": 7,
+        "declin": 7,
+        "attempt": 7,
+        "stream": 7,
+        "doc": 6,
+        "build": 6,
+        "refus": 6,
+        "one": 6,
+        "back": 6,
+        "icon": 6,
+        "href": 6,
+        "retry": 5,
+        "another": 5,
+        "opu": 5,
+        "app": 5,
+        "mytho": 4,
+        "manag": 4,
+        "want": 4,
+        "first": 4,
+        "list": 4,
+        "turn": 4,
+        "limit": 4,
+        "codegroup": 4,
+        "own": 4,
+        "bill": 4,
+        "pric": 4,
+        "col": 4,
+        "anthropic": 3,
+        "same": 3,
+        "get": 3,
+        "sdk": 3
+      },
+      "word_count": 1895
+    },
+    {
+      "filename": "docs__en__build-with-claude__refusals-and-fallback__server-side-fallback__pricing.md",
+      "id": "docs/en/build-with-claude/refusals-and-fallback/server-side-fallback/pricing",
+      "title": "Pricing",
+      "category": "core_documentation",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/server-side-fallback/pricing",
+      "headings": [
+        {
+          "text": "Rates",
+          "level": 2
+        },
+        {
+          "text": "How usage is counted",
+          "level": 2
+        },
+        {
+          "text": "Controlling spend",
+          "level": 2
+        },
+        {
+          "text": "More on server-side fallback",
+          "level": 2
+        },
+        {
+          "text": "Reference",
+          "level": 2
+        },
+        {
+          "text": "Examples",
+          "level": 2
+        }
+      ],
+      "terms": {
+        "fallback": 28,
+        "claude": 22,
+        "server": 15,
+        "side": 15,
+        "model": 14,
+        "attempt": 11,
+        "card": 10,
+        "title": 6,
+        "pric": 6,
+        "http": 6,
+        "platform": 6,
+        "com": 6,
+        "doc": 6,
+        "build": 6,
+        "refusal": 6,
+        "request": 6,
+        "response": 6,
+        "stream": 6,
+        "cardgroup": 6,
+        "bill": 5,
+        "icon": 5,
+        "href": 5,
+        "each": 4,
+        "declin": 4,
+        "output": 4,
+        "token": 4,
+        "beta": 3,
+        "fable": 3,
+        "api": 3,
+        "answer": 3,
+        "sticky": 3,
+        "rout": 3,
+        "count": 3,
+        "entry": 3,
+        "turn": 3,
+        "set": 3,
+        "col": 3,
+        "respons": 3,
+        "where": 2,
+        "report": 2,
+        "mytho": 2,
+        "opu": 2,
+        "yes": 2,
+        "only": 2,
+        "return": 2,
+        "read": 2,
+        "follow": 2,
+        "text": 2,
+        "first": 2,
+        "show": 2
+      },
+      "word_count": 544
+    },
+    {
+      "filename": "docs__en__build-with-claude__refusals-and-fallback__server-side-fallback__requests.md",
+      "id": "docs/en/build-with-claude/refusals-and-fallback/server-side-fallback/requests",
+      "title": "Server-side requests",
+      "category": "core_documentation",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/server-side-fallback/requests",
+      "headings": [
+        {
+          "text": "The `fallbacks` field",
+          "level": 2
+        },
+        {
+          "text": "Default routing",
+          "level": 2
+        },
+        {
+          "text": "Lists",
+          "level": 2
+        },
+        {
+          "text": "Settings for each attempt",
+          "level": 2
+        },
+        {
+          "text": "Betas",
+          "level": 2
+        },
+        {
+          "text": "Other features",
+          "level": 2
+        },
+        {
+          "text": "More on server-side fallback",
+          "level": 2
+        },
+        {
+          "text": "More reference",
+          "level": 2
+        },
+        {
+          "text": "Examples",
+          "level": 2
+        }
+      ],
+      "terms": {
+        "model": 39,
+        "fallback": 38,
+        "claude": 26,
+        "request": 20,
+        "each": 17,
+        "server": 15,
+        "side": 15,
+        "entry": 15,
+        "refusal": 14,
+        "error": 13,
+        "field": 12,
+        "attempt": 11,
+        "card": 10,
+        "beta": 8,
+        "tool": 8,
+        "stream": 8,
+        "other": 7,
+        "response": 7,
+        "return": 7,
+        "accept": 7,
+        "title": 6,
+        "http": 6,
+        "platform": 6,
+        "com": 6,
+        "doc": 6,
+        "build": 6,
+        "doesn": 6,
+        "default": 6,
+        "one": 6,
+        "list": 6,
+        "must": 6,
+        "after": 6,
+        "cardgroup": 6,
+        "setting": 5,
+        "fall": 5,
+        "back": 5,
+        "rout": 5,
+        "set": 5,
+        "run": 5,
+        "value": 5,
+        "icon": 5,
+        "href": 5,
+        "resolve": 4,
+        "sonnet": 4,
+        "api": 4,
+        "without": 4,
+        "every": 4,
+        "support": 4,
+        "count": 4,
+        "token": 4
+      },
+      "word_count": 1177
+    },
+    {
+      "filename": "docs__en__build-with-claude__refusals-and-fallback__server-side-fallback__responses.md",
+      "id": "docs/en/build-with-claude/refusals-and-fallback/server-side-fallback/responses",
+      "title": "Server-side responses",
+      "category": "core_documentation",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/server-side-fallback/responses",
+      "headings": [
+        {
+          "text": "Which model answered",
+          "level": 2
+        },
+        {
+          "text": "The `fallback` block",
+          "level": 2
+        },
+        {
+          "text": "Non-streaming responses",
+          "level": 2
+        },
+        {
+          "text": "Streaming responses",
+          "level": 2
+        },
+        {
+          "text": "Tool use",
+          "level": 2
+        },
+        {
+          "text": "When no fallback runs",
+          "level": 2
+        },
+        {
+          "text": "Send the turn back",
+          "level": 2
+        },
+        {
+          "text": "Sticky routing",
+          "level": 2
+        },
+        {
+          "text": "Rate limits",
+          "level": 2
+        },
+        {
+          "text": "More on server-side fallback",
+          "level": 2
+        },
+        {
+          "text": "More reference",
+          "level": 2
+        },
+        {
+          "text": "Examples",
+          "level": 2
+        }
+      ],
+      "terms": {
+        "model": 40,
+        "fallback": 39,
+        "block": 27,
+        "claude": 22,
+        "request": 21,
+        "server": 17,
+        "side": 14,
+        "refusal": 14,
+        "stream": 14,
+        "tool": 10,
+        "card": 10,
+        "entry": 9,
+        "attempt": 8,
+        "response": 7,
+        "after": 7,
+        "one": 7,
+        "title": 6,
+        "respons": 6,
+        "http": 6,
+        "platform": 6,
+        "com": 6,
+        "doc": 6,
+        "build": 6,
+        "turn": 6,
+        "answer": 6,
+        "each": 6,
+        "rout": 6,
+        "run": 6,
+        "start": 6,
+        "before": 6,
+        "open": 6,
+        "last": 6,
+        "cardgroup": 6,
+        "send": 5,
+        "return": 5,
+        "declin": 5,
+        "limit": 5,
+        "icon": 5,
+        "href": 5,
+        "back": 4,
+        "beta": 4,
+        "api": 4,
+        "same": 4,
+        "sticky": 4,
+        "first": 4,
+        "partway": 4,
+        "through": 4,
+        "continu": 4,
+        "only": 4,
+        "isn": 4
+      },
+      "word_count": 1216
+    },
+    {
+      "filename": "docs__en__build-with-claude__refusals-and-fallback__server-side-fallback__troubleshooting.md",
+      "id": "docs/en/build-with-claude/refusals-and-fallback/server-side-fallback/troubleshooting",
+      "title": "Troubleshooting",
+      "category": "core_documentation",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/server-side-fallback/troubleshooting",
+      "headings": [
+        {
+          "text": "The response is still a refusal",
+          "level": 2
+        },
+        {
+          "text": "The fallback model answers, and there\u2019s no `fallback` block",
+          "level": 2
+        },
+        {
+          "text": "The stream names the wrong model",
+          "level": 2
+        },
+        {
+          "text": "The fallback answer ignored my effort or thinking setting",
+          "level": 2
+        },
+        {
+          "text": "A rate limit or overload error came back",
+          "level": 2
+        },
+        {
+          "text": "Errors",
+          "level": 2
+        },
+        {
+          "text": "Beta is missing",
+          "level": 3
+        },
+        {
+          "text": "Model isn\u2019t a permitted fallback",
+          "level": 3
+        },
+        {
+          "text": "Model has no fallback models",
+          "level": 3
+        },
+        {
+          "text": "Model is listed twice",
+          "level": 3
+        },
+        {
+          "text": "List is too long",
+          "level": 3
+        },
+        {
+          "text": "Value isn\u2019t a list",
+          "level": 3
+        },
+        {
+          "text": "Entry has an unsupported field",
+          "level": 3
+        },
+        {
+          "text": "Entry sets `between_tools`",
+          "level": 3
+        },
+        {
+          "text": "Override isn\u2019t valid",
+          "level": 3
+        },
+        {
+          "text": "Batch request",
+          "level": 3
+        },
+        {
+          "text": "Microsoft Foundry request",
+          "level": 3
+        },
+        {
+          "text": "Fallback block isn\u2019t accepted",
+          "level": 3
+        },
+        {
+          "text": "Debugging tips",
+          "level": 2
+        },
+        {
+          "text": "More on server-side fallback",
+          "level": 2
+        },
+        {
+          "text": "Reference",
+          "level": 2
+        },
+        {
+          "text": "Examples",
+          "level": 2
+        }
+      ],
+      "terms": {
+        "fallback": 39,
+        "model": 32,
+        "request": 24,
+        "claude": 23,
+        "side": 17,
+        "server": 15,
+        "entry": 12,
+        "refusal": 10,
+        "list": 10,
+        "card": 10,
+        "field": 8,
+        "beta": 8,
+        "set": 8,
+        "stream": 8,
+        "platform": 7,
+        "response": 7,
+        "title": 6,
+        "http": 6,
+        "com": 6,
+        "doc": 6,
+        "build": 6,
+        "send": 6,
+        "block": 6,
+        "isn": 6,
+        "retry": 6,
+        "cardgroup": 6,
+        "each": 5,
+        "another": 5,
+        "icon": 5,
+        "href": 5,
+        "respons": 4,
+        "error": 4,
+        "nam": 4,
+        "attempt": 4,
+        "remove": 4,
+        "batch": 4,
+        "back": 3,
+        "fable": 3,
+        "read": 3,
+        "rate": 3,
+        "limit": 3,
+        "answer": 3,
+        "value": 3,
+        "setting": 3,
+        "client": 3,
+        "one": 3,
+        "entri": 3,
+        "col": 3,
+        "troubleshoot": 2,
+        "fall": 2
+      },
+      "word_count": 957
+    },
+    {
+      "filename": "docs__en__build-with-claude__refusals-and-fallback__troubleshooting.md",
+      "id": "docs/en/build-with-claude/refusals-and-fallback/troubleshooting",
+      "title": "Troubleshooting",
+      "category": "core_documentation",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/troubleshooting",
+      "headings": [
+        {
+          "text": "The response is empty, and no error was raised",
+          "level": 2
+        },
+        {
+          "text": "A benign request was declined",
+          "level": 2
+        },
+        {
+          "text": "Every later turn of the conversation is declined",
+          "level": 2
+        },
+        {
+          "text": "Requests are declined with `reasoning_extraction`",
+          "level": 2
+        },
+        {
+          "text": "`category` and `explanation` are `null`",
+          "level": 2
+        },
+        {
+          "text": "Fallback is set up, and a refusal still came back",
+          "level": 2
+        },
+        {
+          "text": "Batch results show no errors, and some have no answer",
+          "level": 2
+        },
+        {
+          "text": "Debugging tips",
+          "level": 2
+        },
+        {
+          "text": "More on refusals and fallback",
+          "level": 2
+        },
+        {
+          "text": "Reference",
+          "level": 2
+        },
+        {
+          "text": "Examples",
+          "level": 2
+        }
+      ],
+      "terms": {
+        "claude": 31,
+        "refusal": 28,
+        "fallback": 26,
+        "model": 23,
+        "request": 16,
+        "card": 14,
+        "retry": 10,
+        "platform": 9,
+        "com": 9,
+        "title": 8,
+        "http": 8,
+        "doc": 8,
+        "build": 8,
+        "declin": 8,
+        "another": 8,
+        "stable": 7,
+        "category": 7,
+        "icon": 7,
+        "href": 7,
+        "refus": 6,
+        "cardgroup": 6,
+        "response": 5,
+        "reference": 5,
+        "side": 4,
+        "categori": 4,
+        "thread": 4,
+        "show": 4,
+        "batch": 4,
+        "each": 4,
+        "file": 4,
+        "empty": 3,
+        "respons": 3,
+        "fable": 3,
+        "mytho": 3,
+        "bedrock": 3,
+        "google": 3,
+        "manag": 3,
+        "check": 3,
+        "read": 3,
+        "own": 3,
+        "work": 3,
+        "turn": 3,
+        "conversation": 3,
+        "answer": 3,
+        "still": 3,
+        "message": 3,
+        "exampl": 3,
+        "nam": 3,
+        "set": 3,
+        "run": 3
+      },
+      "word_count": 723
     },
     {
       "filename": "docs__en__build-with-claude__search-results.md",
@@ -182192,7 +184750,6 @@
         "might": 6,
         "request": 6,
         "model": 5,
-        "think": 5,
         "platform": 4,
         "com": 4,
         "match": 4,
@@ -182200,6 +184757,7 @@
         "mytho": 4,
         "reason": 4,
         "value": 4,
+        "think": 4,
         "limit": 4,
         "enum": 4,
         "capitalization": 4,
@@ -182230,7 +184788,7 @@
         "statu": 2,
         "cover": 2
       },
-      "word_count": 708
+      "word_count": 704
     },
     {
       "filename": "docs__en__build-with-claude__task-budgets.md",
@@ -182448,107 +185006,59 @@
       "url": "https://platform.claude.com/docs/en/build-with-claude/thinking",
       "headings": [
         {
-          "text": "How thinking works",
+          "text": "When to adjust thinking",
           "level": 2
         },
         {
-          "text": "Configuring thinking",
+          "text": "What thinking does",
           "level": 2
         },
         {
-          "text": "Turning thinking off",
-          "level": 3
-        },
-        {
-          "text": "Reading thinking output",
+          "text": "Get a response with thinking",
           "level": 2
         },
         {
-          "text": "Controlling thinking display",
-          "level": 3
-        },
-        {
-          "text": "Summarized thinking",
-          "level": 3
-        },
-        {
-          "text": "Streaming thinking",
-          "level": 3
-        },
-        {
-          "text": "Thinking and effort",
+          "text": "Show a summary of the thinking",
           "level": 2
         },
         {
-          "text": "Thinking with tool use",
+          "text": "Tune how much Claude thinks",
           "level": 2
         },
         {
-          "text": "Preserving thinking blocks",
-          "level": 3
-        },
-        {
-          "text": "Interleaved thinking",
-          "level": 3
-        },
-        {
-          "text": "Progress updates between tool calls",
-          "level": 3
-        },
-        {
-          "text": "Continuing an interrupted response",
-          "level": 4
-        },
-        {
-          "text": "Thinking block preservation by model",
-          "level": 3
-        },
-        {
-          "text": "Switching models mid-conversation",
+          "text": "Continue the conversation",
           "level": 2
         },
         {
-          "text": "Preserved thinking",
+          "text": "Show progress during tool use",
           "level": 2
         },
         {
-          "text": "Thinking and prompt caching",
+          "text": "Managed Agents",
           "level": 2
         },
         {
-          "text": "Thinking and the context window",
+          "text": "Considerations",
           "level": 2
         },
         {
-          "text": "Thinking encryption",
+          "text": "More on thinking",
           "level": 2
         },
         {
-          "text": "Redacted thinking blocks",
+          "text": "Reference",
           "level": 2
         },
         {
-          "text": "Limits and feature compatibility",
+          "text": "Examples",
           "level": 2
         },
         {
-          "text": "Sampling parameters",
-          "level": 3
+          "text": "Learn more",
+          "level": 2
         },
         {
-          "text": "Response prefill and forced tool use",
-          "level": 3
-        },
-        {
-          "text": "Output limits",
-          "level": 3
-        },
-        {
-          "text": "Long requests",
-          "level": 3
-        },
-        {
-          "text": "Next steps",
+          "text": "Related topics",
           "level": 2
         },
         {
@@ -182573,246 +185083,58 @@
         }
       ],
       "terms": {
-        "think": 275,
-        "claude": 154,
-        "block": 149,
-        "model": 119,
-        "turn": 109,
-        "tool": 85,
-        "error": 61,
-        "text": 50,
-        "api": 45,
-        "response": 44,
-        "off": 39,
-        "see": 37,
-        "adaptive": 36,
-        "opu": 34,
-        "effort": 30,
-        "request": 30,
-        "back": 30,
-        "reason": 29,
-        "return": 29,
-        "mytho": 28,
-        "token": 27,
-        "context": 27,
-        "message": 27,
-        "output": 26,
-        "stream": 26,
-        "one": 25,
-        "call": 25,
-        "only": 25,
-        "default": 23,
-        "keep": 23,
-        "input": 23,
-        "sonnet": 22,
-        "result": 21,
-        "work": 20,
-        "field": 20,
-        "each": 20,
-        "fable": 19,
-        "pas": 19,
-        "window": 18,
-        "summary": 18,
-        "event": 18,
-        "chang": 17,
-        "between": 17,
-        "conversation": 17,
-        "empty": 17,
-        "progres": 17,
-        "follow": 16,
-        "platform": 15,
-        "cach": 15,
-        "value": 15
-      },
-      "word_count": 9073
-    },
-    {
-      "filename": "docs__en__build-with-claude__thinking-steering-and-cost.md",
-      "id": "docs/en/build-with-claude/thinking-steering-and-cost",
-      "title": "Steering and cost control",
-      "category": "core_documentation",
-      "url": "https://platform.claude.com/docs/en/build-with-claude/thinking-steering-and-cost",
-      "headings": [
-        {
-          "text": "How Claude determines when to think",
-          "level": 2
-        },
-        {
-          "text": "Steering how often Claude thinks",
-          "level": 2
-        },
-        {
-          "text": "Effort levels",
-          "level": 3
-        },
-        {
-          "text": "System prompt guidance",
-          "level": 3
-        },
-        {
-          "text": "Per-message steering",
-          "level": 3
-        },
-        {
-          "text": "Verify steering on your workload",
-          "level": 3
-        },
-        {
-          "text": "Mechanics",
-          "level": 2
-        },
-        {
-          "text": "Turn validation",
-          "level": 3
-        },
-        {
-          "text": "Prompt caching",
-          "level": 3
-        },
-        {
-          "text": "Cost control",
-          "level": 3
-        },
-        {
-          "text": "Pricing",
-          "level": 2
-        },
-        {
-          "text": "Next steps",
-          "level": 2
-        }
-      ],
-      "terms": {
-        "think": 104,
-        "claude": 51,
-        "effort": 31,
-        "turn": 29,
-        "prompt": 28,
-        "request": 23,
-        "level": 22,
-        "token": 17,
-        "see": 16,
-        "steer": 15,
-        "model": 15,
-        "output": 15,
-        "reason": 14,
-        "each": 11,
-        "tool": 11,
-        "guidance": 10,
-        "block": 10,
-        "often": 9,
-        "per": 9,
-        "cache": 9,
-        "system": 8,
-        "without": 8,
-        "les": 8,
-        "doesn": 8,
-        "need": 8,
-        "chang": 8,
-        "bill": 8,
-        "message": 7,
+        "think": 96,
+        "claude": 79,
+        "block": 26,
+        "card": 26,
+        "model": 21,
+        "answer": 19,
+        "tool": 19,
+        "platform": 16,
+        "com": 16,
+        "agent": 15,
+        "title": 14,
+        "http": 14,
+        "build": 14,
+        "icon": 13,
+        "href": 13,
+        "doc": 12,
+        "manag": 11,
+        "turn": 11,
+        "api": 10,
+        "cardgroup": 10,
+        "reason": 9,
+        "default": 9,
+        "each": 9,
+        "response": 9,
+        "show": 9,
+        "one": 9,
+        "stable": 8,
+        "work": 8,
+        "first": 8,
+        "off": 7,
         "set": 7,
-        "where": 7,
-        "cach": 7,
-        "response": 7,
-        "conversation": 7,
-        "start": 7,
-        "lower": 7,
-        "only": 7,
-        "cost": 6,
-        "note": 6,
-        "whether": 6,
-        "follow": 6,
-        "answer": 6,
-        "might": 6,
-        "assistant": 6,
-        "full": 6,
-        "default": 6,
-        "card": 6,
-        "title": 5,
-        "http": 5,
-        "platform": 5,
-        "build": 5
-      },
-      "word_count": 4189
-    },
-    {
-      "filename": "docs__en__build-with-claude__thinking-tool-workflows.md",
-      "id": "docs/en/build-with-claude/thinking-tool-workflows",
-      "title": "Tool and multi-turn workflows",
-      "category": "core_documentation",
-      "url": "https://platform.claude.com/docs/en/build-with-claude/thinking-tool-workflows",
-      "headings": [
-        {
-          "text": "The rules this walkthrough applies",
-          "level": 2
-        },
-        {
-          "text": "Walk through a two-turn tool-use round trip",
-          "level": 2
-        },
-        {
-          "text": "How interleaved thinking changes the flow",
-          "level": 2
-        },
-        {
-          "text": "Next steps",
-          "level": 2
-        }
-      ],
-      "terms": {
-        "think": 52,
-        "tool": 30,
-        "claude": 21,
-        "block": 17,
-        "turn": 13,
-        "step": 13,
-        "interleav": 11,
-        "title": 10,
-        "request": 8,
-        "result": 8,
-        "assistant": 8,
-        "call": 7,
-        "echo": 7,
-        "receiv": 6,
+        "request": 7,
+        "cost": 7,
+        "token": 7,
+        "opu": 6,
+        "bedrock": 6,
+        "google": 6,
+        "messag": 6,
+        "configuration": 6,
+        "field": 6,
+        "call": 6,
         "back": 6,
-        "card": 6,
-        "workflow": 5,
-        "com": 5,
-        "two": 5,
-        "each": 5,
-        "return": 5,
+        "summary": 6,
+        "codegroup": 6,
+        "effort": 6,
+        "earlier": 6,
+        "statu": 5,
+        "keep": 5,
         "text": 5,
-        "http": 4,
-        "platform": 4,
-        "doc": 4,
-        "build": 4,
-        "complete": 4,
-        "see": 4,
-        "chang": 4,
-        "note": 4,
-        "without": 4,
-        "adaptive": 4,
-        "model": 4,
-        "send": 4,
-        "codegroup": 4,
-        "array": 4,
-        "response": 4,
-        "before": 4,
-        "shell": 4,
-        "codegroupitem": 4,
-        "accordion": 4,
-        "walk": 3,
-        "through": 3,
-        "round": 3,
-        "trip": 3,
-        "page": 3,
-        "full": 3,
-        "rul": 3,
-        "exactly": 3,
-        "reason": 3
+        "prompt": 5
       },
-      "word_count": 3076
+      "word_count": 4008
     },
     {
       "filename": "docs__en__build-with-claude__thinking-troubleshooting.md",
@@ -182822,123 +185144,1991 @@
       "url": "https://platform.claude.com/docs/en/build-with-claude/thinking-troubleshooting",
       "headings": [
         {
-          "text": "Thinking support, defaults, and rejected configurations by model",
+          "text": "The thinking field is empty",
           "level": 2
         },
         {
-          "text": "A 400 error says `\"thinking.type.enabled\"` is not supported",
+          "text": "Code fails on the first content block",
           "level": 2
         },
         {
-          "text": "A 400 error after sending `thinking: {type: \"disabled\"}`",
+          "text": "Some responses have no thinking block",
           "level": 2
         },
         {
-          "text": "A 400 error says `\"thinking.type.between_tools\"` is not supported",
+          "text": "The agent goes quiet between tool calls",
           "level": 2
         },
         {
-          "text": "A 400 error says an effort level is not supported when thinking is disabled",
+          "text": "Costs went up after a model switch",
           "level": 2
         },
         {
-          "text": "A 400 error says effort cannot change when thinking is disabled",
+          "text": "The response stops before the answer is done",
           "level": 2
         },
         {
-          "text": "A 400 error says adaptive thinking is not supported",
+          "text": "The SDK refuses a large `max_tokens` value",
           "level": 2
         },
         {
-          "text": "A 400 error says thinking blocks cannot be modified",
+          "text": "Cache hits drop after a settings change",
           "level": 2
         },
         {
-          "text": "A 400 error says a thinking block signature is invalid",
+          "text": "Output tokens are higher than the visible text",
           "level": 2
         },
         {
-          "text": "The thinking field is empty in the response",
+          "text": "Claude refuses to write its reasoning in the answer",
           "level": 2
         },
         {
-          "text": "No thinking block appears on some turns",
+          "text": "Errors",
           "level": 2
         },
         {
-          "text": "Tool calls or XML tags appear in the text output",
+          "text": "Thinking blocks were modified",
+          "level": 3
+        },
+        {
+          "text": "Invalid signature",
+          "level": 3
+        },
+        {
+          "text": "Missing signature",
+          "level": 3
+        },
+        {
+          "text": "Thinking block in a user message",
+          "level": 3
+        },
+        {
+          "text": "Cache breakpoint on a thinking block",
+          "level": 3
+        },
+        {
+          "text": "Request ends with thinking",
+          "level": 3
+        },
+        {
+          "text": "Adaptive thinking not supported",
+          "level": 3
+        },
+        {
+          "text": "Budget with adaptive thinking",
+          "level": 3
+        },
+        {
+          "text": "Display value not accepted",
+          "level": 3
+        },
+        {
+          "text": "Debugging tips",
           "level": 2
         },
         {
-          "text": "The response stops with `stop_reason: \"max_tokens\"`",
+          "text": "More on thinking",
           "level": 2
         },
         {
-          "text": "Cache hits drop after changing thinking settings",
+          "text": "Reference",
           "level": 2
         },
         {
-          "text": "Setting effort does not change thinking",
-          "level": 2
-        },
-        {
-          "text": "Next steps",
+          "text": "Examples",
           "level": 2
         }
       ],
       "terms": {
-        "think": 68,
-        "claude": 38,
-        "error": 31,
-        "model": 28,
-        "adaptive": 24,
-        "only": 21,
-        "message": 19,
-        "effort": 19,
-        "request": 18,
-        "block": 16,
-        "turn": 15,
-        "sup": 14,
-        "off": 14,
-        "support": 13,
-        "extend": 13,
-        "token": 12,
-        "send": 12,
-        "alway": 10,
-        "opu": 10,
-        "see": 9,
-        "sonnet": 9,
-        "return": 8,
-        "later": 8,
-        "say": 8,
-        "fail": 8,
-        "tool": 8,
-        "configuration": 7,
-        "reject": 7,
-        "fix": 6,
-        "instead": 6,
-        "mytho": 6,
-        "per": 6,
-        "whose": 6,
-        "level": 6,
-        "max": 5,
-        "api": 5,
+        "think": 79,
+        "claude": 52,
+        "block": 34,
+        "model": 20,
+        "card": 18,
+        "tool": 16,
+        "request": 14,
+        "build": 13,
+        "platform": 11,
+        "send": 11,
+        "message": 11,
+        "title": 10,
+        "http": 10,
+        "com": 10,
+        "doc": 10,
+        "reason": 10,
+        "response": 10,
+        "answer": 9,
+        "error": 9,
+        "call": 9,
+        "icon": 9,
+        "href": 9,
+        "stable": 8,
+        "back": 8,
+        "effort": 8,
+        "turn": 8,
+        "default": 7,
+        "signature": 7,
+        "off": 6,
+        "cache": 6,
+        "opu": 6,
+        "read": 6,
+        "stream": 6,
+        "see": 6,
+        "cardgroup": 6,
+        "empty": 5,
+        "about": 5,
+        "set": 5,
+        "adaptive": 5,
+        "show": 5,
+        "sdk": 5,
+        "value": 5,
         "each": 5,
-        "default": 5,
-        "every": 5,
-        "after": 5,
-        "omit": 5,
-        "conversation": 5,
-        "edit": 5,
-        "compaction": 5,
-        "call": 5,
-        "stop": 4,
-        "back": 4,
-        "value": 4,
-        "deprecat": 4,
-        "accept": 4
+        "cach": 5,
+        "token": 5,
+        "reference": 5,
+        "troubleshoot": 4,
+        "cut": 4,
+        "mytho": 4,
+        "text": 4
       },
-      "word_count": 2537
+      "word_count": 1455
+    },
+    {
+      "filename": "docs__en__build-with-claude__thinking__adaptive.md",
+      "id": "docs/en/build-with-claude/thinking/adaptive",
+      "title": "Adaptive thinking",
+      "category": "core_documentation",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/thinking/adaptive",
+      "headings": [
+        {
+          "text": "When to adjust adaptive thinking",
+          "level": 2
+        },
+        {
+          "text": "What adaptive thinking does",
+          "level": 2
+        },
+        {
+          "text": "Use adaptive thinking",
+          "level": 2
+        },
+        {
+          "text": "Set how readily Claude thinks",
+          "level": 2
+        },
+        {
+          "text": "Steer thinking from the prompt",
+          "level": 2
+        },
+        {
+          "text": "Check how much Claude thought",
+          "level": 2
+        },
+        {
+          "text": "Best practices",
+          "level": 2
+        },
+        {
+          "text": "Considerations",
+          "level": 2
+        },
+        {
+          "text": "Learn more",
+          "level": 2
+        },
+        {
+          "text": "Availability",
+          "level": 2
+        },
+        {
+          "text": "API support",
+          "level": 3
+        },
+        {
+          "text": "Claude API",
+          "level": 4
+        },
+        {
+          "text": "[Amazon Bedrock](https://platform.claude.com/docs/en/build-with-claude/claude-in-amazon-bedrock)",
+          "level": 4
+        },
+        {
+          "text": "[Amazon Bedrock (bedrock-runtime)](https://platform.claude.com/docs/en/build-with-claude/claude-on-amazon-bedrock-legacy)",
+          "level": 4
+        },
+        {
+          "text": "[Claude Platform on AWS](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws)",
+          "level": 4
+        },
+        {
+          "text": "[Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed)",
+          "level": 4
+        },
+        {
+          "text": "[Claude Models on Google Cloud (Google managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/google-managed), [Microsoft Foundry (hosted on Anthropic)](https://platform.claude.com/docs/en/build-with-claude/claude-in-microsoft-foundry)",
+          "level": 4
+        },
+        {
+          "text": "[Microsoft Foundry (hosted on Azure)](https://platform.claude.com/docs/en/build-with-claude/claude-in-microsoft-foundry)",
+          "level": 4
+        },
+        {
+          "text": "Data handling",
+          "level": 3
+        },
+        {
+          "text": "Footnotes",
+          "level": 2
+        }
+      ],
+      "terms": {
+        "claude": 177,
+        "opu": 52,
+        "think": 49,
+        "sonnet": 32,
+        "fable": 30,
+        "mytho": 25,
+        "model": 21,
+        "api": 18,
+        "adaptive": 13,
+        "haiku": 12,
+        "request": 11,
+        "one": 11,
+        "available": 11,
+        "effort": 10,
+        "statu": 9,
+        "stable": 8,
+        "manag": 8,
+        "messag": 8,
+        "prompt": 7,
+        "call": 7,
+        "default": 7,
+        "bedrock": 6,
+        "google": 6,
+        "set": 6,
+        "tool": 6,
+        "platform": 5,
+        "each": 5,
+        "much": 5,
+        "long": 5,
+        "need": 5,
+        "agent": 5,
+        "turn": 5,
+        "ask": 5,
+        "block": 5,
+        "extend": 5,
+        "steer": 4,
+        "eligible": 4,
+        "amazon": 4,
+        "cloud": 4,
+        "token": 4,
+        "get": 4,
+        "reason": 4,
+        "where": 4,
+        "answer": 4,
+        "conversation": 4,
+        "too": 4,
+        "level": 4,
+        "deeply": 4,
+        "most": 4,
+        "card": 4
+      },
+      "word_count": 2347
+    },
+    {
+      "filename": "docs__en__build-with-claude__thinking__examples.md",
+      "id": "docs/en/build-with-claude/thinking/examples",
+      "title": "All examples",
+      "category": "core_documentation",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/thinking/examples",
+      "headings": [],
+      "terms": {
+        "think": 22,
+        "claude": 17,
+        "card": 14,
+        "tool": 10,
+        "title": 8,
+        "http": 8,
+        "platform": 8,
+        "com": 8,
+        "build": 8,
+        "exampl": 7,
+        "icon": 7,
+        "href": 7,
+        "doc": 6,
+        "call": 5,
+        "agent": 4,
+        "one": 4,
+        "send": 4,
+        "extend": 4,
+        "stream": 3,
+        "turn": 3,
+        "reason": 3,
+        "effort": 3,
+        "level": 3,
+        "read": 3,
+        "request": 3,
+        "cardgroup": 2,
+        "summari": 2,
+        "acros": 2,
+        "remind": 2,
+        "quiet": 2,
+        "progres": 2,
+        "updat": 2,
+        "message": 2,
+        "count": 2,
+        "compar": 2,
+        "token": 2,
+        "loop": 2,
+        "field": 2,
+        "block": 2,
+        "book": 2,
+        "cookbook": 2,
+        "adaptive": 2,
+        "url": 1,
+        "description": 1,
+        "see": 1,
+        "sample": 1,
+        "result": 1,
+        "col": 1,
+        "lightbulb": 1,
+        "show": 1
+      },
+      "word_count": 192
+    },
+    {
+      "filename": "docs__en__build-with-claude__thinking__examples__comparing-effort-levels.md",
+      "id": "docs/en/build-with-claude/thinking/examples/comparing-effort-levels",
+      "title": "Compare effort levels",
+      "category": "core_documentation",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/thinking/examples/comparing-effort-levels",
+      "headings": [
+        {
+          "text": "Loop over the levels",
+          "level": 2
+        },
+        {
+          "text": "Result",
+          "level": 2
+        },
+        {
+          "text": "What you\u2019ll notice",
+          "level": 2
+        }
+      ],
+      "terms": {
+        "claude": 25,
+        "level": 10,
+        "model": 9,
+        "token": 8,
+        "stable": 8,
+        "opu": 7,
+        "effort": 5,
+        "think": 5,
+        "prompt": 5,
+        "run": 5,
+        "mytho": 4,
+        "fable": 3,
+        "sonnet": 3,
+        "bedrock": 3,
+        "google": 3,
+        "output": 3,
+        "compar": 2,
+        "platform": 2,
+        "one": 2,
+        "every": 2,
+        "compare": 2,
+        "time": 2,
+        "amazon": 2,
+        "cloud": 2,
+        "manag": 2,
+        "set": 2,
+        "many": 2,
+        "each": 2,
+        "only": 2,
+        "codegroup": 2,
+        "about": 2,
+        "used": 2,
+        "any": 2,
+        "title": 1,
+        "url": 1,
+        "http": 1,
+        "com": 1,
+        "doc": 1,
+        "build": 1,
+        "exampl": 1,
+        "description": 1,
+        "send": 1,
+        "featuremetadata": 1,
+        "statu": 1,
+        "zdr": 1,
+        "eligibility": 1,
+        "eligible": 1,
+        "note": 1,
+        "restriction": 1,
+        "apply": 1
+      },
+      "word_count": 1137
+    },
+    {
+      "filename": "docs__en__build-with-claude__thinking__examples__reading-the-requests-of-a-tool-loop.md",
+      "id": "docs/en/build-with-claude/thinking/examples/reading-the-requests-of-a-tool-loop",
+      "title": "Read a tool loop",
+      "category": "core_documentation",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/thinking/examples/reading-the-requests-of-a-tool-loop",
+      "headings": [
+        {
+          "text": "The first request and the tool call",
+          "level": 2
+        },
+        {
+          "text": "The second request and the answer",
+          "level": 2
+        },
+        {
+          "text": "What you\u2019ll notice",
+          "level": 2
+        }
+      ],
+      "terms": {
+        "claude": 27,
+        "tool": 12,
+        "request": 10,
+        "call": 9,
+        "stable": 8,
+        "opu": 6,
+        "api": 4,
+        "think": 4,
+        "mytho": 4,
+        "read": 3,
+        "loop": 3,
+        "field": 3,
+        "model": 3,
+        "fable": 3,
+        "sonnet": 3,
+        "bedrock": 3,
+        "google": 3,
+        "second": 3,
+        "stop": 3,
+        "result": 3,
+        "messag": 2,
+        "platform": 2,
+        "build": 2,
+        "two": 2,
+        "one": 2,
+        "haiku": 2,
+        "amazon": 2,
+        "cloud": 2,
+        "manag": 2,
+        "tak": 2,
+        "message": 2,
+        "answer": 2,
+        "code": 2,
+        "first": 2,
+        "response": 2,
+        "question": 2,
+        "repeat": 2,
+        "reason": 2,
+        "title": 1,
+        "url": 1,
+        "http": 1,
+        "com": 1,
+        "doc": 1,
+        "exampl": 1,
+        "description": 1,
+        "follow": 1,
+        "respons": 1,
+        "behind": 1,
+        "featuremetadata": 1,
+        "statu": 1
+      },
+      "word_count": 532
+    },
+    {
+      "filename": "docs__en__build-with-claude__thinking__examples__reminding-a-quiet-agent-to-send-progress-updates.md",
+      "id": "docs/en/build-with-claude/thinking/examples/reminding-a-quiet-agent-to-send-progress-updates",
+      "title": "Remind a quiet agent",
+      "category": "core_documentation",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/thinking/examples/reminding-a-quiet-agent-to-send-progress-updates",
+      "headings": [
+        {
+          "text": "Count silent steps and send the reminder",
+          "level": 2
+        },
+        {
+          "text": "What you\u2019ll notice",
+          "level": 2
+        }
+      ],
+      "terms": {
+        "claude": 18,
+        "beta": 9,
+        "send": 6,
+        "turn": 6,
+        "reminder": 6,
+        "updat": 5,
+        "quiet": 4,
+        "progres": 4,
+        "count": 4,
+        "silent": 4,
+        "tool": 4,
+        "step": 4,
+        "scop": 4,
+        "fable": 4,
+        "after": 4,
+        "agent": 3,
+        "think": 3,
+        "system": 3,
+        "ask": 3,
+        "model": 3,
+        "bedrock": 3,
+        "google": 3,
+        "messag": 3,
+        "user": 3,
+        "long": 3,
+        "block": 3,
+        "stay": 3,
+        "prompt": 3,
+        "remind": 2,
+        "platform": 2,
+        "call": 2,
+        "message": 2,
+        "update": 2,
+        "display": 2,
+        "note": 2,
+        "mytho": 2,
+        "opu": 2,
+        "sonnet": 2,
+        "amazon": 2,
+        "cloud": 2,
+        "anthropic": 2,
+        "manag": 2,
+        "dur": 2,
+        "only": 2,
+        "noth": 2,
+        "result": 2,
+        "codegroup": 2,
+        "under": 2,
+        "text": 2,
+        "keep": 2
+      },
+      "word_count": 2539
+    },
+    {
+      "filename": "docs__en__build-with-claude__thinking__examples__streaming-thinking-summaries.md",
+      "id": "docs/en/build-with-claude/thinking/examples/streaming-thinking-summaries",
+      "title": "Stream summaries",
+      "category": "core_documentation",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/thinking/examples/streaming-thinking-summaries",
+      "headings": [
+        {
+          "text": "Print thinking and text as they arrive",
+          "level": 2
+        },
+        {
+          "text": "Result",
+          "level": 2
+        },
+        {
+          "text": "What you\u2019ll notice",
+          "level": 2
+        },
+        {
+          "text": "More on thinking",
+          "level": 2
+        },
+        {
+          "text": "Reference",
+          "level": 2
+        },
+        {
+          "text": "More examples",
+          "level": 2
+        }
+      ],
+      "terms": {
+        "claude": 47,
+        "think": 40,
+        "card": 18,
+        "build": 13,
+        "com": 12,
+        "platform": 11,
+        "block": 11,
+        "title": 10,
+        "http": 10,
+        "doc": 10,
+        "icon": 9,
+        "href": 9,
+        "stable": 8,
+        "tool": 8,
+        "stream": 6,
+        "answer": 6,
+        "opu": 6,
+        "cardgroup": 6,
+        "model": 5,
+        "reference": 5,
+        "mytho": 4,
+        "each": 4,
+        "reason": 4,
+        "file": 4,
+        "summari": 3,
+        "exampl": 3,
+        "show": 3,
+        "summary": 3,
+        "fable": 3,
+        "sonnet": 3,
+        "bedrock": 3,
+        "google": 3,
+        "work": 3,
+        "start": 3,
+        "print": 3,
+        "text": 3,
+        "event": 3,
+        "col": 3,
+        "send": 3,
+        "back": 3,
+        "turn": 3,
+        "context": 3,
+        "apply": 2,
+        "haiku": 2,
+        "amazon": 2,
+        "cloud": 2,
+        "manag": 2,
+        "let": 2,
+        "through": 2,
+        "problem": 2
+      },
+      "word_count": 1473
+    },
+    {
+      "filename": "docs__en__build-with-claude__thinking__examples__think-with-tools-across-turns.md",
+      "id": "docs/en/build-with-claude/thinking/examples/think-with-tools-across-turns",
+      "title": "Think across tool calls",
+      "category": "core_documentation",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/thinking/examples/think-with-tools-across-turns",
+      "headings": [
+        {
+          "text": "Prerequisites",
+          "level": 2
+        },
+        {
+          "text": "Ask a question with a tool available",
+          "level": 2
+        },
+        {
+          "text": "Return tool results with the thinking",
+          "level": 2
+        },
+        {
+          "text": "Ask a follow-up question",
+          "level": 2
+        },
+        {
+          "text": "Measure the thinking in each turn",
+          "level": 2
+        },
+        {
+          "text": "What you built",
+          "level": 2
+        }
+      ],
+      "terms": {
+        "claude": 32,
+        "think": 24,
+        "tool": 11,
+        "stable": 8,
+        "codegroup": 8,
+        "turn": 7,
+        "one": 7,
+        "opu": 7,
+        "each": 7,
+        "block": 7,
+        "call": 6,
+        "loop": 6,
+        "agent": 5,
+        "question": 5,
+        "before": 5,
+        "result": 5,
+        "add": 5,
+        "build": 4,
+        "mytho": 4,
+        "answer": 4,
+        "ask": 4,
+        "response": 4,
+        "return": 4,
+        "request": 4,
+        "history": 4,
+        "acros": 3,
+        "reason": 3,
+        "model": 3,
+        "fable": 3,
+        "sonnet": 3,
+        "api": 3,
+        "bedrock": 3,
+        "google": 3,
+        "send": 3,
+        "back": 3,
+        "text": 3,
+        "output": 3,
+        "first": 3,
+        "run": 3,
+        "exclude": 3,
+        "shell": 3,
+        "platform": 2,
+        "com": 2,
+        "keep": 2,
+        "next": 2,
+        "note": 2,
+        "haiku": 2,
+        "amazon": 2,
+        "cloud": 2,
+        "manag": 2
+      },
+      "word_count": 8750
+    },
+    {
+      "filename": "docs__en__build-with-claude__thinking__faq.md",
+      "id": "docs/en/build-with-claude/thinking/faq",
+      "title": "FAQ",
+      "category": "core_documentation",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/thinking/faq",
+      "headings": [
+        {
+          "text": "Is the text in a thinking block what Claude actually thought?",
+          "level": 2
+        },
+        {
+          "text": "Does hiding thinking make a response cheaper or faster?",
+          "level": 2
+        },
+        {
+          "text": "Does Claude think on every request?",
+          "level": 2
+        },
+        {
+          "text": "Does thinking make every answer better?",
+          "level": 2
+        },
+        {
+          "text": "Do I still need to ask Claude to think step by step?",
+          "level": 2
+        },
+        {
+          "text": "Do I have to store thinking blocks and send them back?",
+          "level": 2
+        },
+        {
+          "text": "Can I send thinking blocks to another model or platform?",
+          "level": 2
+        },
+        {
+          "text": "How is thinking different from effort?",
+          "level": 2
+        },
+        {
+          "text": "More on thinking",
+          "level": 2
+        },
+        {
+          "text": "Reference",
+          "level": 2
+        },
+        {
+          "text": "Examples",
+          "level": 2
+        }
+      ],
+      "terms": {
+        "think": 60,
+        "claude": 54,
+        "card": 18,
+        "block": 14,
+        "platform": 12,
+        "build": 12,
+        "title": 10,
+        "http": 10,
+        "com": 10,
+        "doc": 10,
+        "answer": 10,
+        "model": 10,
+        "tool": 9,
+        "icon": 9,
+        "href": 9,
+        "send": 8,
+        "stable": 8,
+        "back": 6,
+        "opu": 6,
+        "doe": 6,
+        "turn": 6,
+        "reason": 6,
+        "cardgroup": 6,
+        "keep": 5,
+        "stream": 5,
+        "effort": 5,
+        "reference": 5,
+        "fable": 4,
+        "mytho": 4,
+        "response": 4,
+        "each": 4,
+        "work": 4,
+        "file": 4,
+        "about": 3,
+        "sonnet": 3,
+        "api": 3,
+        "bedrock": 3,
+        "google": 3,
+        "value": 3,
+        "every": 3,
+        "before": 3,
+        "step": 3,
+        "agent": 3,
+        "col": 3,
+        "summari": 3,
+        "context": 3,
+        "exampl": 3,
+        "faq": 2,
+        "short": 2,
+        "show": 2
+      },
+      "word_count": 703
+    },
+    {
+      "filename": "docs__en__build-with-claude__thinking__interleaved.md",
+      "id": "docs/en/build-with-claude/thinking/interleaved",
+      "title": "Interleaved thinking",
+      "category": "core_documentation",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/thinking/interleaved",
+      "headings": [
+        {
+          "text": "When interleaved thinking affects you",
+          "level": 2
+        },
+        {
+          "text": "What interleaved thinking does",
+          "level": 2
+        },
+        {
+          "text": "Read thinking between tool calls",
+          "level": 2
+        },
+        {
+          "text": "Ask for more reflection on results",
+          "level": 2
+        },
+        {
+          "text": "Considerations",
+          "level": 2
+        },
+        {
+          "text": "Examples",
+          "level": 2
+        },
+        {
+          "text": "Availability",
+          "level": 2
+        },
+        {
+          "text": "API support",
+          "level": 3
+        },
+        {
+          "text": "Claude API",
+          "level": 4
+        },
+        {
+          "text": "[Amazon Bedrock](https://platform.claude.com/docs/en/build-with-claude/claude-in-amazon-bedrock)",
+          "level": 4
+        },
+        {
+          "text": "[Amazon Bedrock (bedrock-runtime)](https://platform.claude.com/docs/en/build-with-claude/claude-on-amazon-bedrock-legacy)",
+          "level": 4
+        },
+        {
+          "text": "[Claude Platform on AWS](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws)",
+          "level": 4
+        },
+        {
+          "text": "[Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed)",
+          "level": 4
+        },
+        {
+          "text": "[Claude Models on Google Cloud (Google managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/google-managed), [Microsoft Foundry (hosted on Anthropic)](https://platform.claude.com/docs/en/build-with-claude/claude-in-microsoft-foundry)",
+          "level": 4
+        },
+        {
+          "text": "[Microsoft Foundry (hosted on Azure)](https://platform.claude.com/docs/en/build-with-claude/claude-in-microsoft-foundry)",
+          "level": 4
+        },
+        {
+          "text": "Required beta headers",
+          "level": 3
+        },
+        {
+          "text": "Data handling",
+          "level": 3
+        }
+      ],
+      "terms": {
+        "claude": 214,
+        "opu": 73,
+        "think": 58,
+        "haiku": 34,
+        "model": 31,
+        "sonnet": 31,
+        "api": 30,
+        "fable": 29,
+        "interleav": 27,
+        "beta": 26,
+        "mytho": 25,
+        "extend": 17,
+        "messag": 17,
+        "tool": 15,
+        "call": 15,
+        "only": 15,
+        "deprecat": 15,
+        "see": 15,
+        "sup": 15,
+        "interleave": 14,
+        "manag": 11,
+        "agent": 11,
+        "available": 11,
+        "result": 10,
+        "statu": 9,
+        "each": 8,
+        "note": 8,
+        "availability": 8,
+        "step": 7,
+        "stable": 7,
+        "build": 6,
+        "between": 6,
+        "bedrock": 6,
+        "google": 6,
+        "part": 6,
+        "adaptive": 5,
+        "reason": 5,
+        "next": 5,
+        "turn": 5,
+        "platform": 4,
+        "eligible": 4,
+        "amazon": 4,
+        "cloud": 4,
+        "set": 4,
+        "return": 4,
+        "before": 4,
+        "first": 4,
+        "lane": 4,
+        "week": 4,
+        "data": 4
+      },
+      "word_count": 3348
+    },
+    {
+      "filename": "docs__en__build-with-claude__thinking__pricing.md",
+      "id": "docs/en/build-with-claude/thinking/pricing",
+      "title": "Pricing",
+      "category": "core_documentation",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/thinking/pricing",
+      "headings": [
+        {
+          "text": "Rates",
+          "level": 2
+        },
+        {
+          "text": "How usage is counted",
+          "level": 2
+        },
+        {
+          "text": "Worked example",
+          "level": 2
+        },
+        {
+          "text": "Controlling spend",
+          "level": 2
+        },
+        {
+          "text": "More on thinking",
+          "level": 2
+        },
+        {
+          "text": "Reference",
+          "level": 2
+        },
+        {
+          "text": "Examples",
+          "level": 2
+        }
+      ],
+      "terms": {
+        "think": 54,
+        "claude": 49,
+        "card": 18,
+        "block": 15,
+        "token": 13,
+        "build": 12,
+        "platform": 11,
+        "title": 10,
+        "http": 10,
+        "com": 10,
+        "doc": 10,
+        "bill": 10,
+        "tool": 10,
+        "model": 9,
+        "icon": 9,
+        "href": 9,
+        "stable": 8,
+        "turn": 8,
+        "prompt": 8,
+        "answer": 8,
+        "opu": 7,
+        "count": 7,
+        "earlier": 6,
+        "context": 6,
+        "each": 6,
+        "cache": 6,
+        "cardgroup": 6,
+        "pric": 5,
+        "input": 5,
+        "keep": 5,
+        "reason": 5,
+        "reference": 5,
+        "response": 4,
+        "limit": 4,
+        "mytho": 4,
+        "output": 4,
+        "see": 4,
+        "part": 4,
+        "cach": 4,
+        "stream": 4,
+        "call": 4,
+        "summari": 4,
+        "back": 4,
+        "file": 4,
+        "cost": 3,
+        "fable": 3,
+        "sonnet": 3,
+        "api": 3,
+        "bedrock": 3,
+        "google": 3
+      },
+      "word_count": 874
+    },
+    {
+      "filename": "docs__en__build-with-claude__thinking__progress-updates.md",
+      "id": "docs/en/build-with-claude/thinking/progress-updates",
+      "title": "Progress updates",
+      "category": "core_documentation",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/thinking/progress-updates",
+      "headings": [
+        {
+          "text": "When to use progress updates",
+          "level": 2
+        },
+        {
+          "text": "What progress updates do",
+          "level": 2
+        },
+        {
+          "text": "Show progress updates",
+          "level": 2
+        },
+        {
+          "text": "Send the updates back",
+          "level": 2
+        },
+        {
+          "text": "Ask for more updates",
+          "level": 2
+        },
+        {
+          "text": "Considerations",
+          "level": 2
+        },
+        {
+          "text": "Reference",
+          "level": 2
+        },
+        {
+          "text": "Examples",
+          "level": 2
+        },
+        {
+          "text": "Availability",
+          "level": 2
+        },
+        {
+          "text": "API support",
+          "level": 3
+        },
+        {
+          "text": "Claude API, [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed), [Claude Models on Google Cloud (Google managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/google-managed), [Microsoft Foundry (hosted on Anthropic)](https://platform.claude.com/docs/en/build-with-claude/claude-in-microsoft-foundry)",
+          "level": 4
+        },
+        {
+          "text": "[Amazon Bedrock](https://platform.claude.com/docs/en/build-with-claude/claude-in-amazon-bedrock)",
+          "level": 4
+        },
+        {
+          "text": "[Amazon Bedrock (bedrock-runtime)](https://platform.claude.com/docs/en/build-with-claude/claude-on-amazon-bedrock-legacy)",
+          "level": 4
+        },
+        {
+          "text": "[Claude Platform on AWS](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws)",
+          "level": 4
+        },
+        {
+          "text": "[Microsoft Foundry (hosted on Azure)](https://platform.claude.com/docs/en/build-with-claude/claude-in-microsoft-foundry)",
+          "level": 4
+        },
+        {
+          "text": "Required beta headers",
+          "level": 3
+        },
+        {
+          "text": "Data handling",
+          "level": 3
+        }
+      ],
+      "terms": {
+        "claude": 63,
+        "progres": 28,
+        "updat": 24,
+        "beta": 22,
+        "api": 18,
+        "model": 17,
+        "call": 15,
+        "fable": 15,
+        "show": 13,
+        "tool": 12,
+        "think": 11,
+        "statu": 11,
+        "agent": 11,
+        "send": 10,
+        "block": 9,
+        "messag": 8,
+        "update": 8,
+        "mytho": 7,
+        "opu": 7,
+        "manag": 7,
+        "reason": 6,
+        "sonnet": 6,
+        "bedrock": 6,
+        "google": 6,
+        "text": 6,
+        "platform": 5,
+        "writ": 5,
+        "between": 5,
+        "display": 5,
+        "request": 5,
+        "quiet": 5,
+        "before": 5,
+        "com": 4,
+        "note": 4,
+        "amazon": 4,
+        "cloud": 4,
+        "sett": 4,
+        "available": 4,
+        "line": 4,
+        "app": 4,
+        "ask": 4,
+        "token": 4,
+        "reference": 4,
+        "cardgroup": 4,
+        "card": 4,
+        "data": 4,
+        "title": 3,
+        "http": 3,
+        "doc": 3,
+        "build": 3
+      },
+      "word_count": 2719
+    },
+    {
+      "filename": "docs__en__build-with-claude__thinking__progress-updates__reference.md",
+      "id": "docs/en/build-with-claude/thinking/progress-updates/reference",
+      "title": "Progress updates reference",
+      "category": "core_documentation",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/thinking/progress-updates/reference",
+      "headings": [
+        {
+          "text": "Models",
+          "level": 2
+        },
+        {
+          "text": "Settings that return the text",
+          "level": 2
+        },
+        {
+          "text": "Block placement",
+          "level": 2
+        },
+        {
+          "text": "Text and billing",
+          "level": 2
+        },
+        {
+          "text": "Streaming",
+          "level": 2
+        },
+        {
+          "text": "Responses that stop early",
+          "level": 2
+        },
+        {
+          "text": "How often Claude writes them",
+          "level": 2
+        },
+        {
+          "text": "More on progress updates",
+          "level": 2
+        },
+        {
+          "text": "Examples",
+          "level": 2
+        }
+      ],
+      "terms": {
+        "claude": 33,
+        "block": 16,
+        "updat": 15,
+        "beta": 14,
+        "progres": 13,
+        "update": 10,
+        "send": 9,
+        "text": 9,
+        "model": 7,
+        "tool": 7,
+        "think": 6,
+        "fable": 6,
+        "call": 6,
+        "message": 6,
+        "platform": 5,
+        "note": 5,
+        "com": 4,
+        "mytho": 4,
+        "sonnet": 4,
+        "value": 4,
+        "reason": 4,
+        "before": 4,
+        "cardgroup": 4,
+        "card": 4,
+        "title": 3,
+        "http": 3,
+        "doc": 3,
+        "build": 3,
+        "write": 3,
+        "stream": 3,
+        "stop": 3,
+        "bedrock": 3,
+        "google": 3,
+        "cloud": 3,
+        "not": 3,
+        "return": 3,
+        "empty": 3,
+        "each": 3,
+        "any": 3,
+        "show": 3,
+        "writ": 3,
+        "remind": 3,
+        "quiet": 3,
+        "agent": 3,
+        "reference": 2,
+        "respons": 2,
+        "early": 2,
+        "display": 2,
+        "opu": 2,
+        "amazon": 2
+      },
+      "word_count": 732
+    },
+    {
+      "filename": "docs__en__build-with-claude__thinking__reference.md",
+      "id": "docs/en/build-with-claude/thinking/reference",
+      "title": "All reference pages",
+      "category": "core_documentation",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/thinking/reference",
+      "headings": [],
+      "terms": {
+        "think": 24,
+        "claude": 14,
+        "card": 12,
+        "reference": 10,
+        "title": 7,
+        "http": 7,
+        "platform": 7,
+        "com": 7,
+        "doc": 7,
+        "build": 7,
+        "icon": 6,
+        "file": 6,
+        "href": 6,
+        "block": 6,
+        "model": 4,
+        "tool": 4,
+        "each": 3,
+        "context": 3,
+        "cach": 3,
+        "progres": 3,
+        "updat": 3,
+        "extend": 3,
+        "field": 2,
+        "rul": 2,
+        "limit": 2,
+        "cardgroup": 2,
+        "configuration": 2,
+        "stream": 2,
+        "send": 2,
+        "back": 2,
+        "turn": 2,
+        "where": 2,
+        "url": 1,
+        "description": 1,
+        "look": 1,
+        "see": 1,
+        "col": 1,
+        "doe": 1,
+        "value": 1,
+        "display": 1,
+        "default": 1,
+        "apply": 1,
+        "redact": 1,
+        "response": 1,
+        "summari": 1,
+        "signatur": 1,
+        "work": 1,
+        "loop": 1,
+        "chang": 1,
+        "dur": 1
+      },
+      "word_count": 189
+    },
+    {
+      "filename": "docs__en__build-with-claude__thinking__reference__blocks.md",
+      "id": "docs/en/build-with-claude/thinking/reference/blocks",
+      "title": "Blocks",
+      "category": "core_documentation",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/thinking/reference/blocks",
+      "headings": [
+        {
+          "text": "Block fields",
+          "level": 2
+        },
+        {
+          "text": "Summaries",
+          "level": 2
+        },
+        {
+          "text": "Signatures",
+          "level": 2
+        },
+        {
+          "text": "Redacted thinking blocks",
+          "level": 2
+        },
+        {
+          "text": "Send thinking blocks back",
+          "level": 2
+        },
+        {
+          "text": "Streaming",
+          "level": 2
+        },
+        {
+          "text": "More on thinking",
+          "level": 2
+        },
+        {
+          "text": "More reference",
+          "level": 2
+        },
+        {
+          "text": "Examples",
+          "level": 2
+        }
+      ],
+      "terms": {
+        "think": 57,
+        "claude": 50,
+        "block": 41,
+        "card": 18,
+        "model": 15,
+        "build": 13,
+        "tool": 13,
+        "platform": 12,
+        "title": 10,
+        "http": 10,
+        "com": 10,
+        "doc": 10,
+        "one": 10,
+        "reference": 9,
+        "api": 9,
+        "reason": 9,
+        "keep": 9,
+        "icon": 9,
+        "href": 9,
+        "send": 8,
+        "stable": 8,
+        "opu": 8,
+        "stream": 7,
+        "empty": 7,
+        "turn": 7,
+        "summary": 6,
+        "message": 6,
+        "each": 6,
+        "event": 6,
+        "cardgroup": 6,
+        "response": 5,
+        "back": 5,
+        "see": 5,
+        "text": 5,
+        "error": 5,
+        "redact": 4,
+        "summari": 4,
+        "mytho": 4,
+        "sonnet": 4,
+        "str": 4,
+        "answer": 4,
+        "fable": 3,
+        "haiku": 3,
+        "bedrock": 3,
+        "google": 3,
+        "field": 3,
+        "same": 3,
+        "hold": 3,
+        "progres": 3,
+        "value": 3
+      },
+      "word_count": 1105
+    },
+    {
+      "filename": "docs__en__build-with-claude__thinking__reference__configuration.md",
+      "id": "docs/en/build-with-claude/thinking/reference/configuration",
+      "title": "Configuration",
+      "category": "core_documentation",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/thinking/reference/configuration",
+      "headings": [
+        {
+          "text": "Request field",
+          "level": 2
+        },
+        {
+          "text": "Thinking types by model",
+          "level": 2
+        },
+        {
+          "text": "Display values",
+          "level": 2
+        },
+        {
+          "text": "Display defaults by model",
+          "level": 2
+        },
+        {
+          "text": "Thinking and effort",
+          "level": 2
+        },
+        {
+          "text": "Output limit",
+          "level": 2
+        },
+        {
+          "text": "Long requests",
+          "level": 2
+        },
+        {
+          "text": "Sampling parameters",
+          "level": 2
+        },
+        {
+          "text": "Other request fields",
+          "level": 2
+        },
+        {
+          "text": "Other endpoints",
+          "level": 2
+        },
+        {
+          "text": "Managed Agents",
+          "level": 2
+        },
+        {
+          "text": "More on thinking",
+          "level": 2
+        },
+        {
+          "text": "More reference",
+          "level": 2
+        },
+        {
+          "text": "Examples",
+          "level": 2
+        }
+      ],
+      "terms": {
+        "claude": 101,
+        "think": 74,
+        "error": 35,
+        "adaptive": 30,
+        "model": 28,
+        "opu": 26,
+        "off": 20,
+        "mytho": 18,
+        "card": 18,
+        "block": 15,
+        "sonnet": 14,
+        "request": 14,
+        "tool": 14,
+        "build": 12,
+        "fable": 12,
+        "platform": 11,
+        "title": 10,
+        "http": 10,
+        "com": 10,
+        "doc": 10,
+        "text": 10,
+        "field": 9,
+        "haiku": 9,
+        "see": 9,
+        "none": 9,
+        "icon": 9,
+        "href": 9,
+        "each": 8,
+        "stable": 8,
+        "extend": 8,
+        "return": 8,
+        "api": 7,
+        "only": 7,
+        "reason": 7,
+        "set": 7,
+        "reference": 6,
+        "value": 6,
+        "limit": 6,
+        "preview": 6,
+        "other": 6,
+        "lower": 6,
+        "work": 6,
+        "effort": 6,
+        "stream": 6,
+        "answer": 6,
+        "response": 6,
+        "agent": 6,
+        "cardgroup": 6,
+        "default": 5,
+        "turn": 5
+      },
+      "word_count": 2028
+    },
+    {
+      "filename": "docs__en__build-with-claude__thinking__reference__context-and-caching.md",
+      "id": "docs/en/build-with-claude/thinking/reference/context-and-caching",
+      "title": "Context and caching",
+      "category": "core_documentation",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/thinking/reference/context-and-caching",
+      "headings": [
+        {
+          "text": "Blocks kept by model",
+          "level": 2
+        },
+        {
+          "text": "Context window",
+          "level": 2
+        },
+        {
+          "text": "Prompt caching",
+          "level": 2
+        },
+        {
+          "text": "How thinking blocks are cached",
+          "level": 3
+        },
+        {
+          "text": "On a model that strips earlier thinking",
+          "level": 3
+        },
+        {
+          "text": "More on thinking",
+          "level": 2
+        },
+        {
+          "text": "More reference",
+          "level": 2
+        },
+        {
+          "text": "Examples",
+          "level": 2
+        }
+      ],
+      "terms": {
+        "claude": 71,
+        "think": 52,
+        "block": 24,
+        "card": 18,
+        "model": 17,
+        "opu": 16,
+        "tool": 14,
+        "platform": 12,
+        "build": 12,
+        "kept": 12,
+        "title": 10,
+        "http": 10,
+        "com": 10,
+        "doc": 10,
+        "earlier": 10,
+        "turn": 10,
+        "context": 9,
+        "mytho": 9,
+        "sonnet": 9,
+        "icon": 9,
+        "href": 9,
+        "cach": 8,
+        "keep": 8,
+        "cache": 8,
+        "stable": 8,
+        "send": 8,
+        "request": 8,
+        "fable": 7,
+        "input": 7,
+        "window": 6,
+        "token": 6,
+        "mis": 6,
+        "cardgroup": 6,
+        "reference": 5,
+        "count": 5,
+        "effort": 5,
+        "each": 4,
+        "prompt": 4,
+        "haiku": 4,
+        "back": 4,
+        "default": 4,
+        "progres": 4,
+        "acros": 4,
+        "strip": 4,
+        "message": 4,
+        "bill": 4,
+        "yes": 4,
+        "level": 4,
+        "reason": 4,
+        "answer": 4
+      },
+      "word_count": 1140
+    },
+    {
+      "filename": "docs__en__build-with-claude__thinking__reference__tool-use.md",
+      "id": "docs/en/build-with-claude/thinking/reference/tool-use",
+      "title": "With tool use",
+      "category": "core_documentation",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/thinking/reference/tool-use",
+      "headings": [
+        {
+          "text": "One assistant turn",
+          "level": 2
+        },
+        {
+          "text": "Blocks to send back",
+          "level": 2
+        },
+        {
+          "text": "Changes during a turn",
+          "level": 2
+        },
+        {
+          "text": "Tool choice",
+          "level": 2
+        },
+        {
+          "text": "Where thinking appears",
+          "level": 2
+        },
+        {
+          "text": "Limits and cost in a loop",
+          "level": 2
+        },
+        {
+          "text": "More on thinking",
+          "level": 2
+        },
+        {
+          "text": "More reference",
+          "level": 2
+        },
+        {
+          "text": "Examples",
+          "level": 2
+        }
+      ],
+      "terms": {
+        "claude": 72,
+        "think": 57,
+        "tool": 26,
+        "block": 24,
+        "card": 18,
+        "turn": 16,
+        "call": 15,
+        "build": 13,
+        "platform": 11,
+        "opu": 11,
+        "reason": 11,
+        "title": 10,
+        "http": 10,
+        "com": 10,
+        "doc": 10,
+        "model": 10,
+        "mytho": 10,
+        "request": 9,
+        "icon": 9,
+        "href": 9,
+        "send": 8,
+        "stable": 8,
+        "fable": 8,
+        "result": 8,
+        "back": 7,
+        "response": 7,
+        "reference": 6,
+        "one": 6,
+        "error": 6,
+        "cach": 6,
+        "cardgroup": 6,
+        "work": 5,
+        "sonnet": 5,
+        "each": 5,
+        "answer": 5,
+        "context": 5,
+        "chang": 4,
+        "where": 4,
+        "appear": 4,
+        "every": 4,
+        "between": 4,
+        "before": 4,
+        "loop": 3,
+        "bedrock": 3,
+        "google": 3,
+        "assistant": 3,
+        "message": 3,
+        "continu": 3,
+        "return": 3,
+        "drop": 3
+      },
+      "word_count": 1143
+    },
+    {
+      "filename": "docs__en__build-with-claude__thinking__turn-off.md",
+      "id": "docs/en/build-with-claude/thinking/turn-off",
+      "title": "Overview",
+      "category": "core_documentation",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/thinking/turn-off",
+      "headings": [
+        {
+          "text": "When to turn off thinking",
+          "level": 2
+        },
+        {
+          "text": "What turning off thinking does",
+          "level": 2
+        },
+        {
+          "text": "Turn off thinking for a request",
+          "level": 2
+        },
+        {
+          "text": "Check which value a model accepts",
+          "level": 2
+        },
+        {
+          "text": "Considerations",
+          "level": 2
+        },
+        {
+          "text": "More on turning off thinking",
+          "level": 2
+        },
+        {
+          "text": "Availability",
+          "level": 2
+        },
+        {
+          "text": "API support",
+          "level": 3
+        },
+        {
+          "text": "Claude API, [Amazon Bedrock (bedrock-runtime)](https://platform.claude.com/docs/en/build-with-claude/claude-on-amazon-bedrock-legacy), [Claude Platform on AWS](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws), [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed), [Claude Models on Google Cloud (Google managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/google-managed), [Microsoft Foundry (hosted on Anthropic)](https://platform.claude.com/docs/en/build-with-claude/claude-in-microsoft-foundry)",
+          "level": 4
+        },
+        {
+          "text": "[Amazon Bedrock](https://platform.claude.com/docs/en/build-with-claude/claude-in-amazon-bedrock)",
+          "level": 4
+        },
+        {
+          "text": "[Microsoft Foundry (hosted on Azure)](https://platform.claude.com/docs/en/build-with-claude/claude-in-microsoft-foundry)",
+          "level": 4
+        },
+        {
+          "text": "Data handling",
+          "level": 3
+        }
+      ],
+      "terms": {
+        "claude": 85,
+        "think": 33,
+        "effort": 31,
+        "model": 26,
+        "opu": 25,
+        "lower": 25,
+        "sonnet": 22,
+        "haiku": 20,
+        "api": 20,
+        "off": 18,
+        "turn": 17,
+        "available": 14,
+        "messag": 13,
+        "sup": 12,
+        "tak": 11,
+        "take": 10,
+        "availability": 9,
+        "tool": 9,
+        "stable": 8,
+        "note": 8,
+        "manag": 7,
+        "bedrock": 6,
+        "google": 6,
+        "value": 6,
+        "accept": 6,
+        "tab": 6,
+        "codegroup": 6,
+        "statu": 5,
+        "request": 5,
+        "still": 5,
+        "only": 5,
+        "text": 5,
+        "call": 5,
+        "title": 4,
+        "platform": 4,
+        "eligible": 4,
+        "amazon": 4,
+        "cloud": 4,
+        "set": 4,
+        "agent": 4,
+        "block": 4,
+        "data": 4,
+        "answer": 3,
+        "anthropic": 3,
+        "microsoft": 3,
+        "foundry": 3,
+        "support": 3,
+        "alway": 3,
+        "first": 3,
+        "task": 3
+      },
+      "word_count": 2756
+    },
+    {
+      "filename": "docs__en__build-with-claude__thinking__turn-off__troubleshooting.md",
+      "id": "docs/en/build-with-claude/thinking/turn-off/troubleshooting",
+      "title": "Troubleshooting",
+      "category": "core_documentation",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/thinking/turn-off/troubleshooting",
+      "headings": [
+        {
+          "text": "Tool calls or XML tags show in the text",
+          "level": 2
+        },
+        {
+          "text": "Claude skips a tool call when the output is JSON",
+          "level": 2
+        },
+        {
+          "text": "Thinking blocks still come back",
+          "level": 2
+        },
+        {
+          "text": "Errors",
+          "level": 2
+        },
+        {
+          "text": "Model always thinks",
+          "level": 3
+        },
+        {
+          "text": "Model takes `between_tools`",
+          "level": 3
+        },
+        {
+          "text": "`between_tools` not supported",
+          "level": 3
+        },
+        {
+          "text": "Effort too high",
+          "level": 3
+        },
+        {
+          "text": "Effort changed during the conversation",
+          "level": 3
+        },
+        {
+          "text": "Extra field",
+          "level": 3
+        },
+        {
+          "text": "Claude Mythos Preview always thinks",
+          "level": 3
+        },
+        {
+          "text": "More on turning off thinking",
+          "level": 2
+        }
+      ],
+      "terms": {
+        "claude": 53,
+        "think": 27,
+        "effort": 23,
+        "lower": 19,
+        "opu": 15,
+        "sonnet": 15,
+        "off": 11,
+        "haiku": 11,
+        "model": 10,
+        "tak": 9,
+        "stable": 8,
+        "note": 8,
+        "turn": 7,
+        "tool": 7,
+        "availability": 7,
+        "take": 7,
+        "call": 6,
+        "send": 6,
+        "adaptive": 5,
+        "text": 4,
+        "alway": 4,
+        "platform": 3,
+        "error": 3,
+        "output": 3,
+        "bedrock": 3,
+        "google": 3,
+        "tag": 3,
+        "request": 3,
+        "block": 3,
+        "leave": 3,
+        "title": 2,
+        "troubleshoot": 2,
+        "http": 2,
+        "com": 2,
+        "doc": 2,
+        "build": 2,
+        "fix": 2,
+        "disabl": 2,
+        "between": 2,
+        "cover": 2,
+        "amazon": 2,
+        "cloud": 2,
+        "manag": 2,
+        "level": 2,
+        "stay": 2,
+        "remove": 2,
+        "instruction": 2,
+        "same": 2,
+        "prompt": 2,
+        "skip": 2
+      },
+      "word_count": 825
     },
     {
       "filename": "docs__en__build-with-claude__token-counting.md",
@@ -183037,13 +187227,13 @@
         "fable": 7,
         "input": 7,
         "support": 7,
+        "cach": 7,
         "title": 6,
         "send": 6,
         "amazon": 6,
         "google": 6,
         "usage": 6,
         "endpoint": 6,
-        "cach": 6,
         "http": 5,
         "com": 5,
         "doc": 5,
@@ -183053,7 +187243,6 @@
         "pdf": 5,
         "server": 5,
         "context": 5,
-        "window": 5,
         "build": 4,
         "cost": 4,
         "statu": 4,
@@ -183062,9 +187251,10 @@
         "see": 4,
         "block": 4,
         "bill": 4,
-        "only": 4
+        "only": 4,
+        "tokenizer": 4
       },
-      "word_count": 4517
+      "word_count": 4516
     },
     {
       "filename": "docs__en__build-with-claude__vision.md",
@@ -183389,6 +187579,7 @@
         "google": 6,
         "start": 6,
         "return": 6,
+        "refusal": 6,
         "field": 6,
         "send": 6,
         "one": 6,
@@ -183397,12 +187588,11 @@
         "href": 6,
         "build": 5,
         "turn": 5,
+        "respons": 5,
         "mytho": 5,
-        "sonnet": 5,
-        "page": 5,
-        "each": 5
+        "sonnet": 5
       },
-      "word_count": 5154
+      "word_count": 5155
     },
     {
       "filename": "docs__en__claude_api_primer.md",
@@ -183552,8 +187742,8 @@
         "claude": 80,
         "tool": 70,
         "think": 58,
+        "model": 35,
         "response": 35,
-        "model": 34,
         "block": 33,
         "api": 23,
         "prefill": 23,
@@ -183574,13 +187764,13 @@
         "send": 12,
         "default": 12,
         "only": 11,
-        "page": 10,
         "messag": 10,
         "json": 10,
         "see": 10,
         "extend": 10,
         "adaptive": 10,
         "parameter": 10,
+        "page": 9,
         "text": 9,
         "shell": 9,
         "turn": 9,
@@ -183600,7 +187790,7 @@
         "php": 8,
         "ruby": 8
       },
-      "word_count": 4287
+      "word_count": 4286
     },
     {
       "filename": "docs__en__cli-sdks-libraries__cli__apply.md",
@@ -184491,10 +188681,10 @@
         }
       ],
       "terms": {
-        "middleware": 63,
+        "middleware": 62,
         "request": 40,
         "claude": 28,
-        "sdk": 25,
+        "sdk": 24,
         "client": 20,
         "run": 17,
         "model": 14,
@@ -184542,7 +188732,7 @@
         "feature": 4,
         "equivalent": 4
       },
-      "word_count": 2294
+      "word_count": 2290
     },
     {
       "filename": "docs__en__cli-sdks-libraries__overview.md",
@@ -206420,7 +210610,7 @@
         "statu": 2,
         "apply": 2
       },
-      "word_count": 734
+      "word_count": 731
     },
     {
       "filename": "docs__en__managed-agents__mcp-connector.md",
@@ -213719,17 +217909,17 @@
         "title": 13,
         "http": 13,
         "com": 13,
-        "think": 13,
         "doc": 12,
         "output": 12,
+        "think": 12,
         "icon": 12,
         "href": 12,
         "token": 10,
         "prompt": 10,
         "mtok": 9,
+        "adaptive": 9,
         "pric": 8,
         "effort": 8,
-        "adaptive": 8,
         "opu": 8,
         "google": 7,
         "jun": 7,
@@ -213887,9 +218077,9 @@
       "terms": {
         "claude": 399,
         "fable": 210,
-        "model": 99,
+        "model": 101,
         "block": 88,
-        "tool": 80,
+        "tool": 79,
         "mytho": 77,
         "see": 70,
         "request": 70,
@@ -214005,11 +218195,11 @@
         "icon": 12,
         "href": 12,
         "token": 10,
+        "adaptive": 10,
         "prompt": 10,
         "pric": 9,
         "mtok": 9,
         "effort": 9,
-        "adaptive": 9,
         "opu": 9,
         "api": 9,
         "build": 7,
@@ -214115,7 +218305,7 @@
       "terms": {
         "claude": 146,
         "fable": 72,
-        "model": 61,
+        "model": 62,
         "mytho": 36,
         "see": 33,
         "tool": 31,
@@ -214135,12 +218325,12 @@
         "return": 12,
         "output": 12,
         "change": 12,
+        "fallback": 12,
         "cloud": 12,
         "earlier": 11,
         "token": 11,
         "manag": 11,
         "beta": 11,
-        "fallback": 11,
         "error": 10,
         "switch": 10,
         "every": 10,
@@ -214151,6 +218341,7 @@
         "keep": 9,
         "conversation": 9,
         "only": 9,
+        "pric": 8,
         "long": 8,
         "opu": 8,
         "prefix": 8,
@@ -214159,12 +218350,11 @@
         "each": 8,
         "header": 8,
         "available": 8,
-        "pric": 7,
         "reason": 7,
         "without": 7,
         "edit": 7
       },
-      "word_count": 2912
+      "word_count": 2913
     },
     {
       "filename": "docs__en__models__fable-5__overview.md",
@@ -214538,11 +218728,11 @@
         "title": 10,
         "http": 10,
         "com": 10,
+        "adaptive": 10,
         "api": 10,
         "doc": 9,
         "context": 9,
         "latency": 9,
-        "adaptive": 9,
         "effort": 9,
         "icon": 9,
         "href": 9,
@@ -214623,7 +218813,7 @@
         }
       ],
       "terms": {
-        "think": 32,
+        "think": 31,
         "block": 23,
         "claude": 21,
         "haiku": 20,
@@ -214674,7 +218864,7 @@
         "respons": 3,
         "start": 3
       },
-      "word_count": 932
+      "word_count": 931
     },
     {
       "filename": "docs__en__models__mythos-5-1__overview.md",
@@ -215485,7 +219675,7 @@
       "terms": {
         "claude": 213,
         "opu": 176,
-        "think": 94,
+        "think": 93,
         "model": 86,
         "tool": 64,
         "block": 50,
@@ -215534,7 +219724,7 @@
         "reason": 14,
         "set": 13
       },
-      "word_count": 9648
+      "word_count": 9646
     },
     {
       "filename": "docs__en__models__opus-5-5__overview.md",
@@ -215591,17 +219781,17 @@
         "card": 20,
         "output": 16,
         "platform": 14,
-        "think": 14,
         "token": 13,
-        "prompt": 12,
+        "think": 13,
+        "prompt": 13,
         "title": 10,
         "http": 10,
         "com": 10,
+        "effort": 10,
+        "adaptive": 10,
         "api": 10,
         "doc": 9,
         "mtok": 9,
-        "effort": 9,
-        "adaptive": 9,
         "icon": 9,
         "href": 9,
         "pric": 8,
@@ -215636,7 +219826,7 @@
         "cod": 3,
         "fable": 3
       },
-      "word_count": 991
+      "word_count": 994
     },
     {
       "filename": "docs__en__models__opus-5-5__whats-new-opus-5-5.md",
@@ -215733,15 +219923,16 @@
         "earlier": 9,
         "beta": 9,
         "http": 8,
+        "pric": 8,
         "usd": 8,
         "per": 8,
         "call": 8,
         "migration": 8,
         "guide": 8,
         "message": 8,
+        "fallback": 8,
         "title": 7,
         "doc": 7,
-        "pric": 7,
         "token": 7,
         "computer": 7,
         "change": 7,
@@ -215749,7 +219940,6 @@
         "between": 7,
         "default": 7,
         "set": 7,
-        "fallback": 7,
         "work": 6,
         "input": 6,
         "code": 6,
@@ -216153,7 +220343,7 @@
       "terms": {
         "claude": 130,
         "sonnet": 105,
-        "think": 52,
+        "think": 51,
         "tool": 46,
         "model": 34,
         "see": 31,
@@ -216171,9 +220361,9 @@
         "level": 14,
         "codegroup": 14,
         "run": 14,
+        "send": 13,
         "accept": 13,
         "text": 13,
-        "send": 12,
         "beta": 12,
         "without": 11,
         "replace": 11,
@@ -216187,16 +220377,16 @@
         "advisor": 10,
         "remove": 10,
         "start": 9,
-        "cost": 9,
         "work": 9,
         "set": 9,
         "turn": 9,
         "off": 9,
+        "back": 9,
         "each": 8,
         "list": 8,
+        "cost": 8,
         "front": 8,
         "handle": 8,
-        "back": 8,
         "stop": 8,
         "other": 8,
         "computer": 8,
@@ -216254,21 +220444,21 @@
       ],
       "terms": {
         "claude": 57,
-        "model": 26,
+        "model": 25,
         "card": 18,
         "sonnet": 17,
         "output": 15,
-        "think": 15,
         "platform": 13,
         "token": 13,
-        "prompt": 12,
+        "think": 13,
+        "prompt": 13,
+        "effort": 10,
+        "adaptive": 10,
         "api": 10,
         "title": 9,
         "http": 9,
         "com": 9,
         "mtok": 9,
-        "effort": 9,
-        "adaptive": 9,
         "doc": 8,
         "opu": 8,
         "icon": 8,
@@ -216304,7 +220494,7 @@
         "support": 3,
         "beta": 3
       },
-      "word_count": 1003
+      "word_count": 1000
     },
     {
       "filename": "docs__en__models__sonnet-5-5__whats-new-sonnet-5-5.md",
@@ -216402,18 +220592,18 @@
         "beta": 12,
         "message": 10,
         "refusal": 9,
+        "fallback": 9,
         "http": 8,
         "com": 8,
         "chang": 8,
+        "pric": 8,
         "turn": 8,
         "error": 8,
         "advisor": 8,
         "opu": 8,
         "mid": 8,
-        "fallback": 8,
         "title": 7,
         "doc": 7,
-        "pric": 7,
         "same": 7,
         "text": 7,
         "migration": 7,
@@ -216496,11 +220686,11 @@
         "icon": 11,
         "href": 11,
         "mtok": 9,
+        "adaptive": 9,
         "prompt": 9,
         "context": 8,
         "think": 8,
         "effort": 8,
-        "adaptive": 8,
         "opu": 8,
         "pric": 7,
         "window": 6,
@@ -217287,15 +221477,15 @@
         }
       ],
       "terms": {
-        "claude": 674,
+        "claude": 672,
         "api": 301,
-        "model": 201,
+        "model": 202,
         "beta": 195,
         "see": 171,
         "now": 170,
-        "tool": 161,
+        "tool": 160,
         "opu": 134,
-        "request": 125,
+        "request": 124,
         "agent": 123,
         "header": 105,
         "session": 92,
@@ -217311,7 +221501,7 @@
         "key": 64,
         "error": 63,
         "add": 61,
-        "think": 58,
+        "think": 56,
         "messag": 54,
         "usage": 51,
         "new": 51,
@@ -217322,14 +221512,14 @@
         "acces": 48,
         "prompt": 47,
         "block": 46,
-        "call": 45,
         "anthropic": 45,
         "endpoint": 45,
         "enterprise": 44,
         "each": 44,
-        "fable": 43,
+        "call": 44,
         "set": 42,
-        "output": 42,
+        "fable": 42,
+        "output": 41,
         "project": 40,
         "mode": 40,
         "web": 39,
@@ -217338,7 +221528,7 @@
         "user": 37,
         "google": 37
       },
-      "word_count": 19241
+      "word_count": 19230
     },
     {
       "filename": "docs__en__release-notes__system-prompts__claude-fable-5.md",
@@ -218615,31 +222805,39 @@
       "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/handle-streaming-refusals",
       "headings": [
         {
-          "text": "API response format",
+          "text": "When streaming refusals affect you",
           "level": 2
         },
         {
-          "text": "Reset context after refusal",
+          "text": "What streaming refusals do",
           "level": 2
         },
         {
-          "text": "Implementation guide",
+          "text": "What you\u2019ll see",
           "level": 2
         },
         {
-          "text": "Current refusal types",
+          "text": "What to do",
           "level": 2
         },
         {
-          "text": "Best practices",
+          "text": "Managed Agents",
           "level": 2
         },
         {
-          "text": "Migration notes",
+          "text": "Considerations",
           "level": 2
         },
         {
-          "text": "Next steps",
+          "text": "Learn more",
+          "level": 2
+        },
+        {
+          "text": "Related topics",
+          "level": 2
+        },
+        {
+          "text": "Footnotes",
           "level": 2
         },
         {
@@ -218660,58 +222858,58 @@
         }
       ],
       "terms": {
-        "claude": 48,
-        "refusal": 42,
-        "model": 24,
-        "stream": 21,
-        "refus": 18,
-        "fallback": 18,
-        "api": 17,
-        "retry": 12,
-        "request": 10,
-        "turn": 9,
-        "response": 9,
-        "messag": 8,
-        "card": 8,
-        "handle": 7,
-        "platform": 7,
-        "mytho": 7,
+        "claude": 33,
+        "stream": 24,
+        "refusal": 18,
+        "api": 14,
+        "model": 14,
+        "end": 11,
+        "manag": 10,
+        "turn": 10,
+        "event": 9,
+        "refus": 8,
+        "fallback": 8,
         "stable": 7,
-        "manag": 7,
-        "http": 6,
-        "detect": 6,
-        "respons": 6,
+        "stop": 6,
+        "text": 6,
         "opu": 6,
         "bedrock": 6,
         "google": 6,
-        "event": 6,
-        "another": 6,
-        "server": 6,
-        "side": 6,
-        "build": 6,
-        "title": 5,
-        "com": 5,
-        "doc": 5,
+        "messag": 6,
+        "agent": 6,
+        "platform": 5,
+        "fable": 5,
         "reason": 5,
-        "haiku": 5,
-        "anthropic": 5,
-        "arriv": 5,
-        "see": 5,
-        "user": 5,
-        "context": 5,
-        "check": 5,
-        "sdk": 5,
-        "handl": 5,
-        "error": 5,
-        "credit": 5,
-        "stop": 4,
+        "side": 5,
+        "com": 4,
+        "mytho": 4,
         "amazon": 4,
         "cloud": 4,
-        "support": 4,
-        "end": 4,
-        "classifier": 4
+        "session": 4,
+        "tool": 4,
+        "cardgroup": 4,
+        "card": 4,
+        "available": 4,
+        "title": 3,
+        "http": 3,
+        "classifier": 3,
+        "already": 3,
+        "sonnet": 3,
+        "haiku": 3,
+        "arriv": 3,
+        "check": 3,
+        "response": 3,
+        "while": 3,
+        "after": 3,
+        "output": 3,
+        "call": 3,
+        "before": 3,
+        "server": 3,
+        "retri": 3,
+        "client": 3,
+        "sdk": 3
       },
-      "word_count": 1851
+      "word_count": 1430
     },
     {
       "filename": "docs__en__test-and-evaluate__strengthen-guardrails__increase-consistency.md",
