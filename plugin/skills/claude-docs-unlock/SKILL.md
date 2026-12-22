@@ -77,19 +77,24 @@ report is for you, not the user.
 Example opening: A formatting hook can replace the manual step after each edit.
 
 1. First line: one sentence of at most 40 words naming the biggest saving.
-   Keep prerequisites, steps and caveats in the body.
+   For one command, aim for 15 words. Put the command, result field,
+   prerequisites and any note about execution under the first heading.
 2. `## Features that replace manual work`: the report's items in its rank
    order, numbered, at most 7. Copy each setup exactly in a fenced code
    block. For a request for one command, start item 1 with the input and
    the command. Put explanations after the block. Use one fenced setup,
-   then one line each for reading the result, success and failures. Do
-   not restate the command or explain the shell line by line.
+   then one line each for reading the result, success and failures.
+   Group checks already visible in the code into one failure line.
+   Omit diagnostic catalogs, release histories and unrelated options.
+   Do not restate the command or explain the shell line by line. Scope
+   output guarantees to the wrapper. Do not promise silent or redacted
+   child diagnostics.
    Preserve every prerequisite, condition,
    failure behavior and the report's `[title](url)` citation. For other
    requests, give the manual step replaced, feature, citation and where
    to use the setup for each item. Never run the command.
-3. `## Already using well`: what the report says the user already uses, or
-   "Nothing found."
+3. `## Already using well`: name the observed feature with its citation,
+   or write "Nothing found." Omit inferred benefits and session behavior.
 4. `## Sources`: the pages your answer cites, as `[title](url)` copied from
    the report.
 
@@ -102,14 +107,17 @@ report stops before one of its parts, say the scout did not finish.
 
 Before you send the answer, fact-check it: invoke the
 `live-docs:run-fact-checker` skill with the Skill tool. Send every claim
-in its proposed wording, including conditions, and the exact command or
+in its proposed wording, including the opening, Already using well,
+conditions and the exact command or
 config for each item once. Attach the supporting `filename:line` quotes
 verbatim, keyed to the items. Keep shell safeguards distinct from
 documented product behavior. Omit duplicate copies of the report. It returns
 each claim that says more than its docs line, with what to write instead.
 Apply every change. Start with the checker's supported `Delivery:` sentence
-alone, without the label. If missing or unsuitable, use rule 1. Go directly
-to `## Features that replace manual work` on a new line.
+alone, without the label. If missing or unsuitable, use rule 1. End
+the line at the first sentence. The next nonblank line must be
+`## Features that replace manual work`. Keep the
+corrected draft intact. Drop unsupported extras even if paraphrased.
 A check reads your answer before the user sees it. If it lists problems,
 fix only those and write the whole answer again.
 

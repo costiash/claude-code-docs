@@ -23,6 +23,20 @@ Match rows by filename, regardless of order. A missing row is a gap.
 Combine independent lookups in the same turn. Read each relevant section
 once per agent, keeping the line numbers and conditions for all claims
 it supports. Check each lookup for errors before relying on its output.
+The auditor may use its cache-only `permission-evidence.sh` for numbered
+sections and manifest URLs. Check uncovered claims as usual.
+
+Search for the documented field or operation. Avoid unrelated executable
+names, command examples and authentication details. Use numbered matches
+only within selected pages. Never open saved tool output or transcripts.
+On a permission denial stop that lookup and record the gap. Never retry
+a denied lookup, even through a different command or tool.
+
+For each whole-cache search below, replace `<grep>` with the filename-only
+command. Check its status before limiting output to 8192 bytes.
+`(files=$(<grep>) || exit $?; LC_ALL=C; if [ "${#files}" -ge 8192 ]; then echo "INCOMPLETE: narrow the search"; exit 3; fi; printf '%s\n' "$files")`
+Only status 1 means no matches. Narrow terms only on overflow (3).
+Treat denied searches as gaps. Never infer absence from partial results.
 
 ## Quoting
 

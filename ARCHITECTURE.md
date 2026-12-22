@@ -277,6 +277,16 @@ page, plugin subagents), so the report check lives in `hooks/hooks.json`:
 | `report-check.sh` | `SubagentStop`, matcher `^live-docs:(docs-researcher\|config-auditor\|feature-scout\|migration-guide\|fact-checker)$` | each finding's quoted docs words are at its `filename:line` in the cached page; every finding has a quote; sections; manifest links; the researcher's section search and whole-cache search behind closed claims; upgrade dates, locations and project searches | `decision: block` once per agent run; records report links or flagged claims for the answer check |
 | `answer-check.sh` | `Stop`, in each visible skill's frontmatter with `once: true` | cites only pages the report cites; one-sentence first line of at most 40 words; sections; 1,000 body words before Sources, a recent fact check and removal of flagged text | ignores marks over 20 minutes old; `decision: block` once |
 
+Focused permission audits can read six recurring sections with
+[`permission-evidence.sh`](plugin/skills/claude-docs-audit/scripts/permission-evidence.sh).
+The helper accepts no project paths. It reads only the manifest and three
+cached pages. Missing, ambiguous or oversized sections send the auditor
+back to individual lookups. An unsafe or denied read stops the lookup.
+Each listed configuration still needs its own read. A listed parent
+memory path does not authorize reading that file.
+The report and answer hooks compare explicit numeric category totals
+against top-level findings, counting grouped entries once.
+
 The report hook checks quoted text against available cached pages and consults
 the agent transcript for search commands and the requested upgrade window.
 An upgrade item needs a project location and a documented date inside the UTC
@@ -285,7 +295,18 @@ reported bounds and format. Whether the cited change applies to that line and
 whether the source supports the date still require semantic review. The
 fact checker receives the evidence from the specialist. It does not reopen
 the user's project. The answer hook checks the visible response against the
-report's links and the fact checker's list of flagged claims.
+report's links and the fact checker's list of flagged claims. The checker
+must account for every claim in its verdict as either passed or listed for
+correction. A malformed second attempt leaves no successful check on file.
+To remove an unsupported aside without making a replacement claim, the
+checker can mark the deletion `[draft only]`. The hook verifies the original
+text against the first task message. Replacements require quoted evidence.
+The final check catches repeated text even across line breaks and common
+Markdown formatting. For research citing the SDK sessions or session
+storage guide it also flags common English same-host requirements that
+omit the storage condition on that line. This uses the existing single
+retry. The hook cannot establish that two paraphrases mean the same
+thing or that every assertion was submitted to the checker.
 
 Skill hooks stay registered for the rest of the session once the skill runs (hooks page,
 "Hooks in skills and agents"); `once: true` removes this one after its first run, and the

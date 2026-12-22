@@ -93,6 +93,59 @@ check_change_dates() {
           end'
 }
 
+# Parse the checker's small report once. A quote inside a claim is not its
+# terminator. A partial or inconsistent verdict must never look like zero changes.
+checked_claims() {
+    strip_code_blocks | awk '
+        /^Verdict: [0-9]+ claims? checked, [0-9]+ to change[.]?[ \t]*$/ {
+            verdicts++; total = $2; changes = $5; next
+        }
+        /^## / { sub(/[ \t]+$/, ""); section = $0; headings[section]++; next }
+        /^- "/ && section != "## Changes" { exit 1 }
+        section == "## Changes" && NF {
+            if ($0 ~ /^None[.]?[ \t]*$/) { none++; next }
+            if ($0 !~ /^- "/ || !match($0, /" +→ +/) || RSTART <= 4) exit 1
+            claim = substr($0, 4, RSTART-4)
+            if (claim !~ /[^[:space:]]/) exit 1
+            print claim
+            found++
+        }
+        section == "## Checked" && /^- [0-9]+ claims? match(es)?([. ]|$)/ { counts++; passed = $2 }
+        END {
+            if (headings["## Changes"] != 1 || headings["## Checked"] != 1 ||
+                verdicts != 1 || counts != 1 || total < 1 || found + 0 != changes + 0 ||
+                passed + found != total || none + 0 != (found == 0)) exit 1
+        }'
+}
+
+# Dropping an unsupported aside asserts nothing about the product. Require
+# its exact text in the original task, never a tool result or later retry.
+# Replacements still require a cited source.
+unbacked_changes() {
+    local item claim
+    items_without_evidence '## Changes' '^- "' | while IFS= read -r item; do
+        case $item in
+            '- "'*'" → remove. [draft only]')
+                claim=${item#'- "'}
+                claim=${claim%'" → remove. [draft only]'}
+                if [ -f "$transcript" ] && jq -ne --arg claim "$claim" '
+                    first(inputs | select(.type == "user") | .message.content)
+                    | if type == "array" then map(select(.type == "text") | .text) else [.] end
+                    | any(.[]; strings | contains($claim))' "$transcript" >/dev/null 2>&1; then
+                    continue
+                fi ;;
+        esac
+        printf '%s\n' "$item"
+    done
+}
+
+flags=""
+invalid_check=""
+if [ "$kind" = factcheck ]; then
+    rm -f "$state/factcheck-$session"
+    flags=$(printf '%s\n' "$report" | checked_claims) || invalid_check=yes
+fi
+
 problems=$(
     if [ -z "$(printf '%s' "$report" | tr -d '[:space:]')" ]; then
         echo "The report is empty."
@@ -115,6 +168,7 @@ problems=$(
             fi
             ;;
         auditor)
+            printf '%s\n' "$report" | audit_count_problems
             printf '%s\n' "$report" | missing_headings '## Findings' '### Invalid' '### Deprecated/superseded' '### Security' '### Missing recommended' '### Fine' '## Not covered by the docs' '## Sources'
             printf '%s\n' "$report" | items_without_evidence '## Findings' '^- [*][*]' | head -n 5 | sed 's/^/No quoted docs line backs this finding: /'
             printf '%s\n' "$report" | grep -q '^Scope: ' \
@@ -144,8 +198,11 @@ problems=$(
             fi
             ;;
         factcheck)
+            if [ -n "$invalid_check" ]; then
+                echo 'Reconcile the Verdict totals with the Checked count and one - "claim" → correction line per change. Write None. for no changes.'
+            fi
             printf '%s\n' "$report" | missing_headings '## Changes' '## Checked'
-            printf '%s\n' "$report" | items_without_evidence '## Changes' '^- "' | head -n 5 | sed 's/^/No quoted docs line backs this change: /'
+            printf '%s\n' "$report" | unbacked_changes | head -n 5 | sed 's/^/No quoted docs line backs this change: /'
             ;;
     esac
     if [ "$kind" != factcheck ] && ! printf '%s\n' "$report" | section_body '## Sources' | grep -q -E '\]\(https?://'; then
@@ -174,7 +231,9 @@ fi
 # A fact check: record the claims it flagged, one per line, for the Stop hook to
 # confirm they are gone from the answer.
 if [ "$kind" = factcheck ]; then
-    printf '%s\n' "$report" | section_body '## Changes' | sed -n -E 's/^- "([^"]+)".*/\1/p' > "$state/factcheck-$session"
+    if [ -z "$problems" ]; then
+        { [ -z "$flags" ] || printf '%s\n' "$flags"; } > "$state/factcheck-$session"
+    fi
     rm -f "$sent_back"
     exit 0
 fi

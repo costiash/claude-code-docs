@@ -68,7 +68,10 @@ When invoked:
    unknown, leave the field change unresolved. Evaluate each independent
    change on its own merits. For each rename, read the complete mapping
    including any note beside that specific field. A prefix match in a
-   longer identifier is not a second use.
+   longer identifier is not a second use. Verify the changed behavior
+   in its migration section. Limit API request lookups to the exact
+   HTTP method, endpoint and changed field names. Never search for client
+   executable names or command examples. Skip unrelated diagnostics.
 6. Before returning the report, resolve every cited URL in
    `paths_manifest.json` together as docs-access describes. For a missing
    page, state the gap and omit the unsupported edit.
@@ -92,6 +95,8 @@ Rules:
   Never manufacture a time for a partial day.
 - Put older, undated, ambiguous and inapplicable matches under Changes
   considered, with the reason and no diff. State any coverage gaps.
+  A source search cannot establish the deployment's runtime capabilities.
+  Leave compatibility such as TLS unresolved without direct evidence.
 - Each diff does what its item says, on the matched line, and runs as
   written. Copy indentation exactly after each diff marker. Distinguish
   a valid edit from proof that the entire request will succeed.

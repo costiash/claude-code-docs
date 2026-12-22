@@ -36,6 +36,40 @@ answer=$(field last_assistant_message)
 manifest="${CLAUDE_DOCS_CLONE:-$HOME/.claude-code-docs}/paths_manifest.json"
 WORD_LIMIT=1000
 
+# Keep exact matching, including case-sensitive identifiers. Also catch
+# emphasis, inline links and line wrapping around a rejected statement.
+surviving_claims() {
+    awk '
+        function plain(s, label) {
+            while (match(s, /\[[^]]+\]\([^)]*\)/)) {
+                label = substr(s, RSTART+1, RLENGTH-1)
+                sub(/\]\(.*/, "", label)
+                s = substr(s, 1, RSTART-1) label substr(s, RSTART+RLENGTH)
+            }
+            gsub(/`|\*\*/, "", s)
+            gsub(/[[:space:]]+/, " ", s)
+            # Only remove emphasis around whole words, keeping internal
+            # underscores in option names and literal wildcards intact.
+            while (match(s, /(^| )(_[^_ ]+_|\*[^* ]+\*)( |$)/)) {
+                label = substr(s, RSTART, RLENGTH)
+                gsub(/[_*]/, "", label)
+                s = substr(s, 1, RSTART-1) label substr(s, RSTART+RLENGTH)
+            }
+            return s
+        }
+        NR == FNR { if (NF) claims[++n] = $0; next }
+        { body = body $0 " " }
+        END {
+            gsub(/[[:space:]]+/, " ", body)
+            text = plain(body)
+            for (i=1; i<=n; i++) {
+                raw = claims[i]; gsub(/[[:space:]]+/, " ", raw)
+                key = plain(raw)
+                if (index(body, raw) || (key ~ /[^ ]/ && index(text, key))) print claims[i]
+            }
+        }' <(printf '%s\n' "$flagged") -
+}
+
 problems=$(
     first=$(printf '%s\n' "$answer" | awk 'NF { print; exit }')
     case "$first" in
@@ -53,8 +87,29 @@ problems=$(
             ;;
     esac
     case $kind in
-        researcher) printf '%s\n' "$answer" | missing_headings "## What the docs don't say" '## Sources' ;;
+        researcher)
+            printf '%s\n' "$answer" | missing_headings "## What the docs don't say" '## Sources'
+            # A requirement for the local file lookup may not hold for a
+            # store adapter. Ask for the scope, never supply one as fact.
+            if printf '%s\n' "$report_links" | grep -Eq '/agent-sdk/(sessions|session-storage)(/|$)'; then
+                # Match both straight and typographic apostrophes in prose.
+                # shellcheck disable=SC1112
+                printf '%s\n' "$answer" | strip_code_blocks | awk '
+                    /^## Sources/ { exit }
+                    {
+                        s = tolower($0)
+                        gsub(/[`*]/, "", s)
+                        if (s ~ /(session|resum|transcript)/ &&
+                            s ~ /(must|needs? to|has to|requires?|only on) [^.!?;]*(current|same|original) (host|machine|computer)/ &&
+                            s !~ /(cannot|not |never |no |n\047t |n’t |by default|default (local|storage)|local (file|storage|lookup|backend)|file-backed|shared store|without (an? )?(external |session )?store)/) {
+                            print "Scope the host requirement to the storage backend the evidence covers. If the report lacks that scope, omit the restriction."
+                            exit
+                        }
+                    }'
+            fi
+            ;;
         auditor)
+            printf '%s\n' "$answer" | audit_count_problems
             printf '%s\n' "$answer" | missing_headings '## Findings' '### Invalid' '### Deprecated/superseded' '### Security' '### Missing recommended' '### Fine' '## Not covered by the docs' '## Sources'
             printf '%s\n' "$answer" | awk 'NF { n++ } n == 2 { print; exit }' | grep -q '^Scope: ' \
                 || echo "The second line must be the report's Scope: line, word for word."
@@ -94,11 +149,7 @@ problems=$(
     if [ -z "$checked" ]; then
         echo "No fact check ran on this answer. Invoke the live-docs:run-fact-checker skill with your draft and the report's findings, apply every change it lists, then write the whole answer again."
     elif [ -n "$flagged" ]; then
-        # A claim the fact check flagged must not survive word for word.
-        still=$(printf '%s\n' "$flagged" | while IFS= read -r claim; do
-            [ -n "$claim" ] || continue
-            printf '%s\n' "$answer" | tr -s '[:space:]' ' ' | grep -q -F -e "$(printf '%s' "$claim" | tr -s '[:space:]' ' ')" && printf '%s\n' "$claim"
-        done | head -n 5)
+        still=$(printf '%s\n' "$answer" | surviving_claims | head -n 5)
         if [ -n "$still" ]; then
             echo "The fact check flagged these claims and they are still in the answer. Change or remove each as it said:"
             printf '%s\n' "$still" | sed 's/^/  /'

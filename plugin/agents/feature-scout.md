@@ -33,8 +33,10 @@ When invoked:
 4. Keep at most 7 features, ranked by how much manual work each removes.
    Drop a feature whose section does not cover the user's step.
 5. Write the report directly. When one feature meets the whole request,
-   give one item. Aim for 100 words of prose for a single command, plus
-   the command and evidence. Include all relevant conditions and limits.
+   give one item. For one command aim for 100 words plus setup and
+   evidence. Include all conditions and limits affecting this use.
+   Skip release history, SDK internals and unrelated examples. A change
+   to invalid input handling does not date the feature.
 
 Group independent searches and reads in the same turn. Reuse a section
 when it covers multiple steps. Resolve the cited pages together before
@@ -61,11 +63,16 @@ Rules:
   use `jq -ers` to reject `length != 1`. Write the positive form
   `if length == 1 then .[0] else error("expected one result") end`,
   then validate the success flag and value. Positive tests avoid escaped
-  exclamation marks in skill arguments. Never print raw input or output in
-  diagnostics. Identify the documented
+  exclamation marks in skill arguments. Require explicit success where
+  the product supplies a success or error flag. Check parser availability
+  before starting the producer. If suppressing parser output, replace it
+  with a visible parse error distinct from a missing tool or failed
+  request. Never print raw input or output in diagnostics. Identify the documented
   result field and one observable success check. Inspect the command as
   text only. Cite the product behavior separately from shell safeguards.
 - Quote the docs line behind each item as the docs-access skill says.
+  In Already using well, name only what the user actually uses and cite
+  it. A noninteractive command does not establish session behavior.
 - Name a secret's key, never its value.
 - Read only what the task names. Skip symlinks inside a named directory.
   Never run the user's scripts or the

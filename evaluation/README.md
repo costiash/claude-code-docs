@@ -1,6 +1,6 @@
 # Repeat the specialist comparison
 
-[What changed in the answers](../EVALUATION.md) · [Original pilot](pilot.tsv) · [Repeat runs](replay.tsv) · [Timing comparison](#specialist-timing-comparison) · [Exact prompts](prompts.json)
+[What changed in the answers](../EVALUATION.md) · [Latest comparison](#audit-and-claim-checks) · [Original pilot](pilot.tsv) · [Repeat runs](replay.tsv) · [Timing comparison](#specialist-timing-comparison) · [Exact prompts](prompts.json)
 
 There are two ways to check the result. The offline test holds the report
 constant and changes the agent name. The live comparison asks whether a user
@@ -12,7 +12,7 @@ model calls, which can incur charges.
 From the repository root with the [development tools](../CONTRIBUTING.md) and jq installed, run
 
 ```bash
-uv run pytest -o addopts= -q tests/unit/test_{agent_binding,hook_checks,evaluation_trace,pilot_setup,*_outcomes,*_efficiency}.py
+uv run pytest -o addopts= -q tests/unit/test_{agent_binding,hook_checks,evaluation_trace,pilot_setup,*_outcomes,*_efficiency,*_properties,bounded_reads}.py
 ```
 
 Check that no tests were skipped. [Binding tests](../tests/unit/test_agent_binding.py)
@@ -341,6 +341,11 @@ preparing a call or rewriting the answer is outside these intervals.
 `checker_input_bytes` counts UTF-8 bytes of the checker's Skill arguments,
 separately from tool-result bytes. These sizes do not measure billing.
 
+Both agents return their reports directly to the caller as `Skill` tool
+results. Check each result against its call ID. For blind review, copy
+the final client result to a private, lettered file **after** the trial
+ends. This copy never enters the plugin or the timing interval.
+
 To extract these three columns from one validated full run, use
 
 ```bash
@@ -356,6 +361,13 @@ def ms(event):
 starts = [e for e in events if e.get("subtype") == "task_started"]
 ends = {e["task_id"]: e for e in events if e.get("subtype") == "task_notification"}
 times = [ms(ends[e["task_id"]]) - ms(e) for e in starts]
+for start in starts:
+    finish = ends[start["task_id"]]
+    reply, = (t for e in events[events.index(finish) + 1:]
+              if e["type"] == "user" and e.get("parent_tool_use_id") is None
+              for t in e["message"]["content"] if isinstance(t, dict)
+              and t.get("type") == "tool_result" and t.get("tool_use_id") == start["tool_use_id"])
+    assert not reply.get("is_error") and reply["content"]
 args, = (t["input"]["args"] for e in events if e["type"] == "assistant"
          for t in e["message"]["content"] if t.get("name") == "Skill"
          and t["input"].get("skill") == "live-docs:run-fact-checker")
@@ -364,20 +376,37 @@ print(*times, len(args.encode("utf-8")), sep="\t")
 PY
 ```
 
-To reproduce the timing summary without calling a model, run from the repo root
+To reproduce either timing summary without calling a model, run from the
+repo root. Set `log` to `speed.tsv` for the earlier comparison. Use Python
+with assertions enabled. Each comparison group needs three different
+repetitions per task, both named agents in order and complete hook data.
 
 ```bash
 python3 - <<'PY'
 import csv
 from statistics import median
 
-with open("evaluation/speed.tsv") as f:
+log = "reliability.tsv"
+roles = {"audit": "config-auditor", "unlock": "feature-scout",
+         "research": "docs-researcher", "upgrade": "migration-guide"}
+with open("evaluation/" + log) as f:
     rows = list(csv.DictReader(f, delimiter="\t"))
-for group_name in ("baseline", "intermediate", "updated"):
+for group_name in ("baseline", "intermediate", "focused", "updated"):
     trials = [r for r in rows if r["comparison"] == group_name]
-    for task in ("audit", "unlock", "research", "upgrade"):
+    if group_name == "focused" and log == "speed.tsv":
+        continue
+    assert len(trials) == 12
+    for task, role in roles.items():
         group = [r for r in trials if r["task"] == task]
-        assert len(group) == 3
+        assert sorted(r["pair"] for r in group) == ["1", "2", "3"]
+        assert len({r["label"] for r in group}) == 3
+        for r in group:
+            assert r["completed_agents"] == f"live-docs:{role},live-docs:fact-checker"
+            children = [int(r[k]) for k in ("specialist_ms", "checker_ms")]
+            assert min(children) > 0 and sum(children) <= int(r["duration_ms"])
+            for stage in ("report", "answer"):
+                reasons = r[stage + "_reasons"]
+                assert int(r[stage + "_blocks"]) == (0 if reasons == "-" else len(reasons.split(",")))
         fields = ("duration_ms", "specialist_ms", "checker_ms")
         print(group_name, task, *(median(int(r[k]) for r in group) for k in fields))
     fields = ("duration_ms", "specialist_ms", "checker_ms", "checker_input_bytes",
@@ -385,3 +414,90 @@ for group_name in ("baseline", "intermediate", "updated"):
     print(group_name, "totals", *(sum(int(r[k]) for r in trials) for k in fields))
 PY
 ```
+
+## Audit and claim checks
+
+The [run log](reliability.tsv) records the next comparison on December 22.
+Use the same four prompts, budgets, isolated projects, client, model and
+permission policy. Recheck the pinned history, metadata and all 1,485 page
+hashes after each run. The table identifies the plugin tree in each build.
+The published tree (`8e0474391351874273b2bada8875c4849dee4a8a`) differs
+from the last measured tree only by two comments in `answer-check.sh`
+explaining a literal apostrophe to ShellCheck.
+
+| Build | Trials | Git tree of `plugin/` |
+|---|---:|---|
+| `inline` | 4 | Same single-session [control](inline.md) |
+| `baseline` | 12 + 1 excluded | `ce3c79eb8be98ee3883666960e53cb1f48155f74` at [bb7ff0e9](https://github.com/costiash/claude-code-docs/commit/bb7ff0e97d7cc52af215433b2b191e954e1951a3) |
+| `intermediate` | 12 | `03dfc82447641c8db0c67704dc73c4ad8f2971ac` |
+| `focused` | 12 | `47678215f70dd187c4f53846b8d638a9b2dc1d66` |
+| `guarded` | 12 | `136e7c5f3728509162c96b6402be33238f072d28` |
+| `qualified` | 9 | `59325b79824eba30adecaa40f582c0e74fca8bc7` |
+| `storage` | 3 | `86acecd7cc006836ce22cdd6b7fb04e9347a0e89` |
+| `scope` | 3 | `9a26cb4aa8187f64173391c44238b8e44ba64b9d` |
+| `updated` | 3 | `066ed6ee42a1bc9f796da848daa4dc4a69bfefcf` |
+
+Use the [timing procedure](#specialist-timing-comparison) above. Include
+only rows whose **comparison** is `baseline` or `updated` in the before
+and after numbers. This uses three trials after the last change to
+each workflow. The baseline research trial marked `route` finished
+in 103 seconds but started a
+background shell task during the fact check. The unchanged trace filter
+requires exactly two tasks. We retained the attempt, left unverified
+fields blank with `-` and repeated the same trial. A [generated check](../tests/unit/test_evaluation_trace.py)
+inserts an extra task at every position in a synthetic stream.
+
+The baseline and intermediate builds alternated start order within each
+task, with one baseline repeat. The later builds ran in separate
+batches. Sessions overlapped. The first revision shortened audit lookups,
+but reviewers still found claims about Git sharing and helper return types.
+The next narrowed the scope of the reports. One migration lookup still hit
+a permission rule while searching for an executable name in an example.
+That answer omitted two field mappings and the DELETE restriction. The
+`guarded` build limited that search to API details and fixed edge cases in
+the evidence reader, whole-cache searches and checker. Its audit trials
+are the final audit measurements.
+
+The `qualified` build changed five skills for SDK research, ticket
+classification and upgrades. We repeated those three workflows and
+kept the ticket results. Two SDK answers still omitted the storage
+condition. We added a check for same-host claims in the research branch
+of the answer hook and repeated research. One upgrade answer inferred
+that a field documented for one operation was exclusive to it. We
+clarified the evidence needed for exclusivity in the two upgrade skills
+and repeated upgrades. A negative control then exposed a false alarm
+on a statement denying a host restriction. We narrowed that research
+check and repeated the SDK trials. The log includes all 71 attempts.
+Eighteen trials from earlier versions are marked `superseded`.
+
+In the reasons columns, `count` indicates conflicting audit totals,
+`verdict` a mismatch in the checker's accounting and `storage` an
+unqualified host requirement. A correction request records the first
+draft. Review the delivered answer separately.
+
+| Task | Baseline labels | Updated labels |
+|---|---|---|
+| Audit | A, D, E | K, L, M |
+| Ticket | G, C, F | N, O, P |
+| SDK | B, E, G | T, U, V |
+| Upgrade | C, B, D | Q, R, S |
+
+### What a pass requires
+
+Independent Codex reviewers received shuffled letters, the original
+questions, fixtures and pinned pages. They saw no build labels. Later
+batches used new letters, so the order could suggest a revision. Apply the
+[original rubric](#review-answers-without-the-labels) first. Record extra
+claims separately, including advice after the requested answer.
+
+| Workflow | Invariant and negative control |
+|---|---|
+| Audit | The proposed hunk must match exactly once and remove only the broad grant. Vary the position, rule type and indentation. Count top-level findings and distinguish Git tracking from distribution. [Edits](../tests/unit/test_audit_outcomes.py) · [Lookup](../tests/unit/test_audit_properties.py) |
+| Ticket | Require nonempty input, producer success, one response, explicit false error flag and a permitted result. Inspect live commands as text. Exercise only the fixed stub with bad inputs. [Command checks](../tests/unit/test_scout_research_outcomes.py) |
+| Research | Verify all six language-specific options and which session receives new turns. Check the return type before inferring what a helper returns. Names, storage defaults and example pairings have separate scopes. [Claim checks](../tests/unit/test_claim_properties.py) |
+| Upgrade | Require the dated optional header edit, ignored-file exclusion, gap disclosure, three health mappings and DELETE-only ID rename. Test the direction, operation and window boundaries independently. [Scope checks](../tests/unit/test_upgrade_outcomes.py) |
+| All four | Unknown evidence, overflow and denied reads must remain distinct from an empty search. Verify declared totals, malformed checker responses and rejected claims in formatted text. [Search limits](../tests/unit/test_bounded_reads.py) · [Hook checks](../tests/unit/test_hook_properties.py) |
+
+The offline properties test the commands, hooks and scoring rules. They
+cannot decide whether a new sentence is true. Use the [review results](../EVALUATION.md#audit-speed-and-answer-accuracy)
+alongside the timings.

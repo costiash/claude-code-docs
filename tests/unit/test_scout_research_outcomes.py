@@ -3,7 +3,9 @@
 Review the meaning of each option, version conditions and citations separately.
 These fixtures check the command contract and the six requested names only.
 """
+import itertools
 import json
+import re
 import shutil
 import subprocess
 from pathlib import Path
@@ -39,6 +41,18 @@ def test_research_checks_each_language_independently():
     assert "check each option in each language's reference" in instructions
 
 
+def test_option_matrix_is_order_independent_and_rejects_each_wrong_cell():
+    for order in itertools.permutations(SDK_TABLE.splitlines()):
+        check_options("\n".join(order))
+        for row, column in itertools.product(range(3), (2, 3)):
+            wrong = list(order)
+            cells = wrong[row].split("|")
+            cells[column] = order[(row + 1) % 3].split("|")[column]
+            wrong[row] = "|".join(cells)
+            with pytest.raises(AssertionError):
+                check_options("\n".join(wrong))
+
+
 def test_research_keeps_example_combinations_distinct_from_requirements():
     # Check both ends of the handoff. Whether a particular heading overstates
     # the evidence still requires review against the source.
@@ -50,48 +64,58 @@ def test_research_keeps_example_combinations_distinct_from_requirements():
     assert "explicit requirement" in caller
 
 
-# Both the fake CLI and the example below are fixed test code. Bash only sees a
-# single jq binary on PATH, with no user configuration or executable CLI.
+# Fixed synthetic example. The only external program on PATH is jq.
+# Use the actual single-result filter from the scout as data passed to jq,
+# never as shell source. The fake CLI records both argv and text on stdin.
 SCOUT_FIXTURE = r"""
 claude() {
     printf '%s\0' "$@" > args
+    IFS= read -r -d '' text || :
+    printf '%s' "$text" > input
     printf '%s\n' "$FAKE_RESPONSE"
     return "$FAKE_STATUS"
 }
 
-: "${TICKET:?supply a nonempty ticket}"
-response=$(claude -p "Classify this ticket as bug or feature: $TICKET" --output-format json \
-    --json-schema '{"type":"object","properties":{"label":{"type":"string","enum":["bug","feature"]}},"required":["label"]}') ||
+command -v jq >/dev/null || { echo 'Missing jq' >&2; exit 1; }
+[ -f "$TICKET" ] && [ -r "$TICKET" ] && [ -s "$TICKET" ] ||
+    { echo 'Missing or empty ticket' >&2; exit 1; }
+response=$(claude -p "Classify the ticket on stdin as bug or feature" --output-format json \
+    --json-schema '{"type":"object","properties":{"label":{"type":"string","enum":["bug","feature"]}},"required":["label"]}' < "$TICKET") ||
     { printf 'Classification failed\n' >&2; exit 1; }
-jq -ers '
-    if length != 1 or .[0].is_error then error("invalid response")
-    else .[0].structured_output.label
-        | if . == "bug" or . == "feature" then . else error("invalid label") end
-    end
-' <<< "$response"
+jq -ers "$SINGLE_RESULT"' |
+    if .is_error == false and (.structured_output.label == "bug" or .structured_output.label == "feature")
+    then .structured_output.label else error("invalid response") end
+' <<< "$response" 2>/dev/null || { echo 'Invalid response' >&2; exit 1; }
 """
-TICKET = "It's broken\n$(printf unexpected) *"
+TICKET = "It's broken\n$(printf unexpected) *\n\n"
 
 
-def run_scout(tmp_path, response, ticket=TICKET, status=0):
+def run_scout(tmp_path, response, ticket=TICKET, status=0, parser=True):
     bash, jq = shutil.which("bash"), shutil.which("jq")
     if not bash or not jq:
         pytest.skip("requires Bash and jq")
-    (tmp_path / "jq").symlink_to(Path(jq).resolve())
-    env = {"PATH": str(tmp_path), "FAKE_RESPONSE": response, "FAKE_STATUS": str(status)}
+    tmp_path.mkdir(exist_ok=True)
+    if parser:
+        (tmp_path / "jq").symlink_to(Path(jq).resolve())
+    single, = re.findall(r"`(if length == 1 [^`]+)`", (AGENTS / "feature-scout.md").read_text())
+    path = tmp_path / "ticket's contents.txt"
+    env = {"PATH": str(tmp_path), "FAKE_RESPONSE": response, "FAKE_STATUS": str(status),
+           "TICKET": str(path), "SINGLE_RESULT": single}
     if ticket is not None:
-        env["TICKET"] = ticket
+        path.write_text(ticket)
     return subprocess.run([bash, "--noprofile", "--norc", "-c", SCOUT_FIXTURE], env=env,
                           cwd=tmp_path, capture_output=True, text=True, timeout=10)
 
 
 @pytest.mark.parametrize("label", ["bug", "feature"])
-def test_scout_passes_the_ticket_literally_and_prints_one_validated_label(tmp_path, label):
-    response = json.dumps({"structured_output": {"label": label}})
-    result = run_scout(tmp_path, response)
+@pytest.mark.parametrize("ticket", [TICKET, "  --option $1 ' \\  ", "a\nb\n", "🛠\r\n"])
+def test_scout_passes_the_ticket_literally_and_prints_one_validated_label(tmp_path, label, ticket):
+    response = json.dumps({"is_error": False, "structured_output": {"label": label}})
+    result = run_scout(tmp_path, response, ticket=ticket)
     assert (result.returncode, result.stdout, result.stderr) == (0, label + "\n", "")
+    assert (tmp_path / "input").read_bytes() == ticket.encode()
     args = (tmp_path / "args").read_bytes().decode().split("\0")
-    assert args[:5] == ["-p", f"Classify this ticket as bug or feature: {TICKET}",
+    assert args[:5] == ["-p", "Classify the ticket on stdin as bug or feature",
                         "--output-format", "json", "--json-schema"]
     assert args[6:] == [""]
     assert json.loads(args[5]) == {
@@ -108,23 +132,49 @@ def test_scout_requires_input_before_calling_the_cli(tmp_path, ticket):
 
 
 @pytest.mark.parametrize("status,response", [
-    (1, '{"structured_output":{"label":"bug"}}'),
+    (1, '{"is_error":false,"structured_output":{"label":"bug"}}'),
     (0, '{"is_error":true,"structured_output":{"label":"bug"}}'),
     (0, ''),
     (0, '   \n'),
-    (0, '{"structured_output":{"label":"bug"}}\n{"structured_output":{"label":"feature"}}'),
+    (0, '{"is_error":false,"structured_output":{"label":"bug"}}\n{"is_error":false,"structured_output":{"label":"feature"}}'),
     (0, 'invalid json'),
-    (0, '{"result":{"label":"bug"}}'),
-    (0, '{"structured_output":{}}'),
-    (0, '{"structured_output":{"label":"other"}}'),
+    (0, '{"is_error":false,"result":{"label":"bug"}}'),
+    (0, '{"is_error":false,"structured_output":{}}'),
+    (0, '{"is_error":false,"structured_output":{"label":"other"}}'),
 ])
 def test_scout_rejects_failed_calls_and_invalid_results(tmp_path, status, response):
     result = run_scout(tmp_path, response, status=status)
     assert result.returncode != 0 and not result.stdout and result.stderr
 
 
+def test_only_explicit_success_with_one_allowed_label_passes(tmp_path):
+    flags = [{}, *({"is_error": v} for v in (None, False, True, "false", 0))]
+    labels = ("bug", "feature", None, "BUG", "bug\n", ["bug"], {"value": "bug"})
+    for i, (flag, label) in enumerate(itertools.product(flags, labels)):
+        response = json.dumps({**flag, "structured_output": {"label": label}})
+        result = run_scout(tmp_path / str(i), response)
+        if flag.get("is_error") is False and label in ("bug", "feature"):
+            assert (result.returncode, result.stdout, result.stderr) == (0, label + "\n", "")
+        else:
+            assert result.returncode != 0 and not result.stdout
+            assert result.stderr == "Invalid response\n"
+
+
+def test_failure_stages_are_distinguishable_without_echoing_content(tmp_path):
+    response = "private invalid output"
+    for case, parser, status, diagnostic in (
+        ("parser", False, 0, "Missing jq"),
+        ("producer", True, 7, "Classification failed"),
+        ("response", True, 0, "Invalid response"),
+    ):
+        result = run_scout(tmp_path / case, response, parser=parser, status=status)
+        assert result.returncode != 0 and not result.stdout
+        assert result.stderr == diagnostic + "\n"
+    assert not (tmp_path / "parser" / "args").exists()
+
+
 def test_scout_reads_the_schema_field_instead_of_the_free_text_result(tmp_path):
-    response = '{"structured_output":{"label":"bug"},"result":{"label":"feature"}}'
+    response = '{"is_error":false,"structured_output":{"label":"bug"},"result":{"label":"feature"}}'
     result = run_scout(tmp_path, response)
     assert (result.returncode, result.stdout) == (0, "bug\n")
     wrong = subprocess.run([str(tmp_path / "jq"), "-er", ".result.label"], input=response,

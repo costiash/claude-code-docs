@@ -62,6 +62,18 @@ def test_rejects_incomplete_measurements_and_fallbacks():
     assert measure([*events, RESULT], "upgrade-inline").returncode != 0
 
 
+def test_an_extra_background_command_cannot_be_timed_as_a_specialist():
+    """The SDK trial spawned a third task during its fact check."""
+    extra = {"type": "system", "task_id": "private-shell", "tool_use_id": "private-id",
+             "task_type": "local_bash"}
+    start = dict(extra, subtype="task_started")
+    end = dict(extra, subtype="task_notification", status="completed")
+    events = list(route())
+    for pos in range(len(events) + 1):
+        result = measure([*events[:pos], start, end, *events[pos:], RESULT])
+        assert result.returncode != 0 and not result.stdout and "private" not in result.stderr
+
+
 @pytest.mark.parametrize("first,second", [(0, 1), (1, 4), (4, 5), (4, 9), (9, 12)])
 def test_rejects_out_of_order_calls_starts_completions_and_results(first, second):
     events = [*route(), RESULT]

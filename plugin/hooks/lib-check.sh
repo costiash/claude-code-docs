@@ -22,6 +22,34 @@ strip_code_blocks() {
     awk '/^[[:space:]]*(```|~~~)/ { inside = !inside; next } !inside'
 }
 
+# A grouped audit finding is one top-level bullet. Check only explicit
+# numeric category counts, never digits in a rule, diff or project path.
+audit_count_problems() {
+    strip_code_blocks | awk '
+        BEGIN {
+            split("Invalid|Deprecated/superseded|Security|Missing recommended|Fine", names, /[|]/)
+            for (i in names) headings["### " names[i]] = i
+        }
+        !summary && NF {
+            summary = tolower($0)
+            gsub(/`[^`]*`/, "", summary); gsub(/[*]/, "", summary)
+        }
+        /^## / { findings = ($0 ~ /^## Findings[ \t]*$/); category = ""; next }
+        findings && /^### / { sub(/[ \t]+$/, ""); category = headings[$0]; next }
+        findings && category && /^- +/ && tolower($0) !~ /^- +none( found)?[.]?[ \t]*$/ { n[category]++ }
+        END {
+            for (i in names) {
+                pattern = "(^|[ ,(])([0-9]+) +" tolower(names[i]) "([^a-z]|$)"
+                if (match(summary, pattern)) {
+                    field = substr(summary, RSTART, RLENGTH)
+                    sub(/^[^0-9]+/, "", field)
+                    if (field + 0 != n[i] + 0)
+                        print "The " names[i] " total must match its " (n[i]+0) " top-level findings."
+                }
+            }
+        }'
+}
+
 # Each heading in $@ that is missing as a line of its own.
 missing_headings() {
     local text h

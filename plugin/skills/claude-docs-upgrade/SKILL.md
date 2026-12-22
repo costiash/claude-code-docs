@@ -153,6 +153,11 @@ finding once. Keep the exclusions brief and state each coverage gap once.
    operation, direction and cited condition, even for no match. If a row
    lacks the operation, mark its scope unresolved and ask the fact-checker
    to verify that row against the cited mapping in the same call.
+   Limit a nested rename to responses containing the parent object. Name
+   the operation the project uses. Evidence for one operation does not
+   prove exclusivity. Reserve "only" for an explicit source restriction.
+   For unrelated unmatched terms give just the identifier, date, scope,
+   search result and citation. Omit advice and release summaries.
 4. `## Sources`: the pages your answer cites, as `[title](url)` copied from
    the report.
 
@@ -162,6 +167,9 @@ Preserve all supported items, diffs and citations from the report. Add nothing t
 consequence or advice of your own. Keep each hedge and condition as the
 report words it: "the search found no X" stays that, never "there is no X".
 Keep uncertain changes under Changes considered and explain the uncertainty.
+Separate documented compatibility from runtime success. Limit downstream
+impact to consumers that use the changed fields. Leave unobserved callers
+and future snapshot coverage unknown. Omit unrelated diagnostics.
 If the report stops before one of its parts, say the check did not finish.
 
 Before sending the answer invoke the `live-docs:run-fact-checker` skill
@@ -175,6 +183,9 @@ each claim that says more than its docs line, with what to write instead.
 Apply every change. Start with the checker's supported `Delivery:` sentence
 alone, without the label. If missing or unsuitable, use rule 1. Put the
 window and snapshot on separate lines immediately below it.
+End the opening line at its first sentence. Put any second sentence
+about the edit under Checklist. Keep the supplied coverage warning
+in the first sentence.
 A check reads your answer before the user sees it. If it lists problems,
 fix only those and write the whole answer again.
 

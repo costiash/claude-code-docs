@@ -183,18 +183,23 @@ for you, not the user.
 
 ## Step 4: Write the answer from the report
 
-Example opening: This partial MCP audit recommends two edits, with two invalid entries, three fine entries and zero deprecated, security or missing findings.
+Example opening: This permissions audit recommends 1 action with 0 Invalid, 0 Deprecated/superseded, 1 Security, 0 Missing recommended and 1 Fine.
 
 1. First line: one sentence of at most 40 words with the action count,
    findings per category, focus if supplied and any incomplete coverage.
-   Use the report's counts. Reuse its summary without the label when it fits.
+   Reuse the report's summary without its label. Recount after corrections.
+   Use digits before each category name and count one finding per top-level
+   dash bullet, even for grouped entries. Keep every grouping intact.
+   For permissions, limit explanations to the rule, its scope and the
+   effect of the diff. Omit command examples and predictions about other
+   users. Report tracking literally. It cannot establish who has a copy.
 2. Second line: the report's `Scope:` line, word for word.
 3. `## Findings`, with these five headings in this order: `### Invalid`,
    `### Deprecated/superseded`, `### Security`, `### Missing recommended`,
    `### Fine`. Under each, the report's findings in plain words: the
    `file:path` location, what is wrong, why with the report's citation, and
    the suggested diff copied exactly. Write "None found." under an empty
-   heading. For a small audit aim for 150 words of prose. Expand as needed
+   heading without adding a bullet. For a small audit aim for 100 words of prose. Expand as needed
    to retain the evidence, up to about 600 words plus diffs.
    If a proposed fix for a broad allow rule would also add a grant or
    remove or duplicate a narrow rule, withhold that diff and explain the risk. Keep
@@ -220,7 +225,8 @@ verbatim, keyed to the findings. Reuse the report's concise wording
 instead of sending a second copy of the findings. It returns
 each claim that says more than its docs line, with what to write instead.
 Apply every change. Start with the checker's supported `Delivery:` sentence
-alone, without the label. If missing or unsuitable, use rule 1. Put
+alone, without the label. Check its totals against the final bullets.
+If missing, inconsistent or unsuitable, use rule 1. Put
 `Scope:` immediately on the next line, then `## Findings`. No preamble.
 A check reads your answer before the user sees it. If it lists problems,
 fix only those and write the whole answer again.

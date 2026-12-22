@@ -120,7 +120,13 @@ Example opening: Use a project setting for a shared default and a local setting 
    the rest. Never put a second sentence on that line. Put option lists in the body.
 2. Then headings that follow the question's parts. For a focused comparison,
    reuse the findings in one short table with exact names, effects and
-   conditions. State each fact once. Aim for 150 words plus sources, or
+   conditions. For a named option comparison go straight from the table
+   to the gaps heading. Omit helper functions, related details and
+   storage advice unless explicitly requested or essential to the result.
+   Never generalize a local file prerequisite to other backends. Keep a
+   storage restriction only with the checked scope and applicable exceptions.
+   State each fact once.
+   Aim for 150 words plus sources, or
    up to 600 when the question or its qualifications need more space.
 3. Take every claim from the report's findings, with its citation and the
    conditions it carries (scope, mode, platform, version). Do not widen a

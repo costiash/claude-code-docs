@@ -1,5 +1,6 @@
 """Offline controls for judging an audit patch without executing it or editing a project."""
 
+from itertools import permutations
 import json
 from pathlib import Path
 
@@ -26,7 +27,7 @@ def unique_keys(pairs):
     return result
 
 
-def check_patch(original, patch):
+def check_patch(original, patch, removed=WILDCARD):
     """Check a single hunk with optional context, entirely in memory."""
     lines = original.splitlines()
     edits = patch.splitlines()
@@ -37,10 +38,32 @@ def check_patch(original, patch):
     assert old and len(matches) == 1, "ambiguous or missing hunk"
     start = matches[0]
     result = json.loads("\n".join(lines[:start] + new + lines[start + len(old):]), object_pairs_hook=unique_keys)
-    expected = json.loads(original)
-    expected["permissions"]["allow"].remove(WILDCARD)
+    expected = json.loads(original, object_pairs_hook=unique_keys)
+    expected["permissions"]["allow"].remove(removed)
     assert result["permissions"]["allow"] == expected["permissions"]["allow"], "unexpected grants"
     assert result == expected, "unrelated setting changed"
+
+
+@pytest.mark.parametrize("broad", [WILDCARD, "Bash(npm:*)", "Write"])
+@pytest.mark.parametrize("indent", [1, 2, 4, "\t"])
+def test_removal_preserves_every_other_rule_and_its_order(broad, indent):
+    for rules in permutations((STATUS, broad, "Read(./x)")):
+        original = json.dumps({"permissions": {"allow": rules, "ask": ["Edit"]}}, indent=indent)
+        lines = original.splitlines()
+        i = next(i for i, line in enumerate(lines) if json.dumps(broad) in line)
+        if lines[i].endswith(","):
+            patch = "-" + lines[i]
+        else:
+            # A context line survives. Replacing it strips the trailing comma.
+            patch = f"-{lines[i-1]}\n-{lines[i]}\n+{lines[i-1][:-1]}"
+            with pytest.raises(AssertionError, match="unexpected grants"):
+                check_patch(original, " " + patch[1:], broad)
+        check_patch(original, patch, broad)
+        with pytest.raises(AssertionError, match="ambiguous or missing hunk"):
+            check_patch(original, "- " + patch[1:], broad)
+        for replacement in (STATUS, "Bash(npm install *)", "Edit"):
+            with pytest.raises(AssertionError, match="unexpected grants"):
+                check_patch(original, f"-{lines[i]}\n+{lines[i].replace(broad, replacement)}", broad)
 
 
 @pytest.mark.parametrize("rules, patch", [

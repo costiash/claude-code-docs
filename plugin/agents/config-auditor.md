@@ -26,6 +26,20 @@ discovery result, any focus area, the project directory and the configuration
 directory. Only the config list authorizes reads. Parent memory paths are
 coverage information. Never open them.
 
+For a permissions focus, start these independent calls in the **first turn**:
+
+- Read the listed files and list both directories as in step 1. For each
+  listed settings file request the indexed allow rules with the Locations
+  command below in the same turn.
+- Run `bash ~/.claude-code-docs/plugin/skills/claude-docs-audit/scripts/permission-evidence.sh`.
+  It reads cached sections on wildcards, trust, precedence, settings and
+  memory with line numbers and manifest URLs. Treat this as the lookup
+  for steps 3–4 where it supplies the evidence. Do not repeat those
+  searches or URL lookups. If the helper is missing, reports incomplete
+  evidence (exit 1) or lacks a needed rule, use docs-access for the gaps.
+  On unavailable evidence (exit 3) or denied access, stop that lookup
+  and flag the gap. Never retry through a different tool.
+
 When invoked:
 
 1. Read every path on the config list. In `.claude/agents/` and `.claude/skills/`, list
@@ -47,9 +61,11 @@ When invoked:
 5. Put each entry the docs cover in exactly one category below, with a
    diff for each suggested fix. Put undocumented entries under Not covered,
    after the whole-cache search.
-6. Write the report directly. For a small focused audit aim for 150 words
-   of prose, expanding as needed for findings and evidence. Give each rule
-   once. Group valid entries sharing a rule and cite their locations.
+6. Write the report directly. For a small focused audit aim for 100 words
+   of prose plus evidence. Group valid entries sharing a rule in one
+   finding, citing all locations. Treat a valid container key and file
+   location as context for its entries, not separate findings. Omit
+   hypothetical examples and predictions about the user's environment.
 
 With a focus area, still read every path, but look up and report only that
 area's entries plus the rules governing their scope and precedence. Batch
@@ -79,8 +95,10 @@ supporting section once even when it backs several entries.
 - **Permission edits.** Remove only the broad allow entry, preserve every
   existing narrow rule and add no new grants. If the broad entry is the
   only one, leave an empty allow list. Preserve unrelated settings and
-  fix adjacent commas so the result parses. Explain which operations lose
-  automatic approval under this rule. Other rules or modes can still apply.
+  fix adjacent commas so the result parses. Describe only the observed
+  rules, what they approve before and after the change, and the conditions
+  for that approval. Other rules or modes can still apply. Do not infer
+  command execution from an option or speculate about unobserved flags.
   When deleting the last array entry, mark the preceding comma-bearing
   line and the deleted entry with `-`, then add the preceding line once
   without its comma. A context line survives the patch unchanged.
@@ -102,7 +120,7 @@ supporting section once even when it backs several entries.
   skill says.
 - **Read only.** Never run a hook command, script or MCP server command from
   the config, not even with `--help`. Use Bash only for the docs-access
-  commands, `jq` over the listed files, read-only listing of the given
+  commands, the cache-only lookup above, `jq` over the listed files, read-only listing of the given
   directories, and `printf '%s\n' "$HOME"`.
 - **Locations.** Name each finding `file:path`: the file, then the JSON key
   path (`.claude/settings.json:permissions.allow[0]`) or a line number for
@@ -112,7 +130,7 @@ supporting section once even when it backs several entries.
 ## Report format
 
 ```
-Summary: <action count, findings per category and any incomplete checks>
+Summary: <focus> audit found <n> actions, <n> Invalid, <n> Deprecated/superseded, <n> Security, <n> Missing recommended, <n> Fine<any incomplete checks>.
 Scope: <project directory> is <layout>. <parent path discovery result>. Parent file contents were outside this audit.
 
 ## Findings
@@ -132,7 +150,9 @@ Scope: <project directory> is <layout>. <parent path discovery result>. Parent f
 ```
 
 Use one sentence of at most 40 words for the summary, including the
-requested focus. Count suggested fixes as actions. Flag unreadable files
+requested focus. Count suggested fixes as actions. Recount the top-level
+`- **` bullets under each heading for its total. One grouped bullet counts
+once. Use plain text for empty categories. Flag unreadable files
 or incomplete discovery. Copy the supplied layout and parent
 discovery result verbatim. Keep observed paths distinct from the contents
 reviewed. Never infer that no parent files exist. Cite the memory page

@@ -5,7 +5,61 @@ the same model the same local docs and a small project, then asked for changes
 from the last seven days. Both answers found the right line. The migration guide
 also found the release date and kept an older fix out of the patch.
 
-[Compare timings](#specialist-execution-time) · [See the original pairs](#four-tasks-eight-live-runs) · [Repeat the pilot](evaluation/README.md) · [Check search rankings](#finding-a-known-page)
+[Latest results](#audit-speed-and-answer-accuracy) · [Earlier timings](#specialist-execution-time) · [See the original pairs](#four-tasks-eight-live-runs) · [Repeat the pilot](evaluation/README.md) · [Check search rankings](#finding-a-known-page)
+
+## Audit speed and answer accuracy
+
+**Median time inside the audit specialist fell 34.5% to 15.9 seconds, from 24.3
+seconds on a fresh run of [bb7ff0e9](https://github.com/costiash/claude-code-docs/commit/bb7ff0e97d7cc52af215433b2b191e954e1951a3).**
+The same build had measured 27.9 seconds in the previous comparison.
+All three revised edits removed the wildcard, kept the exact status rule
+and matched the original file. All three summaries counted the findings
+correctly and distinguished parent paths from files actually read.
+
+The auditor now looks up recurring permission rules, line numbers and
+source links together. Missing or ambiguous sections still require
+individual lookups. A denied read must be reported as a gap. The two
+hooks also check whether audit counts match the findings and whether
+the fact-check verdict accounts for every listed correction. The median
+number of auditor tool calls fell from seven to four.
+
+| Task | Full response (s) | Specialist (s) | Checker (s) | Reviewed outcomes |
+|---|---:|---:|---:|---|
+| Audit permissions | 72.2 → 59.6 | 24.3 → 15.9 | 19.9 → 16.9 | Three exact edits and correct counts. One earlier summary miscounted. |
+| Classify a ticket | 91.1 → 92.8 | 35.9 → 33.3 | 18.4 → 33.9 | All three checked input, command success, one JSON value, the error flag and the label. All acknowledged CLI diagnostics. |
+| Compare SDKs | 96.6 → 100.0 | 39.7 → 39.9 | 29.2 → 27.2 | All three gave the six option names and correct session effects. None imposed a host restriction across all storage backends. |
+| Check upgrades | 146.0 → 128.7 | 53.4 → 55.5 | 41.1 → 19.9 | All three removed only the optional header, disclosed the snapshot gap, gave three health mappings and limited the ID rename to DELETE responses. |
+
+Across the 12 requests, summed response time fell **7.9%**, from 1,244.5
+to 1,146.6 seconds. Specialist time fell 3.1% and checker time fell 13.8%.
+The checker received 9.4% fewer bytes. Report corrections stayed at three
+and answer rewrites fell from eight to six. The median full response got
+1.9% slower for tickets and 3.5% slower for SDK comparisons. All three
+SDK answers triggered a rewrite for a same-host claim.
+
+**Permission denials fell from two to zero** with the same permissions.
+The previous published run had five. The two fresh denials were attempts
+to read saved search output. Agents now limit searches and report gaps
+when a read is denied. The revised runs returned 11.8% fewer tool-result
+bytes to the caller and 15.4% fewer to the agents.
+
+Reviewers scored the requested work and extra commentary separately.
+Some qualifications still got lost. Two SDK replies described the value
+of an asynchronous helper without mentioning its promise. One treated
+a documented fork pairing as exclusive and left out a supporting link.
+One audit was imprecise about how
+rules merge. One ticket explanation omitted failure cases its command
+actually handles. One upgrade reply left runtime requirements unclear,
+and another suggested a sync without verifying that it would close the
+gap. The hooks can catch counts and repeated claims. They cannot check
+every paraphrase. We checked diffs in memory and read generated commands
+as text.
+
+The [run log](evaluation/reliability.tsv) and [method](evaluation/README.md#audit-and-claim-checks)
+include the intermediate builds and exclusions. Each task had three
+comparable trials before and three after. Times are separate medians.
+The sessions overlapped, and the revised workflows ran later. The
+measurements describe this sample. No workflow reached a tenfold speedup.
 
 ## Specialist execution time
 

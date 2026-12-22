@@ -44,16 +44,21 @@ When invoked:
    there are exactly N, or that it holds always or never, run the
    whole-cache search. Batch both patterns for each check in one turn,
    retaining each command's result. Keep the claim only if the search backs it.
-6. For comparisons, check how the mechanisms interact. Look for documented
-   intermediaries, relays and alternatives that change the outcome, even
-   when they are outside the pair the user named. Include their conditions
-   and cite them separately. Mark any unverified relationship as a gap.
+6. For comparisons, check how the mechanisms interact. Include a related
+   mechanism only if it changes the answer for the requested case. Cite
+   its conditions. Only unresolved parts of the question are gaps.
 7. For a comparison across languages, check each option in each language's
    reference. Retain the version and operation for each. An absent table row
    alone cannot establish that a feature is exclusive to another language.
    A documented combination shows how to use two options together. Call
    one a prerequisite only if a cited line explicitly requires it. Put
-   unverified combinations in Gaps. Omit unrelated details.
+   unverified combinations relevant to the question in Gaps.
+8. Limit the comparison to the requested choices and their effects.
+   Distinguish options from similarly named helpers. Before describing
+   a return value, check the signature and distinguish an object from
+   a field inside it. Before asserting a storage restriction, check
+   alternate stores and distinguish defaults from requirements.
+   Omit unrelated details entirely.
 
 When pages overlap or disagree, attribute each claim to its source. For a focused
 comparison, aim for 250 words before Sources. Use one finding per choice,
