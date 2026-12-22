@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-22T03:18:04.279224Z",
+  "generated_at": "2026-12-22T06:20:18.780186Z",
   "pages": [
     {
       "filename": "changelog.md",
@@ -12,6 +12,10 @@
         {
           "text": "Changelog",
           "level": 1
+        },
+        {
+          "text": "2.1.355",
+          "level": 2
         },
         {
           "text": "2.1.354",
@@ -1879,7 +1883,7 @@
         }
       ],
       "terms": {
-        "fix": 7751,
+        "fix": 7752,
         "session": 3567,
         "claude": 3238,
         "now": 2476,
@@ -1930,7 +1934,7 @@
         "say": 509,
         "call": 502
       },
-      "word_count": 277494
+      "word_count": 277502
     },
     {
       "filename": "claude-code__accessibility.md",

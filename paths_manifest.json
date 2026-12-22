@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-22T03:17:57.974499Z",
+  "generated_at": "2026-12-22T06:20:11.720227Z",
   "sources": [
     "https://platform.claude.com/sitemap.xml",
     "https://code.claude.com/docs/sitemap.xml",
@@ -15,7 +15,7 @@
       "md_url": "https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md",
       "title": "Claude Code Changelog",
       "category": "release_notes",
-      "sha256": "52b162a6636bdca777c89bf1827a2aab7b2521153cd321ca82a394afb7aa2f9d",
+      "sha256": "b3ba863e1b054b45cf0ac044c1df0164216bea6278453420f5cc370901a99191",
       "lastmod": null,
       "fetch_status": "ok"
     },
