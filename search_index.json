@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-22T09:19:59.724828Z",
+  "generated_at": "2026-12-22T18:18:29.639256Z",
   "pages": [
     {
       "filename": "changelog.md",
@@ -14597,14 +14597,14 @@
         }
       ],
       "terms": {
-        "review": 70,
-        "code": 28,
+        "review": 72,
+        "code": 29,
         "claude": 16,
         "cost": 16,
         "run": 16,
+        "push": 16,
         "spend": 15,
         "request": 14,
-        "push": 14,
         "usage": 12,
         "pull": 12,
         "repository": 11,
@@ -14628,6 +14628,7 @@
         "start": 4,
         "every": 4,
         "once": 4,
+        "skip": 4,
         "analytic": 4,
         "select": 4,
         "month": 4,
@@ -14637,6 +14638,7 @@
         "com": 3,
         "documentation": 3,
         "estimate": 3,
+        "where": 3,
         "many": 3,
         "add": 3,
         "page": 3,
@@ -14644,11 +14646,9 @@
         "multiply": 3,
         "manual": 3,
         "fork": 3,
-        "skip": 3,
-        "one": 3,
-        "pilot": 3
+        "one": 3
       },
-      "word_count": 977
+      "word_count": 995
     },
     {
       "filename": "claude-code__code-review-customize.md",
@@ -14947,18 +14947,18 @@
         }
       ],
       "terms": {
-        "review": 99,
+        "review": 102,
         "request": 46,
         "pull": 37,
-        "code": 32,
-        "comment": 30,
+        "code": 33,
+        "comment": 31,
         "run": 29,
         "push": 26,
         "claude": 25,
         "start": 21,
-        "finding": 19,
+        "finding": 20,
         "check": 19,
-        "count": 17,
+        "count": 19,
         "after": 17,
         "repository": 15,
         "earlier": 15,
@@ -14966,8 +14966,8 @@
         "result": 13,
         "one": 13,
         "open": 13,
+        "before": 12,
         "command": 12,
-        "before": 11,
         "still": 11,
         "read": 10,
         "github": 10,
@@ -14975,30 +14975,30 @@
         "post": 10,
         "severity": 10,
         "important": 10,
+        "fix": 10,
         "thread": 10,
         "line": 10,
-        "fix": 9,
+        "merge": 9,
+        "title": 9,
         "resolve": 8,
         "same": 8,
         "new": 8,
-        "merge": 8,
+        "commit": 8,
         "instead": 7,
         "each": 7,
         "keep": 7,
-        "title": 7,
         "draft": 7,
         "com": 6,
         "branch": 6,
         "mark": 6,
         "nit": 6,
-        "commit": 6,
         "get": 5,
         "once": 5,
         "see": 5,
         "level": 5,
         "issue": 5
       },
-      "word_count": 2416
+      "word_count": 2479
     },
     {
       "filename": "claude-code__code-review-setup.md",
@@ -15175,24 +15175,26 @@
         }
       ],
       "terms": {
-        "review": 112,
-        "code": 42,
+        "review": 116,
+        "code": 44,
+        "comment": 33,
         "run": 32,
-        "comment": 32,
         "check": 28,
         "claude": 26,
         "request": 19,
         "pull": 17,
         "repository": 16,
         "start": 13,
+        "skipp": 12,
         "file": 11,
         "didn": 11,
-        "skipp": 11,
         "finding": 11,
         "see": 11,
         "link": 11,
         "budget": 10,
         "title": 8,
+        "push": 8,
+        "get": 7,
         "post": 7,
         "chang": 7,
         "policy": 7,
@@ -15201,7 +15203,6 @@
         "fil": 7,
         "github": 7,
         "list": 7,
-        "get": 6,
         "say": 6,
         "show": 6,
         "look": 6,
@@ -15220,13 +15221,12 @@
         "earlier": 5,
         "new": 5,
         "after": 5,
-        "push": 5,
+        "organization": 5,
         "open": 5,
         "rule": 5,
-        "spend": 5,
-        "message": 5
+        "spend": 5
       },
-      "word_count": 1736
+      "word_count": 1771
     },
     {
       "filename": "claude-code__commands.md",
@@ -27130,6 +27130,10 @@
           "level": 3
         },
         {
+          "text": "Have Claude ask before using a connector tool",
+          "level": 3
+        },
+        {
           "text": "Boundaries you state in conversation",
           "level": 3
         },
@@ -27247,39 +27251,40 @@
         }
       ],
       "terms": {
-        "mode": 308,
-        "claude": 259,
+        "mode": 309,
+        "claude": 262,
         "code": 211,
-        "session": 207,
+        "session": 208,
         "prompt": 165,
         "permission": 145,
-        "auto": 131,
+        "auto": 132,
         "command": 124,
-        "start": 123,
+        "start": 124,
         "run": 108,
         "classifier": 105,
         "path": 104,
-        "set": 81,
+        "set": 83,
         "check": 80,
         "such": 71,
         "action": 68,
+        "setting": 67,
         "allow": 67,
         "plan": 66,
-        "setting": 66,
         "read": 65,
         "see": 64,
         "block": 64,
         "review": 62,
         "removal": 58,
         "file": 56,
+        "ask": 54,
         "work": 54,
         "later": 53,
         "mod": 51,
         "model": 51,
-        "ask": 50,
         "approve": 46,
         "critical": 46,
-        "without": 44,
+        "without": 45,
+        "tool": 41,
         "one": 41,
         "server": 41,
         "default": 41,
@@ -27290,15 +27295,14 @@
         "variable": 40,
         "instead": 39,
         "rul": 39,
+        "before": 38,
         "shell": 38,
-        "tool": 38,
         "target": 38,
-        "before": 37,
         "doesn": 37,
         "only": 36,
         "each": 35
       },
-      "word_count": 16487
+      "word_count": 16537
     },
     {
       "filename": "claude-code__permissions.md",
@@ -33144,6 +33148,10 @@
           "level": 3
         },
         {
+          "text": "Mute PR Steward's comments",
+          "level": 3
+        },
+        {
           "text": "Save PR Steward instructions for every pull request you open",
           "level": 3
         },
@@ -33181,58 +33189,58 @@
         }
       ],
       "terms": {
-        "steward": 86,
-        "request": 41,
-        "comment": 40,
-        "pull": 39,
-        "start": 34,
-        "label": 20,
+        "steward": 99,
+        "comment": 53,
+        "request": 48,
+        "pull": 46,
+        "start": 36,
+        "label": 22,
         "instruction": 19,
-        "repository": 18,
+        "repository": 19,
+        "claude": 17,
         "stop": 17,
-        "claude": 16,
-        "work": 15,
-        "open": 14,
-        "one": 14,
+        "one": 17,
+        "work": 16,
+        "open": 16,
+        "add": 14,
+        "setting": 14,
         "push": 13,
-        "setting": 13,
-        "add": 12,
-        "off": 12,
+        "off": 13,
         "branch": 12,
+        "code": 11,
+        "commit": 11,
+        "review": 11,
+        "fix": 11,
         "fail": 11,
-        "code": 10,
+        "select": 11,
         "file": 10,
-        "commit": 10,
-        "review": 10,
-        "fix": 10,
+        "after": 10,
         "check": 9,
         "change": 9,
         "default": 9,
-        "select": 9,
         "draft": 9,
         "before": 8,
+        "turn": 8,
+        "progres": 8,
         "own": 8,
         "doe": 7,
-        "turn": 7,
-        "after": 7,
         "each": 7,
         "say": 7,
+        "every": 7,
+        "also": 7,
         "reviewer": 7,
+        "only": 7,
         "github": 6,
         "merge": 6,
         "conflict": 6,
+        "while": 6,
+        "mut": 6,
         "read": 6,
         "base": 6,
         "choose": 6,
-        "save": 6,
-        "follow": 6,
-        "also": 6,
-        "set": 6,
-        "watch": 5,
-        "while": 5,
-        "progres": 5
+        "save": 6
       },
-      "word_count": 2347
+      "word_count": 2574
     },
     {
       "filename": "claude-code__pr-steward-security.md",
@@ -33408,6 +33416,18 @@
           "level": 3
         },
         {
+          "text": "Skip Code Review on PR Steward's pushes",
+          "level": 2
+        },
+        {
+          "text": "Reviews that can still run after PR Steward pushes",
+          "level": 3
+        },
+        {
+          "text": "Claude Approvals after Code Review skips PR Steward's push",
+          "level": 3
+        },
+        {
           "text": "Set up PR Steward's build environment",
           "level": 2
         },
@@ -33433,58 +33453,58 @@
         }
       ],
       "terms": {
-        "steward": 155,
-        "pull": 59,
-        "request": 59,
-        "claude": 48,
-        "repository": 43,
-        "start": 43,
+        "steward": 171,
+        "pull": 60,
+        "request": 60,
+        "claude": 55,
+        "repository": 46,
+        "start": 46,
+        "review": 44,
         "bot": 40,
-        "turn": 35,
+        "push": 38,
+        "turn": 36,
         "limit": 31,
         "github": 31,
+        "organization": 30,
         "add": 30,
+        "run": 30,
         "list": 29,
-        "run": 28,
         "set": 27,
-        "organization": 27,
-        "branch": 25,
+        "code": 26,
+        "branch": 26,
         "environment": 24,
-        "push": 23,
+        "check": 23,
         "spend": 20,
-        "before": 18,
-        "review": 18,
-        "check": 18,
-        "code": 16,
+        "before": 19,
+        "one": 18,
+        "approval": 18,
+        "default": 16,
         "off": 16,
         "host": 16,
-        "one": 15,
-        "default": 15,
+        "comment": 16,
+        "ship": 15,
         "bundle": 15,
-        "ship": 14,
+        "each": 14,
         "work": 14,
-        "comment": 14,
         "need": 13,
+        "merge": 13,
         "open": 13,
-        "each": 12,
-        "merge": 12,
+        "skip": 13,
+        "click": 13,
+        "switch": 13,
+        "label": 13,
         "acces": 12,
+        "after": 12,
         "select": 12,
-        "click": 12,
-        "label": 12,
         "credential": 12,
-        "approval": 11,
         "self": 11,
         "runner": 11,
         "repositori": 11,
-        "usage": 10,
-        "only": 10,
-        "session": 10,
-        "edit": 10,
-        "under": 10,
-        "cap": 10
+        "edit": 11,
+        "under": 11,
+        "fail": 10
       },
-      "word_count": 3809
+      "word_count": 4158
     },
     {
       "filename": "claude-code__pr-steward-troubleshooting.md",
@@ -49989,36 +50009,37 @@
         "mytho": 103,
         "sonnet": 89,
         "model": 83,
-        "call": 81,
-        "tool": 78,
+        "call": 82,
+        "tool": 79,
         "executor": 77,
         "block": 55,
-        "turn": 42,
+        "turn": 45,
         "haiku": 38,
-        "request": 33,
+        "request": 36,
         "task": 30,
         "prompt": 28,
         "api": 27,
         "output": 25,
         "advice": 24,
         "conversation": 23,
+        "beta": 22,
         "agent": 21,
-        "beta": 20,
+        "see": 21,
         "result": 20,
+        "response": 19,
         "support": 19,
         "cost": 19,
-        "see": 19,
-        "response": 18,
         "anthropic": 18,
         "set": 18,
+        "token": 18,
         "cap": 18,
         "workload": 17,
         "run": 17,
+        "return": 16,
+        "server": 16,
         "add": 16,
         "think": 16,
-        "return": 15,
-        "server": 15,
-        "token": 15,
+        "messag": 15,
         "only": 15,
         "nudge": 15,
         "variant": 14,
@@ -50027,13 +50048,12 @@
         "cod": 13,
         "definition": 13,
         "message": 13,
+        "each": 13,
         "same": 13,
         "after": 12,
-        "own": 12,
-        "codegroup": 12,
-        "cach": 12
+        "own": 12
       },
-      "word_count": 12160
+      "word_count": 12248
     },
     {
       "filename": "docs__en__agents-and-tools__tool-use__async-tool-errors.md",
@@ -53136,58 +53156,58 @@
         }
       ],
       "terms": {
-        "tool": 88,
+        "tool": 89,
         "block": 29,
-        "server": 23,
+        "server": 24,
         "com": 22,
         "turn": 17,
         "client": 14,
+        "response": 14,
         "result": 14,
         "example": 14,
-        "response": 13,
+        "request": 13,
         "claude": 12,
         "run": 12,
         "web": 12,
         "code": 12,
         "call": 11,
-        "request": 10,
         "card": 10,
         "pause": 9,
         "same": 9,
         "doc": 8,
+        "continuation": 8,
         "execution": 8,
         "search": 8,
         "stop": 8,
         "reason": 8,
         "http": 7,
-        "continuation": 7,
         "domain": 7,
         "api": 7,
+        "return": 7,
         "content": 7,
         "title": 6,
         "platform": 6,
         "agent": 6,
-        "return": 6,
+        "see": 6,
+        "continue": 6,
+        "error": 6,
+        "messag": 6,
         "allow": 6,
         "loop": 5,
-        "continue": 5,
         "paus": 5,
-        "error": 5,
+        "resumable": 5,
         "fetch": 5,
         "icon": 5,
         "href": 5,
-        "see": 4,
         "one": 4,
         "whose": 4,
+        "other": 4,
         "user": 4,
         "start": 4,
-        "direct": 4,
-        "mix": 3,
-        "execut": 3,
-        "field": 3,
-        "need": 3
+        "message": 4,
+        "direct": 4
       },
-      "word_count": 5194
+      "word_count": 5260
     },
     {
       "filename": "docs__en__agents-and-tools__tool-use__strict-tool-use.md",
@@ -54239,25 +54259,26 @@
         "api": 38,
         "filter": 30,
         "result": 28,
-        "request": 26,
+        "request": 27,
         "note": 22,
         "code": 19,
         "error": 19,
         "dynamic": 18,
         "only": 18,
+        "see": 18,
         "response": 17,
-        "see": 17,
         "limit": 17,
         "model": 16,
+        "turn": 16,
         "pdf": 16,
         "return": 15,
         "data": 15,
+        "token": 15,
         "agent": 14,
         "appear": 14,
         "search": 14,
-        "token": 13,
+        "messag": 13,
         "available": 13,
-        "turn": 12,
         "support": 12,
         "user": 12,
         "client": 12,
@@ -54272,7 +54293,6 @@
         "anthropic": 10,
         "manag": 10,
         "cache": 10,
-        "messag": 10,
         "run": 10,
         "text": 10,
         "block": 10,
@@ -54281,7 +54301,7 @@
         "side": 9,
         "message": 9
       },
-      "word_count": 5086
+      "word_count": 5147
     },
     {
       "filename": "docs__en__agents-and-tools__tool-use__web-search-tool.md",
@@ -54394,37 +54414,39 @@
       "terms": {
         "search": 86,
         "claude": 68,
-        "tool": 60,
+        "tool": 61,
         "web": 53,
         "api": 40,
+        "request": 30,
         "filter": 29,
-        "request": 27,
         "result": 24,
         "dynamic": 22,
         "model": 22,
+        "turn": 21,
         "code": 19,
-        "turn": 18,
-        "error": 17,
+        "error": 18,
+        "response": 15,
         "agent": 14,
-        "response": 14,
+        "see": 14,
+        "call": 14,
         "content": 13,
         "domain": 13,
-        "call": 13,
         "later": 12,
+        "return": 12,
         "manag": 12,
-        "see": 12,
+        "messag": 12,
         "execution": 12,
         "note": 11,
-        "return": 11,
         "run": 11,
+        "token": 10,
         "google": 9,
         "available": 9,
+        "server": 9,
         "limit": 9,
         "platform": 8,
         "zdr": 8,
         "default": 8,
         "without": 8,
-        "server": 8,
         "block": 8,
         "stable": 7,
         "eligible": 7,
@@ -54432,10 +54454,8 @@
         "opu": 7,
         "anthropic": 7,
         "support": 7,
-        "messag": 7,
         "add": 7,
         "includ": 7,
-        "token": 7,
         "title": 6,
         "version": 6,
         "mytho": 6,
@@ -54443,7 +54463,7 @@
         "only": 6,
         "basic": 6
       },
-      "word_count": 3696
+      "word_count": 3784
     },
     {
       "filename": "docs__en__api__beta.md",
@@ -65703,7 +65723,7 @@
         "result": 11,
         "format": 10
       },
-      "word_count": 3379
+      "word_count": 3381
     },
     {
       "filename": "docs__en__api__beta__agents__create.md",
@@ -65789,7 +65809,7 @@
         "credit": 24,
         "spend": 24
       },
-      "word_count": 8087
+      "word_count": 8089
     },
     {
       "filename": "docs__en__api__beta__agents__list.md",
@@ -65875,7 +65895,7 @@
         "intelligence": 11,
         "resolv": 11
       },
-      "word_count": 3454
+      "word_count": 3456
     },
     {
       "filename": "docs__en__api__beta__agents__retrieve.md",
@@ -65965,7 +65985,7 @@
         "intelligence": 11,
         "resolv": 11
       },
-      "word_count": 3396
+      "word_count": 3398
     },
     {
       "filename": "docs__en__api__beta__agents__update.md",
@@ -66055,7 +66075,7 @@
         "credit": 24,
         "spend": 24
       },
-      "word_count": 8212
+      "word_count": 8214
     },
     {
       "filename": "docs__en__api__beta__agents__versions.md",
@@ -66239,7 +66259,7 @@
         "format": 11,
         "intelligence": 11
       },
-      "word_count": 3422
+      "word_count": 3424
     },
     {
       "filename": "docs__en__api__beta__bedrock.md",
@@ -67689,7 +67709,7 @@
         "role": 11,
         "intelligence": 11
       },
-      "word_count": 3619
+      "word_count": 3621
     },
     {
       "filename": "docs__en__api__beta__bedrock__agents__create.md",
@@ -67775,7 +67795,7 @@
         "result": 26,
         "role": 24
       },
-      "word_count": 8152
+      "word_count": 8154
     },
     {
       "filename": "docs__en__api__beta__bedrock__agents__list.md",
@@ -67861,7 +67881,7 @@
         "please": 2,
         "migrate": 2
       },
-      "word_count": 709
+      "word_count": 711
     },
     {
       "filename": "docs__en__api__beta__bedrock__agents__retrieve.md",
@@ -67951,7 +67971,7 @@
         "null": 11,
         "role": 11
       },
-      "word_count": 3640
+      "word_count": 3642
     },
     {
       "filename": "docs__en__api__beta__bedrock__agents__update.md",
@@ -68041,7 +68061,7 @@
         "spend": 26,
         "model": 24
       },
-      "word_count": 8157
+      "word_count": 8159
     },
     {
       "filename": "docs__en__api__beta__bedrock__agents__versions.md",
@@ -68225,7 +68245,7 @@
         "opu": 2,
         "visit": 2
       },
-      "word_count": 677
+      "word_count": 679
     },
     {
       "filename": "docs__en__api__beta__bedrock__memory_stores.md",
@@ -68781,7 +68801,7 @@
         "about": 1,
         "our": 1
       },
-      "word_count": 625
+      "word_count": 627
     },
     {
       "filename": "docs__en__api__beta__bedrock__memory_stores__create.md",
@@ -68867,7 +68887,7 @@
         "description": 2,
         "contain": 2
       },
-      "word_count": 756
+      "word_count": 758
     },
     {
       "filename": "docs__en__api__beta__bedrock__memory_stores__delete.md",
@@ -68944,7 +68964,7 @@
         "example": 1,
         "response": 1
       },
-      "word_count": 286
+      "word_count": 288
     },
     {
       "filename": "docs__en__api__beta__bedrock__memory_stores__list.md",
@@ -69030,7 +69050,7 @@
         "int": 1,
         "pagination": 1
       },
-      "word_count": 502
+      "word_count": 504
     },
     {
       "filename": "docs__en__api__beta__bedrock__memory_stores__memories.md",
@@ -69338,7 +69358,7 @@
         "normalization": 2,
         "use": 2
       },
-      "word_count": 771
+      "word_count": 773
     },
     {
       "filename": "docs__en__api__beta__bedrock__memory_stores__memories__delete.md",
@@ -69428,7 +69448,7 @@
         "must": 1,
         "send": 1
       },
-      "word_count": 364
+      "word_count": 366
     },
     {
       "filename": "docs__en__api__beta__bedrock__memory_stores__memories__list.md",
@@ -69518,7 +69538,7 @@
         "next": 2,
         "omit": 2
       },
-      "word_count": 937
+      "word_count": 939
     },
     {
       "filename": "docs__en__api__beta__bedrock__memory_stores__memories__retrieve.md",
@@ -69608,7 +69628,7 @@
         "date": 2,
         "time": 2
       },
-      "word_count": 664
+      "word_count": 666
     },
     {
       "filename": "docs__en__api__beta__bedrock__memory_stores__memories__update.md",
@@ -69702,7 +69722,7 @@
         "current": 2,
         "start": 2
       },
-      "word_count": 875
+      "word_count": 877
     },
     {
       "filename": "docs__en__api__beta__bedrock__memory_stores__memory_versions.md",
@@ -69954,7 +69974,7 @@
         "beta": 2,
         "path": 2
       },
-      "word_count": 1161
+      "word_count": 1163
     },
     {
       "filename": "docs__en__api__beta__bedrock__memory_stores__memory_versions__redact.md",
@@ -70040,7 +70060,7 @@
         "account": 2,
         "belong": 2
       },
-      "word_count": 863
+      "word_count": 865
     },
     {
       "filename": "docs__en__api__beta__bedrock__memory_stores__memory_versions__retrieve.md",
@@ -70130,7 +70150,7 @@
         "request": 2,
         "one": 2
       },
-      "word_count": 945
+      "word_count": 947
     },
     {
       "filename": "docs__en__api__beta__bedrock__memory_stores__retrieve.md",
@@ -70216,7 +70236,7 @@
         "endpoint": 1,
         "must": 1
       },
-      "word_count": 608
+      "word_count": 610
     },
     {
       "filename": "docs__en__api__beta__bedrock__memory_stores__update.md",
@@ -70306,7 +70326,7 @@
         "attach": 2,
         "never": 2
       },
-      "word_count": 757
+      "word_count": 759
     },
     {
       "filename": "docs__en__api__beta__bedrock__sessions.md",
@@ -70942,7 +70962,7 @@
         "organization": 13,
         "credit": 13
       },
-      "word_count": 4991
+      "word_count": 4993
     },
     {
       "filename": "docs__en__api__beta__bedrock__sessions__create.md",
@@ -71028,7 +71048,7 @@
         "automatically": 27,
         "organization": 27
       },
-      "word_count": 11689
+      "word_count": 11691
     },
     {
       "filename": "docs__en__api__beta__bedrock__sessions__delete.md",
@@ -71100,7 +71120,7 @@
         "example": 1,
         "response": 1
       },
-      "word_count": 245
+      "word_count": 247
     },
     {
       "filename": "docs__en__api__beta__bedrock__sessions__events.md",
@@ -71484,7 +71504,7 @@
         "ask": 30,
         "budget": 30
       },
-      "word_count": 13395
+      "word_count": 13397
     },
     {
       "filename": "docs__en__api__beta__bedrock__sessions__events__send.md",
@@ -71574,7 +71594,7 @@
         "execution": 7,
         "confirmation": 7
       },
-      "word_count": 3320
+      "word_count": 3322
     },
     {
       "filename": "docs__en__api__beta__bedrock__sessions__events__stream.md",
@@ -71664,7 +71684,7 @@
         "input": 30,
         "ask": 30
       },
-      "word_count": 13598
+      "word_count": 13600
     },
     {
       "filename": "docs__en__api__beta__bedrock__sessions__list.md",
@@ -71750,7 +71770,7 @@
         "maximum": 2,
         "whose": 2
       },
-      "word_count": 933
+      "word_count": 935
     },
     {
       "filename": "docs__en__api__beta__bedrock__sessions__retrieve.md",
@@ -71836,7 +71856,7 @@
         "organization": 13,
         "credit": 13
       },
-      "word_count": 4988
+      "word_count": 4990
     },
     {
       "filename": "docs__en__api__beta__bedrock__sessions__threads.md",
@@ -72140,7 +72160,7 @@
         "url": 11,
         "intelligence": 11
       },
-      "word_count": 3761
+      "word_count": 3763
     },
     {
       "filename": "docs__en__api__beta__bedrock__sessions__threads__events.md",
@@ -72352,7 +72372,7 @@
         "budget": 30,
         "only": 29
       },
-      "word_count": 13181
+      "word_count": 13183
     },
     {
       "filename": "docs__en__api__beta__bedrock__sessions__threads__events__stream.md",
@@ -72442,7 +72462,7 @@
         "input": 30,
         "ask": 30
       },
-      "word_count": 13615
+      "word_count": 13617
     },
     {
       "filename": "docs__en__api__beta__bedrock__sessions__threads__list.md",
@@ -72532,7 +72552,7 @@
         "fetch": 13,
         "url": 11
       },
-      "word_count": 3809
+      "word_count": 3811
     },
     {
       "filename": "docs__en__api__beta__bedrock__sessions__threads__retrieve.md",
@@ -72618,7 +72638,7 @@
         "url": 11,
         "intelligence": 11
       },
-      "word_count": 3758
+      "word_count": 3760
     },
     {
       "filename": "docs__en__api__beta__bedrock__sessions__update.md",
@@ -72708,7 +72728,7 @@
         "limit": 26,
         "list": 23
       },
-      "word_count": 8844
+      "word_count": 8846
     },
     {
       "filename": "docs__en__api__beta__compliance.md",
@@ -73408,7 +73428,7 @@
         "organization": 2,
         "key": 2
       },
-      "word_count": 1133
+      "word_count": 1135
     },
     {
       "filename": "docs__en__api__beta__compliance__review__cases__respond.md",
@@ -73498,7 +73518,7 @@
         "each": 2,
         "once": 2
       },
-      "word_count": 1049
+      "word_count": 1051
     },
     {
       "filename": "docs__en__api__beta__compliance__review__cases__retrieve.md",
@@ -73584,7 +73604,7 @@
         "chang": 2,
         "send": 2
       },
-      "word_count": 713
+      "word_count": 715
     },
     {
       "filename": "docs__en__api__beta__compliance__review__items.md",
@@ -73769,58 +73789,58 @@
         }
       ],
       "terms": {
-        "tool": 316,
+        "tool": 323,
         "member": 251,
-        "model": 164,
-        "default": 152,
-        "block": 147,
+        "model": 166,
+        "default": 166,
+        "block": 148,
         "toolset": 109,
         "per": 103,
         "enabl": 98,
-        "request": 94,
+        "request": 84,
+        "token": 80,
         "schema": 80,
-        "token": 79,
         "load": 75,
         "result": 73,
-        "same": 68,
-        "input": 68,
-        "content": 66,
+        "input": 71,
+        "content": 64,
         "every": 62,
+        "same": 61,
         "minimum": 61,
-        "whose": 60,
-        "cache": 59,
-        "whether": 57,
+        "whether": 59,
+        "cache": 58,
         "serv": 57,
-        "value": 55,
+        "whose": 57,
+        "value": 56,
+        "call": 55,
         "false": 55,
-        "must": 53,
-        "call": 52,
         "overrid": 52,
+        "must": 51,
         "true": 51,
         "number": 51,
         "resolv": 49,
         "defer": 49,
-        "used": 48,
         "config": 48,
         "resolve": 48,
         "offer": 48,
         "documentation": 48,
         "withheld": 48,
-        "only": 46,
-        "includ": 43,
-        "server": 43,
+        "server": 47,
+        "used": 46,
+        "only": 44,
         "entry": 43,
         "search": 42,
+        "includ": 41,
         "return": 40,
         "reference": 38,
         "name": 38,
-        "nam": 38,
         "prompt": 38,
         "create": 37,
-        "message": 34,
-        "response": 34
+        "response": 36,
+        "nam": 36,
+        "message": 34
       },
-      "word_count": 16233
+      "word_count": 16139
     },
     {
       "filename": "docs__en__api__beta__compliance__review__notices.md",
@@ -74008,7 +74028,7 @@
         "url": 1,
         "http": 1
       },
-      "word_count": 684
+      "word_count": 686
     },
     {
       "filename": "docs__en__api__beta__deployment_runs.md",
@@ -74296,7 +74316,7 @@
         "int": 2,
         "opaque": 2
       },
-      "word_count": 1049
+      "word_count": 1051
     },
     {
       "filename": "docs__en__api__beta__deployment_runs__retrieve.md",
@@ -74382,7 +74402,7 @@
         "trigger": 2,
         "cron": 2
       },
-      "word_count": 868
+      "word_count": 870
     },
     {
       "filename": "docs__en__api__beta__deployments.md",
@@ -74866,7 +74886,7 @@
         "currency": 4,
         "api": 3
       },
-      "word_count": 2009
+      "word_count": 2011
     },
     {
       "filename": "docs__en__api__beta__deployments__create.md",
@@ -74952,7 +74972,7 @@
         "type": 6,
         "previously": 6
       },
-      "word_count": 3451
+      "word_count": 3453
     },
     {
       "filename": "docs__en__api__beta__deployments__list.md",
@@ -75038,7 +75058,7 @@
         "system": 4,
         "environment": 4
       },
-      "word_count": 2124
+      "word_count": 2126
     },
     {
       "filename": "docs__en__api__beta__deployments__pause.md",
@@ -75124,7 +75144,7 @@
         "currency": 4,
         "api": 3
       },
-      "word_count": 2009
+      "word_count": 2011
     },
     {
       "filename": "docs__en__api__beta__deployments__retrieve.md",
@@ -75210,7 +75230,7 @@
         "currency": 4,
         "api": 3
       },
-      "word_count": 2000
+      "word_count": 2002
     },
     {
       "filename": "docs__en__api__beta__deployments__run.md",
@@ -75296,7 +75316,7 @@
         "trigger": 2,
         "cron": 2
       },
-      "word_count": 876
+      "word_count": 878
     },
     {
       "filename": "docs__en__api__beta__deployments__unpause.md",
@@ -75382,7 +75402,7 @@
         "currency": 4,
         "api": 3
       },
-      "word_count": 2009
+      "word_count": 2011
     },
     {
       "filename": "docs__en__api__beta__deployments__update.md",
@@ -75472,7 +75492,7 @@
         "container": 7,
         "check": 7
       },
-      "word_count": 3470
+      "word_count": 3472
     },
     {
       "filename": "docs__en__api__beta__dreams.md",
@@ -75812,7 +75832,7 @@
         "date": 3,
         "why": 3
       },
-      "word_count": 1467
+      "word_count": 1469
     },
     {
       "filename": "docs__en__api__beta__dreams__cancel.md",
@@ -75898,7 +75918,7 @@
         "date": 3,
         "list": 3
       },
-      "word_count": 1464
+      "word_count": 1466
     },
     {
       "filename": "docs__en__api__beta__dreams__create.md",
@@ -75984,7 +76004,7 @@
         "fail": 4,
         "cancel": 4
       },
-      "word_count": 1971
+      "word_count": 1973
     },
     {
       "filename": "docs__en__api__beta__dreams__list.md",
@@ -76070,7 +76090,7 @@
         "cache": 4,
         "get": 3
       },
-      "word_count": 1615
+      "word_count": 1617
     },
     {
       "filename": "docs__en__api__beta__dreams__retrieve.md",
@@ -76156,7 +76176,7 @@
         "rfc": 3,
         "date": 3
       },
-      "word_count": 1438
+      "word_count": 1440
     },
     {
       "filename": "docs__en__api__beta__environments.md",
@@ -76820,7 +76840,7 @@
         "error": 2,
         "any": 2
       },
-      "word_count": 743
+      "word_count": 745
     },
     {
       "filename": "docs__en__api__beta__environments__create.md",
@@ -76910,7 +76930,7 @@
         "statu": 3,
         "beta": 2
       },
-      "word_count": 1156
+      "word_count": 1158
     },
     {
       "filename": "docs__en__api__beta__environments__delete.md",
@@ -77000,7 +77020,7 @@
         "omit": 1,
         "sent": 1
       },
-      "word_count": 405
+      "word_count": 407
     },
     {
       "filename": "docs__en__api__beta__environments__list.md",
@@ -77090,7 +77110,7 @@
         "array": 2,
         "creat": 2
       },
-      "word_count": 806
+      "word_count": 808
     },
     {
       "filename": "docs__en__api__beta__environments__retrieve.md",
@@ -77180,7 +77200,7 @@
         "mean": 2,
         "visible": 2
       },
-      "word_count": 728
+      "word_count": 730
     },
     {
       "filename": "docs__en__api__beta__environments__update.md",
@@ -77274,7 +77294,7 @@
         "anthropic": 3,
         "code": 3
       },
-      "word_count": 1183
+      "word_count": 1185
     },
     {
       "filename": "docs__en__api__beta__environments__work.md",
@@ -77706,7 +77726,7 @@
         "invoke": 1,
         "directly": 1
       },
-      "word_count": 543
+      "word_count": 545
     },
     {
       "filename": "docs__en__api__beta__environments__work__heartbeat.md",
@@ -77800,7 +77820,7 @@
         "need": 1,
         "invoke": 1
       },
-      "word_count": 474
+      "word_count": 476
     },
     {
       "filename": "docs__en__api__beta__environments__work__list.md",
@@ -77890,7 +77910,7 @@
         "minimum": 1,
         "previou": 1
       },
-      "word_count": 549
+      "word_count": 551
     },
     {
       "filename": "docs__en__api__beta__environments__work__poll.md",
@@ -77980,7 +78000,7 @@
         "includ": 1,
         "reference": 1
       },
-      "word_count": 600
+      "word_count": 602
     },
     {
       "filename": "docs__en__api__beta__environments__work__retrieve.md",
@@ -78070,7 +78090,7 @@
         "reason": 2,
         "title": 1
       },
-      "word_count": 670
+      "word_count": 672
     },
     {
       "filename": "docs__en__api__beta__environments__work__stats.md",
@@ -78160,7 +78180,7 @@
         "specify": 1,
         "select": 1
       },
-      "word_count": 467
+      "word_count": 469
     },
     {
       "filename": "docs__en__api__beta__environments__work__stop.md",
@@ -78254,7 +78274,7 @@
         "reason": 2,
         "title": 1
       },
-      "word_count": 658
+      "word_count": 660
     },
     {
       "filename": "docs__en__api__beta__environments__work__update.md",
@@ -78348,7 +78368,7 @@
         "any": 2,
         "each": 2
       },
-      "word_count": 739
+      "word_count": 741
     },
     {
       "filename": "docs__en__api__beta__files.md",
@@ -78652,7 +78672,7 @@
         "one": 1,
         "specific": 1
       },
-      "word_count": 430
+      "word_count": 432
     },
     {
       "filename": "docs__en__api__beta__files__download.md",
@@ -78734,7 +78754,7 @@
         "act": 1,
         "one": 1
       },
-      "word_count": 429
+      "word_count": 431
     },
     {
       "filename": "docs__en__api__beta__files__list.md",
@@ -78824,7 +78844,7 @@
         "minlength": 2,
         "maxlength": 2
       },
-      "word_count": 753
+      "word_count": 755
     },
     {
       "filename": "docs__en__api__beta__files__retrieve_metadata.md",
@@ -78914,7 +78934,7 @@
         "reason": 2,
         "title": 1
       },
-      "word_count": 602
+      "word_count": 604
     },
     {
       "filename": "docs__en__api__beta__files__upload.md",
@@ -79004,7 +79024,7 @@
         "session": 2,
         "error": 2
       },
-      "word_count": 692
+      "word_count": 694
     },
     {
       "filename": "docs__en__api__beta__memory_stores.md",
@@ -79552,7 +79572,7 @@
         "page": 1,
         "post": 1
       },
-      "word_count": 602
+      "word_count": 604
     },
     {
       "filename": "docs__en__api__beta__memory_stores__create.md",
@@ -79638,7 +79658,7 @@
         "contain": 2,
         "includ": 2
       },
-      "word_count": 746
+      "word_count": 748
     },
     {
       "filename": "docs__en__api__beta__memory_stores__delete.md",
@@ -79724,7 +79744,7 @@
         "sent": 1,
         "match": 1
       },
-      "word_count": 340
+      "word_count": 342
     },
     {
       "filename": "docs__en__api__beta__memory_stores__list.md",
@@ -79810,7 +79830,7 @@
         "key": 2,
         "pair": 2
       },
-      "word_count": 689
+      "word_count": 691
     },
     {
       "filename": "docs__en__api__beta__memory_stores__memories.md",
@@ -80166,7 +80186,7 @@
         "belong": 2,
         "new": 2
       },
-      "word_count": 824
+      "word_count": 826
     },
     {
       "filename": "docs__en__api__beta__memory_stores__memories__delete.md",
@@ -80256,7 +80276,7 @@
         "want": 1,
         "read": 1
       },
-      "word_count": 417
+      "word_count": 419
     },
     {
       "filename": "docs__en__api__beta__memory_stores__memories__list.md",
@@ -80346,7 +80366,7 @@
         "parameter": 2,
         "most": 2
       },
-      "word_count": 990
+      "word_count": 992
     },
     {
       "filename": "docs__en__api__beta__memory_stores__memories__retrieve.md",
@@ -80436,7 +80456,7 @@
         "guide": 2,
         "learn": 2
       },
-      "word_count": 717
+      "word_count": 719
     },
     {
       "filename": "docs__en__api__beta__memory_stores__memories__update.md",
@@ -80530,7 +80550,7 @@
         "example": 2,
         "only": 2
       },
-      "word_count": 928
+      "word_count": 930
     },
     {
       "filename": "docs__en__api__beta__memory_stores__memory_versions.md",
@@ -80798,7 +80818,7 @@
         "about": 3,
         "request": 3
       },
-      "word_count": 1301
+      "word_count": 1303
     },
     {
       "filename": "docs__en__api__beta__memory_stores__memory_versions__redact.md",
@@ -80884,7 +80904,7 @@
         "rfc": 2,
         "date": 2
       },
-      "word_count": 1036
+      "word_count": 1038
     },
     {
       "filename": "docs__en__api__beta__memory_stores__memory_versions__retrieve.md",
@@ -80974,7 +80994,7 @@
         "parameter": 2,
         "whether": 2
       },
-      "word_count": 1114
+      "word_count": 1116
     },
     {
       "filename": "docs__en__api__beta__memory_stores__retrieve.md",
@@ -81060,7 +81080,7 @@
         "parameter": 1,
         "want": 1
       },
-      "word_count": 581
+      "word_count": 583
     },
     {
       "filename": "docs__en__api__beta__memory_stores__update.md",
@@ -81150,7 +81170,7 @@
         "under": 2,
         "mount": 2
       },
-      "word_count": 730
+      "word_count": 732
     },
     {
       "filename": "docs__en__api__beta__messages.md",
@@ -83608,7 +83628,7 @@
         "value": 2,
         "example": 2
       },
-      "word_count": 889
+      "word_count": 891
     },
     {
       "filename": "docs__en__api__beta__messages__batches__create.md",
@@ -83649,36 +83669,36 @@
       "terms": {
         "tool": 342,
         "member": 258,
-        "model": 175,
-        "block": 154,
-        "request": 120,
+        "model": 176,
+        "block": 155,
+        "request": 123,
         "toolset": 118,
         "per": 107,
-        "enabl": 101,
+        "enabl": 103,
         "content": 99,
-        "default": 91,
+        "default": 93,
         "schema": 85,
         "load": 77,
         "call": 73,
+        "same": 68,
         "cache": 67,
-        "same": 67,
         "every": 66,
         "result": 65,
+        "server": 64,
         "must": 63,
+        "whether": 63,
         "control": 62,
-        "whether": 62,
-        "server": 61,
+        "value": 60,
         "only": 59,
         "create": 58,
-        "value": 58,
         "serv": 57,
         "breakpoint": 55,
         "offer": 55,
         "whose": 54,
         "input": 53,
+        "return": 53,
         "false": 53,
         "overrid": 53,
-        "return": 52,
         "true": 52,
         "documentation": 50,
         "resolv": 50,
@@ -83688,17 +83708,17 @@
         "resolve": 48,
         "withheld": 48,
         "name": 47,
+        "minimum": 44,
         "prompt": 43,
-        "minimum": 43,
+        "response": 43,
         "includ": 41,
-        "response": 40,
         "reference": 39,
         "nam": 39,
         "batch": 38,
-        "maxlength": 36,
-        "set": 36
+        "set": 37,
+        "maxlength": 36
       },
-      "word_count": 18245
+      "word_count": 18430
     },
     {
       "filename": "docs__en__api__beta__messages__batches__delete.md",
@@ -83788,7 +83808,7 @@
         "parameter": 1,
         "read": 1
       },
-      "word_count": 444
+      "word_count": 446
     },
     {
       "filename": "docs__en__api__beta__messages__batches__list.md",
@@ -83878,7 +83898,7 @@
         "immediately": 2,
         "after": 2
       },
-      "word_count": 963
+      "word_count": 965
     },
     {
       "filename": "docs__en__api__beta__messages__batches__results.md",
@@ -83913,58 +83933,58 @@
         }
       ],
       "terms": {
-        "tool": 316,
+        "tool": 323,
         "member": 251,
-        "default": 175,
-        "model": 162,
-        "block": 145,
+        "default": 189,
+        "model": 164,
+        "block": 146,
         "toolset": 109,
         "per": 103,
-        "request": 102,
         "enabl": 98,
+        "request": 92,
         "result": 83,
         "schema": 80,
-        "token": 78,
+        "token": 79,
         "load": 75,
-        "same": 68,
-        "input": 68,
-        "content": 66,
+        "input": 71,
+        "content": 64,
         "every": 62,
+        "same": 61,
         "minimum": 61,
-        "whose": 60,
-        "cache": 59,
-        "value": 57,
+        "value": 58,
+        "cache": 58,
+        "whether": 58,
         "serv": 57,
-        "whether": 56,
+        "whose": 57,
         "false": 55,
-        "must": 54,
+        "call": 53,
+        "must": 52,
         "overrid": 52,
         "true": 51,
         "number": 51,
-        "call": 50,
         "resolv": 49,
         "defer": 49,
-        "used": 48,
+        "server": 48,
         "config": 48,
         "resolve": 48,
         "offer": 48,
         "documentation": 48,
         "withheld": 48,
-        "only": 46,
+        "used": 46,
+        "only": 44,
         "error": 44,
-        "server": 44,
         "entry": 43,
         "search": 42,
-        "includ": 42,
         "return": 40,
+        "includ": 40,
         "reference": 38,
         "name": 38,
         "prompt": 38,
-        "nam": 37,
         "create": 36,
-        "response": 33
+        "response": 35,
+        "nam": 35
       },
-      "word_count": 15992
+      "word_count": 15898
     },
     {
       "filename": "docs__en__api__beta__messages__batches__retrieve.md",
@@ -84054,7 +84074,7 @@
         "return": 2,
         "object": 2
       },
-      "word_count": 845
+      "word_count": 847
     },
     {
       "filename": "docs__en__api__beta__messages__count_tokens.md",
@@ -84099,7 +84119,7 @@
       "terms": {
         "tool": 348,
         "member": 258,
-        "block": 164,
+        "block": 165,
         "model": 154,
         "toolset": 118,
         "per": 107,
@@ -84108,13 +84128,13 @@
         "schema": 85,
         "default": 79,
         "load": 75,
+        "request": 73,
         "call": 71,
-        "request": 69,
         "every": 64,
         "cache": 62,
         "control": 62,
         "same": 62,
-        "must": 60,
+        "must": 61,
         "whether": 60,
         "result": 58,
         "server": 57,
@@ -84143,12 +84163,12 @@
         "mcp": 39,
         "prompt": 38,
         "reference": 38,
+        "token": 35,
         "search": 33,
-        "token": 32,
         "system": 32,
         "pattern": 32
       },
-      "word_count": 16683
+      "word_count": 16776
     },
     {
       "filename": "docs__en__api__beta__messages__create.md",
@@ -84191,35 +84211,35 @@
         }
       ],
       "terms": {
-        "tool": 673,
+        "tool": 680,
         "member": 508,
-        "model": 356,
-        "block": 338,
-        "default": 252,
-        "request": 238,
+        "model": 360,
+        "block": 346,
+        "default": 268,
+        "request": 231,
         "toolset": 227,
         "per": 213,
-        "enabl": 199,
-        "content": 179,
+        "enabl": 201,
+        "content": 177,
         "schema": 167,
         "load": 152,
-        "same": 137,
+        "token": 137,
+        "input": 134,
         "result": 134,
-        "token": 131,
-        "input": 130,
-        "cache": 129,
+        "same": 132,
+        "cache": 128,
         "every": 128,
-        "call": 124,
-        "server": 120,
-        "whether": 119,
-        "value": 116,
+        "call": 127,
+        "server": 127,
+        "whether": 122,
+        "value": 119,
         "serv": 116,
-        "must": 115,
-        "whose": 113,
-        "minimum": 108,
+        "must": 113,
+        "whose": 110,
+        "minimum": 109,
         "false": 108,
-        "only": 106,
         "overrid": 105,
+        "only": 104,
         "true": 103,
         "offer": 103,
         "resolv": 99,
@@ -84227,22 +84247,22 @@
         "config": 97,
         "documentation": 97,
         "withheld": 97,
+        "return": 96,
         "resolve": 96,
+        "response": 95,
         "create": 94,
-        "return": 94,
         "control": 92,
-        "response": 88,
         "name": 88,
-        "includ": 85,
         "breakpoint": 84,
-        "nam": 83,
-        "used": 82,
+        "includ": 83,
         "prompt": 81,
+        "nam": 81,
+        "used": 80,
         "number": 80,
         "entry": 77,
         "reference": 76
       },
-      "word_count": 35692
+      "word_count": 35860
     },
     {
       "filename": "docs__en__api__beta__models.md",
@@ -84498,7 +84518,7 @@
         "header": 3,
         "example": 3
       },
-      "word_count": 1740
+      "word_count": 1742
     },
     {
       "filename": "docs__en__api__beta__models__retrieve.md",
@@ -84588,7 +84608,7 @@
         "reject": 3,
         "turn": 3
       },
-      "word_count": 1545
+      "word_count": 1547
     },
     {
       "filename": "docs__en__api__beta__organization.md",
@@ -90676,7 +90696,7 @@
         "want": 2,
         "read": 2
       },
-      "word_count": 884
+      "word_count": 886
     },
     {
       "filename": "docs__en__api__beta__organization__analytics.md",
@@ -92394,7 +92414,7 @@
         "tier": 8,
         "most": 8
       },
-      "word_count": 4301
+      "word_count": 4303
     },
     {
       "filename": "docs__en__api__beta__organization__analytics__cost_report.md",
@@ -93474,7 +93494,7 @@
         "hour": 9,
         "service": 8
       },
-      "word_count": 4280
+      "word_count": 4282
     },
     {
       "filename": "docs__en__api__beta__organization__analytics__usage_report.md",
@@ -95228,7 +95248,7 @@
         "app": 1,
         "get": 1
       },
-      "word_count": 594
+      "word_count": 596
     },
     {
       "filename": "docs__en__api__beta__organization__apps__project_tag_keys__retrieve.md",
@@ -95318,7 +95338,7 @@
         "level": 1,
         "scope": 1
       },
-      "word_count": 507
+      "word_count": 509
     },
     {
       "filename": "docs__en__api__beta__organization__apps__project_tag_keys__values.md",
@@ -95550,7 +95570,7 @@
         "setting": 2,
         "network": 2
       },
-      "word_count": 713
+      "word_count": 715
     },
     {
       "filename": "docs__en__api__beta__organization__apps__project_tag_keys__values__list.md",
@@ -95644,7 +95664,7 @@
         "time": 2,
         "add": 2
       },
-      "word_count": 660
+      "word_count": 662
     },
     {
       "filename": "docs__en__api__beta__organization__apps__projects.md",
@@ -95998,7 +96018,7 @@
         "before": 1,
         "begin": 1
       },
-      "word_count": 451
+      "word_count": 453
     },
     {
       "filename": "docs__en__api__beta__organization__apps__projects__tags__update.md",
@@ -96092,7 +96112,7 @@
         "admin": 2,
         "before": 2
       },
-      "word_count": 854
+      "word_count": 856
     },
     {
       "filename": "docs__en__api__beta__organization__claude_code.md",
@@ -96948,7 +96968,7 @@
         "read": 1,
         "about": 1
       },
-      "word_count": 435
+      "word_count": 437
     },
     {
       "filename": "docs__en__api__beta__organization__claude_code__managed_settings__configuration__update.md",
@@ -97038,7 +97058,7 @@
         "only": 2,
         "copi": 2
       },
-      "word_count": 922
+      "word_count": 924
     },
     {
       "filename": "docs__en__api__beta__organization__claude_code__managed_settings__rbac_group_default.md",
@@ -97250,7 +97270,7 @@
         "enabl": 1,
         "available": 1
       },
-      "word_count": 442
+      "word_count": 444
     },
     {
       "filename": "docs__en__api__beta__organization__claude_code__managed_settings__rbac_group_default__update.md",
@@ -97340,7 +97360,7 @@
         "delet": 2,
         "work": 2
       },
-      "word_count": 695
+      "word_count": 697
     },
     {
       "filename": "docs__en__api__beta__organization__claude_code__managed_settings__rbac_groups.md",
@@ -97640,7 +97660,7 @@
         "enterprise": 1,
         "only": 1
       },
-      "word_count": 509
+      "word_count": 511
     },
     {
       "filename": "docs__en__api__beta__organization__claude_code__managed_settings__rbac_groups__list.md",
@@ -97726,7 +97746,7 @@
         "between": 1,
         "pag": 1
       },
-      "word_count": 576
+      "word_count": 578
     },
     {
       "filename": "docs__en__api__beta__organization__claude_code__managed_settings__rbac_groups__retrieve.md",
@@ -97816,7 +97836,7 @@
         "include": 1,
         "without": 1
       },
-      "word_count": 575
+      "word_count": 577
     },
     {
       "filename": "docs__en__api__beta__organization__claude_code__managed_settings__rbac_groups__set.md",
@@ -97910,7 +97930,7 @@
         "get": 2,
         "must": 2
       },
-      "word_count": 950
+      "word_count": 952
     },
     {
       "filename": "docs__en__api__beta__organization__claude_tag.md",
@@ -99296,7 +99316,7 @@
         "previou": 1,
         "want": 1
       },
-      "word_count": 481
+      "word_count": 483
     },
     {
       "filename": "docs__en__api__beta__organization__claude_tag__bundles__plugins.md",
@@ -99520,7 +99540,7 @@
         "none": 1,
         "any": 1
       },
-      "word_count": 392
+      "word_count": 394
     },
     {
       "filename": "docs__en__api__beta__organization__claude_tag__bundles__plugins__update.md",
@@ -99614,7 +99634,7 @@
         "enabl": 2,
         "channel": 2
       },
-      "word_count": 679
+      "word_count": 681
     },
     {
       "filename": "docs__en__api__beta__organization__claude_tag__bundles__repositories.md",
@@ -99838,7 +99858,7 @@
         "our": 1,
         "history": 1
       },
-      "word_count": 466
+      "word_count": 468
     },
     {
       "filename": "docs__en__api__beta__organization__claude_tag__bundles__repositories__update.md",
@@ -99932,7 +99952,7 @@
         "header": 2,
         "body": 2
       },
-      "word_count": 869
+      "word_count": 871
     },
     {
       "filename": "docs__en__api__beta__organization__claude_tag__bundles__retrieve.md",
@@ -100022,7 +100042,7 @@
         "our": 1,
         "history": 1
       },
-      "word_count": 468
+      "word_count": 470
     },
     {
       "filename": "docs__en__api__beta__organization__claude_tag__bundles__targets.md",
@@ -100334,7 +100354,7 @@
         "com": 1,
         "doc": 1
       },
-      "word_count": 698
+      "word_count": 700
     },
     {
       "filename": "docs__en__api__beta__organization__claude_tag__bundles__targets__delete.md",
@@ -100424,7 +100444,7 @@
         "instead": 1,
         "alway": 1
       },
-      "word_count": 403
+      "word_count": 405
     },
     {
       "filename": "docs__en__api__beta__organization__claude_tag__bundles__targets__list.md",
@@ -100518,7 +100538,7 @@
         "platform": 1,
         "com": 1
       },
-      "word_count": 617
+      "word_count": 619
     },
     {
       "filename": "docs__en__api__beta__organization__claude_tag__bundles__targets__retrieve.md",
@@ -100608,7 +100628,7 @@
         "list": 1,
         "never": 1
       },
-      "word_count": 584
+      "word_count": 586
     },
     {
       "filename": "docs__en__api__beta__organization__claude_tag__bundles__update.md",
@@ -100702,7 +100722,7 @@
         "doe": 2,
         "through": 2
       },
-      "word_count": 622
+      "word_count": 624
     },
     {
       "filename": "docs__en__api__beta__organization__claude_tag__slack_channels.md",
@@ -101018,7 +101038,7 @@
         "mode": 4,
         "join": 4
       },
-      "word_count": 2105
+      "word_count": 2107
     },
     {
       "filename": "docs__en__api__beta__organization__claude_tag__slack_channels__delete.md",
@@ -101108,7 +101128,7 @@
         "restor": 1,
         "messag": 1
       },
-      "word_count": 565
+      "word_count": 567
     },
     {
       "filename": "docs__en__api__beta__organization__claude_tag__slack_channels__list.md",
@@ -101198,7 +101218,7 @@
         "format": 3,
         "version": 3
       },
-      "word_count": 1662
+      "word_count": 1664
     },
     {
       "filename": "docs__en__api__beta__organization__claude_tag__slack_channels__retrieve.md",
@@ -101292,7 +101312,7 @@
         "text": 3,
         "join": 3
       },
-      "word_count": 1542
+      "word_count": 1544
     },
     {
       "filename": "docs__en__api__beta__organization__claude_tag__slack_channels__update.md",
@@ -101386,7 +101406,7 @@
         "join": 4,
         "paus": 4
       },
-      "word_count": 1929
+      "word_count": 1931
     },
     {
       "filename": "docs__en__api__beta__organization__claude_tag__slack_workspaces.md",
@@ -101642,7 +101662,7 @@
         "version": 3,
         "keep": 3
       },
-      "word_count": 1593
+      "word_count": 1595
     },
     {
       "filename": "docs__en__api__beta__organization__claude_tag__slack_workspaces__retrieve.md",
@@ -101736,7 +101756,7 @@
         "text": 3,
         "join": 3
       },
-      "word_count": 1523
+      "word_count": 1525
     },
     {
       "filename": "docs__en__api__beta__organization__claude_tag__slack_workspaces__update.md",
@@ -101830,7 +101850,7 @@
         "paus": 4,
         "available": 4
       },
-      "word_count": 1930
+      "word_count": 1932
     },
     {
       "filename": "docs__en__api__beta__organization__compliance_settings.md",
@@ -102062,7 +102082,7 @@
         "featur": 1,
         "additional": 1
       },
-      "word_count": 369
+      "word_count": 371
     },
     {
       "filename": "docs__en__api__beta__organization__compliance_settings__update.md",
@@ -102152,7 +102172,7 @@
         "doc": 1,
         "post": 1
       },
-      "word_count": 589
+      "word_count": 591
     },
     {
       "filename": "docs__en__api__beta__organization__connector_request_blocks.md",
@@ -102448,7 +102468,7 @@
         "without": 1,
         "exactly": 1
       },
-      "word_count": 412
+      "word_count": 414
     },
     {
       "filename": "docs__en__api__beta__organization__connector_request_blocks__list.md",
@@ -102534,7 +102554,7 @@
         "last": 2,
         "time": 2
       },
-      "word_count": 787
+      "word_count": 789
     },
     {
       "filename": "docs__en__api__beta__organization__connector_request_blocks__retrieve.md",
@@ -102624,7 +102644,7 @@
         "none": 2,
         "page": 2
       },
-      "word_count": 679
+      "word_count": 681
     },
     {
       "filename": "docs__en__api__beta__organization__connector_request_blocks__set.md",
@@ -102714,7 +102734,7 @@
         "available": 2,
         "path": 2
       },
-      "word_count": 832
+      "word_count": 834
     },
     {
       "filename": "docs__en__api__beta__organization__connector_requests.md",
@@ -103070,7 +103090,7 @@
         "report": 4,
         "delet": 4
       },
-      "word_count": 1588
+      "word_count": 1590
     },
     {
       "filename": "docs__en__api__beta__organization__connector_requests__deny.md",
@@ -103164,7 +103184,7 @@
         "object": 3,
         "whether": 3
       },
-      "word_count": 1208
+      "word_count": 1210
     },
     {
       "filename": "docs__en__api__beta__organization__connector_requests__list.md",
@@ -103254,7 +103274,7 @@
         "must": 3,
         "header": 3
       },
-      "word_count": 1265
+      "word_count": 1267
     },
     {
       "filename": "docs__en__api__beta__organization__connector_requests__requesters.md",
@@ -103454,7 +103474,7 @@
         "while": 2,
         "enabl": 2
       },
-      "word_count": 943
+      "word_count": 945
     },
     {
       "filename": "docs__en__api__beta__organization__connector_requests__retrieve.md",
@@ -103548,7 +103568,7 @@
         "str": 3,
         "format": 3
       },
-      "word_count": 1049
+      "word_count": 1051
     },
     {
       "filename": "docs__en__api__beta__organization__connectors.md",
@@ -103856,7 +103876,7 @@
         "switch": 3,
         "scope": 3
       },
-      "word_count": 1483
+      "word_count": 1485
     },
     {
       "filename": "docs__en__api__beta__organization__connectors__rbac_roles.md",
@@ -104048,7 +104068,7 @@
         "exist": 2,
         "parameter": 2
       },
-      "word_count": 809
+      "word_count": 811
     },
     {
       "filename": "docs__en__api__beta__organization__connectors__retrieve.md",
@@ -104138,7 +104158,7 @@
         "identity": 3,
         "email": 3
       },
-      "word_count": 1216
+      "word_count": 1218
     },
     {
       "filename": "docs__en__api__beta__organization__cost_report.md",
@@ -104330,7 +104350,7 @@
         "hold": 2,
         "amount": 2
       },
-      "word_count": 898
+      "word_count": 900
     },
     {
       "filename": "docs__en__api__beta__organization__external_keys.md",
@@ -105624,7 +105644,7 @@
         "rfc": 3,
         "one": 3
       },
-      "word_count": 1063
+      "word_count": 1065
     },
     {
       "filename": "docs__en__api__beta__organization__external_storage__create.md",
@@ -105714,7 +105734,7 @@
         "monitor": 3,
         "ran": 3
       },
-      "word_count": 1217
+      "word_count": 1219
     },
     {
       "filename": "docs__en__api__beta__organization__external_storage__delete.md",
@@ -105804,7 +105824,7 @@
         "organization": 1,
         "pend": 1
       },
-      "word_count": 591
+      "word_count": 593
     },
     {
       "filename": "docs__en__api__beta__organization__external_storage__list.md",
@@ -105890,7 +105910,7 @@
         "whose": 2,
         "without": 2
       },
-      "word_count": 783
+      "word_count": 785
     },
     {
       "filename": "docs__en__api__beta__organization__external_storage__retrieve.md",
@@ -105980,7 +106000,7 @@
         "own": 2,
         "account": 2
       },
-      "word_count": 818
+      "word_count": 820
     },
     {
       "filename": "docs__en__api__beta__organization__external_storage__update.md",
@@ -106074,7 +106094,7 @@
         "instead": 2,
         "where": 2
       },
-      "word_count": 887
+      "word_count": 889
     },
     {
       "filename": "docs__en__api__beta__organization__federation.md",
@@ -106828,7 +106848,7 @@
         "cannot": 2,
         "header": 2
       },
-      "word_count": 873
+      "word_count": 875
     },
     {
       "filename": "docs__en__api__beta__organization__federation__issuers__create.md",
@@ -106918,7 +106938,7 @@
         "one": 3,
         "document": 3
       },
-      "word_count": 1163
+      "word_count": 1165
     },
     {
       "filename": "docs__en__api__beta__organization__federation__issuers__list.md",
@@ -107004,7 +107024,7 @@
         "without": 2,
         "creat": 2
       },
-      "word_count": 802
+      "word_count": 804
     },
     {
       "filename": "docs__en__api__beta__organization__federation__issuers__retrieve.md",
@@ -107090,7 +107110,7 @@
         "creat": 2,
         "via": 2
       },
-      "word_count": 769
+      "word_count": 771
     },
     {
       "filename": "docs__en__api__beta__organization__federation__issuers__update.md",
@@ -107184,7 +107204,7 @@
         "identity": 3,
         "admin": 3
       },
-      "word_count": 1192
+      "word_count": 1194
     },
     {
       "filename": "docs__en__api__beta__organization__federation__rules.md",
@@ -107588,7 +107608,7 @@
         "identity": 2,
         "accept": 2
       },
-      "word_count": 1016
+      "word_count": 1018
     },
     {
       "filename": "docs__en__api__beta__organization__federation__rules__create.md",
@@ -107678,7 +107698,7 @@
         "valu": 4,
         "non": 4
       },
-      "word_count": 1520
+      "word_count": 1522
     },
     {
       "filename": "docs__en__api__beta__organization__federation__rules__list.md",
@@ -107764,7 +107784,7 @@
         "header": 2,
         "want": 2
       },
-      "word_count": 885
+      "word_count": 887
     },
     {
       "filename": "docs__en__api__beta__organization__federation__rules__retrieve.md",
@@ -107850,7 +107870,7 @@
         "anthropic": 2,
         "condition": 2
       },
-      "word_count": 895
+      "word_count": 897
     },
     {
       "filename": "docs__en__api__beta__organization__federation__rules__update.md",
@@ -107944,7 +107964,7 @@
         "default": 4,
         "name": 4
       },
-      "word_count": 1541
+      "word_count": 1543
     },
     {
       "filename": "docs__en__api__beta__organization__federation__rules__workspaces.md",
@@ -108200,7 +108220,7 @@
         "wif": 1,
         "idempotent": 1
       },
-      "word_count": 505
+      "word_count": 507
     },
     {
       "filename": "docs__en__api__beta__organization__federation__rules__workspaces__list.md",
@@ -108290,7 +108310,7 @@
         "effect": 1,
         "alway": 1
       },
-      "word_count": 443
+      "word_count": 445
     },
     {
       "filename": "docs__en__api__beta__organization__federation__rules__workspaces__remove.md",
@@ -108380,7 +108400,7 @@
         "only": 1,
         "whose": 1
       },
-      "word_count": 385
+      "word_count": 387
     },
     {
       "filename": "docs__en__api__beta__organization__invites.md",
@@ -109226,7 +109246,7 @@
         "came": 2,
         "network": 2
       },
-      "word_count": 633
+      "word_count": 635
     },
     {
       "filename": "docs__en__api__beta__organization__ip_allowlist__update.md",
@@ -109316,7 +109336,7 @@
         "endpoint": 3,
         "response": 3
       },
-      "word_count": 1077
+      "word_count": 1079
     },
     {
       "filename": "docs__en__api__beta__organization__mcp_tunnels.md",
@@ -109736,7 +109756,7 @@
         "remov": 1,
         "new": 1
       },
-      "word_count": 526
+      "word_count": 528
     },
     {
       "filename": "docs__en__api__beta__organization__mcp_tunnels__list.md",
@@ -109822,7 +109842,7 @@
         "new": 1,
         "should": 1
       },
-      "word_count": 547
+      "word_count": 549
     },
     {
       "filename": "docs__en__api__beta__organization__mcp_tunnels__retrieve.md",
@@ -109908,7 +109928,7 @@
         "path": 1,
         "parameter": 1
       },
-      "word_count": 427
+      "word_count": 429
     },
     {
       "filename": "docs__en__api__beta__organization__mcp_tunnels__reveal_token.md",
@@ -109998,7 +110018,7 @@
         "work": 1,
         "dur": 1
       },
-      "word_count": 419
+      "word_count": 421
     },
     {
       "filename": "docs__en__api__beta__organization__mcp_tunnels__rotate_token.md",
@@ -110092,7 +110112,7 @@
         "continue": 1,
         "work": 1
       },
-      "word_count": 430
+      "word_count": 432
     },
     {
       "filename": "docs__en__api__beta__organization__mcp_tunnels__tunnel_certificates.md",
@@ -110368,7 +110388,7 @@
         "token": 1,
         "carry": 1
       },
-      "word_count": 499
+      "word_count": 501
     },
     {
       "filename": "docs__en__api__beta__organization__mcp_tunnels__tunnel_certificates__create.md",
@@ -110462,7 +110482,7 @@
         "doc": 1,
         "organization": 1
       },
-      "word_count": 531
+      "word_count": 533
     },
     {
       "filename": "docs__en__api__beta__organization__mcp_tunnels__tunnel_certificates__list.md",
@@ -110552,7 +110572,7 @@
         "exist": 1,
         "continue": 1
       },
-      "word_count": 485
+      "word_count": 487
     },
     {
       "filename": "docs__en__api__beta__organization__mcp_tunnels__tunnel_certificates__retrieve.md",
@@ -110638,7 +110658,7 @@
         "parameter": 1,
         "want": 1
       },
-      "word_count": 405
+      "word_count": 407
     },
     {
       "filename": "docs__en__api__beta__organization__plugin_marketplaces.md",
@@ -110958,7 +110978,7 @@
         "child": 2,
         "prefix": 2
       },
-      "word_count": 1024
+      "word_count": 1026
     },
     {
       "filename": "docs__en__api__beta__organization__plugin_marketplaces__retrieve.md",
@@ -111048,7 +111068,7 @@
         "format": 2,
         "date": 2
       },
-      "word_count": 840
+      "word_count": 842
     },
     {
       "filename": "docs__en__api__beta__organization__plugin_marketplaces__update.md",
@@ -111142,7 +111162,7 @@
         "rfc": 2,
         "format": 2
       },
-      "word_count": 853
+      "word_count": 855
     },
     {
       "filename": "docs__en__api__beta__organization__plugin_marketplaces__validate_archive.md",
@@ -111232,7 +111252,7 @@
         "add": 3,
         "declar": 3
       },
-      "word_count": 1069
+      "word_count": 1071
     },
     {
       "filename": "docs__en__api__beta__organization__plugin_marketplaces__validate_repository.md",
@@ -111322,7 +111342,7 @@
         "set": 3,
         "could": 3
       },
-      "word_count": 1170
+      "word_count": 1172
     },
     {
       "filename": "docs__en__api__beta__organization__plugins.md",
@@ -111934,7 +111954,7 @@
         "contain": 4,
         "must": 4
       },
-      "word_count": 2379
+      "word_count": 2381
     },
     {
       "filename": "docs__en__api__beta__organization__plugins__delete.md",
@@ -112024,7 +112044,7 @@
         "exactly": 1,
         "belong": 1
       },
-      "word_count": 538
+      "word_count": 540
     },
     {
       "filename": "docs__en__api__beta__organization__plugins__installation_settings.md",
@@ -112280,7 +112300,7 @@
         "alway": 2,
         "token": 2
       },
-      "word_count": 719
+      "word_count": 721
     },
     {
       "filename": "docs__en__api__beta__organization__plugins__installation_settings__remove.md",
@@ -112370,7 +112390,7 @@
         "doc": 1,
         "whole": 1
       },
-      "word_count": 629
+      "word_count": 631
     },
     {
       "filename": "docs__en__api__beta__organization__plugins__installation_settings__update.md",
@@ -112464,7 +112484,7 @@
         "network": 2,
         "acces": 2
       },
-      "word_count": 710
+      "word_count": 712
     },
     {
       "filename": "docs__en__api__beta__organization__plugins__list.md",
@@ -112550,7 +112570,7 @@
         "send": 4,
         "available": 4
       },
-      "word_count": 2227
+      "word_count": 2229
     },
     {
       "filename": "docs__en__api__beta__organization__plugins__retrieve.md",
@@ -112640,7 +112660,7 @@
         "same": 4,
         "liv": 4
       },
-      "word_count": 1969
+      "word_count": 1971
     },
     {
       "filename": "docs__en__api__beta__organization__plugins__shares.md",
@@ -112832,7 +112852,7 @@
         "url": 1,
         "http": 1
       },
-      "word_count": 719
+      "word_count": 721
     },
     {
       "filename": "docs__en__api__beta__organization__plugins__update.md",
@@ -112926,7 +112946,7 @@
         "once": 4,
         "accept": 4
       },
-      "word_count": 2280
+      "word_count": 2282
     },
     {
       "filename": "docs__en__api__beta__organization__plugins__versions.md",
@@ -113206,7 +113226,7 @@
         "available": 3,
         "about": 3
       },
-      "word_count": 1801
+      "word_count": 1803
     },
     {
       "filename": "docs__en__api__beta__organization__plugins__versions__download.md",
@@ -113292,7 +113312,7 @@
         "send": 2,
         "parameter": 2
       },
-      "word_count": 721
+      "word_count": 723
     },
     {
       "filename": "docs__en__api__beta__organization__plugins__versions__list.md",
@@ -113382,7 +113402,7 @@
         "change": 3,
         "result": 3
       },
-      "word_count": 1581
+      "word_count": 1583
     },
     {
       "filename": "docs__en__api__beta__organization__plugins__versions__retrieve.md",
@@ -113472,7 +113492,7 @@
         "first": 3,
         "change": 3
       },
-      "word_count": 1518
+      "word_count": 1520
     },
     {
       "filename": "docs__en__api__beta__organization__providers.md",
@@ -114186,7 +114206,7 @@
         "get": 4,
         "data": 4
       },
-      "word_count": 2143
+      "word_count": 2145
     },
     {
       "filename": "docs__en__api__beta__organization__providers__google__projects__data_controls__update.md",
@@ -114280,7 +114300,7 @@
         "update": 6,
         "data": 6
       },
-      "word_count": 2875
+      "word_count": 2877
     },
     {
       "filename": "docs__en__api__beta__organization__rate_limits.md",
@@ -116737,7 +116757,7 @@
         "network": 2,
         "title": 1
       },
-      "word_count": 657
+      "word_count": 659
     },
     {
       "filename": "docs__en__api__beta__organization__service_accounts__create.md",
@@ -116827,7 +116847,7 @@
         "archiv": 2,
         "last": 2
       },
-      "word_count": 608
+      "word_count": 610
     },
     {
       "filename": "docs__en__api__beta__organization__service_accounts__list.md",
@@ -116913,7 +116933,7 @@
         "see": 1,
         "manage": 1
       },
-      "word_count": 497
+      "word_count": 499
     },
     {
       "filename": "docs__en__api__beta__organization__service_accounts__retrieve.md",
@@ -116999,7 +117019,7 @@
         "our": 1,
         "history": 1
       },
-      "word_count": 444
+      "word_count": 446
     },
     {
       "filename": "docs__en__api__beta__organization__service_accounts__update.md",
@@ -117093,7 +117113,7 @@
         "response": 2,
         "request": 2
       },
-      "word_count": 601
+      "word_count": 603
     },
     {
       "filename": "docs__en__api__beta__organization__service_accounts__workspaces.md",
@@ -117349,7 +117369,7 @@
         "key": 1,
         "accept": 1
       },
-      "word_count": 520
+      "word_count": 522
     },
     {
       "filename": "docs__en__api__beta__organization__service_accounts__workspaces__list.md",
@@ -117439,7 +117459,7 @@
         "identity": 1,
         "federation": 1
       },
-      "word_count": 548
+      "word_count": 550
     },
     {
       "filename": "docs__en__api__beta__organization__service_accounts__workspaces__remove.md",
@@ -117529,7 +117549,7 @@
         "mirror": 1,
         "address": 1
       },
-      "word_count": 421
+      "word_count": 423
     },
     {
       "filename": "docs__en__api__beta__organization__spend_limits.md",
@@ -118877,7 +118897,7 @@
         "date": 3,
         "inherit": 3
       },
-      "word_count": 1130
+      "word_count": 1132
     },
     {
       "filename": "docs__en__api__beta__organization__spend_limits__retrieve.md",
@@ -119057,7 +119077,7 @@
         "return": 3,
         "automatic": 3
       },
-      "word_count": 1273
+      "word_count": 1275
     },
     {
       "filename": "docs__en__api__beta__organization__telemetry_destinations.md",
@@ -119561,7 +119581,7 @@
         "example": 5,
         "character": 5
       },
-      "word_count": 2187
+      "word_count": 2189
     },
     {
       "filename": "docs__en__api__beta__organization__telemetry_destinations__delete.md",
@@ -119643,7 +119663,7 @@
         "example": 1,
         "response": 1
       },
-      "word_count": 287
+      "word_count": 289
     },
     {
       "filename": "docs__en__api__beta__organization__telemetry_destinations__list.md",
@@ -119729,7 +119749,7 @@
         "never": 3,
         "successful": 3
       },
-      "word_count": 1360
+      "word_count": 1362
     },
     {
       "filename": "docs__en__api__beta__organization__telemetry_destinations__retrieve.md",
@@ -119815,7 +119835,7 @@
         "successful": 3,
         "register": 3
       },
-      "word_count": 1268
+      "word_count": 1270
     },
     {
       "filename": "docs__en__api__beta__organization__telemetry_destinations__test.md",
@@ -119901,7 +119921,7 @@
         "our": 1,
         "history": 1
       },
-      "word_count": 433
+      "word_count": 435
     },
     {
       "filename": "docs__en__api__beta__organization__telemetry_destinations__update.md",
@@ -119991,7 +120011,7 @@
         "recent": 6,
         "post": 5
       },
-      "word_count": 2354
+      "word_count": 2356
     },
     {
       "filename": "docs__en__api__beta__organization__telemetry_destinations__workspaces.md",
@@ -120231,7 +120251,7 @@
         "guide": 1,
         "learn": 1
       },
-      "word_count": 406
+      "word_count": 408
     },
     {
       "filename": "docs__en__api__beta__organization__telemetry_destinations__workspaces__list.md",
@@ -120321,7 +120341,7 @@
         "int": 1,
         "opaque": 1
       },
-      "word_count": 369
+      "word_count": 371
     },
     {
       "filename": "docs__en__api__beta__organization__telemetry_destinations__workspaces__remove.md",
@@ -120407,7 +120427,7 @@
         "confirmation": 1,
         "example": 1
       },
-      "word_count": 334
+      "word_count": 336
     },
     {
       "filename": "docs__en__api__beta__organization__usage_report.md",
@@ -120705,7 +120725,7 @@
         "manag": 3,
         "beta": 2
       },
-      "word_count": 1260
+      "word_count": 1262
     },
     {
       "filename": "docs__en__api__beta__organization__users.md",
@@ -121315,7 +121335,7 @@
         "response": 2,
         "belong": 2
       },
-      "word_count": 806
+      "word_count": 808
     },
     {
       "filename": "docs__en__api__beta__organization__users__update.md",
@@ -121741,7 +121761,7 @@
         "most": 1,
         "includ": 1
       },
-      "word_count": 609
+      "word_count": 611
     },
     {
       "filename": "docs__en__api__beta__organization__webhooks__delete.md",
@@ -121831,7 +121851,7 @@
         "about": 1,
         "our": 1
       },
-      "word_count": 387
+      "word_count": 389
     },
     {
       "filename": "docs__en__api__beta__organization__webhooks__list.md",
@@ -121917,7 +121937,7 @@
         "workspace": 1,
         "every": 1
       },
-      "word_count": 638
+      "word_count": 640
     },
     {
       "filename": "docs__en__api__beta__organization__webhooks__regenerate_signing_secret.md",
@@ -122007,7 +122027,7 @@
         "readines": 1,
         "enabl": 1
       },
-      "word_count": 396
+      "word_count": 398
     },
     {
       "filename": "docs__en__api__beta__organization__webhooks__retrieve.md",
@@ -122093,7 +122113,7 @@
         "parameter": 1,
         "maxlength": 1
       },
-      "word_count": 461
+      "word_count": 463
     },
     {
       "filename": "docs__en__api__beta__organization__webhooks__update.md",
@@ -122183,7 +122203,7 @@
         "did": 1,
         "exist": 1
       },
-      "word_count": 583
+      "word_count": 585
     },
     {
       "filename": "docs__en__api__beta__organization__workspaces.md",
@@ -122955,7 +122975,7 @@
         "beta": 2,
         "workspac": 2
       },
-      "word_count": 1130
+      "word_count": 1132
     },
     {
       "filename": "docs__en__api__beta__organization__workspaces__create.md",
@@ -123045,7 +123065,7 @@
         "one": 6,
         "mean": 6
       },
-      "word_count": 2537
+      "word_count": 2539
     },
     {
       "filename": "docs__en__api__beta__organization__workspaces__list.md",
@@ -123131,7 +123151,7 @@
         "transcript": 3,
         "copi": 3
       },
-      "word_count": 1265
+      "word_count": 1267
     },
     {
       "filename": "docs__en__api__beta__organization__workspaces__members.md",
@@ -124211,7 +124231,7 @@
         "return": 2,
         "rfc": 2
       },
-      "word_count": 1029
+      "word_count": 1031
     },
     {
       "filename": "docs__en__api__beta__organization__workspaces__service_accounts.md",
@@ -124523,7 +124543,7 @@
         "scope": 1,
         "workload": 1
       },
-      "word_count": 546
+      "word_count": 548
     },
     {
       "filename": "docs__en__api__beta__organization__workspaces__service_accounts__list.md",
@@ -124613,7 +124633,7 @@
         "manage": 1,
         "wif": 1
       },
-      "word_count": 465
+      "word_count": 467
     },
     {
       "filename": "docs__en__api__beta__organization__workspaces__service_accounts__remove.md",
@@ -124703,7 +124723,7 @@
         "wif": 1,
         "even": 1
       },
-      "word_count": 412
+      "word_count": 414
     },
     {
       "filename": "docs__en__api__beta__organization__workspaces__service_accounts__retrieve.md",
@@ -124789,7 +124809,7 @@
         "add": 1,
         "assign": 1
       },
-      "word_count": 414
+      "word_count": 416
     },
     {
       "filename": "docs__en__api__beta__organization__workspaces__service_accounts__update.md",
@@ -124883,7 +124903,7 @@
         "key": 1,
         "accept": 1
       },
-      "word_count": 504
+      "word_count": 506
     },
     {
       "filename": "docs__en__api__beta__organization__workspaces__update.md",
@@ -124977,7 +124997,7 @@
         "cannot": 6,
         "detach": 6
       },
-      "word_count": 2703
+      "word_count": 2705
     },
     {
       "filename": "docs__en__api__beta__sessions.md",
@@ -125829,7 +125849,7 @@
         "caus": 12,
         "credit": 12
       },
-      "word_count": 4715
+      "word_count": 4717
     },
     {
       "filename": "docs__en__api__beta__sessions__create.md",
@@ -125915,7 +125935,7 @@
         "some": 24,
         "caus": 24
       },
-      "word_count": 9684
+      "word_count": 9686
     },
     {
       "filename": "docs__en__api__beta__sessions__delete.md",
@@ -126001,7 +126021,7 @@
         "delet": 1,
         "response": 1
       },
-      "word_count": 289
+      "word_count": 291
     },
     {
       "filename": "docs__en__api__beta__sessions__events.md",
@@ -126721,7 +126741,7 @@
         "high": 30,
         "request": 29
       },
-      "word_count": 13854
+      "word_count": 13856
     },
     {
       "filename": "docs__en__api__beta__sessions__events__send.md",
@@ -126811,7 +126831,7 @@
         "either": 6,
         "context": 6
       },
-      "word_count": 2749
+      "word_count": 2751
     },
     {
       "filename": "docs__en__api__beta__sessions__events__stream.md",
@@ -126901,7 +126921,7 @@
         "text": 30,
         "type": 30
       },
-      "word_count": 14059
+      "word_count": 14061
     },
     {
       "filename": "docs__en__api__beta__sessions__list.md",
@@ -126987,7 +127007,7 @@
         "ask": 12,
         "some": 12
       },
-      "word_count": 4995
+      "word_count": 4997
     },
     {
       "filename": "docs__en__api__beta__sessions__resources.md",
@@ -127307,7 +127327,7 @@
         "sent": 1,
         "match": 1
       },
-      "word_count": 360
+      "word_count": 362
     },
     {
       "filename": "docs__en__api__beta__sessions__resources__delete.md",
@@ -127393,7 +127413,7 @@
         "alway": 1,
         "same": 1
       },
-      "word_count": 304
+      "word_count": 306
     },
     {
       "filename": "docs__en__api__beta__sessions__resources__list.md",
@@ -127483,7 +127503,7 @@
         "url": 1,
         "http": 1
       },
-      "word_count": 658
+      "word_count": 660
     },
     {
       "filename": "docs__en__api__beta__sessions__resources__retrieve.md",
@@ -127569,7 +127589,7 @@
         "want": 1,
         "about": 1
       },
-      "word_count": 575
+      "word_count": 577
     },
     {
       "filename": "docs__en__api__beta__sessions__resources__update.md",
@@ -127659,7 +127679,7 @@
         "post": 1,
         "want": 1
       },
-      "word_count": 608
+      "word_count": 610
     },
     {
       "filename": "docs__en__api__beta__sessions__retrieve.md",
@@ -127745,7 +127765,7 @@
         "caus": 12,
         "credit": 12
       },
-      "word_count": 4708
+      "word_count": 4710
     },
     {
       "filename": "docs__en__api__beta__sessions__threads.md",
@@ -128061,7 +128081,7 @@
         "url": 11,
         "intelligence": 11
       },
-      "word_count": 3723
+      "word_count": 3725
     },
     {
       "filename": "docs__en__api__beta__sessions__threads__events.md",
@@ -128273,7 +128293,7 @@
         "high": 30,
         "request": 29
       },
-      "word_count": 13641
+      "word_count": 13643
     },
     {
       "filename": "docs__en__api__beta__sessions__threads__events__stream.md",
@@ -128363,7 +128383,7 @@
         "text": 30,
         "type": 30
       },
-      "word_count": 14069
+      "word_count": 14071
     },
     {
       "filename": "docs__en__api__beta__sessions__threads__list.md",
@@ -128453,7 +128473,7 @@
         "limit": 12,
         "url": 11
       },
-      "word_count": 3803
+      "word_count": 3805
     },
     {
       "filename": "docs__en__api__beta__sessions__threads__retrieve.md",
@@ -128539,7 +128559,7 @@
         "url": 11,
         "intelligence": 11
       },
-      "word_count": 3716
+      "word_count": 3718
     },
     {
       "filename": "docs__en__api__beta__sessions__update.md",
@@ -128629,7 +128649,7 @@
         "list": 22,
         "maxlength": 21
       },
-      "word_count": 8079
+      "word_count": 8081
     },
     {
       "filename": "docs__en__api__beta__skills.md",
@@ -129053,7 +129073,7 @@
         "maximum": 2,
         "character": 2
       },
-      "word_count": 729
+      "word_count": 731
     },
     {
       "filename": "docs__en__api__beta__skills__delete.md",
@@ -129143,7 +129163,7 @@
         "only": 1,
         "need": 1
       },
-      "word_count": 423
+      "word_count": 425
     },
     {
       "filename": "docs__en__api__beta__skills__list.md",
@@ -129233,7 +129253,7 @@
         "date": 2,
         "set": 2
       },
-      "word_count": 703
+      "word_count": 705
     },
     {
       "filename": "docs__en__api__beta__skills__retrieve.md",
@@ -129323,7 +129343,7 @@
         "plugin": 2,
         "error": 2
       },
-      "word_count": 587
+      "word_count": 589
     },
     {
       "filename": "docs__en__api__beta__skills__versions.md",
@@ -129631,7 +129651,7 @@
         "customer": 2,
         "manag": 2
       },
-      "word_count": 647
+      "word_count": 649
     },
     {
       "filename": "docs__en__api__beta__skills__versions__delete.md",
@@ -129721,7 +129741,7 @@
         "read": 1,
         "about": 1
       },
-      "word_count": 458
+      "word_count": 460
     },
     {
       "filename": "docs__en__api__beta__skills__versions__download.md",
@@ -129799,7 +129819,7 @@
         "need": 1,
         "act": 1
       },
-      "word_count": 296
+      "word_count": 298
     },
     {
       "filename": "docs__en__api__beta__skills__versions__list.md",
@@ -129893,7 +129913,7 @@
         "platform": 1,
         "com": 1
       },
-      "word_count": 604
+      "word_count": 606
     },
     {
       "filename": "docs__en__api__beta__skills__versions__retrieve.md",
@@ -129983,7 +130003,7 @@
         "most": 1,
         "recent": 1
       },
-      "word_count": 549
+      "word_count": 551
     },
     {
       "filename": "docs__en__api__beta__tunnels.md",
@@ -130403,7 +130423,7 @@
         "window": 1,
         "archival": 1
       },
-      "word_count": 463
+      "word_count": 465
     },
     {
       "filename": "docs__en__api__beta__tunnels__certificates.md",
@@ -130667,7 +130687,7 @@
         "anthropic": 1,
         "record": 1
       },
-      "word_count": 477
+      "word_count": 479
     },
     {
       "filename": "docs__en__api__beta__tunnels__certificates__create.md",
@@ -130757,7 +130777,7 @@
         "window": 1,
         "public": 1
       },
-      "word_count": 488
+      "word_count": 490
     },
     {
       "filename": "docs__en__api__beta__tunnels__certificates__list.md",
@@ -130847,7 +130867,7 @@
         "deprecation": 1,
         "period": 1
       },
-      "word_count": 513
+      "word_count": 515
     },
     {
       "filename": "docs__en__api__beta__tunnels__certificates__retrieve.md",
@@ -130933,7 +130953,7 @@
         "read": 1,
         "about": 1
       },
-      "word_count": 437
+      "word_count": 439
     },
     {
       "filename": "docs__en__api__beta__tunnels__create.md",
@@ -131019,7 +131039,7 @@
         "admin": 1,
         "remain": 1
       },
-      "word_count": 467
+      "word_count": 469
     },
     {
       "filename": "docs__en__api__beta__tunnels__list.md",
@@ -131105,7 +131125,7 @@
         "period": 1,
         "supersed": 1
       },
-      "word_count": 501
+      "word_count": 503
     },
     {
       "filename": "docs__en__api__beta__tunnels__retrieve.md",
@@ -131191,7 +131211,7 @@
         "parameter": 1,
         "want": 1
       },
-      "word_count": 420
+      "word_count": 422
     },
     {
       "filename": "docs__en__api__beta__tunnels__reveal_token.md",
@@ -131277,7 +131297,7 @@
         "until": 1,
         "expos": 1
       },
-      "word_count": 393
+      "word_count": 395
     },
     {
       "filename": "docs__en__api__beta__tunnels__rotate_token.md",
@@ -131367,7 +131387,7 @@
         "sever": 1,
         "restart": 1
       },
-      "word_count": 404
+      "word_count": 406
     },
     {
       "filename": "docs__en__api__beta__user_profiles.md",
@@ -132045,7 +132065,7 @@
         "act": 1,
         "one": 1
       },
-      "word_count": 409
+      "word_count": 411
     },
     {
       "filename": "docs__en__api__beta__user_profiles__create.md",
@@ -132131,7 +132151,7 @@
         "hash": 6,
         "character": 6
       },
-      "word_count": 2773
+      "word_count": 2775
     },
     {
       "filename": "docs__en__api__beta__user_profiles__create_enrollment_url.md",
@@ -132217,7 +132237,7 @@
         "one": 1,
         "belong": 1
       },
-      "word_count": 387
+      "word_count": 389
     },
     {
       "filename": "docs__en__api__beta__user_profiles__delete.md",
@@ -132303,7 +132323,7 @@
         "act": 1,
         "one": 1
       },
-      "word_count": 342
+      "word_count": 344
     },
     {
       "filename": "docs__en__api__beta__user_profiles__eligibility_lists.md",
@@ -132559,7 +132579,7 @@
         "here": 1,
         "endpoint": 1
       },
-      "word_count": 390
+      "word_count": 392
     },
     {
       "filename": "docs__en__api__beta__user_profiles__eligibility_lists__list.md",
@@ -132649,7 +132669,7 @@
         "compare": 1,
         "approv": 1
       },
-      "word_count": 562
+      "word_count": 564
     },
     {
       "filename": "docs__en__api__beta__user_profiles__eligibility_lists__retrieve.md",
@@ -132739,7 +132759,7 @@
         "optional": 1,
         "select": 1
       },
-      "word_count": 497
+      "word_count": 499
     },
     {
       "filename": "docs__en__api__beta__user_profiles__list.md",
@@ -132825,7 +132845,7 @@
         "check": 5,
         "statu": 5
       },
-      "word_count": 2302
+      "word_count": 2304
     },
     {
       "filename": "docs__en__api__beta__user_profiles__providers.md",
@@ -133397,7 +133417,7 @@
         "data": 4,
         "claude": 4
       },
-      "word_count": 2112
+      "word_count": 2114
     },
     {
       "filename": "docs__en__api__beta__user_profiles__providers__google__data_controls__update.md",
@@ -133487,7 +133507,7 @@
         "change": 5,
         "leave": 5
       },
-      "word_count": 2397
+      "word_count": 2399
     },
     {
       "filename": "docs__en__api__beta__user_profiles__retrieve.md",
@@ -133573,7 +133593,7 @@
         "list": 5,
         "response": 5
       },
-      "word_count": 2093
+      "word_count": 2095
     },
     {
       "filename": "docs__en__api__beta__user_profiles__update.md",
@@ -133663,7 +133683,7 @@
         "hash": 6,
         "character": 6
       },
-      "word_count": 2773
+      "word_count": 2775
     },
     {
       "filename": "docs__en__api__beta__vaults.md",
@@ -134159,7 +134179,7 @@
         "match": 1,
         "return": 1
       },
-      "word_count": 375
+      "word_count": 377
     },
     {
       "filename": "docs__en__api__beta__vaults__create.md",
@@ -134245,7 +134265,7 @@
         "belong": 1,
         "specific": 1
       },
-      "word_count": 413
+      "word_count": 415
     },
     {
       "filename": "docs__en__api__beta__vaults__credentials.md",
@@ -134721,7 +134741,7 @@
         "body": 2,
         "variable": 2
       },
-      "word_count": 759
+      "word_count": 761
     },
     {
       "filename": "docs__en__api__beta__vaults__credentials__create.md",
@@ -134811,7 +134831,7 @@
         "send": 3,
         "sent": 3
       },
-      "word_count": 1358
+      "word_count": 1360
     },
     {
       "filename": "docs__en__api__beta__vaults__credentials__delete.md",
@@ -134897,7 +134917,7 @@
         "alway": 1,
         "same": 1
       },
-      "word_count": 329
+      "word_count": 331
     },
     {
       "filename": "docs__en__api__beta__vaults__credentials__list.md",
@@ -134987,7 +135007,7 @@
         "only": 2,
         "belong": 2
       },
-      "word_count": 825
+      "word_count": 827
     },
     {
       "filename": "docs__en__api__beta__vaults__credentials__mcp_oauth_validate.md",
@@ -135073,7 +135093,7 @@
         "stor": 2,
         "validation": 2
       },
-      "word_count": 677
+      "word_count": 679
     },
     {
       "filename": "docs__en__api__beta__vaults__credentials__retrieve.md",
@@ -135159,7 +135179,7 @@
         "variable": 2,
         "whether": 2
       },
-      "word_count": 752
+      "word_count": 754
     },
     {
       "filename": "docs__en__api__beta__vaults__credentials__update.md",
@@ -135249,7 +135269,7 @@
         "sent": 3,
         "current": 3
       },
-      "word_count": 1341
+      "word_count": 1343
     },
     {
       "filename": "docs__en__api__beta__vaults__delete.md",
@@ -135335,7 +135355,7 @@
         "same": 1,
         "response": 1
       },
-      "word_count": 319
+      "word_count": 321
     },
     {
       "filename": "docs__en__api__beta__vaults__list.md",
@@ -135421,7 +135441,7 @@
         "history": 1,
         "here": 1
       },
-      "word_count": 439
+      "word_count": 441
     },
     {
       "filename": "docs__en__api__beta__vaults__retrieve.md",
@@ -135507,7 +135527,7 @@
         "match": 1,
         "return": 1
       },
-      "word_count": 368
+      "word_count": 370
     },
     {
       "filename": "docs__en__api__beta__vaults__update.md",
@@ -135597,7 +135617,7 @@
         "act": 1,
         "one": 1
       },
-      "word_count": 432
+      "word_count": 434
     },
     {
       "filename": "docs__en__api__beta__webhooks.md",
@@ -145403,16 +145423,16 @@
       ],
       "terms": {
         "error": 121,
-        "request": 55,
+        "request": 57,
+        "see": 52,
         "claude": 51,
-        "see": 50,
         "api": 49,
         "stream": 42,
         "code": 38,
         "model": 38,
         "every": 37,
+        "response": 36,
         "think": 36,
-        "response": 35,
         "sdk": 32,
         "catch": 31,
         "return": 30,
@@ -145420,21 +145440,21 @@
         "handle": 26,
         "also": 24,
         "connection": 24,
+        "limit": 22,
         "message": 22,
         "block": 20,
         "support": 20,
         "clas": 20,
-        "limit": 19,
         "one": 19,
         "tab": 18,
         "statu": 17,
         "check": 17,
         "event": 17,
         "client": 17,
+        "timeout": 16,
         "http": 15,
         "send": 15,
         "header": 15,
-        "timeout": 15,
         "own": 14,
         "platform": 13,
         "aws": 13,
@@ -145442,18 +145462,18 @@
         "fix": 13,
         "row": 13,
         "title": 12,
+        "reach": 12,
         "later": 12,
         "example": 12,
         "fail": 12,
         "mid": 12,
         "anthropic": 11,
+        "messag": 11,
         "tool": 11,
         "other": 10,
-        "reach": 10,
-        "retention": 10,
-        "before": 10
+        "retention": 10
       },
-      "word_count": 6200
+      "word_count": 6252
     },
     {
       "filename": "docs__en__api__files.md",
@@ -174466,32 +174486,32 @@
         }
       ],
       "terms": {
-        "batch": 160,
-        "request": 88,
+        "batch": 163,
+        "request": 90,
         "claude": 65,
         "api": 54,
         "mtok": 50,
         "result": 46,
         "process": 44,
-        "message": 43,
-        "messag": 20,
+        "message": 44,
+        "messag": 22,
         "model": 20,
         "opu": 18,
         "accordion": 18,
         "limit": 17,
-        "available": 15,
+        "available": 16,
         "large": 14,
         "each": 14,
         "codegroup": 14,
         "error": 13,
         "title": 12,
+        "see": 12,
         "prompt": 12,
         "sonnet": 11,
         "data": 11,
         "hour": 11,
         "after": 11,
         "workspace": 11,
-        "see": 11,
         "might": 11,
         "support": 11,
         "cach": 11,
@@ -174499,6 +174519,7 @@
         "within": 10,
         "cache": 10,
         "tool": 10,
+        "server": 10,
         "output": 10,
         "because": 9,
         "search": 9,
@@ -174508,7 +174529,6 @@
         "day": 8,
         "google": 8,
         "rate": 8,
-        "server": 8,
         "pric": 8,
         "list": 8,
         "cancel": 8,
@@ -174517,7 +174537,7 @@
         "provid": 7,
         "example": 7
       },
-      "word_count": 7730
+      "word_count": 7767
     },
     {
       "filename": "docs__en__build-with-claude__cache-diagnostics.md",
@@ -174904,14 +174924,14 @@
         "key": 7,
         "permission": 7,
         "term": 7,
+        "messag": 6,
         "availability": 6,
         "long": 6,
         "identity": 6,
         "php": 6,
-        "rust": 6,
-        "through": 5
+        "rust": 6
       },
-      "word_count": 2709
+      "word_count": 2714
     },
     {
       "filename": "docs__en__build-with-claude__claude-in-microsoft-foundry.md",
@@ -175262,8 +175282,8 @@
         "project": 50,
         "step": 50,
         "request": 47,
+        "beta": 47,
         "see": 46,
-        "beta": 46,
         "acces": 39,
         "set": 37,
         "follow": 37,
@@ -175299,7 +175319,7 @@
         "app": 16,
         "url": 15
       },
-      "word_count": 7710
+      "word_count": 7714
     },
     {
       "filename": "docs__en__build-with-claude__claude-models-on-google-cloud__google-managed.md",
@@ -175425,7 +175445,7 @@
         "codegroupitem": 6,
         "sonnet": 6
       },
-      "word_count": 3273
+      "word_count": 3278
     },
     {
       "filename": "docs__en__build-with-claude__claude-models-on-google-cloud__overview.md",
@@ -175626,10 +175646,10 @@
         "title": 51,
         "aws": 42,
         "request": 35,
-        "api": 31,
+        "api": 32,
         "amazon": 22,
+        "through": 22,
         "endpoint": 21,
-        "through": 21,
         "sdk": 20,
         "see": 19,
         "version": 19,
@@ -175639,10 +175659,10 @@
         "send": 16,
         "set": 16,
         "region": 16,
+        "beta": 16,
+        "invokemodel": 15,
         "available": 15,
         "call": 15,
-        "beta": 15,
-        "invokemodel": 14,
         "retention": 14,
         "install": 13,
         "token": 13,
@@ -175669,7 +175689,7 @@
         "tool": 8,
         "follow": 7
       },
-      "word_count": 6080
+      "word_count": 6089
     },
     {
       "filename": "docs__en__build-with-claude__claude-platform-on-aws.md",
@@ -177873,10 +177893,10 @@
       ],
       "terms": {
         "claude": 82,
-        "model": 33,
-        "credit": 30,
+        "model": 34,
+        "credit": 31,
         "fallback": 28,
-        "token": 23,
+        "token": 24,
         "beta": 22,
         "retry": 21,
         "google": 21,
@@ -177889,14 +177909,15 @@
         "sonnet": 12,
         "amazon": 12,
         "platform": 11,
+        "messag": 10,
         "card": 10,
-        "refusal": 8,
-        "messag": 8,
+        "request": 9,
+        "refusal": 9,
         "tool": 8,
         "cardgroup": 8,
-        "request": 7,
         "statu": 7,
         "mytho": 7,
+        "send": 7,
         "title": 6,
         "http": 6,
         "com": 6,
@@ -177908,22 +177929,21 @@
         "identity": 6,
         "workspac": 6,
         "anthropic": 6,
-        "send": 6,
         "prompt": 6,
         "sup": 6,
         "without": 5,
         "availability": 5,
         "cost": 5,
+        "return": 5,
         "bill": 5,
         "server": 5,
         "read": 5,
         "run": 5,
         "icon": 5,
         "href": 5,
-        "header": 5,
-        "refus": 4
+        "header": 5
       },
-      "word_count": 2856
+      "word_count": 2893
     },
     {
       "filename": "docs__en__build-with-claude__fallback-credit__pricing.md",
@@ -178082,9 +178102,9 @@
       "terms": {
         "token": 37,
         "claude": 36,
+        "model": 25,
         "retry": 24,
-        "model": 24,
-        "request": 21,
+        "request": 22,
         "fallback": 20,
         "credit": 19,
         "google": 19,
@@ -178131,7 +178151,7 @@
         "noth": 5,
         "unchang": 5
       },
-      "word_count": 1601
+      "word_count": 1614
     },
     {
       "filename": "docs__en__build-with-claude__fallback-credit__troubleshooting.md",
@@ -178675,6 +178695,10 @@
           "level": 3
         },
         {
+          "text": "server\\_timeout",
+          "level": 3
+        },
+        {
           "text": "schema\\_enforcement\\_failed",
           "level": 3
         },
@@ -178732,58 +178756,58 @@
         }
       ],
       "terms": {
-        "tool": 70,
-        "response": 34,
+        "tool": 72,
+        "response": 35,
         "claude": 28,
-        "call": 23,
+        "call": 24,
         "result": 23,
+        "stop": 21,
         "block": 20,
-        "stop": 18,
-        "reason": 14,
-        "server": 14,
+        "turn": 18,
+        "reason": 15,
+        "server": 15,
+        "request": 14,
         "codegroup": 14,
-        "turn": 13,
+        "messag": 12,
+        "follow": 12,
         "wait": 11,
-        "follow": 11,
         "message": 11,
-        "request": 10,
         "field": 9,
         "run": 9,
         "after": 9,
         "empty": 9,
         "send": 8,
-        "messag": 7,
+        "one": 8,
+        "api": 7,
         "model": 7,
-        "one": 7,
+        "end": 7,
         "add": 7,
-        "api": 6,
         "retry": 6,
         "back": 6,
+        "see": 6,
         "complet": 6,
         "still": 6,
-        "end": 6,
+        "content": 6,
         "user": 6,
         "shell": 6,
         "need": 6,
+        "client": 6,
+        "pause": 6,
         "every": 5,
         "continue": 5,
         "schema": 5,
-        "see": 5,
         "async": 5,
         "limit": 5,
+        "resumable": 5,
         "don": 5,
         "error": 5,
-        "client": 5,
+        "respons": 5,
         "code": 5,
         "same": 5,
         "title": 4,
-        "runn": 4,
-        "later": 4,
-        "assistant": 4,
-        "content": 4,
-        "accordion": 4
+        "runn": 4
       },
-      "word_count": 13754
+      "word_count": 14074
     },
     {
       "filename": "docs__en__build-with-claude__message-threads.md",
@@ -178902,8 +178926,8 @@
         }
       ],
       "terms": {
-        "thread": 142,
-        "request": 129,
+        "thread": 143,
+        "request": 130,
         "send": 68,
         "turn": 67,
         "conversation": 63,
@@ -178916,11 +178940,11 @@
         "continue": 42,
         "error": 42,
         "model": 41,
-        "message": 38,
-        "after": 32,
+        "message": 39,
+        "after": 33,
+        "messag": 31,
         "see": 30,
         "block": 30,
-        "messag": 29,
         "every": 28,
         "return": 28,
         "full": 26,
@@ -178932,10 +178956,10 @@
         "fallback": 23,
         "call": 22,
         "each": 20,
+        "beta": 20,
         "tool": 20,
         "without": 20,
         "only": 19,
-        "beta": 19,
         "later": 19,
         "sdk": 19,
         "breakpoint": 19,
@@ -178953,7 +178977,7 @@
         "earlier": 15,
         "don": 14
       },
-      "word_count": 7870
+      "word_count": 7899
     },
     {
       "filename": "docs__en__build-with-claude__mid-conversation-effort-example.md",
@@ -179349,16 +179373,16 @@
         "each": 15,
         "conversation": 14,
         "prompt": 14,
+        "messag": 12,
+        "response": 12,
         "server": 12,
         "code": 12,
         "mcp": 12,
-        "messag": 11,
         "own": 11,
-        "response": 11,
         "result": 11,
+        "token": 11,
         "compaction": 11,
         "work": 10,
-        "token": 10,
         "send": 10,
         "search": 10,
         "web": 10,
@@ -179385,7 +179409,7 @@
         "featur": 6,
         "data": 6
       },
-      "word_count": 2747
+      "word_count": 2764
     },
     {
       "filename": "docs__en__build-with-claude__pdf-support.md",
@@ -182035,9 +182059,9 @@
       ],
       "terms": {
         "claude": 120,
-        "refusal": 42,
-        "fallback": 38,
-        "model": 37,
+        "refusal": 43,
+        "fallback": 39,
+        "model": 38,
         "opu": 26,
         "fable": 25,
         "request": 21,
@@ -182048,8 +182072,8 @@
         "platform": 12,
         "http": 11,
         "com": 11,
+        "another": 11,
         "title": 10,
-        "another": 10,
         "haiku": 10,
         "manag": 10,
         "cardgroup": 10,
@@ -182057,11 +182081,11 @@
         "build": 9,
         "answer": 9,
         "retry": 9,
+        "messag": 9,
         "icon": 9,
         "href": 9,
         "response": 8,
         "each": 8,
-        "messag": 8,
         "declin": 7,
         "stable": 7,
         "statu": 7,
@@ -182085,7 +182109,7 @@
         "need": 4,
         "usually": 4
       },
-      "word_count": 2101
+      "word_count": 2132
     },
     {
       "filename": "docs__en__build-with-claude__refusals-and-fallback__client-side-fallback.md",
@@ -182181,11 +182205,11 @@
         "sdk": 12,
         "retry": 12,
         "request": 12,
+        "middleware": 12,
         "sonnet": 11,
-        "middleware": 11,
         "mytho": 10,
+        "messag": 9,
         "platform": 8,
-        "messag": 8,
         "cardgroup": 8,
         "card": 8,
         "haiku": 7,
@@ -182219,7 +182243,7 @@
         "href": 4,
         "build": 3
       },
-      "word_count": 2318
+      "word_count": 2330
     },
     {
       "filename": "docs__en__build-with-claude__refusals-and-fallback__client-side-fallback__reference.md",
@@ -182594,11 +182618,11 @@
       ],
       "terms": {
         "claude": 33,
-        "refusal": 22,
+        "refusal": 23,
         "model": 21,
-        "fallback": 20,
+        "fallback": 21,
         "card": 14,
-        "request": 9,
+        "request": 10,
         "platform": 9,
         "title": 8,
         "http": 8,
@@ -182612,11 +182636,11 @@
         "another": 5,
         "second": 5,
         "reference": 5,
+        "refus": 4,
         "declin": 4,
         "each": 4,
         "cardgroup": 4,
         "file": 4,
-        "refus": 3,
         "own": 3,
         "fable": 3,
         "mytho": 3,
@@ -182636,15 +182660,15 @@
         "prompt": 2,
         "codegroup": 2,
         "show": 2,
+        "resumable": 2,
+        "messag": 2,
         "setting": 2,
         "change": 2,
         "cache": 2,
         "col": 2,
-        "pric": 2,
-        "troubleshoot": 2,
-        "categori": 2
+        "pric": 2
       },
-      "word_count": 1039
+      "word_count": 1057
     },
     {
       "filename": "docs__en__build-with-claude__refusals-and-fallback__examples__retrying-refused-batch-requests.md",
@@ -183310,11 +183334,11 @@
         "http": 8,
         "doc": 8,
         "build": 8,
+        "turn": 8,
         "thread": 7,
         "stable": 7,
         "one": 7,
         "declin": 7,
-        "turn": 7,
         "icon": 7,
         "href": 7,
         "api": 6,
@@ -183322,17 +183346,18 @@
         "cardgroup": 6,
         "batch": 5,
         "manag": 5,
+        "response": 5,
         "see": 5,
         "error": 5,
         "retry": 5,
+        "respons": 4,
         "agent": 4,
-        "response": 4,
         "don": 4,
         "each": 4,
         "keep": 4,
         "tool": 4,
         "summary": 4,
-        "respons": 3,
+        "field": 3,
         "arriv": 3,
         "compaction": 3,
         "fable": 3,
@@ -183341,13 +183366,12 @@
         "bedrock": 3,
         "google": 3,
         "categori": 3,
+        "every": 3,
         "reason": 3,
         "credit": 3,
-        "only": 3,
-        "before": 3,
-        "output": 3
+        "only": 3
       },
-      "word_count": 983
+      "word_count": 1005
     },
     {
       "filename": "docs__en__build-with-claude__refusals-and-fallback__server-side-fallback.md",
@@ -183418,12 +183442,12 @@
         }
       ],
       "terms": {
-        "fallback": 59,
-        "model": 48,
+        "fallback": 61,
+        "model": 49,
         "claude": 41,
         "side": 29,
-        "server": 27,
-        "request": 22,
+        "server": 28,
+        "request": 23,
         "api": 15,
         "refusal": 14,
         "beta": 12,
@@ -183453,23 +183477,23 @@
         "another": 5,
         "sonnet": 5,
         "app": 5,
+        "turn": 5,
         "mytho": 4,
         "manag": 4,
         "want": 4,
         "first": 4,
         "list": 4,
         "sdk": 4,
-        "turn": 4,
+        "messag": 4,
         "limit": 4,
         "codegroup": 4,
         "own": 4,
         "bill": 4,
         "pric": 4,
         "tool": 4,
-        "respons": 4,
-        "col": 4
+        "respons": 4
       },
-      "word_count": 1978
+      "word_count": 2008
     },
     {
       "filename": "docs__en__build-with-claude__refusals-and-fallback__server-side-fallback__pricing.md",
@@ -183602,12 +183626,12 @@
         }
       ],
       "terms": {
-        "fallback": 43,
-        "model": 43,
+        "fallback": 45,
+        "model": 44,
         "claude": 30,
-        "request": 21,
+        "request": 22,
+        "server": 17,
         "each": 17,
-        "server": 16,
         "side": 16,
         "refusal": 16,
         "entry": 15,
@@ -183622,6 +183646,8 @@
         "other": 7,
         "response": 7,
         "return": 7,
+        "run": 7,
+        "after": 7,
         "title": 6,
         "http": 6,
         "platform": 6,
@@ -183633,10 +183659,8 @@
         "doesn": 6,
         "default": 6,
         "one": 6,
-        "run": 6,
         "list": 6,
         "must": 6,
-        "after": 6,
         "cardgroup": 6,
         "setting": 5,
         "opu": 5,
@@ -183653,7 +183677,7 @@
         "every": 4,
         "output": 4
       },
-      "word_count": 1272
+      "word_count": 1299
     },
     {
       "filename": "docs__en__build-with-claude__refusals-and-fallback__server-side-fallback__responses.md",
@@ -183717,15 +183741,15 @@
       ],
       "terms": {
         "model": 54,
-        "fallback": 47,
-        "request": 33,
+        "fallback": 49,
+        "request": 34,
         "claude": 31,
-        "block": 27,
-        "server": 21,
-        "refusal": 20,
+        "block": 28,
+        "server": 22,
+        "refusal": 21,
         "tool": 20,
         "stream": 17,
-        "side": 15,
+        "side": 16,
         "output": 11,
         "attempt": 10,
         "card": 10,
@@ -183762,12 +183786,12 @@
         "cardgroup": 6,
         "without": 5,
         "back": 5,
+        "rul": 5,
         "declin": 5,
         "isn": 5,
-        "icon": 5,
-        "href": 5
+        "icon": 5
       },
-      "word_count": 1586
+      "word_count": 1611
     },
     {
       "filename": "docs__en__build-with-claude__refusals-and-fallback__server-side-fallback__troubleshooting.md",
@@ -184024,6 +184048,700 @@
         "message": 3
       },
       "word_count": 756
+    },
+    {
+      "filename": "docs__en__build-with-claude__resumption.md",
+      "id": "docs/en/build-with-claude/resumption",
+      "title": "Untitled",
+      "category": "core_documentation",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/resumption",
+      "headings": [
+        {
+          "text": "When to use Resumable Messages",
+          "level": 2
+        },
+        {
+          "text": "How Resumable Messages work",
+          "level": 2
+        },
+        {
+          "text": "Resume a turn",
+          "level": 2
+        },
+        {
+          "text": "Send the first request",
+          "level": 3
+        },
+        {
+          "text": "Send the token back",
+          "level": 3
+        },
+        {
+          "text": "Handle the last response",
+          "level": 2
+        },
+        {
+          "text": "Show a resumed stream",
+          "level": 2
+        },
+        {
+          "text": "Best practices",
+          "level": 2
+        },
+        {
+          "text": "Considerations",
+          "level": 2
+        },
+        {
+          "text": "More on Resumable Messages",
+          "level": 2
+        },
+        {
+          "text": "Reference",
+          "level": 2
+        },
+        {
+          "text": "Related topics",
+          "level": 2
+        },
+        {
+          "text": "Availability",
+          "level": 2
+        },
+        {
+          "text": "API support",
+          "level": 3
+        },
+        {
+          "text": "Claude API, [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed), [Claude Models on Google Cloud (Google managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/google-managed), [Microsoft Foundry (hosted on Anthropic)](https://platform.claude.com/docs/en/build-with-claude/claude-in-microsoft-foundry)",
+          "level": 4
+        },
+        {
+          "text": "[Amazon Bedrock](https://platform.claude.com/docs/en/build-with-claude/claude-in-amazon-bedrock)",
+          "level": 4
+        },
+        {
+          "text": "[Amazon Bedrock (bedrock-runtime)](https://platform.claude.com/docs/en/build-with-claude/claude-on-amazon-bedrock-legacy)",
+          "level": 4
+        },
+        {
+          "text": "[Claude Platform on AWS](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws)",
+          "level": 4
+        },
+        {
+          "text": "[Microsoft Foundry (hosted on Azure)](https://platform.claude.com/docs/en/build-with-claude/claude-in-microsoft-foundry)",
+          "level": 4
+        },
+        {
+          "text": "Required beta headers",
+          "level": 3
+        },
+        {
+          "text": "Data handling",
+          "level": 3
+        }
+      ],
+      "terms": {
+        "claude": 102,
+        "messag": 32,
+        "request": 31,
+        "token": 30,
+        "resumable": 26,
+        "response": 26,
+        "block": 25,
+        "api": 23,
+        "turn": 23,
+        "beta": 22,
+        "opu": 22,
+        "resumption": 17,
+        "stop": 17,
+        "send": 17,
+        "platform": 16,
+        "sonnet": 16,
+        "model": 16,
+        "card": 16,
+        "fable": 14,
+        "message": 13,
+        "stream": 12,
+        "build": 11,
+        "output": 11,
+        "mytho": 10,
+        "tool": 10,
+        "title": 9,
+        "http": 9,
+        "com": 9,
+        "doc": 9,
+        "pause": 9,
+        "cloud": 8,
+        "field": 8,
+        "icon": 8,
+        "href": 8,
+        "new": 7,
+        "one": 7,
+        "server": 7,
+        "complete": 7,
+        "back": 7,
+        "reason": 7,
+        "each": 7,
+        "statu": 6,
+        "haiku": 6,
+        "bedrock": 6,
+        "aws": 6,
+        "only": 6,
+        "google": 6,
+        "again": 6,
+        "timeout": 6,
+        "paus": 6
+      },
+      "word_count": 2153
+    },
+    {
+      "filename": "docs__en__build-with-claude__resumption-pricing.md",
+      "id": "docs/en/build-with-claude/resumption-pricing",
+      "title": "Untitled",
+      "category": "core_documentation",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/resumption-pricing",
+      "headings": [
+        {
+          "text": "Rates",
+          "level": 2
+        },
+        {
+          "text": "How usage is counted",
+          "level": 2
+        },
+        {
+          "text": "Controlling spend",
+          "level": 2
+        },
+        {
+          "text": "More on Resumable Messages",
+          "level": 2
+        },
+        {
+          "text": "Reference",
+          "level": 2
+        }
+      ],
+      "terms": {
+        "claude": 32,
+        "card": 12,
+        "resumable": 11,
+        "messag": 11,
+        "beta": 11,
+        "platform": 10,
+        "model": 9,
+        "resumption": 8,
+        "request": 8,
+        "title": 7,
+        "http": 7,
+        "com": 7,
+        "doc": 7,
+        "build": 7,
+        "turn": 7,
+        "cache": 6,
+        "icon": 6,
+        "href": 6,
+        "pric": 5,
+        "output": 5,
+        "api": 4,
+        "limit": 4,
+        "opu": 4,
+        "cloud": 4,
+        "count": 4,
+        "prompt": 4,
+        "cardgroup": 4,
+        "see": 3,
+        "bill": 3,
+        "resum": 3,
+        "fable": 3,
+        "mytho": 3,
+        "sonnet": 3,
+        "bedrock": 3,
+        "aws": 3,
+        "google": 3,
+        "another": 3,
+        "stop": 3,
+        "tool": 3,
+        "token": 3,
+        "amazon": 2,
+        "availability": 2,
+        "note": 2,
+        "available": 2,
+        "govcloud": 2,
+        "only": 2,
+        "anthropic": 2,
+        "manag": 2,
+        "rat": 2,
+        "each": 2
+      },
+      "word_count": 460
+    },
+    {
+      "filename": "docs__en__build-with-claude__resumption-refusals.md",
+      "id": "docs/en/build-with-claude/resumption-refusals",
+      "title": "Untitled",
+      "category": "core_documentation",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/resumption-refusals",
+      "headings": [
+        {
+          "text": "Retry on another model",
+          "level": 2
+        },
+        {
+          "text": "Server-side fallback",
+          "level": 2
+        },
+        {
+          "text": "Fallback blocks",
+          "level": 2
+        },
+        {
+          "text": "More on Resumable Messages",
+          "level": 2
+        },
+        {
+          "text": "More reference",
+          "level": 2
+        }
+      ],
+      "terms": {
+        "claude": 36,
+        "fallback": 16,
+        "model": 16,
+        "turn": 16,
+        "block": 16,
+        "request": 15,
+        "resumable": 14,
+        "messag": 14,
+        "beta": 12,
+        "card": 12,
+        "token": 10,
+        "com": 9,
+        "resumption": 9,
+        "refus": 9,
+        "platform": 8,
+        "title": 7,
+        "http": 7,
+        "doc": 7,
+        "build": 7,
+        "tool": 7,
+        "response": 7,
+        "again": 7,
+        "message": 7,
+        "another": 6,
+        "icon": 6,
+        "href": 6,
+        "credit": 5,
+        "follow": 5,
+        "server": 5,
+        "other": 5,
+        "start": 5,
+        "thread": 5,
+        "paus": 5,
+        "refusal": 4,
+        "opu": 4,
+        "same": 4,
+        "retry": 4,
+        "call": 4,
+        "send": 4,
+        "see": 4,
+        "change": 4,
+        "field": 4,
+        "cardgroup": 4,
+        "tak": 3,
+        "enabl": 3,
+        "fable": 3,
+        "mytho": 3,
+        "sonnet": 3,
+        "api": 3,
+        "bedrock": 3
+      },
+      "word_count": 922
+    },
+    {
+      "filename": "docs__en__build-with-claude__resumption-requests.md",
+      "id": "docs/en/build-with-claude/resumption-requests",
+      "title": "Untitled",
+      "category": "core_documentation",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/resumption-requests",
+      "headings": [
+        {
+          "text": "Fields that can change",
+          "level": 2
+        },
+        {
+          "text": "Token lifetime, scope, and size",
+          "level": 2
+        },
+        {
+          "text": "Server timeout",
+          "level": 2
+        },
+        {
+          "text": "Stops with no token",
+          "level": 2
+        },
+        {
+          "text": "Cloud platforms",
+          "level": 2
+        },
+        {
+          "text": "Amazon Bedrock (`bedrock-mantle` and `bedrock-runtime`)",
+          "level": 3
+        },
+        {
+          "text": "Claude Models on Google Cloud (Anthropic managed)",
+          "level": 3
+        },
+        {
+          "text": "Claude Models on Google Cloud (Google managed)",
+          "level": 3
+        },
+        {
+          "text": "More on Resumable Messages",
+          "level": 2
+        },
+        {
+          "text": "More reference",
+          "level": 2
+        }
+      ],
+      "terms": {
+        "claude": 35,
+        "request": 30,
+        "token": 25,
+        "resumable": 17,
+        "messag": 17,
+        "beta": 15,
+        "platform": 13,
+        "resumption": 12,
+        "card": 12,
+        "stop": 8,
+        "google": 8,
+        "cloud": 8,
+        "title": 7,
+        "http": 7,
+        "com": 7,
+        "doc": 7,
+        "build": 7,
+        "server": 7,
+        "response": 7,
+        "turn": 7,
+        "limit": 6,
+        "timeout": 6,
+        "api": 6,
+        "bedrock": 6,
+        "model": 6,
+        "other": 6,
+        "field": 6,
+        "size": 6,
+        "icon": 6,
+        "href": 6,
+        "resum": 5,
+        "change": 5,
+        "amazon": 5,
+        "only": 5,
+        "block": 5,
+        "after": 5,
+        "opu": 4,
+        "available": 4,
+        "aws": 4,
+        "manag": 4,
+        "featur": 4,
+        "thread": 4,
+        "continue": 4,
+        "header": 4,
+        "scope": 4,
+        "send": 4,
+        "resume": 4,
+        "tool": 4,
+        "get": 4,
+        "stream": 4
+      },
+      "word_count": 984
+    },
+    {
+      "filename": "docs__en__build-with-claude__resumption-responses.md",
+      "id": "docs/en/build-with-claude/resumption-responses",
+      "title": "Untitled",
+      "category": "core_documentation",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/resumption-responses",
+      "headings": [
+        {
+          "text": "Response fields",
+          "level": 2
+        },
+        {
+          "text": "Incomplete block types",
+          "level": 2
+        },
+        {
+          "text": "Stop reasons",
+          "level": 2
+        },
+        {
+          "text": "Stream events",
+          "level": 2
+        },
+        {
+          "text": "More on Resumable Messages",
+          "level": 2
+        },
+        {
+          "text": "More reference",
+          "level": 2
+        }
+      ],
+      "terms": {
+        "claude": 32,
+        "response": 16,
+        "resumable": 13,
+        "messag": 13,
+        "card": 12,
+        "beta": 11,
+        "block": 11,
+        "build": 9,
+        "stream": 8,
+        "platform": 8,
+        "resumption": 8,
+        "token": 8,
+        "title": 7,
+        "http": 7,
+        "com": 7,
+        "doc": 7,
+        "stop": 6,
+        "request": 6,
+        "turn": 6,
+        "tool": 6,
+        "icon": 6,
+        "href": 6,
+        "field": 5,
+        "event": 5,
+        "such": 5,
+        "typ": 5,
+        "opu": 4,
+        "incomplete": 4,
+        "type": 4,
+        "refusal": 4,
+        "don": 4,
+        "see": 4,
+        "cardgroup": 4,
+        "respons": 3,
+        "paus": 3,
+        "fable": 3,
+        "mytho": 3,
+        "sonnet": 3,
+        "bedrock": 3,
+        "aws": 3,
+        "model": 3,
+        "google": 3,
+        "empty": 3,
+        "start": 3,
+        "item": 3,
+        "resume": 3,
+        "add": 3,
+        "follow": 3,
+        "message": 3,
+        "call": 3
+      },
+      "word_count": 802
+    },
+    {
+      "filename": "docs__en__build-with-claude__resumption-special-cases.md",
+      "id": "docs/en/build-with-claude/resumption-special-cases",
+      "title": "Untitled",
+      "category": "core_documentation",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/resumption-special-cases",
+      "headings": [
+        {
+          "text": "SDK helpers",
+          "level": 2
+        },
+        {
+          "text": "Client tools",
+          "level": 2
+        },
+        {
+          "text": "Server tools",
+          "level": 2
+        },
+        {
+          "text": "Message threads",
+          "level": 2
+        },
+        {
+          "text": "Thread errors",
+          "level": 3
+        },
+        {
+          "text": "Message Batches",
+          "level": 2
+        },
+        {
+          "text": "Other features",
+          "level": 2
+        },
+        {
+          "text": "More on Resumable Messages",
+          "level": 2
+        },
+        {
+          "text": "More reference",
+          "level": 2
+        }
+      ],
+      "terms": {
+        "claude": 32,
+        "token": 21,
+        "resumable": 17,
+        "messag": 17,
+        "request": 15,
+        "response": 14,
+        "beta": 13,
+        "turn": 13,
+        "block": 13,
+        "card": 12,
+        "thread": 11,
+        "resumption": 9,
+        "tool": 9,
+        "platform": 8,
+        "build": 8,
+        "message": 8,
+        "call": 8,
+        "title": 7,
+        "http": 7,
+        "com": 7,
+        "doc": 7,
+        "sdk": 7,
+        "send": 7,
+        "field": 6,
+        "resume": 6,
+        "complete": 6,
+        "server": 6,
+        "icon": 6,
+        "href": 6,
+        "other": 5,
+        "batch": 5,
+        "enabl": 5,
+        "stream": 5,
+        "fallback": 5,
+        "see": 5,
+        "featur": 4,
+        "rul": 4,
+        "opu": 4,
+        "model": 4,
+        "don": 4,
+        "run": 4,
+        "incomplete": 4,
+        "paus": 4,
+        "each": 4,
+        "new": 4,
+        "keep": 4,
+        "error": 4,
+        "cardgroup": 4,
+        "fable": 3,
+        "mytho": 3
+      },
+      "word_count": 977
+    },
+    {
+      "filename": "docs__en__build-with-claude__resumption-troubleshooting.md",
+      "id": "docs/en/build-with-claude/resumption-troubleshooting",
+      "title": "Untitled",
+      "category": "core_documentation",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/resumption-troubleshooting",
+      "headings": [
+        {
+          "text": "The response has no token",
+          "level": 2
+        },
+        {
+          "text": "Prepare the turn for a new message",
+          "level": 3
+        },
+        {
+          "text": "A resuming request fails or never returns",
+          "level": 2
+        },
+        {
+          "text": "A request on a message thread returns a `thread_` error code",
+          "level": 2
+        },
+        {
+          "text": "Your display shows the same output twice",
+          "level": 2
+        },
+        {
+          "text": "Errors",
+          "level": 2
+        },
+        {
+          "text": "Debugging tips",
+          "level": 2
+        },
+        {
+          "text": "More on Resumable Messages",
+          "level": 2
+        },
+        {
+          "text": "Reference",
+          "level": 2
+        }
+      ],
+      "terms": {
+        "claude": 36,
+        "token": 26,
+        "request": 21,
+        "messag": 15,
+        "resumable": 14,
+        "turn": 13,
+        "send": 13,
+        "beta": 12,
+        "block": 12,
+        "error": 12,
+        "card": 12,
+        "message": 11,
+        "platform": 10,
+        "resumption": 10,
+        "com": 8,
+        "build": 8,
+        "again": 8,
+        "title": 7,
+        "http": 7,
+        "doc": 7,
+        "code": 7,
+        "continue": 6,
+        "api": 6,
+        "same": 6,
+        "stop": 6,
+        "response": 6,
+        "retry": 6,
+        "thread": 6,
+        "tool": 6,
+        "output": 6,
+        "stream": 6,
+        "icon": 6,
+        "href": 6,
+        "start": 5,
+        "new": 5,
+        "without": 5,
+        "follow": 5,
+        "see": 5,
+        "each": 5,
+        "fix": 4,
+        "resum": 4,
+        "fail": 4,
+        "opu": 4,
+        "only": 4,
+        "cloud": 4,
+        "return": 4,
+        "respons": 4,
+        "server": 4,
+        "remove": 4,
+        "display": 4
+      },
+      "word_count": 1020
     },
     {
       "filename": "docs__en__build-with-claude__search-results.md",
@@ -184469,6 +185187,10 @@
           "level": 3
         },
         {
+          "text": "If the request enables Resumable Messages",
+          "level": 3
+        },
+        {
           "text": "Next steps",
           "level": 2
         },
@@ -184490,44 +185212,46 @@
         }
       ],
       "terms": {
+        "stream": 54,
         "claude": 54,
-        "stream": 48,
-        "event": 47,
-        "block": 23,
+        "event": 50,
+        "block": 24,
         "model": 21,
-        "tool": 18,
-        "think": 18,
+        "request": 21,
+        "tool": 19,
+        "think": 19,
         "sdk": 17,
         "api": 15,
         "response": 15,
-        "request": 15,
         "delta": 14,
+        "server": 13,
         "each": 13,
         "codegroup": 12,
         "content": 11,
-        "server": 10,
         "message": 10,
         "error": 10,
+        "messag": 9,
         "http": 9,
         "text": 9,
         "partial": 9,
+        "reason": 9,
         "stable": 8,
         "opu": 8,
         "bedrock": 8,
-        "reason": 8,
         "card": 8,
         "platform": 7,
+        "sent": 7,
+        "final": 7,
         "json": 7,
-        "sent": 6,
         "amazon": 6,
         "google": 6,
-        "final": 6,
+        "see": 6,
         "object": 6,
         "typ": 6,
         "might": 6,
+        "end": 6,
         "handle": 6,
         "title": 5,
-        "messag": 5,
         "com": 5,
         "doc": 5,
         "build": 5,
@@ -184535,13 +185259,11 @@
         "sonnet": 5,
         "multiple": 5,
         "where": 5,
+        "timeout": 5,
         "call": 5,
-        "contain": 5,
-        "also": 5,
-        "later": 5,
-        "before": 5
+        "contain": 5
       },
-      "word_count": 5353
+      "word_count": 5491
     },
     {
       "filename": "docs__en__build-with-claude__structured-outputs.md",
@@ -185787,7 +186509,7 @@
       ],
       "terms": {
         "think": 99,
-        "claude": 83,
+        "claude": 84,
         "block": 26,
         "card": 26,
         "model": 21,
@@ -185802,21 +186524,22 @@
         "icon": 13,
         "href": 13,
         "doc": 12,
+        "reason": 11,
         "manag": 11,
         "turn": 11,
-        "reason": 10,
         "api": 10,
         "show": 10,
         "cardgroup": 10,
         "default": 9,
         "each": 9,
+        "request": 9,
         "response": 9,
         "one": 9,
         "stable": 8,
         "opu": 8,
         "work": 8,
-        "request": 8,
         "first": 8,
+        "messag": 7,
         "off": 7,
         "set": 7,
         "cost": 7,
@@ -185824,7 +186547,6 @@
         "statu": 6,
         "bedrock": 6,
         "google": 6,
-        "messag": 6,
         "configuration": 6,
         "field": 6,
         "call": 6,
@@ -185835,9 +186557,9 @@
         "effort": 6,
         "earlier": 6,
         "send": 6,
-        "eligible": 5
+        "let": 5
       },
-      "word_count": 4064
+      "word_count": 4075
     },
     {
       "filename": "docs__en__build-with-claude__thinking-troubleshooting.md",
@@ -185952,15 +186674,15 @@
         }
       ],
       "terms": {
-        "think": 87,
-        "claude": 62,
+        "think": 88,
+        "claude": 63,
         "block": 37,
         "model": 20,
+        "request": 18,
         "card": 18,
-        "request": 17,
         "tool": 16,
         "build": 13,
-        "reason": 12,
+        "reason": 13,
         "platform": 11,
         "stream": 11,
         "response": 11,
@@ -186003,7 +186725,7 @@
         "chang": 5,
         "beta": 5
       },
-      "word_count": 1618
+      "word_count": 1635
     },
     {
       "filename": "docs__en__build-with-claude__thinking__adaptive.md",
@@ -187100,7 +187822,7 @@
       ],
       "terms": {
         "claude": 30,
-        "block": 17,
+        "block": 18,
         "updat": 15,
         "beta": 14,
         "progres": 13,
@@ -187133,6 +187855,7 @@
         "bedrock": 3,
         "google": 3,
         "cloud": 3,
+        "such": 3,
         "not": 3,
         "return": 3,
         "empty": 3,
@@ -187140,17 +187863,16 @@
         "same": 3,
         "any": 3,
         "show": 3,
+        "turn": 3,
         "writ": 3,
         "remind": 3,
         "quiet": 3,
         "agent": 3,
         "reference": 2,
         "respons": 2,
-        "early": 2,
-        "display": 2,
-        "mytho": 2
+        "early": 2
       },
-      "word_count": 747
+      "word_count": 757
     },
     {
       "filename": "docs__en__build-with-claude__thinking__reference.md",
@@ -187402,7 +188124,7 @@
         "mytho": 18,
         "sonnet": 18,
         "card": 18,
-        "block": 15,
+        "block": 16,
         "request": 14,
         "tool": 14,
         "build": 12,
@@ -187423,8 +188145,8 @@
         "stable": 8,
         "extend": 8,
         "return": 8,
+        "only": 8,
         "api": 7,
-        "only": 7,
         "reason": 7,
         "set": 7,
         "stream": 7,
@@ -187433,17 +188155,17 @@
         "limit": 6,
         "preview": 6,
         "other": 6,
+        "turn": 6,
+        "token": 6,
         "lower": 6,
         "work": 6,
         "effort": 6,
         "answer": 6,
         "response": 6,
         "agent": 6,
-        "cardgroup": 6,
-        "default": 5,
-        "turn": 5
+        "cardgroup": 6
       },
-      "word_count": 2105
+      "word_count": 2132
     },
     {
       "filename": "docs__en__build-with-claude__thinking__reference__context-and-caching.md",
@@ -191861,15 +192583,15 @@
       "url": "https://platform.claude.com/docs/en/home",
       "headings": [],
       "terms": {
-        "claude": 83,
+        "claude": 79,
         "api": 27,
         "doc": 23,
         "tool": 22,
         "build": 20,
-        "model": 16,
         "agent": 16,
         "title": 14,
         "platform": 14,
+        "model": 14,
         "project": 14,
         "homefeature": 14,
         "http": 12,
@@ -191879,22 +192601,21 @@
         "sdk": 11,
         "start": 9,
         "structur": 9,
-        "opu": 9,
         "art": 9,
+        "messag": 8,
         "explain": 8,
         "mtok": 8,
-        "manag": 7,
         "support": 7,
         "first": 7,
-        "anthropic": 7,
+        "opu": 7,
         "featur": 7,
-        "messag": 6,
         "icon": 6,
         "key": 6,
         "work": 6,
         "our": 6,
         "new": 6,
         "run": 6,
+        "manag": 5,
         "code": 5,
         "quickstart": 5,
         "short": 5,
@@ -191905,14 +192626,15 @@
         "agentic": 5,
         "input": 5,
         "loop": 5,
+        "anthropic": 5,
         "call": 5,
         "mcp": 5,
-        "fast": 5,
-        "mode": 5,
-        "cloud": 5,
-        "google": 5
+        "december": 5,
+        "through": 4,
+        "homequickchip": 4,
+        "homeprompt": 4
       },
-      "word_count": 1671
+      "word_count": 1654
     },
     {
       "filename": "docs__en__manage-claude__academy-enrollments.md",
@@ -223583,6 +224305,10 @@
       "url": "https://platform.claude.com/docs/en/release-notes/overview",
       "headings": [
         {
+          "text": "December 22, 2026",
+          "level": 3
+        },
+        {
           "text": "December 21, 2026",
           "level": 3
         },
@@ -224332,32 +225058,32 @@
         }
       ],
       "terms": {
-        "claude": 703,
+        "claude": 704,
         "api": 306,
         "model": 218,
-        "beta": 197,
-        "see": 172,
+        "beta": 199,
+        "see": 173,
         "now": 171,
         "tool": 163,
         "opu": 139,
         "request": 125,
         "agent": 124,
-        "header": 106,
+        "header": 107,
         "manag": 96,
         "session": 92,
         "organization": 87,
         "sonnet": 85,
-        "launch": 83,
+        "launch": 84,
+        "token": 83,
         "support": 81,
-        "token": 81,
-        "return": 77,
+        "return": 78,
         "sdk": 69,
         "available": 68,
         "key": 65,
         "think": 63,
         "add": 63,
         "error": 63,
-        "messag": 57,
+        "messag": 59,
         "new": 54,
         "code": 53,
         "platform": 51,
@@ -224369,21 +225095,21 @@
         "output": 48,
         "anthropic": 48,
         "acces": 48,
+        "block": 47,
         "enterprise": 47,
         "set": 47,
         "endpoint": 46,
-        "block": 46,
         "call": 45,
         "cloud": 44,
         "each": 43,
         "mode": 42,
         "fable": 42,
         "project": 40,
+        "send": 39,
         "work": 39,
-        "admin": 39,
-        "fast": 39
+        "admin": 39
       },
-      "word_count": 19754
+      "word_count": 19809
     },
     {
       "filename": "docs__en__release-notes__system-prompts__claude-fable-5.md",
