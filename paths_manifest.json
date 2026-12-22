@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-22T06:20:11.720227Z",
+  "generated_at": "2026-12-22T09:19:54.851783Z",
   "sources": [
     "https://platform.claude.com/sitemap.xml",
     "https://code.claude.com/docs/sitemap.xml",
@@ -609,8 +609,8 @@
       "md_url": "https://code.claude.com/docs/en/changelog.md",
       "title": "Claude Code changelog",
       "category": "claude_code",
-      "sha256": "ab37668f358aadbf12fba366749cfce219596523f3ab299d7880949c94d4397e",
-      "lastmod": "2026-12-22T00:10:58.058Z",
+      "sha256": "2d66a5f47a08a6ee0f2d844848ec75537eb52dd4f45faedaf5ac0ded0eecd7eb",
+      "lastmod": "2026-12-22T06:10:20.697Z",
       "fetch_status": "ok"
     },
     {
