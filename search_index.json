@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-22T00:23:46.301037Z",
+  "generated_at": "2026-12-22T03:18:04.279224Z",
   "pages": [
     {
       "filename": "changelog.md",
@@ -1990,30 +1990,30 @@
       ],
       "terms": {
         "claude": 48,
+        "screen": 45,
         "code": 44,
-        "screen": 42,
-        "reader": 38,
-        "mode": 32,
+        "reader": 40,
+        "mode": 34,
         "terminal": 26,
         "line": 18,
         "prompt": 18,
         "turn": 14,
         "set": 13,
-        "variable": 11,
+        "variable": 12,
         "sett": 11,
         "such": 10,
         "setting": 10,
         "read": 10,
         "session": 10,
+        "environment": 10,
         "text": 9,
-        "environment": 9,
         "cursor": 9,
         "instead": 8,
+        "permission": 8,
         "pres": 8,
         "search": 7,
         "file": 7,
         "print": 7,
-        "permission": 7,
         "start": 7,
         "key": 7,
         "wait": 7,
@@ -2040,7 +2040,7 @@
         "menu": 5,
         "jump": 5
       },
-      "word_count": 1920
+      "word_count": 1953
     },
     {
       "filename": "claude-code__admin-setup.md",
@@ -2103,26 +2103,26 @@
         }
       ],
       "terms": {
-        "claude": 105,
-        "organization": 51,
+        "claude": 101,
+        "organization": 48,
         "code": 40,
-        "account": 40,
-        "setting": 36,
-        "github": 33,
+        "account": 39,
+        "setting": 35,
         "provider": 31,
-        "link": 31,
         "session": 31,
-        "manag": 30,
+        "link": 30,
+        "manag": 29,
         "enterprise": 24,
         "allow": 24,
+        "github": 23,
         "cloud": 18,
         "wsl": 18,
         "api": 17,
         "policy": 17,
         "model": 17,
         "agent": 16,
+        "developer": 16,
         "turn": 16,
-        "developer": 15,
         "set": 15,
         "control": 15,
         "console": 14,
@@ -2135,13 +2135,13 @@
         "server": 13,
         "default": 13,
         "app": 13,
-        "member": 13,
+        "limit": 13,
         "file": 12,
         "usage": 12,
         "admin": 12,
         "window": 12,
         "login": 12,
-        "limit": 12,
+        "member": 12,
         "owner": 12,
         "data": 11,
         "reach": 11,
@@ -2151,10 +2151,10 @@
         "key": 11,
         "permission": 10,
         "connect": 10,
-        "only": 10,
-        "desktop": 10
+        "desktop": 10,
+        "start": 10
       },
-      "word_count": 3806
+      "word_count": 3767
     },
     {
       "filename": "claude-code__advisor.md",
@@ -3073,15 +3073,15 @@
         "set": 10,
         "agent": 9,
         "before": 9,
-        "user": 9,
         "code": 8,
         "restore": 8,
-        "message": 8,
+        "user": 8,
         "chang": 7,
         "track": 7,
         "tool": 7,
         "runn": 7,
         "enable": 7,
+        "message": 7,
         "stream": 7,
         "error": 7,
         "state": 6,
@@ -3106,7 +3106,7 @@
         "only": 5,
         "want": 5
       },
-      "word_count": 3519
+      "word_count": 3520
     },
     {
       "filename": "claude-code__agent-sdk__hooks.md",
@@ -3245,58 +3245,58 @@
         }
       ],
       "terms": {
-        "hook": 112,
+        "hook": 106,
         "tool": 77,
-        "callback": 58,
+        "callback": 59,
+        "event": 44,
         "yes": 44,
-        "claude": 43,
-        "event": 43,
+        "claude": 42,
         "agent": 33,
         "code": 31,
         "sdk": 31,
-        "matcher": 30,
-        "return": 29,
+        "call": 29,
         "block": 29,
-        "call": 27,
+        "return": 28,
+        "matcher": 27,
         "input": 26,
-        "python": 26,
+        "python": 25,
         "output": 24,
         "run": 23,
         "session": 22,
-        "typescript": 22,
-        "before": 19,
-        "field": 19,
+        "typescript": 21,
+        "before": 18,
         "subagent": 18,
-        "set": 18,
+        "field": 17,
+        "set": 17,
         "result": 16,
-        "type": 16,
+        "file": 16,
         "timeout": 16,
-        "file": 15,
-        "example": 15,
+        "type": 15,
         "permission": 15,
         "option": 14,
+        "example": 14,
         "each": 14,
         "user": 14,
         "message": 14,
         "path": 13,
-        "only": 13,
         "command": 12,
-        "includ": 12,
-        "match": 12,
+        "write": 12,
+        "such": 12,
+        "only": 12,
         "error": 12,
         "model": 12,
-        "see": 11,
+        "log": 11,
         "register": 11,
+        "name": 11,
+        "match": 11,
         "other": 11,
-        "write": 11,
-        "prompt": 11,
+        "decision": 11,
         "fail": 11,
-        "log": 10,
-        "fir": 10,
-        "pattern": 10,
-        "decision": 10
+        "includ": 10,
+        "prompt": 10,
+        "operation": 9
       },
-      "word_count": 6325
+      "word_count": 6244
     },
     {
       "filename": "claude-code__agent-sdk__hosting.md",
@@ -5016,57 +5016,57 @@
       ],
       "terms": {
         "tool": 144,
-        "claude": 119,
-        "session": 96,
+        "claude": 116,
+        "session": 97,
         "code": 89,
         "type": 80,
         "sdk": 78,
-        "field": 70,
+        "field": 71,
         "input": 65,
         "agent": 62,
         "description": 61,
         "see": 59,
         "message": 59,
         "subagent": 58,
-        "model": 58,
+        "model": 56,
         "output": 55,
         "call": 54,
         "hook": 53,
         "prompt": 50,
+        "default": 45,
         "later": 45,
-        "default": 44,
-        "such": 43,
+        "such": 44,
         "set": 43,
         "cli": 42,
         "requir": 42,
         "result": 41,
         "permission": 41,
         "python": 39,
-        "return": 38,
+        "return": 37,
         "task": 37,
         "name": 36,
         "identifier": 35,
         "server": 34,
         "stream": 33,
+        "one": 33,
         "example": 33,
         "command": 33,
         "key": 32,
         "optional": 32,
         "sandbox": 32,
-        "one": 31,
-        "run": 31,
         "messag": 31,
         "read": 31,
-        "only": 31,
         "token": 31,
+        "run": 30,
         "mode": 30,
-        "request": 30,
+        "only": 30,
         "background": 30,
         "turn": 30,
-        "api": 29,
-        "list": 29
+        "list": 29,
+        "request": 29,
+        "setting": 29
       },
-      "word_count": 21783
+      "word_count": 21781
     },
     {
       "filename": "claude-code__agent-sdk__quickstart.md",
@@ -6676,6 +6676,10 @@
           "level": 3
         },
         {
+          "text": "Alpha functions for session forks, Remote Control, and usage stats",
+          "level": 3
+        },
+        {
           "text": "Types",
           "level": 2
         },
@@ -7710,57 +7714,57 @@
       ],
       "terms": {
         "claude": 492,
-        "code": 420,
+        "code": 422,
         "tool": 307,
-        "session": 299,
-        "later": 263,
-        "agent": 216,
-        "sdk": 212,
-        "field": 208,
-        "message": 206,
-        "requir": 205,
+        "session": 305,
+        "later": 267,
+        "agent": 218,
+        "sdk": 214,
+        "message": 208,
+        "requir": 206,
+        "field": 206,
         "server": 199,
-        "call": 177,
-        "set": 170,
-        "turn": 153,
+        "call": 178,
+        "set": 171,
+        "turn": 154,
         "return": 149,
+        "one": 142,
         "list": 141,
-        "one": 140,
         "result": 138,
         "name": 135,
-        "run": 125,
-        "model": 125,
-        "such": 118,
+        "run": 124,
+        "model": 123,
+        "such": 119,
         "task": 113,
         "see": 112,
-        "only": 106,
-        "subagent": 103,
+        "only": 105,
+        "subagent": 104,
         "mode": 96,
         "read": 95,
         "user": 94,
+        "each": 93,
         "type": 93,
-        "each": 92,
         "prompt": 91,
         "mcp": 90,
-        "request": 89,
+        "request": 88,
         "setting": 86,
+        "command": 81,
         "value": 81,
-        "command": 80,
         "file": 78,
-        "messag": 77,
-        "pas": 74,
+        "messag": 78,
         "start": 74,
-        "report": 72,
+        "pas": 73,
         "before": 71,
-        "option": 70,
+        "option": 71,
+        "report": 70,
         "carri": 69,
+        "instead": 65,
+        "default": 65,
         "block": 65,
         "background": 65,
-        "instead": 64,
-        "entry": 64,
-        "default": 64
+        "without": 64
       },
-      "word_count": 44317
+      "word_count": 44577
     },
     {
       "filename": "claude-code__agent-sdk__typescript-v2-preview.md",
@@ -7953,58 +7957,58 @@
         }
       ],
       "terms": {
-        "claude": 55,
-        "question": 42,
-        "user": 36,
-        "tool": 36,
-        "input": 33,
-        "callback": 24,
+        "claude": 47,
+        "question": 37,
+        "tool": 35,
+        "user": 31,
+        "input": 30,
         "option": 22,
-        "request": 16,
+        "callback": 20,
+        "request": 17,
         "text": 16,
-        "need": 15,
         "example": 14,
-        "return": 13,
-        "each": 13,
-        "call": 12,
-        "array": 12,
-        "field": 12,
-        "before": 11,
-        "ask": 11,
-        "approval": 10,
-        "permission": 10,
+        "need": 13,
+        "call": 13,
+        "field": 13,
+        "return": 11,
+        "approval": 11,
+        "see": 11,
+        "each": 11,
+        "array": 11,
         "allow": 10,
-        "clarify": 9,
-        "check": 9,
-        "where": 9,
-        "see": 9,
-        "want": 9,
+        "before": 9,
+        "permission": 9,
+        "answer": 9,
         "python": 9,
         "typescript": 9,
-        "agent": 8,
         "code": 8,
-        "answer": 8,
+        "check": 8,
+        "ask": 8,
+        "want": 8,
         "select": 8,
+        "agent": 7,
         "handle": 7,
         "pas": 7,
         "run": 7,
         "other": 7,
         "instead": 6,
+        "clarify": 6,
         "sdk": 6,
-        "application": 6,
-        "response": 6,
-        "message": 6,
-        "respond": 6,
         "deny": 6,
-        "prompt": 6,
         "display": 6,
+        "follow": 6,
         "approve": 6,
         "tab": 6,
         "label": 6,
         "free": 6,
-        "custom": 6
+        "complete": 5,
+        "application": 5,
+        "argument": 5,
+        "approv": 5,
+        "step": 5,
+        "modify": 5
       },
-      "word_count": 4544
+      "word_count": 4301
     },
     {
       "filename": "claude-code__agent-teams.md",
@@ -8521,12 +8525,12 @@
         }
       ],
       "terms": {
-        "session": 705,
+        "session": 704,
         "background": 206,
         "claude": 188,
         "agent": 172,
         "view": 143,
-        "start": 137,
+        "start": 136,
         "code": 132,
         "open": 121,
         "run": 116,
@@ -8535,12 +8539,12 @@
         "prompt": 97,
         "directory": 96,
         "show": 91,
-        "worktree": 91,
-        "before": 89,
+        "runn": 89,
+        "worktree": 89,
+        "before": 88,
         "instead": 85,
-        "runn": 85,
-        "work": 78,
-        "proces": 78,
+        "proces": 79,
+        "work": 77,
         "one": 76,
         "input": 76,
         "pres": 70,
@@ -8549,7 +8553,7 @@
         "attach": 67,
         "while": 67,
         "such": 65,
-        "conversation": 63,
+        "conversation": 64,
         "restart": 62,
         "shell": 61,
         "supervisor": 60,
@@ -8557,8 +8561,8 @@
         "keep": 58,
         "copy": 57,
         "stop": 56,
-        "terminal": 55,
         "wait": 55,
+        "terminal": 54,
         "request": 54,
         "same": 51,
         "new": 50,
@@ -8567,12 +8571,12 @@
         "only": 49,
         "name": 49,
         "mode": 49,
-        "exit": 47,
+        "exit": 46,
         "again": 46,
         "reply": 44,
         "own": 44
       },
-      "word_count": 20677
+      "word_count": 20644
     },
     {
       "filename": "claude-code__agents.md",
@@ -10883,58 +10887,58 @@
         }
       ],
       "terms": {
-        "fix": 7857,
-        "session": 3529,
-        "claude": 3192,
-        "now": 2455,
-        "after": 1761,
-        "add": 1700,
-        "chang": 1656,
-        "code": 1540,
-        "improv": 1430,
-        "command": 1271,
-        "tool": 1235,
-        "prompt": 1204,
-        "show": 1174,
-        "being": 1167,
-        "mode": 1162,
-        "vscode": 1140,
-        "instead": 1033,
-        "fail": 1016,
-        "agent": 976,
-        "plugin": 894,
-        "model": 884,
-        "background": 864,
-        "server": 859,
-        "file": 853,
-        "start": 849,
-        "error": 832,
-        "mcp": 774,
-        "hook": 739,
-        "turn": 719,
-        "list": 716,
-        "setting": 707,
-        "open": 676,
-        "while": 676,
-        "cloud": 670,
-        "terminal": 658,
-        "read": 658,
-        "one": 652,
-        "message": 651,
-        "run": 648,
-        "permission": 642,
-        "window": 639,
-        "runn": 626,
-        "remote": 573,
-        "only": 563,
-        "auto": 557,
-        "text": 538,
-        "request": 524,
-        "fil": 521,
-        "say": 506,
-        "call": 497
+        "fix": 7958,
+        "session": 3567,
+        "claude": 3242,
+        "now": 2475,
+        "after": 1795,
+        "add": 1720,
+        "chang": 1695,
+        "code": 1567,
+        "improv": 1436,
+        "command": 1290,
+        "tool": 1241,
+        "prompt": 1223,
+        "show": 1185,
+        "being": 1184,
+        "mode": 1181,
+        "vscode": 1153,
+        "fail": 1045,
+        "instead": 1040,
+        "agent": 991,
+        "model": 919,
+        "plugin": 896,
+        "background": 878,
+        "file": 871,
+        "server": 870,
+        "start": 866,
+        "error": 840,
+        "mcp": 780,
+        "hook": 750,
+        "turn": 736,
+        "list": 727,
+        "setting": 714,
+        "while": 689,
+        "open": 686,
+        "cloud": 685,
+        "terminal": 669,
+        "one": 667,
+        "read": 667,
+        "message": 663,
+        "run": 660,
+        "window": 652,
+        "permission": 649,
+        "runn": 628,
+        "remote": 581,
+        "only": 572,
+        "auto": 569,
+        "text": 545,
+        "request": 533,
+        "fil": 528,
+        "say": 509,
+        "call": 502
       },
-      "word_count": 275612
+      "word_count": 279816
     },
     {
       "filename": "claude-code__channels.md",
@@ -11589,58 +11593,58 @@
         }
       ],
       "terms": {
-        "gateway": 161,
+        "gateway": 159,
         "claude": 126,
-        "code": 83,
+        "code": 85,
         "setting": 73,
-        "manag": 63,
-        "developer": 60,
+        "manag": 62,
+        "developer": 58,
         "sign": 57,
-        "session": 50,
+        "session": 51,
         "set": 47,
-        "block": 44,
-        "policy": 44,
+        "policy": 46,
+        "block": 45,
         "model": 40,
         "key": 39,
         "run": 35,
         "source": 35,
         "only": 33,
+        "list": 32,
+        "parent": 32,
         "machine": 31,
-        "list": 31,
-        "parent": 31,
-        "see": 28,
+        "see": 29,
         "file": 27,
         "cloud": 27,
         "one": 27,
-        "own": 26,
         "desktop": 26,
         "addres": 25,
+        "own": 24,
         "check": 24,
         "through": 22,
-        "idp": 22,
-        "upstream": 22,
         "later": 22,
+        "idp": 21,
+        "upstream": 21,
         "request": 21,
         "add": 21,
-        "lock": 21,
         "server": 20,
         "client": 20,
         "connect": 20,
-        "cli": 19,
+        "lock": 20,
         "any": 19,
         "available": 18,
-        "each": 18,
-        "send": 18,
         "allowlist": 18,
+        "cli": 18,
         "per": 17,
-        "telemetry": 17,
         "provider": 17,
+        "each": 17,
         "opt": 17,
         "need": 17,
         "requir": 17,
-        "suppli": 17
+        "suppli": 17,
+        "host": 16,
+        "telemetry": 16
       },
-      "word_count": 7461
+      "word_count": 7425
     },
     {
       "filename": "claude-code__claude-apps-gateway-config.md",
@@ -12007,36 +12011,36 @@
         }
       ],
       "terms": {
-        "gateway": 398,
+        "gateway": 399,
         "claude": 213,
+        "set": 171,
         "upstream": 170,
-        "set": 170,
+        "developer": 148,
         "code": 146,
-        "developer": 146,
-        "policy": 141,
-        "key": 139,
-        "list": 129,
+        "policy": 143,
+        "key": 140,
         "model": 128,
+        "list": 128,
         "request": 127,
         "one": 115,
         "block": 109,
-        "every": 91,
+        "every": 89,
         "each": 87,
         "group": 85,
         "later": 85,
         "idp": 80,
-        "default": 76,
+        "default": 77,
         "session": 75,
-        "setting": 73,
+        "setting": 74,
         "token": 72,
         "requir": 70,
         "desktop": 70,
         "proxy": 68,
         "such": 66,
-        "only": 65,
+        "only": 64,
         "sign": 61,
         "client": 59,
-        "add": 58,
+        "add": 59,
         "bedrock": 57,
         "send": 57,
         "see": 54,
@@ -12046,19 +12050,19 @@
         "own": 52,
         "before": 50,
         "server": 49,
+        "other": 47,
         "fail": 47,
         "aws": 46,
-        "other": 46,
         "also": 46,
         "file": 44,
         "through": 43,
+        "check": 43,
         "value": 42,
         "nam": 42,
-        "check": 42,
-        "manag": 41,
+        "manag": 40,
         "provider": 40
       },
-      "word_count": 22551
+      "word_count": 22556
     },
     {
       "filename": "claude-code__claude-apps-gateway-deploy.md",
@@ -12269,10 +12273,10 @@
         }
       ],
       "terms": {
-        "gateway": 212,
+        "gateway": 211,
         "developer": 107,
-        "request": 87,
-        "claude": 79,
+        "request": 90,
+        "claude": 84,
         "code": 70,
         "sign": 70,
         "set": 66,
@@ -12281,46 +12285,46 @@
         "log": 47,
         "replica": 45,
         "token": 43,
+        "upstream": 42,
         "run": 41,
-        "upstream": 41,
         "addres": 39,
+        "default": 38,
         "limit": 38,
         "keep": 37,
-        "default": 37,
-        "see": 36,
+        "see": 37,
+        "each": 35,
         "group": 34,
-        "setting": 33,
-        "each": 33,
-        "only": 32,
+        "setting": 32,
         "error": 32,
         "every": 31,
         "block": 31,
         "stream": 31,
         "session": 30,
+        "only": 30,
+        "cloud": 28,
+        "check": 28,
         "first": 28,
         "policy": 28,
         "before": 27,
-        "check": 27,
         "start": 27,
-        "cloud": 26,
         "refresh": 26,
         "fail": 26,
         "cli": 26,
         "proxy": 26,
+        "after": 24,
         "database": 24,
         "network": 23,
-        "send": 23,
         "add": 23,
         "event": 23,
         "open": 23,
-        "after": 23,
         "key": 22,
+        "send": 22,
         "still": 22,
-        "secret": 21,
-        "list": 21,
-        "also": 21
+        "manag": 22,
+        "show": 22,
+        "host": 22
       },
-      "word_count": 11144
+      "word_count": 11227
     },
     {
       "filename": "claude-code__claude-apps-gateway-on-aws.md",
@@ -12849,13 +12853,13 @@
         }
       ],
       "terms": {
-        "session": 215,
+        "session": 213,
         "claude": 152,
-        "cloud": 119,
+        "cloud": 118,
         "code": 57,
-        "repository": 49,
         "run": 48,
         "github": 48,
+        "repository": 47,
         "environment": 36,
         "start": 33,
         "terminal": 28,
@@ -12876,31 +12880,31 @@
         "fil": 19,
         "acces": 18,
         "ask": 18,
-        "one": 18,
         "git": 18,
         "host": 17,
         "remote": 17,
         "upload": 17,
         "request": 16,
+        "one": 16,
         "computer": 16,
         "pull": 15,
         "local": 15,
         "such": 15,
         "checkout": 15,
-        "list": 15,
-        "setting": 14,
+        "file": 14,
         "any": 14,
         "connect": 14,
         "turn": 14,
         "without": 14,
         "menu": 14,
+        "list": 14,
         "anthropic": 13,
+        "setting": 13,
         "check": 13,
         "install": 13,
-        "account": 13,
-        "new": 13
+        "account": 13
       },
-      "word_count": 7163
+      "word_count": 7146
     },
     {
       "filename": "claude-code__claude-directory.md",
@@ -12979,11 +12983,11 @@
         }
       ],
       "terms": {
-        "claude": 119,
+        "claude": 120,
         "project": 85,
-        "session": 75,
-        "code": 61,
-        "fil": 54,
+        "session": 77,
+        "code": 62,
+        "fil": 55,
         "load": 50,
         "file": 47,
         "setting": 35,
@@ -13026,11 +13030,11 @@
         "mcp": 12,
         "style": 12,
         "per": 12,
+        "machine": 12,
         "data": 12,
-        "acros": 11,
-        "edit": 11
+        "acros": 11
       },
-      "word_count": 5581
+      "word_count": 5619
     },
     {
       "filename": "claude-code__claude-models-on-google-cloud-anthropic-managed.md",
@@ -13522,19 +13526,19 @@
       ],
       "terms": {
         "project": 370,
-        "thread": 305,
-        "claude": 194,
-        "session": 101,
+        "thread": 304,
+        "claude": 195,
+        "session": 102,
         "work": 99,
-        "cloud": 92,
-        "start": 82,
+        "cloud": 91,
+        "start": 83,
         "one": 72,
         "conversation": 65,
         "new": 61,
         "task": 58,
         "code": 57,
+        "run": 53,
         "repository": 53,
-        "run": 52,
         "ask": 50,
         "turn": 50,
         "see": 47,
@@ -13554,17 +13558,17 @@
         "move": 32,
         "organization": 31,
         "plan": 28,
-        "computer": 28,
         "request": 28,
         "instruction": 27,
+        "computer": 27,
         "send": 27,
         "don": 26,
-        "connect": 26,
         "memory": 25,
         "off": 25,
         "chat": 25,
         "every": 25,
         "pull": 25,
+        "connect": 25,
         "keep": 24,
         "acces": 24,
         "desktop": 23,
@@ -13572,7 +13576,7 @@
         "set": 22,
         "context": 22
       },
-      "word_count": 10603
+      "word_count": 10604
     },
     {
       "filename": "claude-code__claude-security.md",
@@ -13990,13 +13994,13 @@
         "setting": 14,
         "output": 14,
         "one": 14,
+        "still": 14,
         "turn": 14,
         "permission": 14,
         "before": 13,
         "includ": 13,
         "json": 13,
         "also": 13,
-        "still": 13,
         "add": 13,
         "list": 13,
         "terminal": 12,
@@ -14004,7 +14008,7 @@
         "every": 12,
         "accept": 11
       },
-      "word_count": 6293
+      "word_count": 6295
     },
     {
       "filename": "claude-code__cloud-environments.md",
@@ -14211,28 +14215,28 @@
         }
       ],
       "terms": {
-        "environment": 281,
-        "session": 205,
-        "claude": 121,
-        "cloud": 99,
-        "host": 96,
+        "environment": 278,
+        "session": 207,
+        "claude": 122,
+        "cloud": 97,
+        "host": 95,
         "com": 84,
-        "run": 82,
+        "run": 80,
         "org": 76,
         "script": 75,
         "network": 73,
         "secret": 67,
-        "add": 61,
-        "start": 59,
+        "add": 63,
+        "start": 61,
         "allow": 57,
         "install": 52,
         "code": 51,
-        "setup": 50,
-        "organization": 50,
+        "setup": 51,
         "default": 49,
-        "one": 49,
-        "setting": 48,
+        "organization": 48,
+        "one": 48,
         "api": 46,
+        "setting": 46,
         "anthropic": 45,
         "domain": 44,
         "acces": 41,
@@ -14246,23 +14250,23 @@
         "key": 36,
         "package": 35,
         "such": 35,
-        "shar": 34,
         "select": 34,
         "github": 33,
+        "shar": 32,
         "hook": 32,
         "own": 31,
         "owner": 30,
-        "see": 28,
+        "see": 29,
         "new": 28,
         "configuration": 27,
         "get": 26,
-        "don": 26,
         "open": 26,
         "variabl": 25,
-        "self": 25,
-        "reach": 25
+        "reach": 25,
+        "repo": 25,
+        "each": 24
       },
-      "word_count": 10381
+      "word_count": 10355
     },
     {
       "filename": "claude-code__code-mode.md",
@@ -15277,13 +15281,13 @@
         }
       ],
       "terms": {
-        "claude": 154,
+        "claude": 153,
         "code": 92,
         "session": 92,
         "command": 59,
         "run": 51,
         "skill": 50,
-        "requir": 48,
+        "requir": 47,
         "available": 43,
         "see": 43,
         "later": 41,
@@ -15328,7 +15332,7 @@
         "new": 14,
         "branch": 14
       },
-      "word_count": 7218
+      "word_count": 7215
     },
     {
       "filename": "claude-code__common-workflows.md",
@@ -16459,58 +16463,58 @@
         }
       ],
       "terms": {
-        "link": 48,
+        "link": 47,
         "open": 37,
-        "claude": 35,
-        "code": 33,
-        "prompt": 27,
+        "claude": 36,
+        "code": 34,
+        "prompt": 24,
         "session": 23,
         "url": 21,
         "terminal": 18,
         "window": 16,
-        "handler": 13,
         "deep": 12,
+        "handler": 12,
         "start": 12,
+        "directory": 11,
         "register": 11,
         "path": 11,
         "click": 10,
-        "directory": 10,
         "see": 10,
-        "runbook": 9,
         "instead": 8,
+        "runbook": 8,
         "send": 8,
         "command": 8,
         "new": 7,
         "fill": 7,
-        "platform": 7,
-        "text": 7,
         "doe": 7,
         "clone": 7,
         "repository": 7,
         "linux": 7,
-        "before": 6,
         "pre": 6,
         "machine": 6,
         "interactive": 6,
-        "shell": 6,
-        "registration": 6,
         "operat": 6,
         "system": 6,
+        "text": 6,
+        "platform": 6,
         "github": 6,
         "parameter": 6,
         "run": 6,
         "only": 6,
         "tab": 6,
         "desktop": 6,
+        "before": 5,
         "allow": 5,
         "box": 5,
+        "registration": 5,
         "must": 5,
         "render": 5,
         "way": 5,
+        "shell": 5,
         "slug": 5,
         "local": 5
       },
-      "word_count": 2060
+      "word_count": 2008
     },
     {
       "filename": "claude-code__desktop.md",
@@ -16932,6 +16936,10 @@
           "level": 2
         },
         {
+          "text": "Move a CLI session into Desktop",
+          "level": 3
+        },
+        {
           "text": "CLI flag equivalents",
           "level": 3
         },
@@ -17019,31 +17027,33 @@
         "browser": 51,
         "file": 44,
         "desktop": 44,
-        "open": 40,
+        "open": 42,
         "code": 39,
         "setting": 37,
-        "run": 33,
+        "run": 34,
         "permission": 32,
         "prompt": 31,
         "click": 29,
         "mode": 29,
         "json": 27,
         "true": 26,
+        "ssh": 23,
         "show": 23,
         "auto": 23,
         "before": 22,
         "preview": 22,
         "see": 22,
-        "ssh": 22,
+        "environment": 22,
+        "wsl": 22,
         "fil": 22,
         "box": 21,
-        "wsl": 21,
         "panel": 21,
         "app": 20,
         "start": 20,
         "chang": 20,
-        "environment": 20,
+        "folder": 20,
         "cmd": 20,
+        "menu": 19,
         "server": 19,
         "tab": 18,
         "local": 18,
@@ -17052,8 +17062,7 @@
         "chat": 17,
         "external": 17,
         "check": 17,
-        "folder": 17,
-        "menu": 17,
+        "select": 17,
         "manag": 17,
         "view": 17,
         "option": 16,
@@ -17061,10 +17070,9 @@
         "model": 15,
         "button": 15,
         "plan": 15,
-        "later": 15,
-        "diff": 14
+        "later": 15
       },
-      "word_count": 20840
+      "word_count": 21087
     },
     {
       "filename": "claude-code__desktop-ios-simulator.md",
@@ -17628,7 +17636,7 @@
         "task": 27,
         "connect": 23,
         "connection": 20,
-        "folder": 18,
+        "folder": 19,
         "server": 17,
         "start": 16,
         "code": 15,
@@ -17636,13 +17644,13 @@
         "select": 15,
         "host": 15,
         "sign": 13,
+        "open": 12,
         "key": 12,
         "runn": 11,
         "such": 11,
         "while": 11,
         "follow": 11,
         "set": 11,
-        "open": 11,
         "keep": 11,
         "trust": 10,
         "plugin": 10,
@@ -17662,15 +17670,15 @@
         "add": 6,
         "step": 6,
         "dialog": 6,
+        "environment": 6,
         "show": 6,
         "new": 6,
         "fingerprint": 6,
         "skill": 6,
         "connector": 6,
-        "stop": 6,
-        "agent": 5
+        "stop": 6
       },
-      "word_count": 2232
+      "word_count": 2252
     },
     {
       "filename": "claude-code__desktop-ssh-admin.md",
@@ -17752,6 +17760,10 @@
           "level": 3
         },
         {
+          "text": "Record which files a session reads or writes",
+          "level": 3
+        },
+        {
           "text": "Windows remote machines",
           "level": 3
         },
@@ -17805,38 +17817,38 @@
         }
       ],
       "terms": {
-        "claude": 108,
-        "desktop": 100,
-        "machine": 85,
+        "claude": 110,
+        "desktop": 101,
+        "machine": 87,
         "user": 80,
-        "session": 68,
+        "session": 70,
         "setting": 68,
-        "ssh": 65,
-        "code": 61,
+        "ssh": 66,
+        "code": 62,
         "manag": 52,
         "host": 49,
         "key": 48,
-        "remote": 41,
+        "remote": 42,
         "hook": 39,
         "run": 35,
         "set": 35,
         "connection": 33,
         "each": 31,
         "sign": 29,
+        "file": 27,
         "computer": 27,
-        "file": 25,
+        "server": 25,
         "command": 25,
         "program": 25,
+        "read": 24,
         "add": 24,
         "one": 23,
         "policy": 23,
         "entry": 23,
         "connect": 22,
-        "server": 22,
         "follow": 20,
         "start": 20,
         "limit": 19,
-        "read": 19,
         "check": 19,
         "member": 19,
         "end": 18,
@@ -17849,14 +17861,14 @@
         "list": 16,
         "plugin": 16,
         "script": 16,
+        "linux": 15,
         "organization": 14,
         "where": 14,
         "account": 14,
         "off": 14,
-        "also": 14,
-        "own": 14
+        "log": 14
       },
-      "word_count": 5658
+      "word_count": 5746
     },
     {
       "filename": "claude-code__desktop-ssh-troubleshooting.md",
@@ -17987,7 +17999,7 @@
         }
       ],
       "terms": {
-        "machine": 65,
+        "machine": 66,
         "desktop": 59,
         "key": 55,
         "remote": 49,
@@ -18000,8 +18012,8 @@
         "connection": 27,
         "see": 26,
         "server": 24,
+        "check": 23,
         "file": 22,
-        "check": 22,
         "connect": 21,
         "command": 21,
         "message": 20,
@@ -18020,6 +18032,7 @@
         "fail": 14,
         "open": 14,
         "container": 14,
+        "any": 13,
         "error": 13,
         "jump": 13,
         "work": 13,
@@ -18027,18 +18040,17 @@
         "line": 13,
         "hook": 13,
         "get": 12,
-        "any": 12,
+        "start": 12,
         "window": 12,
         "fingerprint": 12,
         "own": 12,
         "don": 12,
         "maco": 12,
         "send": 11,
-        "start": 11,
         "try": 11,
         "still": 11
       },
-      "word_count": 4799
+      "word_count": 4814
     },
     {
       "filename": "claude-code__desktop-wsl.md",
@@ -18077,41 +18089,42 @@
         "distribution": 18,
         "wsl": 16,
         "inside": 10,
-        "folder": 9,
+        "folder": 10,
         "code": 8,
         "claude": 8,
         "window": 7,
+        "open": 6,
         "connector": 6,
         "file": 5,
         "desktop": 5,
-        "open": 5,
+        "menu": 5,
         "trust": 5,
         "terminal": 5,
         "search": 4,
+        "run": 4,
         "one": 4,
         "install": 4,
         "start": 4,
+        "box": 4,
+        "under": 4,
         "unavailable": 4,
         "see": 4,
         "http": 3,
         "com": 3,
         "documentation": 3,
-        "run": 3,
         "linux": 3,
         "path": 3,
+        "environment": 3,
         "work": 3,
         "fil": 3,
         "prompt": 3,
-        "box": 3,
-        "menu": 3,
-        "under": 3,
+        "first": 3,
         "add": 3,
         "update": 3,
         "administrator": 3,
         "manag": 3,
         "devic": 3,
         "agent": 2,
-        "find": 2,
         "instead": 2,
         "pag": 2,
         "doc": 2,
@@ -18121,10 +18134,9 @@
         "tab": 2,
         "git": 2,
         "toolchain": 2,
-        "same": 2,
-        "environment": 2
+        "same": 2
       },
-      "word_count": 649
+      "word_count": 663
     },
     {
       "filename": "claude-code__devcontainer.md",
@@ -18269,15 +18281,15 @@
         }
       ],
       "terms": {
-        "claude": 519,
-        "set": 448,
-        "code": 421,
-        "later": 169,
-        "session": 166,
-        "default": 166,
-        "requir": 163,
+        "claude": 522,
+        "set": 449,
+        "code": 424,
+        "later": 171,
+        "default": 167,
+        "requir": 166,
+        "session": 164,
         "model": 151,
-        "setting": 124,
+        "setting": 125,
         "see": 119,
         "tool": 115,
         "turn": 108,
@@ -18290,37 +18302,37 @@
         "run": 77,
         "server": 71,
         "ignor": 66,
-        "value": 64,
         "file": 62,
-        "background": 60,
+        "value": 62,
         "mode": 59,
         "cloud": 59,
         "platform": 57,
+        "background": 57,
         "api": 56,
-        "shell": 53,
         "mcp": 53,
         "google": 53,
         "instead": 51,
+        "shell": 51,
         "override": 51,
-        "also": 50,
         "window": 50,
         "gateway": 50,
         "bash": 50,
         "environment": 49,
+        "also": 49,
         "prompt": 49,
-        "read": 48,
         "start": 48,
-        "before": 47,
+        "read": 47,
         "keep": 47,
+        "before": 46,
         "one": 46,
         "terminal": 46,
         "only": 46,
         "sett": 46,
         "still": 46,
-        "wait": 46,
-        "unset": 45
+        "local": 46,
+        "wait": 46
       },
-      "word_count": 23141
+      "word_count": 23163
     },
     {
       "filename": "claude-code__errors.md",
@@ -19667,58 +19679,58 @@
         }
       ],
       "terms": {
-        "claude": 713,
-        "code": 217,
-        "session": 165,
-        "error": 158,
-        "json": 138,
-        "mcp": 136,
-        "setting": 129,
+        "claude": 719,
+        "code": 218,
+        "session": 170,
+        "error": 159,
+        "json": 139,
+        "mcp": 138,
+        "setting": 132,
         "anthropic": 127,
-        "name": 117,
-        "model": 115,
+        "name": 121,
+        "model": 116,
         "login": 110,
-        "path": 107,
+        "path": 110,
         "api": 105,
-        "server": 96,
-        "plugin": 95,
+        "server": 98,
+        "plugin": 98,
         "authentication": 93,
-        "file": 83,
+        "file": 88,
+        "run": 80,
         "tool": 80,
-        "run": 75,
         "fail": 74,
         "request": 71,
-        "could": 69,
-        "couldn": 69,
-        "remote": 68,
-        "command": 66,
-        "start": 63,
-        "read": 59,
+        "couldn": 71,
+        "could": 70,
+        "remote": 69,
+        "command": 68,
+        "read": 67,
+        "start": 65,
+        "agent": 59,
         "token": 58,
         "permission": 58,
-        "agent": 57,
+        "limit": 53,
         "add": 53,
-        "limit": 51,
-        "organization": 51,
-        "control": 50,
-        "load": 50,
+        "load": 53,
+        "organization": 52,
+        "control": 51,
         "manag": 49,
-        "cannot": 47,
-        "message": 45,
-        "git": 45,
-        "check": 44,
+        "git": 47,
+        "check": 46,
+        "message": 46,
+        "cannot": 46,
+        "prompt": 43,
         "key": 43,
-        "prompt": 42,
+        "sign": 42,
         "dir": 42,
         "hook": 42,
         "statu": 41,
-        "sign": 40,
         "network": 39,
         "output": 39,
-        "directory": 37,
-        "marketplace": 37
+        "again": 37,
+        "directory": 37
       },
-      "word_count": 93713
+      "word_count": 94570
     },
     {
       "filename": "claude-code__eval-builder.md",
@@ -20031,13 +20043,13 @@
       "terms": {
         "claude": 86,
         "sup": 60,
-        "cloud": 40,
+        "cloud": 41,
         "google": 37,
         "code": 34,
         "provider": 31,
         "manag": 27,
+        "session": 26,
         "anthropic": 25,
-        "session": 25,
         "see": 23,
         "enterprise": 20,
         "later": 20,
@@ -20080,7 +20092,7 @@
         "partial": 8,
         "max": 8
       },
-      "word_count": 2711
+      "word_count": 2715
     },
     {
       "filename": "claude-code__features-overview.md",
@@ -20545,58 +20557,58 @@
         }
       ],
       "terms": {
-        "claude": 139,
+        "claude": 138,
         "github": 92,
         "code": 74,
-        "workflow": 67,
+        "workflow": 63,
         "action": 54,
-        "run": 44,
+        "run": 42,
         "repository": 38,
         "request": 34,
         "app": 33,
         "pull": 29,
-        "review": 28,
         "secret": 27,
+        "review": 26,
         "api": 25,
-        "read": 23,
-        "see": 22,
+        "read": 24,
+        "see": 23,
         "setup": 20,
         "permission": 20,
-        "comment": 19,
         "install": 19,
         "token": 19,
         "set": 18,
         "write": 18,
         "key": 17,
         "trigger": 17,
+        "comment": 16,
         "input": 16,
-        "issue": 15,
         "cloud": 15,
+        "issue": 14,
         "instead": 13,
         "file": 13,
-        "only": 13,
-        "list": 13,
-        "each": 12,
-        "before": 11,
+        "list": 12,
         "respond": 11,
+        "only": 11,
+        "each": 11,
         "organization": 11,
+        "before": 10,
         "mention": 10,
-        "example": 10,
+        "add": 10,
         "oauth": 10,
         "agent": 9,
-        "without": 9,
-        "one": 9,
-        "add": 9,
         "acces": 9,
-        "default": 9,
-        "skill": 9,
+        "example": 9,
         "provider": 9,
         "check": 9,
+        "issu": 8,
         "chang": 8,
         "also": 8,
-        "fil": 8
+        "fil": 8,
+        "without": 8,
+        "one": 8,
+        "create": 8
       },
-      "word_count": 4102
+      "word_count": 4065
     },
     {
       "filename": "claude-code__github-actions-cloud-providers.md",
@@ -20781,42 +20793,38 @@
         }
       ],
       "terms": {
-        "ghe": 65,
-        "github": 62,
-        "claude": 49,
-        "instance": 39,
-        "session": 36,
+        "ghe": 64,
+        "github": 58,
+        "claude": 52,
+        "session": 37,
+        "instance": 36,
         "code": 33,
-        "app": 29,
-        "connect": 28,
-        "repository": 27,
-        "organization": 26,
-        "add": 26,
-        "enterprise": 25,
-        "setting": 25,
+        "repository": 28,
+        "organization": 27,
+        "app": 26,
         "host": 24,
-        "cloud": 21,
-        "marketplac": 21,
-        "marketplace": 21,
-        "git": 18,
+        "enterprise": 23,
+        "connect": 23,
+        "setting": 23,
+        "add": 23,
+        "cloud": 22,
+        "marketplace": 22,
+        "marketplac": 20,
+        "git": 19,
         "review": 17,
         "com": 16,
         "plugin": 16,
-        "owner": 16,
+        "read": 16,
         "support": 15,
-        "connection": 15,
-        "read": 15,
-        "setup": 14,
-        "user": 13,
-        "own": 12,
-        "anthropic": 12,
+        "connection": 14,
+        "setup": 13,
+        "fail": 12,
         "repositori": 11,
+        "owner": 11,
         "credential": 11,
-        "account": 11,
-        "fail": 11,
-        "see": 10,
+        "see": 11,
+        "anthropic": 11,
         "permission": 10,
-        "instead": 9,
         "server": 9,
         "manag": 9,
         "run": 9,
@@ -20824,15 +20832,19 @@
         "work": 9,
         "url": 9,
         "machine": 9,
-        "requirement": 8,
+        "instead": 8,
+        "own": 8,
         "click": 8,
         "acces": 8,
-        "check": 8,
         "clone": 8,
+        "account": 8,
         "configuration": 7,
-        "same": 7
+        "requirement": 7,
+        "same": 7,
+        "create": 7,
+        "provider": 7
       },
-      "word_count": 2837
+      "word_count": 2719
     },
     {
       "filename": "claude-code__gitlab-ci-cd.md",
@@ -21446,6 +21458,10 @@
           "level": 2
         },
         {
+          "text": "When a goal ends at a limit in its condition",
+          "level": 3
+        },
+        {
           "text": "When a turn fails",
           "level": 3
         },
@@ -21476,57 +21492,57 @@
       ],
       "terms": {
         "claude": 58,
-        "goal": 44,
-        "turn": 43,
+        "goal": 49,
+        "turn": 42,
         "code": 34,
         "check": 26,
+        "condition": 25,
         "session": 23,
-        "condition": 22,
+        "work": 22,
         "run": 22,
-        "work": 21,
+        "end": 16,
+        "set": 15,
         "prompt": 15,
-        "set": 14,
         "model": 14,
         "clear": 14,
         "after": 13,
         "start": 13,
         "active": 13,
         "one": 13,
-        "end": 12,
-        "stop": 11,
-        "own": 11,
-        "each": 10,
+        "stop": 12,
+        "own": 12,
         "runn": 10,
         "next": 10,
         "hook": 10,
-        "evaluator": 10,
-        "also": 9,
-        "such": 9,
+        "also": 10,
+        "such": 10,
+        "each": 9,
+        "evaluator": 9,
         "evaluation": 9,
         "ins": 9,
         "before": 8,
         "keep": 8,
-        "judg": 8,
         "error": 8,
         "fix": 8,
         "idle": 8,
         "mode": 8,
+        "see": 8,
+        "reason": 8,
         "until": 7,
+        "judg": 7,
         "test": 7,
         "interval": 7,
         "any": 7,
         "show": 7,
-        "reason": 7,
         "first": 7,
+        "limit": 7,
         "wait": 7,
         "background": 7,
         "toward": 6,
         "met": 6,
-        "command": 6,
-        "fail": 6,
-        "finish": 6
+        "command": 6
       },
-      "word_count": 2295
+      "word_count": 2375
     },
     {
       "filename": "claude-code__google-vertex-ai.md",
@@ -22351,58 +22367,58 @@
         }
       ],
       "terms": {
-        "hook": 534,
-        "claude": 263,
-        "code": 194,
-        "json": 159,
-        "command": 152,
+        "hook": 532,
+        "claude": 262,
+        "code": 193,
+        "json": 157,
+        "command": 154,
+        "tool": 150,
         "event": 148,
         "run": 146,
-        "tool": 145,
-        "session": 137,
+        "session": 133,
         "block": 125,
-        "field": 119,
+        "field": 122,
         "exit": 111,
-        "user": 94,
-        "path": 91,
-        "name": 87,
+        "user": 93,
+        "path": 92,
         "null": 86,
+        "name": 85,
         "theme": 83,
         "project": 81,
-        "bash": 75,
-        "prompt": 73,
-        "input": 71,
-        "call": 71,
-        "file": 67,
-        "see": 63,
-        "matcher": 60,
+        "bash": 78,
+        "prompt": 74,
+        "call": 74,
+        "input": 69,
+        "file": 68,
+        "see": 64,
+        "matcher": 63,
         "match": 60,
-        "only": 60,
-        "start": 60,
-        "plugin": 59,
+        "only": 59,
+        "plugin": 58,
+        "start": 57,
         "output": 54,
-        "set": 52,
+        "script": 53,
+        "set": 53,
         "skill": 51,
         "decision": 50,
-        "script": 50,
         "fail": 50,
-        "such": 49,
-        "setting": 49,
+        "such": 50,
         "before": 48,
         "server": 47,
+        "setting": 46,
+        "type": 46,
         "action": 45,
-        "each": 45,
-        "type": 45,
+        "shell": 44,
+        "each": 44,
         "one": 44,
         "error": 44,
-        "read": 44,
         "transcript": 44,
-        "shell": 43,
         "text": 43,
-        "any": 41,
-        "agent": 40
+        "read": 42,
+        "agent": 41,
+        "any": 41
       },
-      "word_count": 41893
+      "word_count": 42011
     },
     {
       "filename": "claude-code__hooks-guide.md",
@@ -22557,14 +22573,14 @@
         "see": 55,
         "event": 51,
         "run": 49,
-        "file": 43,
+        "file": 44,
         "json": 41,
-        "session": 40,
+        "session": 39,
         "call": 39,
         "exit": 39,
         "block": 36,
-        "permission": 32,
         "prompt": 31,
+        "permission": 31,
         "mode": 30,
         "add": 29,
         "input": 27,
@@ -22574,24 +22590,24 @@
         "fir": 25,
         "script": 25,
         "instead": 24,
+        "setting": 24,
         "before": 23,
         "notification": 23,
-        "setting": 23,
         "example": 23,
         "matcher": 23,
+        "return": 21,
         "after": 21,
         "such": 21,
         "match": 21,
-        "return": 20,
         "shell": 20,
         "edit": 19,
         "mcp": 19,
+        "set": 19,
         "each": 19,
-        "only": 19,
         "start": 18,
         "reference": 18,
-        "set": 18,
         "check": 18,
+        "only": 18,
         "model": 17,
         "appear": 17,
         "show": 17,
@@ -22600,7 +22616,7 @@
         "fil": 16,
         "decision": 16
       },
-      "word_count": 9052
+      "word_count": 9048
     },
     {
       "filename": "claude-code__how-claude-code-works.md",
@@ -23933,49 +23949,49 @@
         }
       ],
       "terms": {
-        "gateway": 155,
+        "gateway": 152,
         "claude": 97,
-        "code": 75,
-        "credential": 67,
-        "set": 58,
+        "code": 76,
+        "credential": 66,
+        "set": 61,
         "model": 38,
-        "request": 35,
-        "variable": 32,
+        "request": 34,
+        "variable": 30,
         "header": 29,
         "setting": 28,
-        "see": 27,
+        "send": 27,
+        "key": 27,
         "run": 26,
-        "send": 26,
+        "see": 26,
+        "session": 26,
         "block": 26,
-        "session": 25,
-        "key": 25,
-        "url": 23,
+        "url": 24,
         "nam": 23,
+        "variabl": 23,
         "error": 22,
         "tab": 22,
-        "variabl": 22,
         "check": 20,
         "configuration": 19,
+        "shell": 19,
         "file": 18,
-        "one": 18,
-        "shell": 18,
+        "base": 18,
         "doesn": 18,
-        "base": 17,
+        "one": 17,
         "agent": 16,
         "through": 16,
-        "only": 16,
         "provider": 15,
-        "mode": 15,
+        "only": 15,
+        "also": 15,
+        "api": 14,
         "such": 14,
         "show": 14,
+        "mode": 14,
         "platform": 14,
-        "api": 13,
         "path": 13,
         "token": 13,
         "environment": 13,
         "powershell": 13,
         "read": 13,
-        "also": 13,
         "cloud": 13,
         "organization": 12,
         "administrator": 12,
@@ -23984,7 +24000,7 @@
         "add": 12,
         "anthropic": 12
       },
-      "word_count": 5937
+      "word_count": 5970
     },
     {
       "filename": "claude-code__llm-gateway-protocol.md",
@@ -24257,32 +24273,33 @@
         }
       ],
       "terms": {
-        "gateway": 135,
+        "gateway": 136,
         "developer": 66,
-        "claude": 57,
-        "code": 50,
+        "claude": 61,
+        "code": 52,
         "credential": 46,
         "model": 35,
         "key": 34,
-        "provider": 33,
+        "provider": 32,
         "request": 29,
         "setting": 28,
-        "sign": 26,
+        "sign": 28,
         "manag": 24,
+        "each": 23,
         "configuration": 22,
         "through": 22,
-        "each": 22,
+        "one": 20,
         "header": 20,
         "set": 20,
-        "one": 18,
         "session": 17,
+        "send": 16,
         "check": 16,
-        "send": 15,
         "see": 15,
         "name": 15,
         "rout": 15,
         "test": 14,
         "add": 14,
+        "token": 13,
         "run": 13,
         "file": 12,
         "distribute": 12,
@@ -24299,7 +24316,6 @@
         "don": 10,
         "reach": 10,
         "error": 10,
-        "token": 10,
         "tab": 10,
         "instead": 9,
         "cover": 9,
@@ -24308,7 +24324,7 @@
         "table": 9,
         "url": 9
       },
-      "word_count": 4472
+      "word_count": 4534
     },
     {
       "filename": "claude-code__managed-mcp.md",
@@ -24457,7 +24473,7 @@
         "entry": 48,
         "allowlist": 45,
         "block": 44,
-        "only": 39,
+        "only": 38,
         "session": 37,
         "list": 35,
         "mcp": 34,
@@ -24482,23 +24498,23 @@
         "read": 19,
         "check": 19,
         "same": 18,
+        "key": 18,
         "port": 18,
         "http": 17,
+        "doesn": 17,
         "desktop": 17,
         "see": 17,
         "through": 17,
         "sett": 17,
         "policy": 17,
-        "key": 17,
         "url": 17,
-        "doesn": 16,
         "nam": 15,
         "pattern": 14,
         "other": 14,
         "still": 14,
         "path": 14
       },
-      "word_count": 6284
+      "word_count": 6277
     },
     {
       "filename": "claude-code__managed-settings.md",
@@ -24601,58 +24617,58 @@
         }
       ],
       "terms": {
-        "claude": 185,
-        "code": 157,
-        "manag": 147,
-        "setting": 130,
-        "key": 119,
-        "source": 117,
-        "policy": 81,
-        "value": 73,
-        "file": 64,
-        "read": 56,
-        "one": 53,
+        "claude": 182,
+        "code": 154,
+        "manag": 145,
+        "setting": 128,
+        "key": 120,
+        "source": 115,
+        "policy": 79,
+        "value": 72,
+        "file": 65,
+        "read": 55,
+        "one": 54,
+        "set": 52,
         "server": 50,
-        "set": 50,
         "admin": 50,
-        "list": 49,
-        "session": 47,
-        "entry": 44,
-        "every": 43,
-        "only": 39,
+        "list": 48,
+        "session": 45,
+        "entry": 43,
+        "every": 42,
         "invalid": 39,
-        "each": 37,
+        "only": 38,
         "appli": 36,
+        "each": 36,
         "later": 36,
+        "developer": 34,
         "see": 34,
         "mdm": 34,
-        "sourc": 32,
-        "developer": 31,
-        "block": 31,
+        "sourc": 31,
+        "block": 30,
         "machine": 29,
+        "user": 29,
         "any": 29,
-        "user": 28,
         "run": 27,
         "such": 26,
         "enforc": 25,
         "registry": 24,
         "under": 22,
+        "rul": 22,
         "turn": 22,
         "rank": 22,
         "requir": 22,
-        "parent": 22,
         "organization": 21,
-        "lock": 21,
-        "rul": 20,
-        "allowlist": 20,
+        "allowlist": 21,
+        "parent": 21,
+        "lock": 20,
         "until": 19,
         "same": 18,
+        "also": 18,
         "highest": 18,
-        "suppli": 18,
         "fix": 18,
         "combin": 17
       },
-      "word_count": 8057
+      "word_count": 8049
     },
     {
       "filename": "claude-code__mcp.md",
@@ -25262,7 +25278,7 @@
         "background": 11,
         "instead": 10
       },
-      "word_count": 26788
+      "word_count": 26809
     },
     {
       "filename": "claude-code__mcp-quickstart.md",
@@ -25783,58 +25799,58 @@
         }
       ],
       "terms": {
-        "claude": 40,
-        "session": 38,
-        "code": 28,
-        "app": 23,
-        "cloud": 22,
-        "remote": 13,
-        "control": 13,
-        "phone": 12,
-        "see": 11,
+        "claude": 39,
+        "session": 34,
+        "code": 27,
+        "app": 25,
+        "cloud": 16,
+        "remote": 12,
+        "control": 12,
+        "see": 12,
         "model": 11,
         "open": 10,
-        "run": 9,
+        "phone": 9,
         "work": 9,
+        "mobile": 8,
         "start": 8,
         "link": 8,
         "mode": 8,
         "runn": 7,
-        "machine": 7,
+        "run": 7,
         "select": 7,
-        "mobile": 6,
-        "task": 6,
         "plan": 6,
         "local": 6,
         "auto": 6,
+        "task": 5,
         "ios": 5,
         "android": 5,
-        "connect": 5,
-        "default": 5,
+        "machine": 5,
         "repository": 5,
         "need": 5,
         "also": 5,
         "search": 4,
-        "com": 4,
+        "available": 4,
         "project": 4,
         "same": 4,
-        "one": 4,
+        "organization": 4,
         "such": 4,
+        "tab": 4,
         "new": 4,
+        "acces": 4,
         "computer": 4,
-        "github": 4,
+        "connect": 4,
+        "default": 4,
         "terminal": 4,
         "prompt": 4,
         "permission": 4,
         "accept": 4,
         "doesn": 4,
         "http": 3,
+        "com": 3,
         "get": 3,
-        "documentation": 3,
-        "file": 3,
-        "reach": 3
+        "documentation": 3
       },
-      "word_count": 1332
+      "word_count": 1296
     },
     {
       "filename": "claude-code__model-config.md",
@@ -26603,16 +26619,16 @@
         }
       ],
       "terms": {
-        "event": 389,
-        "claude": 314,
+        "event": 388,
+        "claude": 312,
         "code": 287,
-        "session": 230,
+        "session": 229,
         "tool": 190,
         "attribut": 188,
         "set": 153,
         "request": 133,
         "setting": 115,
-        "such": 112,
+        "such": 114,
         "name": 107,
         "call": 104,
         "manag": 89,
@@ -26647,14 +26663,14 @@
         "command": 51,
         "read": 50,
         "mcp": 50,
-        "each": 49,
         "standard": 48,
+        "each": 48,
         "trac": 47,
         "file": 46,
         "environment": 46,
         "count": 45
       },
-      "word_count": 23560
+      "word_count": 23532
     },
     {
       "filename": "claude-code__network-config.md",
@@ -26949,7 +26965,7 @@
         }
       ],
       "terms": {
-        "claude": 61,
+        "claude": 60,
         "code": 57,
         "run": 19,
         "install": 19,
@@ -27000,7 +27016,7 @@
         "com": 4,
         "doc": 4
       },
-      "word_count": 2292
+      "word_count": 2430
     },
     {
       "filename": "claude-code__permission-modes.md",
@@ -27521,9 +27537,9 @@
         }
       ],
       "terms": {
-        "claude": 213,
+        "claude": 212,
         "rule": 175,
-        "code": 155,
+        "code": 154,
         "match": 154,
         "command": 145,
         "tool": 132,
@@ -27533,9 +27549,9 @@
         "path": 91,
         "allow": 82,
         "file": 81,
-        "setting": 80,
         "such": 80,
         "deny": 79,
+        "setting": 79,
         "permission": 76,
         "read": 74,
         "run": 62,
@@ -27550,19 +27566,19 @@
         "work": 49,
         "any": 47,
         "write": 45,
-        "one": 41,
         "directori": 41,
         "fil": 41,
+        "one": 40,
         "repository": 39,
         "add": 39,
         "block": 39,
         "before": 38,
         "without": 37,
         "project": 37,
-        "every": 36,
         "also": 36,
         "still": 35,
         "bash": 35,
+        "every": 35,
         "server": 35,
         "each": 34,
         "pattern": 34,
@@ -27572,7 +27588,7 @@
         "where": 28,
         "cover": 28
       },
-      "word_count": 13065
+      "word_count": 13057
     },
     {
       "filename": "claude-code__platforms.md",
@@ -29615,13 +29631,13 @@
         }
       ],
       "terms": {
-        "plugin": 223,
+        "plugin": 224,
         "claude": 113,
         "code": 91,
         "session": 79,
         "install": 77,
         "load": 73,
-        "marketplace": 63,
+        "marketplace": 64,
         "directory": 50,
         "run": 39,
         "version": 38,
@@ -29632,11 +29648,11 @@
         "one": 33,
         "copy": 31,
         "path": 31,
-        "see": 28,
+        "see": 29,
         "sync": 27,
         "name": 26,
+        "doesn": 24,
         "update": 23,
-        "doesn": 23,
         "only": 23,
         "project": 21,
         "entry": 20,
@@ -29655,18 +29671,18 @@
         "nam": 16,
         "repository": 16,
         "command": 16,
-        "terminal": 16,
         "same": 15,
         "after": 15,
         "organization": 15,
         "list": 15,
         "trust": 15,
+        "terminal": 15,
         "npm": 15,
         "manag": 14,
         "where": 13,
         "also": 13
       },
-      "word_count": 6386
+      "word_count": 6393
     },
     {
       "filename": "claude-code__plugins__manifest-reference.md",
@@ -32930,11 +32946,11 @@
       ],
       "terms": {
         "plugin": 292,
-        "marketplace": 179,
+        "marketplace": 180,
         "install": 162,
-        "claude": 154,
+        "claude": 155,
         "code": 141,
-        "run": 95,
+        "run": 94,
         "add": 83,
         "message": 82,
         "error": 72,
@@ -32963,13 +32979,13 @@
         "before": 37,
         "start": 36,
         "read": 34,
+        "isn": 34,
         "tab": 34,
         "report": 34,
         "same": 34,
-        "isn": 33,
+        "update": 34,
         "repository": 33,
         "check": 33,
-        "update": 33,
         "git": 32,
         "under": 30,
         "skill": 30,
@@ -32980,7 +32996,7 @@
         "set": 28,
         "host": 27
       },
-      "word_count": 14593
+      "word_count": 14613
     },
     {
       "filename": "claude-code__pr-steward.md",
@@ -34195,11 +34211,11 @@
         }
       ],
       "terms": {
-        "session": 246,
+        "session": 245,
         "claude": 214,
-        "code": 166,
-        "remote": 145,
-        "control": 137,
+        "code": 167,
+        "remote": 144,
+        "control": 136,
         "run": 93,
         "start": 71,
         "server": 65,
@@ -34219,9 +34235,9 @@
         "one": 32,
         "requir": 32,
         "setting": 31,
-        "show": 30,
+        "open": 31,
         "new": 30,
-        "open": 30,
+        "show": 29,
         "runn": 28,
         "command": 28,
         "after": 28,
@@ -34246,7 +34262,7 @@
         "desktop": 21,
         "auto": 21
       },
-      "word_count": 9777
+      "word_count": 9768
     },
     {
       "filename": "claude-code__routines.md",
@@ -34389,20 +34405,20 @@
         }
       ],
       "terms": {
-        "task": 184,
+        "task": 186,
         "run": 152,
-        "schedul": 97,
+        "schedul": 98,
         "claude": 85,
         "trigger": 82,
         "open": 50,
         "api": 48,
-        "one": 48,
+        "one": 47,
         "github": 46,
         "session": 46,
         "environment": 40,
         "add": 35,
-        "start": 35,
-        "connector": 33,
+        "connector": 34,
+        "start": 34,
         "click": 33,
         "cloud": 32,
         "token": 32,
@@ -34420,27 +34436,27 @@
         "each": 27,
         "off": 26,
         "schedule": 25,
+        "organization": 25,
         "time": 25,
         "event": 24,
         "limit": 24,
-        "organization": 24,
         "turn": 21,
         "request": 21,
         "cli": 20,
+        "need": 19,
         "usage": 19,
-        "need": 18,
+        "ask": 18,
         "next": 18,
         "such": 17,
         "web": 17,
-        "ask": 17,
+        "instead": 16,
         "change": 16,
         "setting": 16,
         "chang": 16,
         "account": 16,
-        "branch": 16,
-        "detail": 16
+        "branch": 16
       },
-      "word_count": 7334
+      "word_count": 7355
     },
     {
       "filename": "claude-code__sandbox-admin-config.md",
@@ -34554,7 +34570,7 @@
         "network": 5,
         "loosen": 5
       },
-      "word_count": 1767
+      "word_count": 1769
     },
     {
       "filename": "claude-code__sandbox-environments.md",
@@ -36837,23 +36853,23 @@
         }
       ],
       "terms": {
-        "session": 112,
+        "session": 110,
         "runner": 85,
         "host": 56,
         "environment": 43,
-        "claude": 37,
+        "claude": 38,
         "self": 37,
         "proxy": 34,
         "anthropic": 31,
         "agent": 26,
         "start": 25,
         "network": 23,
-        "code": 21,
+        "code": 22,
         "run": 20,
         "git": 19,
         "owner": 19,
-        "cloud": 15,
         "poll": 15,
+        "cloud": 14,
         "each": 14,
         "request": 14,
         "control": 13,
@@ -36888,7 +36904,7 @@
         "reach": 7,
         "stream": 7
       },
-      "word_count": 3007
+      "word_count": 2998
     },
     {
       "filename": "claude-code__self-hosted-environments-configuration.md",
@@ -37081,7 +37097,7 @@
       "terms": {
         "session": 372,
         "runner": 262,
-        "hook": 219,
+        "hook": 218,
         "claude": 104,
         "code": 77,
         "set": 70,
@@ -37130,7 +37146,7 @@
         "instead": 27,
         "token": 27
       },
-      "word_count": 14984
+      "word_count": 14986
     },
     {
       "filename": "claude-code__self-hosted-environments-deploy.md",
@@ -37401,27 +37417,27 @@
         }
       ],
       "terms": {
-        "runner": 601,
-        "session": 494,
-        "git": 188,
+        "runner": 600,
+        "session": 487,
+        "git": 187,
         "host": 157,
         "start": 148,
-        "run": 116,
+        "run": 114,
         "proxy": 113,
         "claude": 106,
         "one": 105,
         "environment": 92,
         "set": 92,
         "anthropic": 90,
-        "each": 81,
+        "each": 80,
         "hook": 77,
         "log": 77,
-        "keep": 74,
+        "keep": 72,
         "repository": 72,
-        "own": 70,
+        "own": 71,
         "check": 69,
         "before": 66,
-        "fail": 65,
+        "fail": 66,
         "code": 63,
         "line": 63,
         "clone": 62,
@@ -37429,30 +37445,30 @@
         "exit": 60,
         "github": 59,
         "file": 58,
-        "credential": 58,
+        "credential": 57,
+        "such": 54,
         "doesn": 54,
-        "such": 53,
-        "see": 52,
         "restart": 52,
+        "see": 51,
         "limit": 51,
         "push": 48,
         "read": 48,
         "turn": 48,
         "default": 47,
+        "after": 46,
         "without": 46,
-        "after": 45,
         "work": 44,
         "proces": 42,
-        "every": 42,
         "image": 41,
         "reach": 41,
+        "every": 41,
         "only": 41,
         "flag": 41,
-        "need": 40,
         "any": 40,
-        "wait": 40
+        "wait": 40,
+        "need": 39
       },
-      "word_count": 19841
+      "word_count": 19785
     },
     {
       "filename": "claude-code__self-hosted-environments-identity.md",
@@ -38053,7 +38069,7 @@
       "terms": {
         "setting": 216,
         "claude": 140,
-        "manag": 127,
+        "manag": 126,
         "code": 107,
         "server": 71,
         "fetch": 67,
@@ -38061,7 +38077,7 @@
         "session": 64,
         "organization": 58,
         "key": 52,
-        "user": 46,
+        "user": 45,
         "approval": 40,
         "cach": 40,
         "set": 38,
@@ -38070,10 +38086,10 @@
         "endpoint": 36,
         "appli": 34,
         "dialog": 31,
+        "apply": 30,
         "doesn": 30,
         "source": 30,
         "deliver": 29,
-        "apply": 29,
         "policy": 28,
         "value": 28,
         "startup": 27,
@@ -38102,7 +38118,7 @@
         "start": 18,
         "mdm": 17
       },
-      "word_count": 7170
+      "word_count": 7167
     },
     {
       "filename": "claude-code__sessions.md",
@@ -38394,55 +38410,55 @@
         "claude": 128,
         "setting": 125,
         "code": 115,
-        "file": 114,
+        "file": 115,
         "manag": 81,
-        "key": 72,
+        "key": 73,
         "session": 70,
-        "project": 56,
+        "project": 55,
         "set": 52,
-        "one": 37,
-        "value": 34,
+        "one": 36,
+        "value": 33,
         "fil": 29,
         "change": 29,
         "appli": 28,
         "see": 28,
-        "repository": 26,
         "run": 25,
+        "read": 25,
         "source": 25,
+        "repository": 25,
         "local": 25,
-        "read": 24,
         "list": 23,
         "start": 22,
+        "such": 21,
         "sett": 21,
-        "such": 20,
         "user": 20,
         "organization": 19,
         "permission": 19,
         "honor": 19,
+        "rul": 18,
         "cloud": 18,
         "only": 18,
         "any": 18,
-        "rul": 17,
         "scope": 16,
         "environment": 16,
         "model": 15,
         "each": 15,
         "doesn": 15,
+        "apply": 15,
         "even": 15,
         "every": 14,
         "same": 14,
+        "own": 14,
         "don": 14,
-        "apply": 14,
         "without": 13,
         "ask": 13,
-        "own": 13,
         "shar": 13,
         "precedence": 12,
         "json": 12,
         "machine": 12,
         "keep": 12
       },
-      "word_count": 5743
+      "word_count": 5744
     },
     {
       "filename": "claude-code__settings-example.md",
@@ -38470,8 +38486,8 @@
       ],
       "terms": {
         "file": 27,
-        "setting": 21,
-        "key": 17,
+        "setting": 22,
+        "key": 18,
         "each": 14,
         "one": 12,
         "claude": 11,
@@ -38485,6 +38501,8 @@
         "organization": 6,
         "copy": 6,
         "repository": 6,
+        "rul": 6,
+        "developer": 5,
         "example": 5,
         "want": 5,
         "save": 5,
@@ -38494,7 +38512,6 @@
         "session": 5,
         "search": 4,
         "com": 4,
-        "developer": 4,
         "fil": 4,
         "team": 4,
         "valu": 4,
@@ -38503,9 +38520,9 @@
         "doe": 4,
         "above": 4,
         "accept": 4,
+        "appli": 4,
         "other": 4,
         "hook": 4,
-        "rul": 4,
         "command": 4,
         "server": 4,
         "deploy": 4,
@@ -38514,13 +38531,12 @@
         "committ": 3,
         "where": 3,
         "like": 3,
-        "appli": 3,
         "valid": 3,
         "delete": 3,
         "don": 3,
         "here": 3
       },
-      "word_count": 2086
+      "word_count": 2098
     },
     {
       "filename": "claude-code__settings-reference.md",
@@ -38799,6 +38815,10 @@
         },
         {
           "text": "`sandbox.filesystem.allowRead`",
+          "level": 3
+        },
+        {
+          "text": "`sandbox.filesystem.ask`",
           "level": 3
         },
         {
@@ -39307,58 +39327,58 @@
         }
       ],
       "terms": {
-        "claude": 687,
+        "claude": 689,
         "code": 558,
-        "setting": 490,
-        "file": 330,
-        "manag": 302,
-        "session": 267,
-        "sandbox": 254,
-        "default": 250,
+        "setting": 493,
+        "file": 332,
+        "manag": 301,
+        "session": 270,
+        "sandbox": 264,
+        "default": 252,
         "json": 238,
+        "command": 238,
         "set": 238,
-        "command": 231,
-        "key": 220,
+        "key": 223,
         "model": 215,
-        "any": 212,
-        "turn": 175,
-        "type": 166,
-        "scope": 161,
-        "one": 158,
-        "run": 144,
-        "only": 140,
-        "such": 137,
+        "any": 213,
+        "turn": 176,
+        "type": 168,
+        "scope": 162,
+        "one": 159,
+        "run": 145,
+        "such": 139,
+        "only": 138,
         "theme": 132,
         "mode": 131,
+        "user": 128,
         "off": 127,
-        "user": 125,
+        "block": 121,
         "null": 119,
-        "unset": 115,
-        "block": 112,
-        "each": 108,
-        "list": 106,
+        "unset": 116,
+        "path": 113,
+        "list": 110,
+        "each": 109,
         "every": 106,
-        "see": 103,
-        "tool": 101,
-        "path": 101,
+        "see": 105,
+        "tool": 103,
         "hook": 99,
-        "prompt": 94,
-        "permission": 93,
-        "project": 93,
-        "read": 90,
+        "permission": 97,
+        "read": 95,
+        "prompt": 95,
+        "project": 95,
+        "fil": 90,
         "terminal": 90,
         "plugin": 88,
-        "fil": 87,
-        "add": 85,
-        "entry": 80,
-        "start": 74,
-        "directory": 74,
+        "add": 86,
+        "entry": 84,
+        "directory": 76,
+        "start": 75,
+        "allow": 75,
+        "local": 74,
         "boolean": 74,
-        "keep": 72,
-        "show": 72,
-        "local": 72
+        "show": 73
       },
-      "word_count": 59826
+      "word_count": 60263
     },
     {
       "filename": "claude-code__setup.md",
@@ -41351,24 +41371,24 @@
         }
       ],
       "terms": {
-        "claude": 216,
+        "claude": 218,
         "tool": 174,
         "code": 113,
         "command": 98,
-        "session": 80,
+        "session": 84,
         "run": 56,
         "file": 52,
         "subagent": 49,
         "set": 45,
-        "read": 43,
+        "read": 44,
         "see": 42,
         "bash": 42,
         "match": 40,
+        "list": 38,
         "background": 38,
-        "list": 37,
+        "only": 37,
         "agent": 36,
         "permission": 36,
-        "only": 34,
         "rule": 33,
         "powershell": 33,
         "start": 32,
@@ -41378,18 +41398,19 @@
         "task": 29,
         "such": 29,
         "hook": 28,
+        "search": 27,
         "behavior": 27,
         "rul": 27,
         "call": 27,
         "limit": 27,
         "fil": 27,
-        "search": 26,
         "available": 25,
         "watch": 25,
         "end": 25,
+        "result": 24,
         "deny": 24,
-        "result": 23,
         "before": 23,
+        "cloud": 23,
         "instead": 22,
         "server": 22,
         "edit": 22,
@@ -41397,12 +41418,11 @@
         "prompt": 21,
         "pattern": 21,
         "output": 21,
+        "webfetch": 21,
         "mode": 20,
-        "also": 20,
-        "webfetch": 20,
-        "window": 19
+        "also": 20
       },
-      "word_count": 12273
+      "word_count": 12331
     },
     {
       "filename": "claude-code__troubleshoot-install.md",
@@ -42505,27 +42525,27 @@
         }
       ],
       "terms": {
+        "claude": 88,
         "code": 87,
-        "claude": 87,
         "session": 46,
         "open": 37,
         "command": 35,
         "prompt": 33,
         "extension": 32,
+        "sett": 30,
         "setting": 29,
-        "sett": 29,
-        "new": 27,
+        "new": 28,
+        "window": 25,
         "conversation": 25,
-        "window": 24,
         "chat": 23,
         "tab": 23,
         "panel": 20,
         "add": 19,
         "change": 18,
+        "requir": 18,
         "cli": 17,
         "off": 17,
         "run": 17,
-        "requir": 17,
         "shortcut": 16,
         "later": 16,
         "terminal": 16,
@@ -42536,10 +42556,10 @@
         "turn": 14,
         "box": 14,
         "set": 13,
+        "look": 13,
         "show": 13,
         "ide": 13,
         "permission": 12,
-        "look": 12,
         "linux": 11,
         "select": 11,
         "start": 11,
@@ -42556,7 +42576,7 @@
         "message": 9,
         "mode": 9
       },
-      "word_count": 4925
+      "word_count": 4961
     },
     {
       "filename": "claude-code__vs-code-troubleshooting.md",
@@ -191293,17 +191313,17 @@
         "key": 28,
         "account": 27,
         "terraform": 26,
+        "api": 25,
         "version": 25,
-        "api": 24,
         "service": 23,
         "federation": 22,
         "rule": 22,
         "resource": 21,
         "only": 21,
         "one": 21,
-        "claude": 18,
+        "claude": 19,
+        "block": 18,
         "chang": 18,
-        "block": 17,
         "manag": 17,
         "skill": 17,
         "each": 16,
@@ -191332,10 +191352,10 @@
         "error": 10,
         "login": 10,
         "token": 10,
-        "also": 10,
-        "change": 10
+        "admin": 10,
+        "also": 10
       },
-      "word_count": 3669
+      "word_count": 3673
     },
     {
       "filename": "docs__en__cli-sdks-libraries__sdks__terraform__operations.md",
@@ -192132,13 +192152,13 @@
       ],
       "terms": {
         "acces": 86,
-        "transparency": 65,
+        "transparency": 66,
         "event": 62,
         "content": 47,
-        "claude": 44,
         "api": 43,
-        "anthropic": 42,
-        "cover": 31,
+        "claude": 42,
+        "anthropic": 41,
+        "cover": 30,
         "key": 29,
         "organization": 28,
         "feed": 27,
@@ -192152,7 +192172,7 @@
         "doe": 17,
         "platform": 16,
         "human": 16,
-        "log": 15,
+        "log": 16,
         "only": 14,
         "customer": 14,
         "title": 13,
@@ -192166,13 +192186,13 @@
         "view": 10,
         "process": 10,
         "step": 10,
-        "after": 9,
         "read": 9,
         "google": 9,
         "cloud": 9,
         "attach": 9,
         "visible": 8,
         "generate": 8,
+        "after": 8,
         "preserv": 8,
         "written": 8,
         "enabl": 7,
@@ -192182,7 +192202,7 @@
         "under": 7,
         "code": 7
       },
-      "word_count": 3097
+      "word_count": 3088
     },
     {
       "filename": "docs__en__manage-claude__access-transparency-log.md",
@@ -193436,195 +193456,949 @@
       "url": "https://platform.claude.com/docs/en/manage-claude/claude-tag-api",
       "headings": [
         {
-          "text": "Endpoints",
+          "text": "When to use the Claude Tag API",
           "level": 2
         },
         {
-          "text": "Prerequisites",
+          "text": "How the Claude Tag API works",
           "level": 2
         },
         {
-          "text": "Quick start",
+          "text": "Before you begin",
           "level": 2
         },
         {
-          "text": "Scopes",
+          "text": "Basic usage",
           "level": 2
         },
         {
-          "text": "Key concepts",
+          "text": "Considerations",
           "level": 2
         },
         {
-          "text": "Names on this page and in claude.ai",
+          "text": "Availability",
+          "level": 2
+        },
+        {
+          "text": "More on the Claude Tag API",
+          "level": 2
+        },
+        {
+          "text": "Reference",
+          "level": 2
+        }
+      ],
+      "terms": {
+        "claude": 79,
+        "tag": 41,
+        "api": 28,
+        "channel": 26,
+        "card": 20,
+        "com": 14,
+        "title": 13,
+        "setting": 13,
+        "slack": 13,
+        "http": 11,
+        "platform": 11,
+        "doc": 11,
+        "manage": 11,
+        "workspace": 10,
+        "icon": 10,
+        "href": 10,
+        "change": 8,
+        "each": 7,
+        "rul": 7,
+        "enterprise": 6,
+        "organization": 6,
+        "only": 6,
+        "send": 6,
+        "step": 6,
+        "look": 6,
+        "limit": 6,
+        "audit": 5,
+        "beta": 5,
+        "bundle": 5,
+        "set": 5,
+        "request": 5,
+        "instruction": 4,
+        "keep": 4,
+        "sett": 4,
+        "key": 4,
+        "codegroup": 4,
+        "cardgroup": 4,
+        "workspac": 3,
+        "control": 3,
+        "acces": 3,
+        "work": 3,
+        "own": 3,
+        "want": 3,
+        "give": 3,
+        "tool": 3,
+        "inheritance": 3,
+        "chang": 3,
+        "read": 3,
+        "list": 3,
+        "stor": 3
+      },
+      "word_count": 1571
+    },
+    {
+      "filename": "docs__en__manage-claude__claude-tag-api__activity-feed-events.md",
+      "id": "docs/en/manage-claude/claude-tag-api/activity-feed-events",
+      "title": "Activity Feed events",
+      "category": "core_documentation",
+      "url": "https://platform.claude.com/docs/en/manage-claude/claude-tag-api/activity-feed-events",
+      "headings": [
+        {
+          "text": "When a change is recorded",
+          "level": 2
+        },
+        {
+          "text": "Event types",
+          "level": 2
+        },
+        {
+          "text": "IDs in events",
+          "level": 2
+        },
+        {
+          "text": "Setting changes",
+          "level": 2
+        },
+        {
+          "text": "The `is_virtual` name",
           "level": 3
         },
         {
-          "text": "Set-up channels and workspaces",
+          "text": "Bundle changes",
+          "level": 2
+        },
+        {
+          "text": "Repository changes",
           "level": 3
         },
         {
-          "text": "IDs",
+          "text": "Plugin changes",
+          "level": 3
+        }
+      ],
+      "terms": {
+        "event": 23,
+        "claude": 18,
+        "chang": 15,
+        "channel": 14,
+        "bundle": 13,
+        "api": 12,
+        "list": 12,
+        "tag": 11,
+        "record": 11,
+        "change": 10,
+        "plugin": 10,
+        "ids": 9,
+        "feed": 8,
+        "request": 8,
+        "repositori": 8,
+        "workspace": 8,
+        "read": 6,
+        "field": 6,
+        "organization": 6,
+        "slack": 6,
+        "set": 6,
+        "hold": 6,
+        "activity": 5,
+        "only": 5,
+        "stor": 5,
+        "agent": 5,
+        "sett": 5,
+        "remov": 5,
+        "name": 5,
+        "might": 4,
+        "nam": 4,
+        "also": 4,
+        "one": 4,
+        "each": 4,
+        "setting": 4,
+        "acces": 4,
+        "enterprise": 3,
+        "made": 3,
+        "compliance": 3,
+        "before": 3,
+        "first": 3,
+        "return": 3,
+        "repository": 3,
+        "empty": 3,
+        "check": 3,
+        "attach": 3,
+        "detach": 3,
+        "instruction": 3,
+        "both": 3,
+        "key": 3
+      },
+      "word_count": 999
+    },
+    {
+      "filename": "docs__en__manage-claude__claude-tag-api__audit.md",
+      "id": "docs/en/manage-claude/claude-tag-api/audit",
+      "title": "Audit settings",
+      "category": "core_documentation",
+      "url": "https://platform.claude.com/docs/en/manage-claude/claude-tag-api/audit",
+      "headings": [
+        {
+          "text": "When to audit Claude Tag settings",
+          "level": 2
+        },
+        {
+          "text": "Read what applies in a channel",
+          "level": 2
+        },
+        {
+          "text": "See where a Bundle is attached",
+          "level": 2
+        },
+        {
+          "text": "Audit every channel",
+          "level": 2
+        },
+        {
+          "text": "Considerations",
+          "level": 2
+        },
+        {
+          "text": "Reference",
+          "level": 2
+        }
+      ],
+      "terms": {
+        "claude": 43,
+        "channel": 34,
+        "tag": 21,
+        "list": 16,
+        "api": 14,
+        "workspace": 14,
+        "each": 10,
+        "slack": 10,
+        "setting": 9,
+        "set": 9,
+        "where": 8,
+        "card": 8,
+        "audit": 7,
+        "com": 7,
+        "bundl": 7,
+        "check": 7,
+        "also": 7,
+        "grid": 7,
+        "attach": 6,
+        "bundle": 6,
+        "target": 6,
+        "title": 5,
+        "http": 5,
+        "platform": 5,
+        "doc": 5,
+        "enterprise": 5,
+        "organization": 5,
+        "only": 5,
+        "default": 5,
+        "valu": 5,
+        "acces": 5,
+        "one": 5,
+        "read": 5,
+        "workspac": 5,
+        "rul": 5,
+        "manage": 4,
+        "policy": 4,
+        "every": 4,
+        "sett": 4,
+        "codegroup": 4,
+        "aren": 4,
+        "icon": 4,
+        "href": 4,
+        "look": 4,
+        "limit": 4,
+        "see": 3,
+        "apply": 3,
+        "beta": 3,
+        "level": 3,
+        "value": 3
+      },
+      "word_count": 1344
+    },
+    {
+      "filename": "docs__en__manage-claude__claude-tag-api__bundle-rules-and-limits.md",
+      "id": "docs/en/manage-claude/claude-tag-api/bundle-rules-and-limits",
+      "title": "Bundle rules and limits",
+      "category": "core_documentation",
+      "url": "https://platform.claude.com/docs/en/manage-claude/claude-tag-api/bundle-rules-and-limits",
+      "headings": [
+        {
+          "text": "Bundle object",
+          "level": 2
+        },
+        {
+          "text": "Bundle attachments",
+          "level": 2
+        },
+        {
+          "text": "Bundle instructions",
+          "level": 2
+        },
+        {
+          "text": "Repository entries",
+          "level": 2
+        },
+        {
+          "text": "Connected GitHub organizations",
           "level": 3
         },
         {
-          "text": "Settings",
+          "text": "Repository entry forms",
           "level": 3
         },
         {
-          "text": "Reply mode",
+          "text": "Repository reads",
           "level": 3
         },
         {
-          "text": "Stored and inherited values",
+          "text": "Repository updates",
           "level": 3
         },
         {
-          "text": "Changing settings",
+          "text": "Access that a removal leaves",
           "level": 3
         },
         {
-          "text": "Read-only mode",
+          "text": "Access the lists leave out",
+          "level": 3
+        },
+        {
+          "text": "Renamed repositories",
+          "level": 2
+        },
+        {
+          "text": "Stored names",
+          "level": 3
+        },
+        {
+          "text": "When another repository takes the name",
+          "level": 3
+        },
+        {
+          "text": "When a former name is accepted",
+          "level": 3
+        },
+        {
+          "text": "Plugin entries",
+          "level": 2
+        },
+        {
+          "text": "Plugin reads",
+          "level": 3
+        },
+        {
+          "text": "Plugin updates",
+          "level": 3
+        },
+        {
+          "text": "Conditions for adding plugins",
+          "level": 3
+        },
+        {
+          "text": "Removed plugins",
+          "level": 3
+        },
+        {
+          "text": "Bundle limits",
+          "level": 2
+        },
+        {
+          "text": "Repository limits",
+          "level": 3
+        },
+        {
+          "text": "Plugin limits",
+          "level": 3
+        },
+        {
+          "text": "Bundles that the API can\u2019t change",
+          "level": 2
+        },
+        {
+          "text": "The on-call Bundle",
+          "level": 3
+        },
+        {
+          "text": "Bundles with an unsupported attachment",
+          "level": 3
+        },
+        {
+          "text": "Bundles that Claude Tag manages",
+          "level": 3
+        },
+        {
+          "text": "Who can change a Bundle in claude.ai",
+          "level": 3
+        },
+        {
+          "text": "Organizations with restricted changes",
+          "level": 2
+        }
+      ],
+      "terms": {
+        "list": 61,
+        "bundle": 59,
+        "plugin": 50,
+        "organization": 39,
+        "claude": 38,
+        "repository": 36,
+        "github": 33,
+        "acces": 32,
+        "add": 31,
+        "request": 29,
+        "only": 25,
+        "name": 24,
+        "one": 24,
+        "return": 23,
+        "read": 21,
+        "send": 19,
+        "chang": 18,
+        "channel": 17,
+        "api": 16,
+        "write": 16,
+        "limit": 15,
+        "repositori": 15,
+        "hold": 15,
+        "both": 15,
+        "entri": 14,
+        "entry": 14,
+        "tag": 13,
+        "instruction": 13,
+        "bundl": 13,
+        "doesn": 13,
+        "change": 12,
+        "stor": 12,
+        "remov": 12,
+        "clear": 11,
+        "update": 10,
+        "such": 10,
+        "session": 10,
+        "keep": 10,
+        "target": 9,
+        "own": 9,
+        "same": 9,
+        "rul": 8,
+        "workspace": 8,
+        "character": 8,
+        "app": 8,
+        "renam": 8,
+        "any": 8,
+        "back": 8,
+        "grant": 7,
+        "attach": 7
+      },
+      "word_count": 3233
+    },
+    {
+      "filename": "docs__en__manage-claude__claude-tag-api__bundles.md",
+      "id": "docs/en/manage-claude/claude-tag-api/bundles",
+      "title": "Bundles",
+      "category": "core_documentation",
+      "url": "https://platform.claude.com/docs/en/manage-claude/claude-tag-api/bundles",
+      "headings": [
+        {
+          "text": "When to use Bundles",
+          "level": 2
+        },
+        {
+          "text": "How Bundles work",
+          "level": 2
+        },
+        {
+          "text": "Before you begin",
+          "level": 2
+        },
+        {
+          "text": "Find a Bundle",
+          "level": 2
+        },
+        {
+          "text": "Attach a Bundle",
+          "level": 2
+        },
+        {
+          "text": "Change a Bundle\u2019s instructions",
+          "level": 2
+        },
+        {
+          "text": "Detach a Bundle",
+          "level": 2
+        },
+        {
+          "text": "Considerations",
+          "level": 2
+        },
+        {
+          "text": "Reference",
+          "level": 2
+        }
+      ],
+      "terms": {
+        "bundle": 35,
+        "claude": 34,
+        "channel": 24,
+        "tag": 16,
+        "attach": 16,
+        "workspace": 16,
+        "bundl": 14,
+        "api": 12,
+        "codegroup": 12,
+        "instruction": 11,
+        "change": 10,
+        "one": 8,
+        "target": 8,
+        "detach": 7,
+        "attachment": 7,
+        "slack": 6,
+        "only": 6,
+        "acces": 6,
+        "send": 6,
+        "card": 6,
+        "set": 5,
+        "need": 5,
+        "get": 5,
+        "rul": 5,
+        "title": 4,
+        "http": 4,
+        "platform": 4,
+        "com": 4,
+        "doc": 4,
+        "manage": 4,
+        "find": 4,
+        "organization": 4,
+        "tool": 4,
+        "also": 4,
+        "follow": 4,
+        "chang": 4,
+        "list": 4,
+        "session": 4,
+        "text": 4,
+        "workspac": 3,
+        "beta": 3,
+        "plugin": 3,
+        "same": 3,
+        "update": 3,
+        "call": 3,
+        "read": 3,
+        "response": 3,
+        "runn": 3,
+        "where": 3,
+        "shar": 3
+      },
+      "word_count": 2298
+    },
+    {
+      "filename": "docs__en__manage-claude__claude-tag-api__channel-rules.md",
+      "id": "docs/en/manage-claude/claude-tag-api/channel-rules",
+      "title": "Channel and workspace rules",
+      "category": "core_documentation",
+      "url": "https://platform.claude.com/docs/en/manage-claude/claude-tag-api/channel-rules",
+      "headings": [
+        {
+          "text": "Setup and ownership",
+          "level": 2
+        },
+        {
+          "text": "Workspace setup",
+          "level": 3
+        },
+        {
+          "text": "Channel setup",
+          "level": 3
+        },
+        {
+          "text": "Lookups by Slack ID",
+          "level": 2
+        },
+        {
+          "text": "Channel object",
+          "level": 2
+        },
+        {
+          "text": "When `updated_at` moves",
+          "level": 3
+        },
+        {
+          "text": "Workspace object",
+          "level": 2
+        },
+        {
+          "text": "When an ID changes",
+          "level": 2
+        },
+        {
+          "text": "Channel removal rules",
+          "level": 2
+        },
+        {
+          "text": "Channel reset",
+          "level": 3
+        },
+        {
+          "text": "Enterprise Grid",
+          "level": 2
+        },
+        {
+          "text": "Workspaces that aren\u2019t set up",
+          "level": 3
+        },
+        {
+          "text": "Channels stored under the Grid\u2019s ID",
+          "level": 3
+        },
+        {
+          "text": "Settings stored on a Grid",
           "level": 3
         },
         {
           "text": "Group direct messages",
-          "level": 3
-        },
+          "level": 2
+        }
+      ],
+      "terms": {
+        "channel": 60,
+        "claude": 35,
+        "set": 28,
+        "workspace": 27,
+        "slack": 26,
+        "grid": 20,
+        "api": 16,
+        "request": 15,
+        "setting": 13,
+        "own": 13,
+        "one": 12,
+        "stor": 12,
+        "list": 11,
+        "tag": 10,
+        "organization": 10,
+        "return": 10,
+        "workspac": 8,
+        "setup": 8,
+        "sett": 8,
+        "read": 8,
+        "bundle": 8,
+        "object": 7,
+        "chang": 7,
+        "enterprise": 7,
+        "only": 7,
+        "java": 7,
+        "php": 7,
+        "csharp": 7,
+        "group": 6,
+        "owner": 6,
+        "isn": 6,
+        "under": 6,
+        "removal": 5,
+        "direct": 5,
+        "hold": 5,
+        "person": 5,
+        "ids": 5,
+        "send": 5,
+        "see": 5,
+        "again": 5,
+        "attach": 5,
+        "mode": 5,
+        "off": 5,
+        "rul": 4,
+        "lookup": 4,
+        "doe": 4,
+        "connect": 4,
+        "while": 4,
+        "first": 4,
+        "other": 4
+      },
+      "word_count": 1860
+    },
+    {
+      "filename": "docs__en__manage-claude__claude-tag-api__read-only-mode.md",
+      "id": "docs/en/manage-claude/claude-tag-api/read-only-mode",
+      "title": "Read-only mode",
+      "category": "core_documentation",
+      "url": "https://platform.claude.com/docs/en/manage-claude/claude-tag-api/read-only-mode",
+      "headings": [
         {
-          "text": "Example workflows",
+          "text": "When to use read-only mode",
           "level": 2
         },
         {
-          "text": "Turn Claude on only in approved channels",
-          "level": 3
-        },
-        {
-          "text": "Keep configuration in version control",
-          "level": 3
-        },
-        {
-          "text": "Manage settings with Terraform",
-          "level": 3
-        },
-        {
-          "text": "Manage a channel",
-          "level": 4
-        },
-        {
-          "text": "What Terraform clears",
-          "level": 4
-        },
-        {
-          "text": "Manage a workspace",
-          "level": 4
-        },
-        {
-          "text": "Import a channel or workspace",
-          "level": 4
-        },
-        {
-          "text": "Stop managing or remove a channel",
-          "level": 4
-        },
-        {
-          "text": "Terraform resources and data sources",
-          "level": 4
-        },
-        {
-          "text": "Audit what applies everywhere",
-          "level": 3
-        },
-        {
-          "text": "Slack channels",
+          "text": "How read-only mode works",
           "level": 2
         },
         {
-          "text": "Set up a channel",
-          "level": 3
-        },
-        {
-          "text": "List channels",
-          "level": 3
-        },
-        {
-          "text": "Find a channel by its Slack IDs",
-          "level": 3
-        },
-        {
-          "text": "Get a channel",
-          "level": 3
-        },
-        {
-          "text": "Read what applies in a channel",
-          "level": 3
-        },
-        {
-          "text": "Update a channel",
-          "level": 3
-        },
-        {
-          "text": "Remove a channel",
-          "level": 3
-        },
-        {
-          "text": "Slack workspaces",
+          "text": "Turn on read-only mode",
           "level": 2
         },
         {
-          "text": "List workspaces",
-          "level": 3
-        },
-        {
-          "text": "Get a workspace",
-          "level": 3
-        },
-        {
-          "text": "Update a workspace",
-          "level": 3
-        },
-        {
-          "text": "Bundles",
+          "text": "Considerations",
           "level": 2
         },
         {
-          "text": "List Bundles",
-          "level": 3
-        },
+          "text": "Reference",
+          "level": 2
+        }
+      ],
+      "terms": {
+        "claude": 35,
+        "mode": 21,
+        "read": 18,
+        "only": 18,
+        "tag": 13,
+        "chang": 10,
+        "api": 9,
+        "turn": 8,
+        "pipeline": 7,
+        "sett": 6,
+        "off": 6,
+        "slack": 5,
+        "owner": 5,
+        "organization": 4,
+        "limit": 4,
+        "set": 4,
+        "people": 4,
+        "refus": 4,
+        "valu": 4,
+        "card": 4,
+        "title": 3,
+        "http": 3,
+        "platform": 3,
+        "com": 3,
+        "doc": 3,
+        "manage": 3,
+        "manual": 3,
+        "setting": 3,
+        "terraform": 3,
+        "person": 3,
+        "change": 3,
+        "such": 3,
+        "rul": 3,
+        "bundle": 3,
+        "endpoint": 3,
+        "some": 3,
+        "beta": 2,
+        "channel": 2,
+        "while": 2,
+        "until": 2,
+        "acces": 2,
+        "repositori": 2,
+        "disconnect": 2,
+        "workspace": 2,
+        "still": 2,
+        "allow": 2,
+        "each": 2,
+        "cardgroup": 2,
+        "icon": 2,
+        "href": 2
+      },
+      "word_count": 444
+    },
+    {
+      "filename": "docs__en__manage-claude__claude-tag-api__read-only-mode-rules.md",
+      "id": "docs/en/manage-claude/claude-tag-api/read-only-mode-rules",
+      "title": "Read-only mode rules",
+      "category": "core_documentation",
+      "url": "https://platform.claude.com/docs/en/manage-claude/claude-tag-api/read-only-mode-rules",
+      "headings": [
         {
-          "text": "Get a Bundle",
-          "level": 3
-        },
-        {
-          "text": "Update a Bundle",
-          "level": 3
-        },
-        {
-          "text": "Bundle targets",
+          "text": "Setting changes",
           "level": 2
         },
         {
-          "text": "List a Bundle\u2019s targets",
-          "level": 3
-        },
-        {
-          "text": "Attach a Bundle",
-          "level": 3
-        },
-        {
-          "text": "Get a Bundle target",
-          "level": 3
-        },
-        {
-          "text": "Detach a Bundle",
-          "level": 3
-        },
-        {
-          "text": "Unrecognized values",
+          "text": "Channel changes",
           "level": 2
         },
         {
-          "text": "Rate limiting",
+          "text": "Actions that still set up a channel",
+          "level": 3
+        },
+        {
+          "text": "Workspace changes",
+          "level": 2
+        },
+        {
+          "text": "Bundle changes",
+          "level": 2
+        },
+        {
+          "text": "What a Bundle holds",
+          "level": 3
+        },
+        {
+          "text": "Where a Bundle is attached",
+          "level": 3
+        },
+        {
+          "text": "Changes that the API can\u2019t make either",
+          "level": 2
+        }
+      ],
+      "terms": {
+        "claude": 32,
+        "channel": 24,
+        "refus": 15,
+        "bundle": 15,
+        "allow": 14,
+        "tag": 12,
+        "slack": 12,
+        "chang": 11,
+        "change": 11,
+        "mode": 10,
+        "workspace": 10,
+        "sett": 9,
+        "only": 8,
+        "api": 8,
+        "organization": 8,
+        "read": 7,
+        "rul": 7,
+        "people": 7,
+        "attach": 7,
+        "grid": 6,
+        "one": 5,
+        "owner": 5,
+        "set": 5,
+        "off": 5,
+        "group": 5,
+        "direct": 5,
+        "result": 5,
+        "while": 4,
+        "make": 4,
+        "message": 4,
+        "add": 4,
+        "hold": 4,
+        "apply": 3,
+        "cover": 3,
+        "default": 3,
+        "unles": 3,
+        "using": 3,
+        "doesn": 3,
+        "other": 3,
+        "remov": 3,
+        "first": 3,
+        "disconnect": 3,
+        "detach": 3,
+        "manage": 2,
+        "beta": 2,
+        "available": 2,
+        "enterprise": 2,
+        "even": 2,
+        "replace": 2,
+        "through": 2
+      },
+      "word_count": 798
+    },
+    {
+      "filename": "docs__en__manage-claude__claude-tag-api__remove-a-channel.md",
+      "id": "docs/en/manage-claude/claude-tag-api/remove-a-channel",
+      "title": "Remove a channel",
+      "category": "core_documentation",
+      "url": "https://platform.claude.com/docs/en/manage-claude/claude-tag-api/remove-a-channel",
+      "headings": [
+        {
+          "text": "When to remove a channel",
+          "level": 2
+        },
+        {
+          "text": "How channel removal works",
+          "level": 2
+        },
+        {
+          "text": "Basic usage",
+          "level": 2
+        },
+        {
+          "text": "Reference",
+          "level": 2
+        }
+      ],
+      "terms": {
+        "channel": 43,
+        "claude": 39,
+        "tag": 15,
+        "removal": 15,
+        "api": 11,
+        "setting": 9,
+        "session": 9,
+        "memory": 8,
+        "step": 8,
+        "off": 7,
+        "title": 6,
+        "remove": 6,
+        "delete": 6,
+        "slack": 6,
+        "delet": 6,
+        "data": 6,
+        "keep": 6,
+        "enterprise": 5,
+        "change": 5,
+        "such": 5,
+        "check": 5,
+        "doesn": 4,
+        "turn": 4,
+        "configuration": 4,
+        "own": 4,
+        "workspace": 4,
+        "request": 4,
+        "inherit": 4,
+        "rul": 4,
+        "card": 4,
+        "http": 3,
+        "platform": 3,
+        "com": 3,
+        "doc": 3,
+        "beta": 3,
+        "organization": 3,
+        "includ": 3,
+        "follow": 3,
+        "list": 3,
+        "transcript": 3,
+        "artifact": 3,
+        "other": 3,
+        "grid": 3,
+        "stay": 3,
+        "set": 3,
+        "find": 3,
+        "csharp": 3,
+        "must": 3,
+        "manage": 2,
+        "only": 2
+      },
+      "word_count": 888
+    },
+    {
+      "filename": "docs__en__manage-claude__claude-tag-api__rules-and-limits.md",
+      "id": "docs/en/manage-claude/claude-tag-api/rules-and-limits",
+      "title": "Rules and limits",
+      "category": "core_documentation",
+      "url": "https://platform.claude.com/docs/en/manage-claude/claude-tag-api/rules-and-limits",
+      "headings": [
+        {
+          "text": "Keys and scopes",
+          "level": 2
+        },
+        {
+          "text": "Clients and headers",
+          "level": 2
+        },
+        {
+          "text": "What stays in claude.ai",
+          "level": 2
+        },
+        {
+          "text": "IDs",
+          "level": 2
+        },
+        {
+          "text": "Invalid and unknown IDs",
+          "level": 3
+        },
+        {
+          "text": "Repeated and overlapping changes",
           "level": 2
         },
         {
@@ -193632,85 +194406,763 @@
           "level": 2
         },
         {
-          "text": "Error responses",
+          "text": "Rate limits",
           "level": 2
         },
         {
-          "text": "Activity Feed events",
-          "level": 2
-        },
-        {
-          "text": "See also",
+          "text": "Unrecognized values",
           "level": 2
         }
       ],
       "terms": {
-        "channel": 344,
-        "claude": 193,
-        "workspace": 147,
-        "set": 124,
-        "bundle": 116,
-        "slack": 103,
-        "request": 91,
-        "organization": 89,
-        "return": 82,
-        "one": 80,
-        "stor": 72,
-        "api": 69,
-        "read": 66,
-        "setting": 66,
-        "change": 65,
-        "chang": 62,
-        "doe": 57,
-        "see": 56,
-        "list": 53,
-        "own": 50,
-        "sett": 49,
-        "only": 48,
-        "attach": 43,
-        "each": 43,
-        "tag": 40,
-        "codegroup": 38,
-        "mode": 35,
-        "level": 34,
-        "keep": 33,
-        "key": 33,
-        "hold": 33,
-        "first": 33,
-        "grid": 32,
-        "enterprise": 31,
-        "every": 30,
-        "resource": 30,
-        "appli": 27,
-        "nam": 27,
-        "value": 27,
-        "workspac": 26,
-        "scope": 26,
-        "owner": 25,
-        "also": 25,
-        "same": 25,
-        "clear": 25,
-        "off": 25,
-        "requir": 24,
-        "send": 24,
-        "target": 23,
-        "default": 23
+        "claude": 29,
+        "request": 27,
+        "api": 20,
+        "tag": 15,
+        "bundle": 14,
+        "every": 13,
+        "limit": 12,
+        "organization": 12,
+        "return": 12,
+        "workspace": 12,
+        "slack": 12,
+        "key": 11,
+        "header": 10,
+        "channel": 10,
+        "other": 8,
+        "response": 8,
+        "csharp": 8,
+        "repeat": 7,
+        "one": 7,
+        "page": 7,
+        "own": 7,
+        "cursor": 7,
+        "endpoint": 6,
+        "chang": 6,
+        "doesn": 6,
+        "change": 6,
+        "java": 6,
+        "php": 6,
+        "valu": 5,
+        "scope": 5,
+        "query": 5,
+        "parameter": 5,
+        "target": 5,
+        "error": 5,
+        "rul": 4,
+        "platform": 4,
+        "ids": 4,
+        "rate": 4,
+        "unrecogniz": 4,
+        "enterprise": 4,
+        "tak": 4,
+        "read": 4,
+        "setting": 4,
+        "belong": 4,
+        "under": 4,
+        "value": 4,
+        "body": 4,
+        "isn": 4,
+        "each": 4,
+        "get": 4
       },
-      "word_count": 16015
+      "word_count": 1692
     },
     {
-      "filename": "docs__en__manage-claude__claude-tag-bundle-plugins.md",
-      "id": "docs/en/manage-claude/claude-tag-bundle-plugins",
-      "title": "Bundle plugins",
+      "filename": "docs__en__manage-claude__claude-tag-api__setting-values.md",
+      "id": "docs/en/manage-claude/claude-tag-api/setting-values",
+      "title": "Setting values",
       "category": "core_documentation",
-      "url": "https://platform.claude.com/docs/en/manage-claude/claude-tag-bundle-plugins",
+      "url": "https://platform.claude.com/docs/en/manage-claude/claude-tag-api/setting-values",
       "headings": [
+        {
+          "text": "Settings",
+          "level": 2
+        },
+        {
+          "text": "Accepted values",
+          "level": 3
+        },
+        {
+          "text": "Rules for changes",
+          "level": 3
+        },
+        {
+          "text": "How each setting is inherited",
+          "level": 2
+        },
+        {
+          "text": "Code channels",
+          "level": 3
+        },
+        {
+          "text": "Channels shared across an Enterprise Grid",
+          "level": 3
+        },
+        {
+          "text": "Stored and inherited values",
+          "level": 2
+        },
+        {
+          "text": "Sources",
+          "level": 2
+        },
+        {
+          "text": "Source types",
+          "level": 3
+        },
+        {
+          "text": "Instruction sources",
+          "level": 3
+        },
+        {
+          "text": "Guest policy",
+          "level": 2
+        },
+        {
+          "text": "Reply mode",
+          "level": 2
+        },
+        {
+          "text": "Reply mode availability",
+          "level": 3
+        },
+        {
+          "text": "How reply mode differs from other settings",
+          "level": 3
+        },
+        {
+          "text": "When a channel stores no reply mode",
+          "level": 3
+        },
+        {
+          "text": "What a reply mode request returns",
+          "level": 3
+        },
+        {
+          "text": "Restricted runner pools",
+          "level": 2
+        }
+      ],
+      "terms": {
+        "channel": 69,
+        "claude": 45,
+        "mode": 26,
+        "workspace": 23,
+        "level": 23,
+        "stor": 22,
+        "slack": 18,
+        "sett": 17,
+        "tag": 16,
+        "csharp": 16,
+        "reply": 16,
+        "read": 14,
+        "set": 14,
+        "api": 12,
+        "request": 12,
+        "pool": 12,
+        "valu": 11,
+        "organization": 11,
+        "only": 11,
+        "setting": 11,
+        "default": 10,
+        "one": 10,
+        "value": 10,
+        "session": 9,
+        "return": 9,
+        "each": 8,
+        "response": 8,
+        "instruction": 8,
+        "environment": 8,
+        "guest": 8,
+        "restrict": 8,
+        "inherit": 8,
+        "own": 8,
+        "change": 8,
+        "every": 7,
+        "model": 7,
+        "java": 7,
+        "php": 7,
+        "object": 7,
+        "code": 7,
+        "grid": 7,
+        "source": 7,
+        "rul": 6,
+        "available": 6,
+        "text": 6,
+        "another": 6,
+        "shar": 6,
+        "under": 6,
+        "person": 6,
+        "name": 5
+      },
+      "word_count": 2153
+    },
+    {
+      "filename": "docs__en__manage-claude__claude-tag-api__settings.md",
+      "id": "docs/en/manage-claude/claude-tag-api/settings",
+      "title": "Change settings",
+      "category": "core_documentation",
+      "url": "https://platform.claude.com/docs/en/manage-claude/claude-tag-api/settings",
+      "headings": [
+        {
+          "text": "When to adjust Claude Tag settings",
+          "level": 2
+        },
+        {
+          "text": "Change a channel\u2019s settings",
+          "level": 2
+        },
+        {
+          "text": "Change a workspace\u2019s settings",
+          "level": 2
+        },
+        {
+          "text": "Clear a setting",
+          "level": 2
+        },
+        {
+          "text": "Turn Claude on only in approved channels",
+          "level": 2
+        },
+        {
+          "text": "Turn Claude on in a channel",
+          "level": 3
+        },
+        {
+          "text": "Turn Claude off by default",
+          "level": 3
+        },
+        {
+          "text": "Sync settings from version control",
+          "level": 2
+        },
+        {
+          "text": "Reference",
+          "level": 2
+        }
+      ],
+      "terms": {
+        "claude": 64,
+        "channel": 53,
+        "tag": 23,
+        "setting": 19,
+        "turn": 19,
+        "slack": 18,
+        "workspace": 15,
+        "api": 13,
+        "set": 13,
+        "step": 13,
+        "clear": 11,
+        "off": 11,
+        "sett": 10,
+        "guest": 10,
+        "only": 9,
+        "organization": 9,
+        "each": 9,
+        "change": 8,
+        "one": 8,
+        "codegroup": 8,
+        "warn": 8,
+        "card": 8,
+        "title": 7,
+        "owner": 7,
+        "request": 7,
+        "stor": 7,
+        "approv": 6,
+        "configuration": 6,
+        "default": 6,
+        "inherit": 6,
+        "policy": 6,
+        "http": 5,
+        "platform": 5,
+        "com": 5,
+        "doc": 5,
+        "enterprise": 5,
+        "answer": 5,
+        "grid": 5,
+        "look": 5,
+        "chang": 5,
+        "session": 5,
+        "valu": 5,
+        "mode": 5,
+        "manage": 4,
+        "sync": 4,
+        "beta": 4,
+        "instruction": 4,
+        "follow": 4,
+        "find": 4,
+        "send": 4
+      },
+      "word_count": 2127
+    },
+    {
+      "filename": "docs__en__manage-claude__claude-tag-api__terraform.md",
+      "id": "docs/en/manage-claude/claude-tag-api/terraform",
+      "title": "Terraform",
+      "category": "core_documentation",
+      "url": "https://platform.claude.com/docs/en/manage-claude/claude-tag-api/terraform",
+      "headings": [
+        {
+          "text": "When to use Terraform for Claude Tag",
+          "level": 2
+        },
+        {
+          "text": "How Terraform for Claude Tag works",
+          "level": 2
+        },
         {
           "text": "Before you begin",
           "level": 2
         },
         {
-          "text": "Find plugin IDs",
+          "text": "Manage a channel",
+          "level": 2
+        },
+        {
+          "text": "Manage a workspace",
+          "level": 2
+        },
+        {
+          "text": "Import a channel or workspace",
+          "level": 2
+        },
+        {
+          "text": "Stop managing a channel",
+          "level": 2
+        },
+        {
+          "text": "Remove a channel",
+          "level": 2
+        },
+        {
+          "text": "Considerations",
+          "level": 2
+        },
+        {
+          "text": "Reference",
+          "level": 2
+        }
+      ],
+      "terms": {
+        "claude": 45,
+        "channel": 35,
+        "tag": 22,
+        "terraform": 17,
+        "resource": 15,
+        "workspace": 14,
+        "step": 14,
+        "setting": 13,
+        "set": 13,
+        "api": 12,
+        "block": 11,
+        "keep": 10,
+        "manage": 9,
+        "slack": 9,
+        "title": 8,
+        "run": 7,
+        "apply": 7,
+        "import": 6,
+        "provider": 6,
+        "own": 6,
+        "clear": 6,
+        "sett": 6,
+        "warn": 6,
+        "turn": 6,
+        "configuration": 5,
+        "first": 5,
+        "stor": 5,
+        "off": 5,
+        "removal": 5,
+        "stop": 4,
+        "manag": 4,
+        "want": 4,
+        "before": 4,
+        "change": 4,
+        "one": 4,
+        "such": 4,
+        "add": 4,
+        "look": 4,
+        "already": 4,
+        "each": 4,
+        "remov": 4,
+        "destroy": 4,
+        "card": 4,
+        "http": 3,
+        "platform": 3,
+        "com": 3,
+        "doc": 3,
+        "remove": 3,
+        "enterprise": 3,
+        "organization": 3
+      },
+      "word_count": 1092
+    },
+    {
+      "filename": "docs__en__manage-claude__claude-tag-api__terraform-rules.md",
+      "id": "docs/en/manage-claude/claude-tag-api/terraform-rules",
+      "title": "Terraform rules",
+      "category": "core_documentation",
+      "url": "https://platform.claude.com/docs/en/manage-claude/claude-tag-api/terraform-rules",
+      "headings": [
+        {
+          "text": "Provider configuration",
+          "level": 2
+        },
+        {
+          "text": "Resources",
+          "level": 2
+        },
+        {
+          "text": "Data sources",
+          "level": 2
+        },
+        {
+          "text": "What Terraform clears",
+          "level": 2
+        },
+        {
+          "text": "The first apply",
+          "level": 3
+        },
+        {
+          "text": "If you leave out `enabled`",
+          "level": 3
+        },
+        {
+          "text": "Changes made outside Terraform",
+          "level": 2
+        },
+        {
+          "text": "Restricted runner pools",
+          "level": 2
+        },
+        {
+          "text": "Restricted compliance configurations",
+          "level": 2
+        },
+        {
+          "text": "What destroying a resource does",
+          "level": 2
+        },
+        {
+          "text": "Deletion protection",
+          "level": 3
+        },
+        {
+          "text": "When the API refuses a removal",
+          "level": 3
+        },
+        {
+          "text": "Channel replacement",
+          "level": 3
+        }
+      ],
+      "terms": {
+        "channel": 44,
+        "claude": 35,
+        "apply": 25,
+        "workspace": 21,
+        "resource": 18,
+        "clear": 15,
+        "setting": 14,
+        "organization": 12,
+        "provider": 12,
+        "tag": 11,
+        "terraform": 11,
+        "first": 11,
+        "api": 10,
+        "bundle": 10,
+        "chang": 10,
+        "keep": 9,
+        "sett": 9,
+        "block": 9,
+        "one": 9,
+        "stop": 8,
+        "set": 8,
+        "stor": 8,
+        "data": 7,
+        "rul": 6,
+        "remov": 6,
+        "configuration": 6,
+        "argument": 6,
+        "leave": 6,
+        "value": 6,
+        "doesn": 6,
+        "turn": 6,
+        "off": 6,
+        "restrict": 6,
+        "pool": 6,
+        "each": 5,
+        "slack": 5,
+        "target": 5,
+        "new": 5,
+        "manage": 4,
+        "resourc": 4,
+        "sourc": 4,
+        "enterprise": 4,
+        "tak": 4,
+        "while": 4,
+        "both": 4,
+        "such": 4,
+        "manag": 4,
+        "read": 4,
+        "fail": 4,
+        "beta": 3
+      },
+      "word_count": 1308
+    },
+    {
+      "filename": "docs__en__manage-claude__claude-tag-api__troubleshooting.md",
+      "id": "docs/en/manage-claude/claude-tag-api/troubleshooting",
+      "title": "Troubleshooting",
+      "category": "core_documentation",
+      "url": "https://platform.claude.com/docs/en/manage-claude/claude-tag-api/troubleshooting",
+      "headings": [
+        {
+          "text": "A request returns `404` with no error code",
+          "level": 2
+        },
+        {
+          "text": "A stored channel or workspace ID returns `404`",
+          "level": 3
+        },
+        {
+          "text": "Setting up a channel returns `404`",
+          "level": 3
+        },
+        {
+          "text": "A request returns `401`",
+          "level": 2
+        },
+        {
+          "text": "A request returns `403`",
+          "level": 2
+        },
+        {
+          "text": "A request returns `400` with no error code",
+          "level": 2
+        },
+        {
+          "text": "A change returns `409`",
+          "level": 2
+        },
+        {
+          "text": "A request returns `429`",
+          "level": 2
+        },
+        {
+          "text": "A request returns `500`",
+          "level": 2
+        },
+        {
+          "text": "A request returns `503`",
+          "level": 2
+        },
+        {
+          "text": "A `503` on repositories or plugins",
+          "level": 3
+        },
+        {
+          "text": "A `503` doesn\u2019t clear",
+          "level": 3
+        },
+        {
+          "text": "Errors",
+          "level": 2
+        },
+        {
+          "text": "Access errors",
+          "level": 3
+        },
+        {
+          "text": "`organization_level_scoped_api_key_required`",
+          "level": 4
+        },
+        {
+          "text": "`api_key_scope_missing`",
+          "level": 4
+        },
+        {
+          "text": "`claude_tag_writes_not_enabled`",
+          "level": 4
+        },
+        {
+          "text": "`compliance_configuration_restricted`",
+          "level": 4
+        },
+        {
+          "text": "`remote_sessions_not_enabled`",
+          "level": 4
+        },
+        {
+          "text": "Settings and channel errors",
+          "level": 3
+        },
+        {
+          "text": "`environment_not_found`",
+          "level": 4
+        },
+        {
+          "text": "`environment_archived`",
+          "level": 4
+        },
+        {
+          "text": "`runner_pool_restricted`",
+          "level": 4
+        },
+        {
+          "text": "`slack_channel_enabled`",
+          "level": 4
+        },
+        {
+          "text": "Channel setup errors",
+          "level": 3
+        },
+        {
+          "text": "`slack_channel_set_up_settings_refused`",
+          "level": 4
+        },
+        {
+          "text": "`slack_channel_set_up_environment_not_found`",
+          "level": 4
+        },
+        {
+          "text": "`slack_channel_set_up_settings_conflict`",
+          "level": 4
+        },
+        {
+          "text": "Bundle errors",
+          "level": 3
+        },
+        {
+          "text": "`bundle_on_call`",
+          "level": 4
+        },
+        {
+          "text": "`bundle_attachment_not_supported`",
+          "level": 4
+        },
+        {
+          "text": "`cmek_operation_unsupported`",
+          "level": 4
+        },
+        {
+          "text": "`cmek_not_ruled_out`",
+          "level": 4
+        },
+        {
+          "text": "Repository errors",
+          "level": 3
+        },
+        {
+          "text": "`repository_not_available`",
+          "level": 4
+        },
+        {
+          "text": "`repository_read_only`",
+          "level": 4
+        },
+        {
+          "text": "`repository_writable`",
+          "level": 4
+        },
+        {
+          "text": "`repository_renamed`",
+          "level": 4
+        },
+        {
+          "text": "`repository_limit_exceeded`",
+          "level": 4
+        },
+        {
+          "text": "Plugin errors",
+          "level": 3
+        },
+        {
+          "text": "`plugin_not_available`",
+          "level": 4
+        },
+        {
+          "text": "`plugin_limit_exceeded`",
+          "level": 4
+        },
+        {
+          "text": "Debugging tips",
+          "level": 2
+        },
+        {
+          "text": "Reference",
+          "level": 2
+        }
+      ],
+      "terms": {
+        "request": 47,
+        "claude": 35,
+        "channel": 35,
+        "organization": 30,
+        "error": 28,
+        "change": 26,
+        "api": 25,
+        "return": 20,
+        "plugin": 20,
+        "bundle": 20,
+        "list": 19,
+        "add": 17,
+        "statu": 16,
+        "one": 15,
+        "tag": 14,
+        "setup": 14,
+        "check": 13,
+        "code": 12,
+        "send": 12,
+        "read": 12,
+        "workspace": 10,
+        "sett": 10,
+        "ask": 10,
+        "anthropic": 10,
+        "repository": 10,
+        "entry": 10,
+        "limit": 10,
+        "only": 9,
+        "set": 9,
+        "key": 9,
+        "stor": 9,
+        "chang": 9,
+        "acces": 9,
+        "nam": 8,
+        "isn": 8,
+        "repositori": 8,
+        "enterprise": 7,
+        "response": 7,
+        "account": 7,
+        "team": 7,
+        "refus": 7,
+        "fail": 6,
+        "first": 6,
+        "might": 6,
+        "app": 6,
+        "doesn": 6,
+        "restrict": 6,
+        "message": 6,
+        "again": 6,
+        "setting": 6
+      },
+      "word_count": 2602
+    },
+    {
+      "filename": "docs__en__manage-claude__claude-tag-bundle-plugins.md",
+      "id": "docs/en/manage-claude/claude-tag-bundle-plugins",
+      "title": "Plugins",
+      "category": "core_documentation",
+      "url": "https://platform.claude.com/docs/en/manage-claude/claude-tag-bundle-plugins",
+      "headings": [
+        {
+          "text": "When to use Bundle plugins",
+          "level": 2
+        },
+        {
+          "text": "Before you begin",
           "level": 2
         },
         {
@@ -193718,99 +195170,95 @@
           "level": 2
         },
         {
-          "text": "Replace a Bundle\u2019s plugins",
+          "text": "Find plugin IDs",
           "level": 2
         },
         {
-          "text": "Send a list that you store",
-          "level": 3
+          "text": "Add or remove a plugin",
+          "level": 2
         },
         {
           "text": "Stop a plugin from loading",
           "level": 2
         },
         {
-          "text": "Which plugins you can add",
+          "text": "Considerations",
           "level": 2
         },
         {
-          "text": "Organizations with restricted changes",
+          "text": "Reference",
           "level": 2
-        },
-        {
-          "text": "Troubleshooting",
-          "level": 2
-        },
-        {
-          "text": "Technical details",
-          "level": 2
-        },
-        {
-          "text": "What the Activity Feed records",
-          "level": 3
         }
       ],
       "terms": {
-        "plugin": 75,
-        "add": 40,
-        "list": 36,
-        "claude": 30,
-        "request": 20,
-        "bundle": 19,
-        "one": 18,
-        "organization": 17,
-        "read": 16,
-        "only": 10,
-        "doe": 10,
-        "tag": 9,
-        "api": 9,
-        "send": 9,
-        "change": 9,
-        "session": 8,
-        "hold": 8,
-        "see": 8,
-        "bundl": 8,
-        "anthropic": 8,
-        "chang": 8,
-        "find": 7,
-        "replace": 7,
-        "load": 7,
-        "each": 7,
-        "might": 7,
-        "remov": 7,
-        "some": 7,
-        "ids": 6,
-        "key": 6,
-        "return": 6,
-        "stor": 6,
-        "apply": 5,
-        "need": 5,
-        "publish": 5,
-        "every": 5,
-        "back": 5,
-        "check": 5,
-        "marketplace": 5,
-        "cmek": 5,
-        "nam": 4,
-        "follow": 4,
-        "start": 4,
+        "plugin": 56,
+        "claude": 28,
+        "bundle": 23,
+        "add": 20,
+        "list": 14,
+        "api": 13,
+        "tag": 12,
+        "load": 9,
+        "read": 8,
+        "slack": 8,
+        "one": 8,
+        "remove": 7,
+        "organization": 7,
+        "find": 6,
+        "bundl": 6,
+        "limit": 6,
+        "card": 6,
+        "manage": 5,
+        "session": 5,
+        "each": 5,
+        "send": 5,
+        "title": 4,
+        "http": 4,
+        "platform": 4,
+        "com": 4,
+        "doc": 4,
+        "such": 4,
+        "need": 4,
+        "change": 4,
         "codegroup": 4,
-        "after": 4,
-        "new": 4,
-        "use": 4,
-        "condition": 4,
-        "cannot": 4,
-        "such": 4
+        "hold": 4,
+        "update": 4,
+        "back": 4,
+        "rul": 4,
+        "stop": 3,
+        "beta": 3,
+        "channel": 3,
+        "keep": 3,
+        "key": 3,
+        "get": 3,
+        "response": 3,
+        "where": 3,
+        "run": 3,
+        "new": 3,
+        "code": 3,
+        "remov": 3,
+        "member": 3,
+        "icon": 3,
+        "href": 3,
+        "event": 3
       },
-      "word_count": 2229
+      "word_count": 1300
     },
     {
       "filename": "docs__en__manage-claude__claude-tag-bundle-repositories.md",
       "id": "docs/en/manage-claude/claude-tag-bundle-repositories",
-      "title": "Bundle repositories",
+      "title": "Repositories",
       "category": "core_documentation",
       "url": "https://platform.claude.com/docs/en/manage-claude/claude-tag-bundle-repositories",
       "headings": [
+        {
+          "text": "When to use Bundle repositories",
+          "level": 2
+        },
+        {
+          "text": "How Bundle repositories work",
+          "level": 2
+        },
         {
           "text": "Before you begin",
           "level": 2
@@ -193820,99 +195268,75 @@
           "level": 2
         },
         {
-          "text": "Replace a Bundle\u2019s repositories",
+          "text": "Add or remove a repository",
           "level": 2
-        },
-        {
-          "text": "Access that a removal leaves",
-          "level": 3
         },
         {
           "text": "Change between write and read-only access",
-          "level": 3
-        },
-        {
-          "text": "Send a list that you store",
-          "level": 3
-        },
-        {
-          "text": "Limits",
           "level": 2
         },
         {
-          "text": "Organizations with restricted changes",
+          "text": "Considerations",
           "level": 2
         },
         {
-          "text": "Troubleshooting",
+          "text": "Reference",
           "level": 2
-        },
-        {
-          "text": "Technical details and special cases",
-          "level": 2
-        },
-        {
-          "text": "What the Activity Feed records",
-          "level": 3
-        },
-        {
-          "text": "If a repository is renamed on GitHub",
-          "level": 3
         }
       ],
       "terms": {
-        "list": 51,
-        "acces": 39,
-        "github": 35,
-        "repository": 35,
-        "read": 34,
         "claude": 32,
-        "organization": 30,
-        "request": 30,
-        "bundle": 27,
-        "only": 26,
-        "one": 26,
-        "entry": 26,
-        "repositori": 24,
-        "add": 21,
-        "send": 20,
-        "write": 17,
-        "name": 17,
-        "csharp": 16,
-        "change": 14,
-        "both": 13,
-        "grant": 13,
-        "return": 12,
-        "see": 11,
-        "app": 11,
-        "each": 11,
-        "entri": 11,
-        "doe": 10,
-        "stor": 10,
-        "nam": 9,
-        "java": 9,
-        "reach": 9,
-        "chang": 9,
-        "renam": 9,
-        "remov": 9,
-        "limit": 8,
-        "connect": 8,
-        "tag": 7,
-        "replace": 7,
-        "php": 7,
-        "hold": 7,
-        "another": 7,
-        "cmek": 7,
-        "follow": 6,
-        "account": 6,
+        "bundle": 24,
+        "list": 24,
+        "repositori": 21,
+        "read": 16,
+        "repository": 16,
+        "tag": 12,
+        "github": 11,
+        "only": 11,
+        "acces": 11,
+        "write": 10,
+        "entry": 10,
+        "one": 9,
+        "api": 8,
+        "organization": 8,
+        "change": 7,
+        "add": 7,
+        "send": 7,
+        "app": 6,
+        "reach": 6,
         "codegroup": 6,
-        "same": 6,
-        "some": 6,
-        "also": 6,
-        "com": 5,
-        "api": 5
+        "card": 6,
+        "manage": 5,
+        "each": 5,
+        "request": 5,
+        "title": 4,
+        "http": 4,
+        "platform": 4,
+        "com": 4,
+        "doc": 4,
+        "remove": 4,
+        "response": 4,
+        "cover": 4,
+        "every": 4,
+        "limit": 4,
+        "replace": 3,
+        "beta": 3,
+        "slack": 3,
+        "keep": 3,
+        "grant": 3,
+        "edit": 3,
+        "includ": 3,
+        "both": 3,
+        "such": 3,
+        "later": 3,
+        "update": 3,
+        "another": 3,
+        "chang": 3,
+        "bundl": 3,
+        "icon": 3
       },
-      "word_count": 3267
+      "word_count": 1555
     },
     {
       "filename": "docs__en__manage-claude__cmek.md",
@@ -196932,7 +198356,7 @@
         "time": 21,
         "read": 20
       },
-      "word_count": 8859
+      "word_count": 8868
     },
     {
       "filename": "docs__en__manage-claude__data-residency.md",
@@ -197157,13 +198581,13 @@
         "read": 29,
         "organization": 28,
         "scop": 27,
-        "claude": 20,
+        "claude": 21,
         "key": 19,
         "endpoint": 18,
         "group": 17,
+        "tag": 15,
         "member": 14,
         "project": 14,
-        "tag": 14,
         "setting": 14,
         "see": 12,
         "plugin": 12,
@@ -197187,7 +198611,6 @@
         "reach": 6,
         "page": 6,
         "spend": 6,
-        "acces": 6,
         "limit": 6,
         "management": 5,
         "remove": 5,
@@ -197202,9 +198625,10 @@
         "allow": 4,
         "who": 4,
         "list": 4,
-        "hold": 4
+        "hold": 4,
+        "owner": 4
       },
-      "word_count": 1183
+      "word_count": 1181
     },
     {
       "filename": "docs__en__manage-claude__enterprise-frontier-safeguards__apply.md",
@@ -198305,7 +199729,7 @@
         }
       ],
       "terms": {
-        "anthropic": 38,
+        "anthropic": 37,
         "acces": 28,
         "claude": 26,
         "review": 22,
@@ -198329,14 +199753,14 @@
         "check": 9,
         "manag": 9,
         "automat": 8,
-        "organization": 8,
         "see": 8,
         "step": 8,
         "activity": 8,
-        "only": 7,
         "monitor": 7,
+        "organization": 7,
         "feed": 7,
         "key": 7,
+        "only": 6,
         "team": 6,
         "workspac": 6,
         "storage": 6,
@@ -198356,7 +199780,7 @@
         "time": 4,
         "bucket": 4
       },
-      "word_count": 1263
+      "word_count": 1255
     },
     {
       "filename": "docs__en__manage-claude__enterprise-frontier-safeguards__overview.md",
@@ -198520,13 +199944,13 @@
         "claude": 83,
         "customer": 54,
         "platform": 40,
-        "efs": 31,
+        "efs": 33,
         "card": 22,
         "bucket": 21,
         "enterprise": 20,
         "frontier": 20,
         "safeguard": 20,
-        "anthropic": 18,
+        "anthropic": 19,
         "safety": 18,
         "model": 17,
         "google": 15,
@@ -198536,6 +199960,7 @@
         "hold": 13,
         "key": 13,
         "title": 12,
+        "offer": 12,
         "http": 12,
         "com": 12,
         "doc": 12,
@@ -198544,22 +199969,21 @@
         "api": 12,
         "cloud": 12,
         "bedrock": 11,
+        "setup": 11,
         "data": 11,
         "user": 11,
         "icon": 11,
         "href": 11,
         "follow": 10,
-        "setup": 10,
+        "who": 10,
         "cas": 10,
         "set": 9,
         "amazon": 9,
         "step": 9,
         "manag": 9,
-        "who": 9,
         "one": 9,
         "workspace": 9,
         "profile": 9,
-        "offer": 8,
         "statu": 8,
         "sonnet": 8,
         "term": 8,
@@ -198568,7 +199992,7 @@
         "own": 7,
         "review": 7
       },
-      "word_count": 1553
+      "word_count": 1592
     },
     {
       "filename": "docs__en__manage-claude__enterprise-frontier-safeguards__platforms-amazon-bedrock.md",
@@ -199049,16 +200473,16 @@
         "platform": 16,
         "gcs": 15,
         "amazon": 14,
-        "setup": 14,
         "user": 13,
         "profile": 13,
+        "setup": 12,
         "workspace": 11,
         "api": 10,
         "console": 10,
         "own": 9,
         "file": 9,
         "safeguard": 8,
-        "anthropic": 8,
+        "organization": 8,
         "admin": 8,
         "send": 8,
         "request": 8,
@@ -199066,7 +200490,7 @@
         "manage": 7,
         "enterprise": 7,
         "frontier": 7,
-        "organization": 7,
+        "anthropic": 7,
         "register": 6,
         "before": 6,
         "fil": 6,
@@ -199083,12 +200507,12 @@
         "method": 5,
         "attach": 5,
         "safety": 5,
+        "efs": 4,
         "other": 4,
-        "new": 4,
-        "aws": 4,
-        "step": 4
+        "acces": 4,
+        "check": 4
       },
-      "word_count": 2273
+      "word_count": 2294
     },
     {
       "filename": "docs__en__manage-claude__enterprise-frontier-safeguards__platforms-customer-bucket-setup-files.md",
@@ -199642,7 +201066,7 @@
           "level": 2
         },
         {
-          "text": "2. Wait for Anthropic\u2019s setup",
+          "text": "2. Check your access",
           "level": 2
         },
         {
@@ -199675,58 +201099,58 @@
         }
       ],
       "terms": {
-        "customer": 25,
-        "organization": 20,
-        "claude": 20,
-        "efs": 20,
-        "anthropic": 18,
+        "customer": 28,
+        "organization": 23,
+        "efs": 22,
+        "claude": 21,
         "workspace": 17,
-        "card": 15,
         "platform": 14,
-        "bucket": 13,
-        "create": 12,
-        "enterprise": 11,
-        "frontier": 11,
-        "safeguard": 11,
-        "step": 11,
+        "bucket": 14,
+        "create": 14,
+        "key": 14,
+        "card": 14,
+        "anthropic": 13,
+        "enterprise": 12,
+        "frontier": 12,
+        "safeguard": 12,
+        "step": 12,
         "where": 11,
-        "acces": 11,
-        "turn": 11,
-        "key": 10,
+        "console": 11,
+        "offer": 10,
+        "storage": 10,
         "phi": 10,
-        "storage": 9,
+        "api": 9,
         "one": 9,
-        "setup": 9,
-        "console": 9,
-        "review": 9,
-        "api": 8,
+        "acces": 9,
+        "team": 9,
+        "traffic": 8,
+        "own": 8,
+        "data": 8,
         "account": 8,
-        "team": 8,
-        "transparency": 8,
-        "set": 7,
-        "offer": 7,
-        "traffic": 7,
+        "user": 8,
         "admin": 7,
-        "data": 7,
-        "human": 7,
-        "off": 7,
-        "user": 7,
+        "before": 7,
+        "send": 7,
+        "page": 7,
+        "set": 6,
         "accept": 6,
         "follow": 6,
-        "own": 6,
-        "before": 6,
-        "confirm": 6,
+        "request": 6,
+        "portal": 6,
         "manag": 6,
-        "send": 6,
+        "profile": 6,
+        "review": 6,
         "title": 5,
         "http": 5,
         "com": 5,
         "doc": 5,
         "manage": 5,
         "term": 5,
-        "workspac": 5
+        "workspac": 5,
+        "other": 5,
+        "method": 5
       },
-      "word_count": 1309
+      "word_count": 1431
     },
     {
       "filename": "docs__en__manage-claude__enterprise-frontier-safeguards__platforms-status-fields-and-events.md",
@@ -199875,42 +201299,45 @@
         }
       ],
       "terms": {
-        "customer": 37,
-        "mark": 22,
+        "customer": 41,
+        "mark": 23,
         "error": 21,
-        "user": 17,
+        "efs": 20,
+        "user": 18,
         "list": 17,
-        "efs": 15,
-        "profile": 15,
-        "workspace": 14,
+        "profile": 16,
+        "workspace": 15,
+        "step": 15,
+        "team": 14,
         "bucket": 13,
         "anthropic": 13,
-        "step": 13,
+        "request": 13,
+        "account": 13,
         "platform": 12,
-        "request": 12,
+        "ask": 12,
         "claude": 11,
-        "fix": 11,
-        "ask": 11,
-        "account": 11,
-        "team": 11,
-        "statu": 10,
+        "organization": 11,
+        "statu": 11,
+        "fix": 10,
         "title": 9,
         "key": 9,
         "api": 9,
-        "organization": 9,
+        "check": 9,
         "version": 8,
+        "still": 8,
         "card": 8,
         "enterprise": 7,
         "frontier": 7,
         "safeguard": 7,
-        "still": 7,
-        "check": 7,
         "read": 7,
+        "miss": 6,
         "eligibility": 6,
         "turn": 6,
         "review": 6,
         "download": 6,
+        "don": 6,
         "follow": 6,
+        "after": 6,
         "csharp": 6,
         "java": 6,
         "again": 6,
@@ -199919,14 +201346,11 @@
         "doc": 5,
         "manage": 5,
         "refus": 5,
-        "miss": 5,
         "need": 5,
         "one": 5,
-        "don": 5,
-        "empty": 5,
-        "term": 5
+        "set": 5
       },
-      "word_count": 1482
+      "word_count": 1575
     },
     {
       "filename": "docs__en__manage-claude__enterprise-frontier-safeguards__platforms-whole-application.md",
@@ -199953,22 +201377,24 @@
         }
       ],
       "terms": {
-        "user": 15,
-        "profile": 12,
+        "user": 17,
+        "profile": 13,
         "platform": 12,
-        "claude": 9,
-        "efs": 7,
+        "claude": 10,
+        "efs": 8,
+        "application": 6,
+        "request": 6,
+        "ask": 6,
         "one": 5,
-        "approv": 5,
-        "ask": 5,
-        "whole": 4,
-        "application": 4,
+        "whole": 5,
+        "workspace": 5,
+        "approval": 5,
         "enterprise": 4,
         "frontier": 4,
         "safeguard": 4,
+        "approv": 4,
         "send": 4,
-        "request": 4,
-        "workspace": 4,
+        "console": 4,
         "card": 4,
         "title": 3,
         "http": 3,
@@ -199979,32 +201405,30 @@
         "check": 3,
         "every": 3,
         "bucket": 3,
+        "team": 3,
         "create": 3,
-        "approval": 3,
+        "anthropic": 3,
         "statu": 3,
         "event": 3,
         "get": 2,
         "path": 2,
         "need": 2,
         "answer": 2,
-        "question": 2,
         "about": 2,
         "end": 2,
         "key": 2,
         "mark": 2,
         "account": 2,
-        "team": 2,
         "before": 2,
+        "any": 2,
+        "profil": 2,
+        "step": 2,
         "creat": 2,
-        "console": 2,
+        "turn": 2,
         "select": 2,
-        "anthropic": 2,
-        "api": 2,
-        "customer": 2,
-        "cardgroup": 2,
-        "rul": 2
+        "api": 2
       },
-      "word_count": 352
+      "word_count": 402
     },
     {
       "filename": "docs__en__manage-claude__enterprise-frontier-safeguards__platforms-workspace-rules.md",
@@ -200050,30 +201474,29 @@
         "workspace": 31,
         "platform": 22,
         "claude": 21,
-        "efs": 20,
-        "step": 18,
-        "customer": 15,
+        "efs": 21,
+        "step": 19,
+        "customer": 17,
         "turn": 15,
         "acces": 14,
-        "organization": 13,
+        "organization": 14,
         "title": 11,
         "transparency": 11,
         "traffic": 11,
         "enterprise": 10,
         "frontier": 10,
         "safeguard": 10,
-        "anthropic": 10,
+        "bucket": 10,
         "card": 10,
         "one": 9,
         "request": 9,
-        "bucket": 9,
+        "anthropic": 9,
         "team": 9,
         "credential": 8,
+        "offer": 7,
         "set": 7,
-        "setup": 7,
         "account": 7,
         "rul": 6,
-        "offer": 6,
         "http": 6,
         "com": 6,
         "doc": 6,
@@ -200085,20 +201508,21 @@
         "term": 6,
         "page": 5,
         "api": 5,
+        "key": 5,
         "record": 5,
         "new": 5,
         "create": 5,
         "approv": 5,
+        "ask": 5,
         "accept": 5,
+        "setup": 5,
         "icon": 5,
         "href": 5,
         "exist": 4,
         "other": 4,
-        "onboard": 4,
-        "any": 4,
-        "federation": 4
+        "onboard": 4
       },
-      "word_count": 1076
+      "word_count": 1100
     },
     {
       "filename": "docs__en__manage-claude__enterprise-frontier-safeguards__safety-case-files.md",
@@ -200516,9 +201940,9 @@
         }
       ],
       "terms": {
-        "anthropic": 44,
-        "organization": 43,
+        "anthropic": 43,
         "bucket": 42,
+        "organization": 42,
         "workspace": 40,
         "efs": 34,
         "claude": 33,
@@ -200558,16 +201982,16 @@
         "accordion": 10,
         "review": 10,
         "show": 10,
-        "only": 9,
         "check": 9,
         "retention": 9,
         "new": 9,
         "portal": 9,
         "save": 9,
+        "only": 8,
         "doesn": 8,
         "read": 8
       },
-      "word_count": 2387
+      "word_count": 2379
     },
     {
       "filename": "docs__en__manage-claude__enterprise-frontier-safeguards__setup-claude-platform-on-aws.md",
@@ -200618,10 +202042,10 @@
         }
       ],
       "terms": {
-        "anthropic": 56,
+        "anthropic": 55,
         "bucket": 53,
         "workspace": 47,
-        "organization": 43,
+        "organization": 42,
         "key": 40,
         "claude": 39,
         "efs": 37,
@@ -200660,16 +202084,16 @@
         "review": 12,
         "read": 12,
         "accept": 12,
-        "only": 11,
         "compliance": 11,
         "api": 11,
         "doesn": 11,
-        "set": 10,
         "warn": 10,
+        "only": 10,
         "check": 10,
-        "transparency": 10
+        "transparency": 10,
+        "change": 10
       },
-      "word_count": 3081
+      "word_count": 3073
     },
     {
       "filename": "docs__en__manage-claude__enterprise-frontier-safeguards__setup-console.md",
@@ -200740,8 +202164,8 @@
         }
       ],
       "terms": {
-        "organization": 67,
-        "anthropic": 53,
+        "organization": 66,
+        "anthropic": 52,
         "workspace": 47,
         "bucket": 44,
         "key": 42,
@@ -200768,14 +202192,14 @@
         "workspac": 16,
         "manag": 16,
         "step": 16,
-        "set": 15,
         "setup": 15,
-        "only": 15,
         "new": 15,
         "own": 15,
         "review": 15,
         "card": 15,
+        "set": 14,
         "warn": 14,
+        "only": 14,
         "cloud": 14,
         "before": 14,
         "off": 14,
@@ -200791,7 +202215,7 @@
         "read": 12,
         "under": 11
       },
-      "word_count": 3278
+      "word_count": 3270
     },
     {
       "filename": "docs__en__manage-claude__enterprise-frontier-safeguards__setup-google-cloud-agent-platform.md",
@@ -210492,21 +211916,24 @@
         }
       ],
       "terms": {
-        "claude": 26,
-        "install": 10,
-        "sandbox": 8,
+        "claude": 25,
+        "install": 11,
+        "python": 8,
+        "default": 8,
+        "sandbox": 7,
         "manag": 7,
         "opu": 7,
-        "python": 7,
-        "default": 7,
+        "version": 7,
+        "cloud": 6,
         "agent": 6,
-        "cloud": 5,
         "process": 5,
         "pre": 4,
         "utiliti": 4,
         "beta": 4,
         "mytho": 4,
         "sonnet": 4,
+        "run": 4,
+        "node": 4,
         "document": 4,
         "server": 4,
         "browser": 4,
@@ -210517,10 +211944,12 @@
         "databas": 3,
         "zdr": 3,
         "fable": 3,
+        "set": 3,
+        "environment": 3,
         "language": 3,
-        "version": 3,
         "system": 3,
         "tool": 3,
+        "network": 3,
         "title": 2,
         "reference": 2,
         "url": 2,
@@ -210532,18 +211961,13 @@
         "self": 2,
         "host": 2,
         "haiku": 2,
-        "api": 2,
         "anthropic": 2,
-        "run": 2,
         "container": 2,
         "infrastructure": 2,
-        "set": 2,
         "programm": 2,
-        "languag": 2,
-        "without": 2,
-        "specification": 2
+        "languag": 2
       },
-      "word_count": 625
+      "word_count": 694
     },
     {
       "filename": "docs__en__managed-agents__define-outcomes.md",
@@ -220772,212 +222196,6 @@
       "word_count": 884
     },
     {
-      "filename": "docs__en__models__opus-5-5__migration-guide.md",
-      "id": "docs/en/models/opus-5-5/migration-guide",
-      "title": "Migration guide",
-      "category": "core_documentation",
-      "url": "https://platform.claude.com/docs/en/models/opus-5-5/migration-guide",
-      "headings": [
-        {
-          "text": "What every request to Claude Opus 5.5 must satisfy",
-          "level": 2
-        },
-        {
-          "text": "Handle thinking in every response",
-          "level": 2
-        },
-        {
-          "text": "Migration checklist by starting model",
-          "level": 2
-        },
-        {
-          "text": "Every starting model",
-          "level": 3
-        },
-        {
-          "text": "Claude Opus 4.8 or earlier",
-          "level": 3
-        },
-        {
-          "text": "Claude Opus 4.7 or earlier",
-          "level": 3
-        },
-        {
-          "text": "Claude Opus 4.6 or earlier",
-          "level": 3
-        },
-        {
-          "text": "Claude Opus 4.5 or earlier",
-          "level": 3
-        },
-        {
-          "text": "Claude 4.1 or earlier",
-          "level": 3
-        },
-        {
-          "text": "Claude Sonnet 5 only",
-          "level": 3
-        },
-        {
-          "text": "Migrating to Claude Opus 5.5 from Claude Opus 5",
-          "level": 2
-        },
-        {
-          "text": "Update your model name",
-          "level": 3
-        },
-        {
-          "text": "Breaking changes",
-          "level": 3
-        },
-        {
-          "text": "Thinking can\u2019t be disabled",
-          "level": 4
-        },
-        {
-          "text": "Forced tool use is not supported",
-          "level": 4
-        },
-        {
-          "text": "Thinking blocks are tied to the model and the conversation",
-          "level": 4
-        },
-        {
-          "text": "Some computer use tool versions are not supported",
-          "level": 4
-        },
-        {
-          "text": "Text between tool calls is returned in thinking blocks",
-          "level": 3
-        },
-        {
-          "text": "Safety classifiers and fallback",
-          "level": 3
-        },
-        {
-          "text": "Recommended changes",
-          "level": 3
-        },
-        {
-          "text": "Migrating to Claude Opus 5.5 from Claude Opus 4.8",
-          "level": 2
-        },
-        {
-          "text": "What changed",
-          "level": 3
-        },
-        {
-          "text": "Recommended changes",
-          "level": 3
-        },
-        {
-          "text": "Migrating to Claude Opus 5.5 from Claude Opus 4.7",
-          "level": 2
-        },
-        {
-          "text": "What changed",
-          "level": 3
-        },
-        {
-          "text": "Migrating to Claude Opus 5.5 from Claude Opus 4.6 and earlier Opus models",
-          "level": 2
-        },
-        {
-          "text": "Breaking changes",
-          "level": 3
-        },
-        {
-          "text": "Behavior changes",
-          "level": 3
-        },
-        {
-          "text": "Migrating from Claude Opus 4.5 or earlier",
-          "level": 3
-        },
-        {
-          "text": "Breaking changes",
-          "level": 4
-        },
-        {
-          "text": "Recommended changes",
-          "level": 4
-        },
-        {
-          "text": "Migrating from Claude 4.1 or earlier",
-          "level": 3
-        },
-        {
-          "text": "Additional breaking changes",
-          "level": 4
-        },
-        {
-          "text": "Additional recommended changes",
-          "level": 4
-        },
-        {
-          "text": "Migrating to Claude Opus 5.5 from Claude Sonnet 5",
-          "level": 2
-        },
-        {
-          "text": "What changed",
-          "level": 3
-        }
-      ],
-      "terms": {
-        "claude": 213,
-        "opu": 176,
-        "think": 93,
-        "model": 86,
-        "tool": 64,
-        "block": 50,
-        "see": 46,
-        "request": 42,
-        "prompt": 40,
-        "chang": 39,
-        "token": 36,
-        "every": 35,
-        "effort": 35,
-        "beta": 32,
-        "earlier": 31,
-        "return": 28,
-        "codegroup": 26,
-        "code": 25,
-        "text": 25,
-        "error": 24,
-        "header": 22,
-        "handle": 21,
-        "support": 21,
-        "default": 21,
-        "parameter": 20,
-        "remove": 20,
-        "response": 19,
-        "migrat": 19,
-        "accept": 19,
-        "break": 18,
-        "after": 18,
-        "work": 18,
-        "run": 18,
-        "change": 17,
-        "field": 17,
-        "before": 17,
-        "call": 17,
-        "update": 17,
-        "stop": 16,
-        "platform": 15,
-        "start": 15,
-        "api": 15,
-        "first": 15,
-        "conversation": 15,
-        "each": 14,
-        "output": 14,
-        "level": 14,
-        "computer": 14,
-        "reason": 14,
-        "set": 13
-      },
-      "word_count": 9646
-    },
-    {
       "filename": "docs__en__models__opus-5-5__overview.md",
       "id": "docs/en/models/opus-5-5/overview",
       "title": "Claude Opus 5.5",
@@ -221074,132 +222292,6 @@
         "see": 3
       },
       "word_count": 968
-    },
-    {
-      "filename": "docs__en__models__opus-5-5__whats-new-opus-5-5.md",
-      "id": "docs/en/models/opus-5-5/whats-new-opus-5-5",
-      "title": "What's new",
-      "category": "core_documentation",
-      "url": "https://platform.claude.com/docs/en/models/opus-5-5/whats-new-opus-5-5",
-      "headings": [
-        {
-          "text": "New model",
-          "level": 2
-        },
-        {
-          "text": "Breaking changes",
-          "level": 2
-        },
-        {
-          "text": "Thinking can\u2019t be disabled",
-          "level": 3
-        },
-        {
-          "text": "Forced tool use is not supported",
-          "level": 3
-        },
-        {
-          "text": "Thinking blocks are tied to the model and the conversation",
-          "level": 3
-        },
-        {
-          "text": "Some computer use tool versions are not supported",
-          "level": 3
-        },
-        {
-          "text": "Feature support",
-          "level": 2
-        },
-        {
-          "text": "Fast mode",
-          "level": 3
-        },
-        {
-          "text": "Define tools in a message (beta)",
-          "level": 3
-        },
-        {
-          "text": "Compact on demand (beta)",
-          "level": 3
-        },
-        {
-          "text": "Behavior differences",
-          "level": 2
-        },
-        {
-          "text": "Refusals and fallback",
-          "level": 2
-        },
-        {
-          "text": "Pricing",
-          "level": 2
-        },
-        {
-          "text": "Availability",
-          "level": 2
-        },
-        {
-          "text": "Migrate from Claude Opus 5",
-          "level": 2
-        },
-        {
-          "text": "Next steps",
-          "level": 2
-        }
-      ],
-      "terms": {
-        "claude": 76,
-        "opu": 52,
-        "model": 49,
-        "think": 34,
-        "tool": 34,
-        "block": 25,
-        "see": 23,
-        "effort": 14,
-        "support": 13,
-        "prompt": 13,
-        "request": 12,
-        "refusal": 12,
-        "card": 12,
-        "conversation": 11,
-        "api": 11,
-        "platform": 10,
-        "return": 10,
-        "com": 9,
-        "text": 9,
-        "earlier": 9,
-        "beta": 9,
-        "http": 8,
-        "pric": 8,
-        "usd": 8,
-        "per": 8,
-        "call": 8,
-        "migration": 8,
-        "guide": 8,
-        "message": 8,
-        "fallback": 8,
-        "title": 7,
-        "doc": 7,
-        "token": 7,
-        "computer": 7,
-        "change": 7,
-        "any": 7,
-        "between": 7,
-        "default": 7,
-        "set": 7,
-        "work": 6,
-        "input": 6,
-        "code": 6,
-        "disabl": 6,
-        "read": 6,
-        "run": 6,
-        "before": 6,
-        "keep": 6,
-        "cloud": 6,
-        "google": 6,
-        "icon": 6
-      },
-      "word_count": 2227
     },
     {
       "filename": "docs__en__models__opus-5-6__migration-guide.md",
@@ -221886,168 +222978,6 @@
       "word_count": 887
     },
     {
-      "filename": "docs__en__models__sonnet-5-5__migration-guide.md",
-      "id": "docs/en/models/sonnet-5-5/migration-guide",
-      "title": "Migration guide",
-      "category": "core_documentation",
-      "url": "https://platform.claude.com/docs/en/models/sonnet-5-5/migration-guide",
-      "headings": [
-        {
-          "text": "Send a request to Claude Sonnet 5.5",
-          "level": 2
-        },
-        {
-          "text": "Thinking runs by default",
-          "level": 2
-        },
-        {
-          "text": "Handle thinking in responses",
-          "level": 3
-        },
-        {
-          "text": "Turn off up-front thinking",
-          "level": 3
-        },
-        {
-          "text": "Migration checklist by starting model",
-          "level": 2
-        },
-        {
-          "text": "Every starting model",
-          "level": 3
-        },
-        {
-          "text": "Claude Sonnet 4.6 or earlier",
-          "level": 3
-        },
-        {
-          "text": "Claude Sonnet 4.5 or earlier",
-          "level": 3
-        },
-        {
-          "text": "Claude Sonnet 4 or earlier",
-          "level": 3
-        },
-        {
-          "text": "Claude Haiku 4.5 only",
-          "level": 3
-        },
-        {
-          "text": "Migrating to Claude Sonnet 5.5 from Claude Sonnet 5",
-          "level": 2
-        },
-        {
-          "text": "Forced tool use is not supported",
-          "level": 3
-        },
-        {
-          "text": "Thinking blocks are tied to the model and the conversation",
-          "level": 3
-        },
-        {
-          "text": "Some computer use tool versions are not supported",
-          "level": 3
-        },
-        {
-          "text": "The advisor tool accepts fewer advisors and encrypts advice",
-          "level": 3
-        },
-        {
-          "text": "Text between tool calls is returned in thinking blocks",
-          "level": 3
-        },
-        {
-          "text": "Safety classifiers and fallback",
-          "level": 3
-        },
-        {
-          "text": "Other changes",
-          "level": 3
-        },
-        {
-          "text": "Recommended changes",
-          "level": 3
-        },
-        {
-          "text": "Migrating to Claude Sonnet 5.5 from Claude Sonnet 4.6 and earlier Sonnet models",
-          "level": 2
-        },
-        {
-          "text": "Breaking changes",
-          "level": 3
-        },
-        {
-          "text": "Other changes",
-          "level": 3
-        },
-        {
-          "text": "Migrating from Claude Sonnet 4.5 or earlier",
-          "level": 3
-        },
-        {
-          "text": "Migrating from Claude Sonnet 4 or earlier",
-          "level": 3
-        },
-        {
-          "text": "Migrating to Claude Sonnet 5.5 from Claude Haiku 4.5",
-          "level": 2
-        }
-      ],
-      "terms": {
-        "claude": 130,
-        "sonnet": 105,
-        "think": 51,
-        "tool": 46,
-        "model": 34,
-        "see": 31,
-        "block": 25,
-        "token": 20,
-        "error": 19,
-        "return": 18,
-        "request": 18,
-        "effort": 18,
-        "earlier": 17,
-        "haiku": 17,
-        "prompt": 17,
-        "chang": 16,
-        "every": 14,
-        "level": 14,
-        "codegroup": 14,
-        "run": 14,
-        "send": 13,
-        "accept": 13,
-        "text": 13,
-        "beta": 12,
-        "without": 11,
-        "replace": 11,
-        "header": 11,
-        "code": 10,
-        "read": 10,
-        "default": 10,
-        "need": 10,
-        "call": 10,
-        "conversation": 10,
-        "advisor": 10,
-        "remove": 10,
-        "start": 9,
-        "work": 9,
-        "set": 9,
-        "turn": 9,
-        "off": 9,
-        "back": 9,
-        "each": 8,
-        "list": 8,
-        "cost": 8,
-        "front": 8,
-        "handle": 8,
-        "stop": 8,
-        "other": 8,
-        "computer": 8,
-        "toolset": 8
-      },
-      "word_count": 5539
-    },
-    {
       "filename": "docs__en__models__sonnet-5-5__overview.md",
       "id": "docs/en/models/sonnet-5-5/overview",
       "title": "Claude Sonnet 5.5",
@@ -222144,136 +223074,6 @@
         "fable": 3
       },
       "word_count": 1010
-    },
-    {
-      "filename": "docs__en__models__sonnet-5-5__whats-new-sonnet-5-5.md",
-      "id": "docs/en/models/sonnet-5-5/whats-new-sonnet-5-5",
-      "title": "What's new",
-      "category": "core_documentation",
-      "url": "https://platform.claude.com/docs/en/models/sonnet-5-5/whats-new-sonnet-5-5",
-      "headings": [
-        {
-          "text": "New model",
-          "level": 2
-        },
-        {
-          "text": "Breaking changes",
-          "level": 2
-        },
-        {
-          "text": "Turn off up-front thinking with `between_tools`",
-          "level": 3
-        },
-        {
-          "text": "Forced tool use is not supported",
-          "level": 3
-        },
-        {
-          "text": "Thinking blocks are tied to the model and the conversation",
-          "level": 3
-        },
-        {
-          "text": "Some computer use tool versions are not supported",
-          "level": 3
-        },
-        {
-          "text": "Some advisor tool pairings are not supported",
-          "level": 3
-        },
-        {
-          "text": "Feature support",
-          "level": 2
-        },
-        {
-          "text": "Compact on demand (beta)",
-          "level": 3
-        },
-        {
-          "text": "Define tools in a message (beta)",
-          "level": 3
-        },
-        {
-          "text": "Thinking blocks stay with the account that produced them",
-          "level": 3
-        },
-        {
-          "text": "Behavior differences",
-          "level": 2
-        },
-        {
-          "text": "Refusals, fallback, and billing",
-          "level": 2
-        },
-        {
-          "text": "Pricing",
-          "level": 2
-        },
-        {
-          "text": "Availability",
-          "level": 2
-        },
-        {
-          "text": "Migrate from Claude Sonnet 5",
-          "level": 2
-        },
-        {
-          "text": "Next steps",
-          "level": 2
-        }
-      ],
-      "terms": {
-        "claude": 96,
-        "sonnet": 55,
-        "model": 45,
-        "tool": 34,
-        "block": 33,
-        "think": 30,
-        "see": 20,
-        "request": 16,
-        "support": 13,
-        "return": 13,
-        "api": 13,
-        "card": 13,
-        "platform": 12,
-        "conversation": 12,
-        "effort": 12,
-        "prompt": 12,
-        "beta": 12,
-        "message": 10,
-        "refusal": 9,
-        "fallback": 9,
-        "http": 8,
-        "com": 8,
-        "chang": 8,
-        "pric": 8,
-        "turn": 8,
-        "error": 8,
-        "advisor": 8,
-        "opu": 8,
-        "mid": 8,
-        "title": 7,
-        "doc": 7,
-        "same": 7,
-        "text": 7,
-        "migration": 7,
-        "guide": 7,
-        "earlier": 7,
-        "cloud": 7,
-        "google": 7,
-        "move": 6,
-        "change": 6,
-        "any": 6,
-        "call": 6,
-        "back": 6,
-        "produc": 6,
-        "token": 6,
-        "send": 6,
-        "accept": 6,
-        "check": 6,
-        "keep": 6,
-        "before": 6
-      },
-      "word_count": 2239
     },
     {
       "filename": "docs__en__models__sonnet-5-6__migration-guide.md",
