@@ -12,6 +12,42 @@ echo ""
 INSTALL_DIR="$HOME/.claude-code-docs"
 REPO_URL="https://github.com/costiash/claude-code-docs.git"
 
+# Legacy hooks: PreToolUse entries holding a hook command install.sh wrote before 0.4.2.
+# install.sh and uninstall.sh carry this block word for word; a unit test compares them.
+LEGACY_HOOK_JQ='def legacy_command: (.command? // "" | tostring) as $c
+    | $c == "~/.claude-code-docs/claude-docs-helper.sh hook-check"
+    # 0.1 and 0.2 inlined the clone path, which can be any folder, so only fixed parts count.
+    or ($c | startswith("if [[ $(jq -r .tool_input.file_path 2>/dev/null) == *")
+        and contains("/.last_pull") and contains("git pull --quiet"));
+def legacy_entry: [(.hooks? // null) | if type == "array" then .[] else empty end | legacy_command] | any;'
+has_legacy_hooks() {
+    # Compared with "true" rather than tested with jq -e, which jq 1.6 answers with 0 on empty input.
+    [ "$(jq "$LEGACY_HOOK_JQ"' [(try .hooks.PreToolUse catch null) | if type == "array" then .[] else empty end | legacy_entry] | any' "$1" 2>/dev/null)" = "true" ]
+}
+# Rewrites the file at the end of any symlink chain, so a dotfiles link stays a
+# link; cp -p first so the rewritten file keeps the original's permissions.
+# Only the legacy commands go; their matcher group goes too once it holds no other hook.
+remove_legacy_hooks() {
+    local target="$1" link tmp
+    while [ -L "$target" ]; do
+        link=$(readlink "$target") || return 1
+        case "$link" in
+            /*) target=$link ;;
+            *) target=$(dirname "$target")/$link ;;
+        esac
+    done
+    # Reserve our own sibling so an existing file or symlink stays untouched.
+    tmp=$(mktemp "$target.tmp.XXXXXX") || return 1
+    if cp -p "$target" "$tmp" \
+        && jq "$LEGACY_HOOK_JQ"' .hooks.PreToolUse = (if (.hooks.PreToolUse | type) == "array" then [.hooks.PreToolUse[] | if legacy_entry then (.hooks |= map(select(legacy_command | not))) | select(.hooks != []) else . end] else .hooks.PreToolUse end)' \
+            "$target" > "$tmp" \
+        && mv "$tmp" "$target"; then
+        return 0
+    fi
+    rm -f "$tmp"
+    return 1
+}
+
 # Check if Claude Code is available
 if [ -d "$HOME/.claude" ]; then
     echo "Claude Code detected."
@@ -45,16 +81,13 @@ if [ -d "$HOME/.claude" ]; then
         fi
     fi
 
-    # Only a PreToolUse hook whose command names claude-code-docs counts: the
-    # same match the cleanup below removes. Grepping the whole file also hit
-    # the plugin's own enabledPlugins entry, so every plugin user was told to
-    # clean up. The result is compared with "true" rather than tested with
-    # jq -e, which jq 1.6 answers with 0 on empty input. Without jq the
-    # cleanup cannot edit settings.json, so settings are not checked.
-    if [ -f "$HOME/.claude/settings.json" ] && command -v jq >/dev/null 2>&1; then
-        if [ "$(jq '[(try .hooks.PreToolUse catch null) | if type == "array" then .[] else empty end | (.hooks? // null) | if type == "array" then .[] else empty end | (.command? // "" | tostring)] | any(contains("claude-code-docs"))' "$HOME/.claude/settings.json" 2>/dev/null)" = "true" ]; then
-            legacy_found=true
-        fi
+    # A legacy hook counts, not the plugin's own enabledPlugins entry. Without
+    # jq the cleanup cannot edit settings.json, so settings are not checked.
+    legacy_hooks=false
+    if [ -f "$HOME/.claude/settings.json" ] && command -v jq >/dev/null 2>&1 \
+        && has_legacy_hooks "$HOME/.claude/settings.json"; then
+        legacy_hooks=true
+        legacy_found=true
     fi
 
     if [ "$legacy_found" = true ]; then
@@ -73,25 +106,13 @@ if [ -d "$HOME/.claude" ]; then
                     fi
                 fi
 
-                # Remove legacy hooks from settings.json (non-fatal: a malformed
-                # entry must not abort the installer under set -e). Fully
-                # type-safe: a non-array PreToolUse passes through untouched,
-                # malformed entries are kept, every hook command in an entry is
-                # checked (not just .[0]), and a non-string .command is tostring-
-                # coerced so contains() can never error the whole filter.
-                # NOTE: this jq filter is deliberately duplicated in uninstall.sh —
-                # both scripts must stay runnable standalone (curl | bash), so
-                # there is no shared file to source. Edit both in lockstep.
-                if [ -f "$HOME/.claude/settings.json" ] && command -v jq >/dev/null 2>&1; then
-                    if jq -e '.hooks.PreToolUse' "$HOME/.claude/settings.json" >/dev/null 2>&1; then
-                        if jq '.hooks.PreToolUse = (if (.hooks.PreToolUse | type) == "array" then [.hooks.PreToolUse[] | select(([((.hooks? // null) | if type == "array" then .[] else empty end | (.command? // "" | tostring))] | any(contains("claude-code-docs"))) | not)] else .hooks.PreToolUse end)' \
-                            "$HOME/.claude/settings.json" > "$HOME/.claude/settings.json.tmp" && \
-                            mv "$HOME/.claude/settings.json.tmp" "$HOME/.claude/settings.json"; then
-                            echo "  Cleaned legacy hooks from settings.json"
-                        else
-                            rm -f "$HOME/.claude/settings.json.tmp"
-                            echo "  Warning: could not clean legacy hooks from settings.json"
-                        fi
+                # settings.json is rewritten only when a legacy hook matched, and a
+                # failure there is a warning, not an exit under set -e.
+                if [ "$legacy_hooks" = true ]; then
+                    if remove_legacy_hooks "$HOME/.claude/settings.json"; then
+                        echo "  Cleaned legacy hooks from settings.json"
+                    else
+                        echo "  Warning: could not clean legacy hooks from settings.json"
                     fi
                 fi
 
@@ -113,6 +134,20 @@ else
     echo "NOTE: Plugin install is recommended when Claude Code is available."
     echo ""
 
+    if ! command -v git >/dev/null 2>&1; then
+        echo "git is required for this install, and it was not found. Install git, then re-run this script."
+        exit 1
+    fi
+    # GIT_DIR and the other repo-local variables point git at another repository.
+    # GIT_CONFIG_* (user config, such as a url.insteadOf mirror) stay; the hook matches.
+    for var in $(git rev-parse --local-env-vars 2>/dev/null | grep -v '^GIT_CONFIG'); do
+        unset "$var"
+    done
+    # Never advise rm -rf: the folder holds the user's generated courses/.
+    print_move_aside() {
+        printf '  mv %q %q\n' "$INSTALL_DIR" "$INSTALL_DIR.bak"
+    }
+
     if [ -d "$INSTALL_DIR" ]; then
         echo "Updating existing installation..."
         # A pristine depth-1 clone keeps --depth 1 (a plain fetch would download
@@ -130,9 +165,19 @@ else
                 git fetch origin main
             fi
         }
+        # Without its own .git, git finds an enclosing repo (a dotfiles HOME) and
+        # the reset below would hit that repo; only the clone's own top level passes.
+        if ! cd "$INSTALL_DIR" || [ "$(git rev-parse --show-toplevel 2>/dev/null)" != "$(pwd -P)" ]; then
+            echo "Cannot update $INSTALL_DIR: it is not a working git clone (its .git is missing or damaged)."
+            echo "Move it aside (your courses/ go with it) and re-run this script:"
+            print_move_aside
+            exit 1
+        fi
         # reset --hard (not pull --ff-only) so a history rewrite is absorbed cleanly.
-        cd "$INSTALL_DIR" && fetch_update && git reset --hard origin/main || {
-            echo "Update failed. Try: rm -rf $INSTALL_DIR && re-run this script"
+        fetch_update && git reset --hard origin/main || {
+            echo "Update failed. Check your network connection and re-run this script."
+            echo "If it keeps failing, move the folder aside (your courses/ go with it) and re-run:"
+            print_move_aside
             exit 1
         }
     else

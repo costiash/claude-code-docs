@@ -33,49 +33,82 @@ while [ $# -gt 0 ]; do
 done
 
 command -v jq >/dev/null 2>&1 || { echo "jq is required" >&2; exit 1; }
+# GIT_DIR and the other repo-local variables point git at another repository.
+# GIT_CONFIG_* (user config, such as a url.insteadOf mirror) stay, as in install.sh.
+for var in $(git rev-parse --local-env-vars 2>/dev/null | grep -v '^GIT_CONFIG'); do
+    unset "$var"
+done
 cd "$CLONE_ROOT" || { echo "clone root not found: $CLONE_ROOT" >&2; exit 1; }
 [ -f "$MANIFEST_REL" ] || { echo "manifest not found: $CLONE_ROOT/$MANIFEST_REL" >&2; exit 1; }
 
-# The SessionStart hook clones shallow (--depth 1) for a fast first run, but diffing
-# manifest revisions across a window needs history. Deepen once, on demand, when the
-# clone is shallow (the metadata-only history is small, so this stays cheap). Without
-# it, rev-list can't reach a pre-window revision and every page reports as "added".
-if [ "$(git rev-parse --is-shallow-repository 2>/dev/null)" = "true" ]; then
-    git fetch --unshallow --quiet 2>/dev/null || git fetch --deepen 500 --quiet 2>/dev/null || true
-fi
+unavailable() { echo "manifest comparison unavailable: $1" >&2; exit 1; }
 
 # Translate 7d / 24h into a git date expression.
+is_count() { case "$1" in ''|*[!0-9]*) return 1 ;; esac; return 0; }
+git_since="$since"; checked=false
 case "$since" in
-    *d) git_since="${since%d} days ago" ;;
-    *h) git_since="${since%h} hours ago" ;;
-    *)  git_since="$since" ;;
+    *d) is_count "${since%d}" && { git_since="${since%d} days ago"; checked=true; } ;;
+    *h) is_count "${since%h}" && { git_since="${since%h} hours ago"; checked=true; } ;;
+    [0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]|[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9][T\ ]*) checked=true ;;
+    *' ago')
+        n="${since%% *}"; unit="${since#"$n" }"; unit="${unit% ago}"; unit="${unit%s}"
+        if is_count "$n"; then
+            case "$unit" in second|minute|hour|day|week|month|year) checked=true ;; esac
+        fi ;;
 esac
+# git reads almost any text as some date ("-x" as now), so an unchecked value
+# still runs but is named on stderr with the date git chose; stdout stays JSON.
+if [ "$checked" = false ]; then
+    max_age=$(git rev-parse --since="$git_since" 2>/dev/null | sed -n 's/^--max-age=//p')
+    shown=$(printf '%s' "$since" | LC_ALL=C tr -c '[:print:]' '?' | cut -c1-40)
+    read_as=$(jq -rn --arg t "${max_age:-}" '$t | tonumber? // empty | todate' 2>/dev/null)
+    echo "warning: --since '$shown' is not 7d, 24h, YYYY-MM-DD or 'N days ago'; git read it as ${read_as:-an unknown date}" >&2
+fi
 
-# Baseline = the manifest as of the newest commit BEFORE the window opened.
-base_rev=$(git rev-list -1 --before="$git_since" HEAD -- "$MANIFEST_REL" 2>/dev/null || true)
+# SessionStart uses a shallow clone. Ask for history only if this window needs it.
+baseline() { git rev-list -1 --before="$git_since" HEAD -- "$MANIFEST_REL"; }
+base_rev=$(baseline) || unavailable "cannot read Git history"
+if [ -z "$base_rev" ] && [ "$(git rev-parse --is-shallow-repository)" = true ]; then
+    git fetch --unshallow --quiet 2>/dev/null || git fetch --deepen 500 --quiet 2>/dev/null || true
+    base_rev=$(baseline) || unavailable "cannot read Git history after fetch"
+fi
 
-# Write both manifests to temp files — they can be ~700KB, too large to pass on
-# jq's command line (--argjson would overflow ARG_MAX). --slurpfile reads from files.
-old_f=$(mktemp); new_f=$(mktemp)
-trap 'rm -f "$old_f" "$new_f"' EXIT
+# --slurpfile avoids putting an entire manifest in a command-line argument.
+old_f=$(mktemp) || unavailable "cannot create a temporary file"
+trap 'rm -f "$old_f"' EXIT
 
 if [ -n "$base_rev" ]; then
-    git show "$base_rev:$MANIFEST_REL" > "$old_f" 2>/dev/null || echo '{"pages":[]}' > "$old_f"
+    git show "$base_rev:$MANIFEST_REL" > "$old_f" || unavailable "cannot read the snapshot at $base_rev"
 else
-    echo '{"pages":[]}' > "$old_f"  # window predates repo history -> everything is "added"
+    # A complete history starting inside the window is a real empty baseline.
+    [ "$(git rev-parse --is-shallow-repository)" = false ] ||
+        unavailable "history is shallow. Reconnect and retry or use a shorter window."
+    git cat-file -e "HEAD:$MANIFEST_REL" || unavailable "no committed snapshot"
+    echo '{"pages":[]}' > "$old_f" || unavailable "cannot write the empty baseline"
 fi
-cp "$MANIFEST_REL" "$new_f"
 
-# .pages // [] tolerates a legacy v1 ({categories}) baseline -> treated as empty.
-diff_json=$(jq -n --slurpfile old "$old_f" --slurpfile new "$new_f" '
-    ($old[0].pages // [] | map({(.id): .}) | add // {}) as $o
-    | ($new[0].pages // [] | map({(.id): .}) | add // {}) as $n
+# Reject incomplete, legacy or conflicting input before counting changes. Pages
+# whose first fetch failed legitimately have a null sha256 in the manifest.
+diff_json=$(jq -en --slurpfile old "$old_f" --slurpfile new "$MANIFEST_REL" '
+    def nonempty: type == "string" and length > 0;
+    def valid_page:
+        (.id | nonempty) and ((.sha256 | nonempty) or
+            (has("sha256") and .sha256 == null and .fetch_status == "failed"));
+    def by_id:
+        if length != 1 or (.[0].pages | type) != "array" then error("expected one manifest with pages")
+        else .[0].pages end
+        | if all(.[]; valid_page) then . else error("invalid manifest page") end
+        | INDEX(.id) as $index
+        | if length != ($index | length) then error("duplicate manifest ID") else $index end;
+    ($old | by_id) as $o
+    | ($new | by_id) as $n
+    | if ($n | length) == 0 then error("empty current manifest") else . end
     | {
         added:   [ $n | to_entries[] | select($o[.key] == null) | .value ],
         removed: [ $o | to_entries[] | select($n[.key] == null) | .value ],
         changed: [ $n | to_entries[] | select(($o[.key] != null) and ($o[.key].sha256 != .value.sha256)) | .value ]
       }
-')
+') || unavailable "check the baseline and current snapshots"
 
 if [ "$as_json" = true ]; then
     printf '%s\n' "$diff_json"

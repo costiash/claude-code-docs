@@ -17,7 +17,12 @@ if [ $# -eq 0 ]; then
     exit 1
 fi
 
-query=$(printf '%s' "$*" | tr '[:upper:]' '[:lower:]' | sed 's/[^a-z0-9 -]//g' | xargs)
+# Whitespace (newlines included) becomes one space, hyphens at a word's edge go,
+# and the query keeps its first 64 words. No xargs: it ran echo, which read a
+# lone --help as its own option.
+query=$(printf '%s' "$*" | LC_ALL=C tr 'A-Z\t\r\n' 'a-z   ' \
+    | LC_ALL=C sed 's/[^a-z0-9 -]//g; s/^/ /; s/$/ /; s/ --*/ /g; s/--* / /g; s/   */ /g; s/^ //; s/ $//' \
+    | cut -d' ' -f1-64)
 [ -n "$query" ] || { echo "No valid query provided" >&2; exit 1; }
 [ -f "$MANIFEST" ] || { echo "Manifest not found: $MANIFEST" >&2; exit 1; }
 command -v jq >/dev/null 2>&1 || { echo "jq is required" >&2; exit 1; }

@@ -1,0 +1,53 @@
+name: Report a docs lookup or installation problem
+description: Share one example so we can reproduce it. No code contribution required.
+title: "[Docs] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This report is public. Use a fictional example. Never share credentials, transcripts,
+        private file paths, configuration files or copied documentation. A public link is enough.
+  - type: dropdown
+    id: symptom
+    attributes:
+      label: Where did you get stuck?
+      options:
+        - Installation or first session
+        - Search results or a wrong citation
+        - Stale or missing page
+        - Missing history or an incorrect change report
+        - Something else
+    validations:
+      required: true
+  - type: textarea
+    id: question
+    attributes:
+      label: What did you try?
+      description: One sanitized question, command or browser search.
+      placeholder: /docs agent sdk sessions
+    validations:
+      required: true
+  - type: input
+    id: expected
+    attributes:
+      label: What did you expect?
+      description: Link to the official page if you know it.
+  - type: textarea
+    id: observed
+    attributes:
+      label: What happened instead?
+      description: Describe the result in your own words. Leave out logs and screenshots.
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Optional environment
+      description: Operating system, Claude Code version and plugin version if known.
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Public report
+      options:
+        - label: I removed secrets, personal data and private project details.
+          required: true

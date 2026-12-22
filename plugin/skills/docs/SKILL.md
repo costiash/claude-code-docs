@@ -53,20 +53,24 @@ Analyze `$ARGUMENTS` and route:
 → Use the `claude-docs-validate` skill to check doc health and freshness.
 
 **What's new** (`what's new`, `recent changes`, `updates`):
-→ Run: `~/.claude-code-docs/plugin/scripts/manifest-diff.sh --since 7d --json | jq -r 'to_entries[] | .key as $k | .value as $v | "\($k)\t\($v | length) pages", ($v | group_by(.category)[] | "\($k)\t\(.[0].category)\t\(length) pages", (sort_by(.title)[:8][] | [$k, .category, .title] | @tsv))'`
-→ For each of added, removed, and changed it prints the kind's total, then for each category a count line followed by at most 8 of that category's pages (kind, category, title). Present the Added / Changed / Removed pages naturally (title + category); where a category's count is above 8, say how many more pages it has.
+→ Run: `set -o pipefail && ~/.claude-code-docs/plugin/scripts/manifest-diff.sh --since 7d --json | jq -r 'to_entries[] | .key as $k | .value as $v | "\($k)\t\($v | length) pages", ($v | group_by(.category)[] | (sort_by(.title)[:8]) as $s | "\($k)\t\(.[0].category)\t\(length) pages, \($s | length) listed, \(length - ($s | length)) more not listed", ($s[] | [$k, .category, .title] | @tsv))'`
+→ If the command fails, report the error and stop. For incomplete history, suggest reconnecting and retrying or using `/docs --report 24h`. Never describe missing history as zero changes or as all new pages.
+→ Label the range as the past 7 days through the local snapshot. Check its date with `jq -r '.generated_at // "unknown"' ~/.claude-code-docs/paths_manifest.json`. Added and removed refer to index entries. A changed hash alone cannot establish a feature release or describe an edit.
+→ For each kind (added, removed, changed) it prints the total, then per category a count line and up to 8 title lines; keep that grouping and each total. The count line gives the category's pages, how many of its titles are listed, and how many more it leaves out. Give each category's count line and every title printed for it, as printed. Copy every number from the output; never work one out yourself.
 
 **Sync** (`sync`, `update cache`, `fetch`):
 → Run: `~/.claude-code-docs/plugin/scripts/fetch-docs.sh sync`
-→ Report how many pages were fetched (or that the cache was already up to date).
+→ Report how many pages were fetched (or that the cache was already up to date). If it also reports downloads that failed the download checks, or pages upstream still serves in the cached version, say so: any cached copy of those pages is kept, they stay pending, and the next sync tries them again.
 
 **Status** (`status`, `--status`, `cache status`):
 → Run: `~/.claude-code-docs/plugin/scripts/fetch-docs.sh status`
-→ Present the five lines it prints (manifest pages, syncable, cached, pending, stale).
-→ Exit code 2 is not an error: it means pages are pending. When pending is non-zero, suggest `/docs sync` to fetch them now.
+→ Present the five lines it prints (manifest pages, syncable, cached, pending, stale), each number exactly as printed.
+→ The script exits with code 2 when pages are pending; that is not an error, so do not report the command as failed. When pending is above 0, tell the user, in these words or close to them: "Pending pages are pages the local cache does not hold in their current version yet. That is not an error. Run `/docs sync` to fetch them now."
+→ When stale is above 0, explain that those pages differ from the sha256 the manifest records, usually because Anthropic changed them after the manifest was built. They passed the download checks, cached already counts them, and they are the copies Claude reads. Once a newer manifest is published, each one counts as matching if that manifest records its sha256, and otherwise the next sync downloads it again. Do not call them broken, and do not suggest `/docs sync` for them.
+→ If cached plus pending is lower than syncable, explain the difference: upstream redirected those pages when the cache last tried them, and the manifest also lists them as not fetched. Sync skips each one until its manifest entry changes, so they are not pending work; do not suggest `/docs sync` for them.
 
 **Changelog report** (`--report`, `--report <timeframe>`, `changelog`, `docs report`):
-→ Use the `claude-docs-changelog` skill to generate an interactive HTML changelog report with course generation buttons.
+→ Use the `claude-docs-changelog` skill to generate an interactive HTML changelog report with course generation buttons. Only `--report` and a request that begins with `changelog` or `docs report` trigger this route. A request that names a changelog page, such as `claude code changelog`, is a page lookup: route it to **Everything else**.
 
 **Stats** (`--stats`, `stats`, `count`):
 → Total pages: `jq '.pages | length' ~/.claude-code-docs/paths_manifest.json`
@@ -75,7 +79,7 @@ Analyze `$ARGUMENTS` and route:
 
 **Uninstall** (`uninstall`):
 → Tell the user: `/plugin uninstall live-docs@claude-code-docs`
-→ If they installed it before 3.0, when it was called `claude-docs`, point them to https://github.com/costiash/claude-code-docs/blob/main/UNINSTALL.md, which gives the steps for that case.
+→ If a project's shared `.claude/settings.json` turns the plugin on, or they installed it before 3.0 when it was called `claude-docs`, point them to https://github.com/costiash/claude-code-docs/blob/main/UNINSTALL.md, which gives the steps for both cases.
 → Optionally clean up the clone and cache: `rm -rf ~/.claude-code-docs` (this also removes `~/.claude-code-docs/cache/` and any generated courses).
 
 **Course generation** (`--course <topic>`, `course <topic>`):

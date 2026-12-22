@@ -76,3 +76,69 @@ class TestQuietPipeline:
         r = run_search({**env, "CLAUDE_DOCS_MANIFEST": str(bad)}, "widget")
         assert r.returncode == 1
         assert "malformed" in r.stderr
+
+
+class TestQueryText:
+    """The query used to go through a bare `xargs`, which ran /bin/echo on it:
+    a lone --help or --version became echo's own output, and -e or -n vanished."""
+
+    @pytest.fixture()
+    def small(self, tmp_path):
+        pages = [
+            {"id": "claude-code/help-desk", "filename": "claude-code__help-desk.md",
+             "title": "Help desk", "category": "claude_code"},
+            {"id": "claude-code/lonely-sprocket", "filename": "claude-code__lonely-sprocket.md",
+             "title": "Lonely sprocket", "category": "claude_code"},
+            {"id": "claude-code/version-notes", "filename": "claude-code__version-notes.md",
+             "title": "Version notes", "category": "claude_code"},
+        ]
+        manifest = tmp_path / "small_manifest.json"
+        manifest.write_text(json.dumps({"schema_version": 2, "pages": pages}))
+        return {"PATH": _path(), "CLAUDE_DOCS_MANIFEST": str(manifest)}
+
+    @pytest.mark.parametrize("arg,page", [("--help", "claude-code__help-desk.md"),
+                                          ("--version", "claude-code__version-notes.md")])
+    def test_option_like_query_is_searched_as_text(self, small, arg, page):
+        r = run_search(small, arg)
+        assert r.returncode == 0 and r.stderr == "", r.stderr
+        assert r.stdout.splitlines() == [page]
+
+    def test_leading_dash_word_is_kept(self, small):
+        r = run_search(small, "-n", "sprocket")
+        assert r.returncode == 0 and r.stderr == ""
+        assert r.stdout.splitlines()[0] == "claude-code__lonely-sprocket.md"
+
+    @pytest.mark.parametrize("arg", ["-", "--", '"'])
+    def test_nothing_searchable_is_rejected(self, small, arg):
+        r = run_search(small, arg)
+        assert r.returncode == 1 and r.stderr == "No valid query provided\n"
+
+    def test_newlines_and_tabs_separate_words(self, small):
+        r = run_search(small, "zzqq\nlonely\tsprocket")
+        assert r.returncode == 0 and r.stderr == ""
+        assert r.stdout.splitlines() == ["claude-code__lonely-sprocket.md"]
+
+    def test_query_is_cut_to_64_words(self, small):
+        filler = " ".join(f"zz{i:03d}" for i in range(64))
+        r = run_search(small, f"{filler} sprocket")
+        assert r.returncode == 0 and r.stderr == "" and r.stdout == ""
+        r = run_search(small, " ".join(f"zz{i:03d}" for i in range(63)) + " sprocket")
+        assert r.stdout.splitlines() == ["claude-code__lonely-sprocket.md"]
+
+
+def test_harness_plugins_check_accepts_both_page_names(tmp_path):
+    """Upstream split claude-code__plugins.md into plugins__*.md (fd58e8df);
+    test-skills.sh must pass on the committed index and on the one users fetch."""
+    import re
+
+    harness = Path(__file__).parent.parent.parent / "test-skills.sh"
+    line = next(x for x in harness.read_text().splitlines() if x.startswith('check "fuzzy: plugins"'))
+    pattern = re.search(r"fuzzy-search\.sh\s+'([^']+)'", line).group(1)
+    for name in ("claude-code__plugins.md", "claude-code__plugins__overview.md"):
+        manifest = tmp_path / f"{name}.json"
+        manifest.write_text(json.dumps({"schema_version": 2, "pages": [
+            {"id": "x", "filename": name, "title": "Plugins", "category": "claude_code"}]}))
+        out = run_search({"PATH": _path(), "CLAUDE_DOCS_MANIFEST": str(manifest)}, "plugins").stdout
+        assert subprocess.run(["grep", "-q", pattern], input=out, text=True).returncode == 0, name
+    assert subprocess.run(["grep", "-q", pattern], input="claude-code__plugins__install.md\n",
+                          text=True).returncode == 1

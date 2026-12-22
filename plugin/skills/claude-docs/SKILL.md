@@ -11,7 +11,16 @@ description: >
   pricing, rate limits, vision), prompt engineering best practices, or
   troubleshooting any Claude-related error. This skill provides instant access to
   official documentation files without web searches — always prefer it over
-  web lookups for Claude and Anthropic topics.
+  web lookups for Claude and Anthropic topics. Comparisons and questions that
+  need more than three pages start here too: this skill hands them to the
+  docs-researcher agent and writes the answer from its report.
+hooks:
+  Stop:
+    - hooks:
+        - type: command
+          command: '"${CLAUDE_PLUGIN_ROOT}"/hooks/answer-check.sh'
+          once: true
+          timeout: 30
 ---
 
 # Claude Documentation Search Skill
@@ -37,12 +46,14 @@ Activate when the user asks about:
 ## Search Strategy
 
 The search scripts read the manifest + index, so they see **every** page whether or
-not it is cached yet. Prefer them over globbing the cache.
+not it is cached yet. Prefer them over globbing the cache. Put each search word in
+single quotes, as the commands below do, so the shell expands nothing the user
+typed, and write a `'` inside one as `'\''`.
 
 ### 1. Content search (default — questions and topics)
 
 ```bash
-bash ~/.claude-code-docs/plugin/skills/claude-docs/scripts/content-search.sh "<keyword1>" "<keyword2>"
+bash ~/.claude-code-docs/plugin/skills/claude-docs/scripts/content-search.sh '<keyword1>' '<keyword2>'
 ```
 
 Output is `filename<TAB>title<TAB>score`, best first. **Keyword extraction:** strip filler,
@@ -57,7 +68,7 @@ Delegation below.
 User says "that caching doc", "something about checkpoint":
 
 ```bash
-bash ~/.claude-code-docs/plugin/skills/claude-docs/scripts/fuzzy-search.sh "<query>"
+bash ~/.claude-code-docs/plugin/skills/claude-docs/scripts/fuzzy-search.sh '<query>'
 ```
 
 Output is ranked filenames. Read the top match.
@@ -67,15 +78,15 @@ Output is ranked filenames. Read the top match.
 To list pages in a category or matching a filename fragment, query the manifest:
 
 ```bash
-jq -r '.pages[] | select(.filename | test("<fragment>")) | .filename' ~/.claude-code-docs/paths_manifest.json
+jq -r --arg f '<fragment>' '.pages[] | select(.filename | test($f)) | .filename' ~/.claude-code-docs/paths_manifest.json
 jq -r '.pages[] | select(.category=="claude_code") | .filename' ~/.claude-code-docs/paths_manifest.json
 ```
 
 ## Delegation
 
-Single-page lookups stay inline: search, read the one page, answer. Delegate
-to the `live-docs:docs-researcher` subagent instead of reading pages into
-this context when **any** of these hold:
+Single-page lookups stay inline: search, read the one page, answer. Hand
+the question to the docs-researcher agent instead of reading pages into this
+context when **any** of these hold:
 
 - the answer needs more than 3 pages;
 - the question spans the API and Claude Code (platform.claude.com and
@@ -88,30 +99,72 @@ when the user deliberately asks across both products. If it is merely unclear
 which product the user means, ask first (see "Different Product Contexts"
 under Synthesis Rules) and delegate only if the answer is "both".
 
-Hand the subagent the user's question verbatim plus any filenames the search
-already surfaced. Scope hints are fine, but do not add the answer you expect
-or a conclusion. It returns a cited synthesis with a `## Sources` list. You
-may trim or reformat the synthesis, but never add a claim the subagent did
-not cite, never drop a qualifier that narrows a claim (such as "in the pages
-I read"), never turn "at least" or "such as" into a fixed count, and keep
-its `## What the docs don't say` and `## Sources` sections. Put any note of
-your own after the synthesis, marked as yours. Do not re-read the pages
-yourself. If the subagent reports that the docs do not cover the question,
-say so.
+To delegate, invoke the `live-docs:run-docs-researcher` skill with the
+Skill tool. Pass as its arguments the user's question verbatim, then, on new
+lines, any filenames your search already found. Add no expected answer or
+conclusion. The skill runs the docs-researcher agent and returns its research
+report: findings with citations, the gaps, and the searches behind them. The
+report is for you, not the user.
+
+### Write the answer from the report
+
+1. First line: one sentence of at most 40 words that answers the question,
+   with nothing above it. For a question with several parts, cover every
+   part in that sentence, or answer the main part and open the body with
+   the rest. Never put a second sentence on that line.
+2. Then headings that follow the question's parts. Aim for 600 words at
+   most; bullets and short tables read better than long paragraphs.
+3. Take every claim from the report's findings, with its citation and the
+   conditions it carries (scope, mode, platform, version). Do not widen a
+   claim, join two the report keeps apart, or state one the report does not
+   hold. Write "the only", "never" or a count only where the report's
+   searches back it. A code example uses only the names, fields and
+   signatures the report states. Keep the documented alternatives and
+   interactions that change the answer, including the conditions on each.
+4. `## What the docs don't say`: the report's gaps in plain words. If it has
+   none, say the docs cover every part of the question.
+5. `## Sources`: each page your answer cites, as `[title](url)` copied from
+   the report.
+6. Do not redo the research: make no new searches or page reads. When the
+   report leaves part of the question open, say so under the gaps heading.
+
+Add nothing the report does not state: no fact, example detail, code,
+consequence or advice of your own. Keep each hedge and condition as the
+report words it: "the search found no X" stays that, never "there is no X".
+
+Before you send the answer, fact-check it: invoke the
+`live-docs:run-fact-checker` skill with the Skill tool, passing your draft
+followed by the report's findings with their quoted docs lines. It returns
+each claim that says more than its docs line, with what to write instead.
+Apply every change it lists, then send the answer. Then add the course prompt below. A check reads your answer before the user
+sees it; if it lists problems, fix only those and write the whole answer
+again.
 
 ## Reading a doc (cache-miss rule)
 
-A search returns a **filename** (e.g. `claude-code__hooks.md`). The file is at
-`~/.claude-code-docs/cache/<filename>`.
+A search returns a **filename** (e.g. `claude-code__hooks.md`). Pages live in the
+cache directory: `$CLAUDE_DOCS_CACHE_DIR` when it is set, otherwise
+`~/.claude-code-docs/cache`. Print that directory once first, and use the absolute
+path it prints wherever you read or test a page (Read, `[ -f ]`, `grep`, `sed`),
+never `~` or a variable; in a command, quote it, since it can contain spaces:
 
-1. Read `~/.claude-code-docs/cache/<filename>`.
+```bash
+printf '%s\n' "${CLAUDE_DOCS_CACHE_DIR:-$HOME/.claude-code-docs/cache}"
+```
+
+1. Read `<that path>/<filename>`.
 2. **If it is not there** (not fetched yet), fetch it first, then read:
    ```bash
    ~/.claude-code-docs/plugin/scripts/fetch-docs.sh get "<filename>"
    ```
-   then Read `~/.claude-code-docs/cache/<filename>`.
-3. If the fetch fails (offline), the script prints the page's `.md` URL on stderr —
-   fall back to WebFetch on that URL.
+   then Read `<that path>/<filename>`: the script saves the page in that same
+   directory.
+3. If the fetch fails (offline, an HTTP error or a redirect upstream, a download that
+   failed the download checks, or a cache it cannot write to), the script prints the
+   page's `.md` URL on stderr after `Source:`. A failed fetch never removes a cached
+   copy: read the page from the cache if it is there, and fall back to WebFetch on that
+   URL only if it is not. When `get` exits 0 but says upstream still serves the cached
+   copy, that copy is readable.
 
 **To save context, prefer previewing large pages before reading them.** Pull a page's
 structure from the index (title + headings) first — often the headings alone answer the
@@ -168,10 +221,12 @@ Example: `claude-code__hooks.md` → `https://code.claude.com/docs/en/hooks`.
 
 ## Common Synonyms
 
-When a search returns too few results, retry with a known synonym:
+If the first three hits miss the requested topic, retry once with the product name and a shorter synonym from this table. Keep the product qualifier, for example `agent sdk examples` for Agent SDK sample code.
 
 | User says | Search for |
 |---|---|
+| "sample code", "sample projects" | "examples" |
+| "continue a conversation" | "resume", "sessions" |
 | "function calling" | "tool use", "tool-use" |
 | "system instructions" | "system prompt" |
 | "JSON mode" | "structured outputs" |

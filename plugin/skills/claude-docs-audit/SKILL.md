@@ -8,6 +8,13 @@ description: >
   health check, or runs `/docs audit`. It returns a cited report with
   suggested edits as diffs; the auditor has no Write or Edit tool and is
   instructed never to change the user's files.
+hooks:
+  Stop:
+    - hooks:
+        - type: command
+          command: '"${CLAUDE_PLUGIN_ROOT}"/hooks/answer-check.sh'
+          once: true
+          timeout: 30
 ---
 
 # Claude Code Config Audit Skill
@@ -29,7 +36,7 @@ auditor checks recent doc changes, git may fetch more history of the
 plugin's public metadata repository into the docs clone, which also carries
 none of your configuration.
 
-## Step 1: Check that the docs are installed
+## Step 1: Check that the docs are installed and current
 
 Verify `~/.claude-code-docs/paths_manifest.json` exists. If not:
 > Documentation not found. Run this in Claude Code to install:
@@ -38,19 +45,40 @@ Verify `~/.claude-code-docs/paths_manifest.json` exists. If not:
 > /plugin install live-docs@claude-code-docs
 > ```
 
+The audit runs scripts from the docs clone at `~/.claude-code-docs`, so check
+that the clone is not older than this plugin:
+
+```bash
+jq -rn --slurpfile p "${CLAUDE_PLUGIN_ROOT}/.claude-plugin/plugin.json" --slurpfile c ~/.claude-code-docs/plugin/.claude-plugin/plugin.json 'def v: (. // "0") | split(".") | map(tonumber? // 0); "plugin \($p[0].version), docs clone \($c[0].version // "unknown")" + (if ($c[0].version | v) < ($p[0].version | v) then ": docs clone is older" else "" end)'; [ -f ~/.claude-code-docs/plugin/skills/claude-docs-audit/scripts/discover-config.sh ] || echo "docs clone is older: discover-config.sh is missing"
+```
+
+Only the words `docs clone is older` stop the audit; if the command prints an
+error instead (for example, a version it could not read), go on to Step 2.
+If the output says `docs clone is older`, tell the user that the docs clone at
+`~/.claude-code-docs` is older than the installed plugin (name both versions
+when the output gives them), so the audit cannot run yet. The clone updates
+when a Claude Code session starts and can reach GitHub: the plugin's
+SessionStart hook fetches the latest metadata into it. Ask the user to start a
+new session with network access and run `/docs audit` again. Then stop. Do not
+run a copy of the discovery script from anywhere else, such as the plugin's
+install directory, and do not start the auditor.
+
 ## Step 2: Discover the config files
 
 Run the discovery script on the project directory (the current working
-directory unless the user named another one). In a named path that is
-exactly `~` or starts with `~/`, replace that `~` with `$HOME` before you use
-it, because `~` does not expand inside quotes (a `~user` form is not
-expanded: ask for the full path instead). If the user named a directory and
-`[ -d "<project-dir>" ]` is false, say that it does not exist and stop: the
+directory unless the user named another one). In every command, write a
+path in single quotes, so the shell expands nothing in it, and write a `'`
+inside it as `'\''`. In a named path that is exactly `~` or starts with
+`~/`, first print your home directory with `printf '%s\n' "$HOME"` and put
+what it prints in place of that `~`, because neither `~` nor `$HOME`
+expands inside single quotes (a `~user` form is not expanded: ask for the
+full path instead). If the user named a directory and
+`[ -d '<project-dir>' ]` is false, say that it does not exist and stop: the
 script would still list the user-level files, and the report would look as if
 the project had been covered.
 
 ```bash
-bash ~/.claude-code-docs/plugin/skills/claude-docs-audit/scripts/discover-config.sh "<project-dir>"
+bash ~/.claude-code-docs/plugin/skills/claude-docs-audit/scripts/discover-config.sh '<project-dir>'
 ```
 
 It prints each config file or directory that exists, one absolute path per
@@ -65,35 +93,37 @@ These are the files this audit covers, not everything Claude Code reads. It
 does not discover managed settings, rules, commands, output styles,
 user-level agents and skills, `AGENTS.md`, or the MCP servers Claude Code
 keeps in its own `.claude.json`. It also looks only inside the project
-directory, while Claude Code can pick up more from outside it: memory files
-in parent directories, agents and skills in parents up to the repository
-root, and, in a repository subdirectory or a worktree, local settings and
-other project files kept at the repository root or in the main checkout. When
+directory, while Claude Code can pick up more from outside it: agents and
+skills in parents up to the repository root, and, in a repository
+subdirectory or a worktree, local settings and other project files kept at
+the repository root or in the main checkout. When
 the auditor mentions these, it cites the docs pages that describe them.
 
-Always tell the user that any `CLAUDE.md` or `CLAUDE.local.md` in a parent
-directory also loads and is not part of this audit. Then check the git
-layout (an error means it is not a git repository):
+Then list the memory files in the folders above the project, which Claude
+Code also loads and this audit does not read, and check the git layout:
 
 ```bash
-git -C "<project-dir>" rev-parse --path-format=absolute --show-toplevel --git-dir --git-common-dir
+bash ~/.claude-code-docs/plugin/skills/claude-docs-audit/scripts/discover-config.sh '<project-dir>' --parents
+echo 'git layout:'
+git -C '<project-dir>' rev-parse --path-format=absolute --show-toplevel --git-dir --git-common-dir
 ```
 
-Git older than 2.31 does not know `--path-format` and prints it back as an
-extra first line: if the output has four lines, or its first line is
-`--path-format=absolute`, skip the layout note and tell the user the layout
-could not be checked. Otherwise the project directory is a subdirectory of a
-repository when the first line differs from its physical path
-(`cd "<project-dir>" && pwd -P`), and a linked worktree when the second line
-differs from the third. A submodule or a repository with a separate git
-directory is neither. In either case, also
-tell the user that the repository's configuration above the project may
-apply, and that they can audit the repository root (or the main checkout) as
-its own project with `/docs audit <path>`.
+Read the layout from git's lines, below `git layout:`. If git fails with
+"not a git repository", the layout is "not in a git repository". If it fails
+another way, prints four lines, or its first line is `--path-format=absolute`
+(git before 2.31), the layout is "a folder whose git layout was not
+checked". Otherwise the project directory is "a subdirectory of the git
+repository at <first line>" when git's first line differs from its physical
+path (`cd '<project-dir>' && pwd -P`), and "a linked worktree" when the
+second line differs from the third (join the two with "and" when both hold);
+otherwise it is "the root of its git repository". A submodule or a
+repository with a separate git directory is not a linked worktree. Step 3
+hands the layout and the parent files to the auditor, whose report states
+both in its Scope line.
 
-If the discovery script printed nothing, tell the user that none of the
-files this audit covers were found (name them, as listed above), and stop:
-there is nothing to audit.
+If the first discovery command printed nothing, tell the user that none of the
+files this audit covers were found (name them, as listed above), give the
+layout and the parent memory files, and stop: there is nothing to audit.
 
 Then check which listed paths git tracks, so the auditor does not guess
 whether a file is committed. Pass only the listed paths that sit inside the
@@ -103,7 +133,7 @@ directory, skip this check, because `ls-files` with no path lists every
 tracked file. The check is read-only:
 
 ```bash
-git -C "<project-dir>" ls-files -- "<path-1>" "<path-2>"
+git -C '<project-dir>' ls-files -- '<path-1>' '<path-2>'
 ```
 
 It prints each tracked path relative to the project directory, and a listed
@@ -114,10 +144,13 @@ fails for another reason, mark them "tracked status unknown".
 
 ## Step 3: Delegate the audit
 
-Delegate to the `live-docs:config-auditor` subagent. Hand it the path list
-verbatim, one per line, then the marks from Step 2 on separate lines (each
+Invoke the `live-docs:run-config-auditor` skill with the Skill tool. It runs
+the config-auditor agent and returns its audit report. Pass as its arguments
+the path list verbatim, one per line, then the marks from Step 2 on separate lines (each
 project path with tracked, untracked, or "tracked status unknown", or "not
-a git repository"), plus any config area the user named as a focus
+a git repository"), then the layout in Step 2's quoted words, unchanged,
+and the parent memory files from Step 2 (or "none"), plus any config area the
+user named as a focus
 (such as hooks or permissions), the project directory, and the configuration
 directory (`$CLAUDE_CONFIG_DIR` when set, otherwise `~/.claude`), spelled the
 way the script spells it. This prints it (nothing when neither
@@ -130,25 +163,41 @@ case $d in /*|'') t=$d ;; *) t=./$d ;; esac
 [ -z "$d" ] || (cd -- "$t" 2>/dev/null && pwd) || printf '%s\n' "${d%/}"
 ```
 
-Do not read the config files into this context yourself: the subagent reads
-them, checks them against the docs, and returns the report.
+Do not read the config files into this context yourself: the agent reads
+them, checks them against the docs, and returns the report. The report is
+for you, not the user.
 
-## Step 4: Present the report
+## Step 4: Write the answer from the report
 
-Relay the subagent's report. You may trim or reformat it, but never add a
-claim the subagent did not cite, never change a finding's meaning, and
-never drop a qualifier that narrows a claim. Keep
-these parts: the one-line summary, the
-`## Findings` section with its five categories (**Invalid**,
-**Deprecated/superseded**, **Security**, **Missing recommended**, **Fine**),
-each finding's citation and suggested diff, the `## Not covered by the docs`
-section, and the `## Sources` list. Put any note of your own after the
-report, marked as yours.
-Keep every citation. Entries the docs do not cover are reported as such, not
-as problems; say so plainly. If the report stops short (for example, it has
-no `### Fine` section or no `## Sources` list), tell the user that the audit
-stopped before it finished, so an empty problem section in it proves
-nothing, and relay what it found.
+1. First line: one sentence with the number of findings in each category,
+   taken from the report. If the audit was narrowed to a focus area, say so
+   in that sentence.
+2. Second line: the report's `Scope:` line, word for word.
+3. `## Findings`, with these five headings in this order: `### Invalid`,
+   `### Deprecated/superseded`, `### Security`, `### Missing recommended`,
+   `### Fine`. Under each, the report's findings in plain words: the
+   `file:path` location, what is wrong, why with the report's citation, and
+   the suggested diff copied exactly. Write "None found." under an empty
+   heading. Keep the prose to about 600 words; diffs do not count.
+4. `## Not covered by the docs`: the entries the report could not check
+   against the docs.
+5. `## Sources`: the pages your answer cites, as `[title](url)` copied from
+   the report.
+
+Take every finding, category and citation from the report: do not add,
+move or widen one. Add nothing the report does not state: no fact, example detail, code,
+consequence or advice of your own. Keep each hedge and condition as the
+report words it: "the search found no X" stays that, never "there is no X". If you doubt a finding, keep it and say why in one
+sentence after it. Do not re-check the docs or the user's files. If the
+report stops before one of its parts, say the audit did not finish, so an
+empty category proves nothing.
+
+Before you send the answer, fact-check it: invoke the
+`live-docs:run-fact-checker` skill with the Skill tool, passing your draft
+followed by the report's findings with their quoted docs lines. It returns
+each claim that says more than its docs line, with what to write instead.
+Apply every change it lists, then send the answer. A check reads your answer before the user sees it; if it lists problems,
+fix only those and write the whole answer again.
 
 The audit is meant never to change the user's files: the auditor has no
 Write or Edit tool, and is instructed not to change them through Bash or any

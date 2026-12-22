@@ -3,21 +3,21 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Claude Code Docs — Every official Claude doc page, always live</title>
-  <meta name="description" content="Community Claude Code plugin that indexes every official Claude documentation page — API, Agent SDK, Claude Code CLI — and fetches each page live from Anthropic's servers. Re-indexed every 3 hours. Pure bash + curl + jq.">
+  <title>Live Docs for Claude Code — Search, cite and track Claude docs</title>
+  <meta name="description" content="Search the Claude Code, Agent SDK and API docs in your browser. The community Live Docs plugin adds local lookup, source links and documentation change reports to Claude Code.">
   <meta name="keywords" content="Claude Code, Claude API, Anthropic, documentation, Claude Code plugin, auto-discovery, Agent SDK, developer tools, CLI, /docs">
   <link rel="canonical" href="https://costiash.github.io/claude-code-docs/">
-  <meta property="og:title" content="Claude Code Docs — Every official Claude doc page, always live">
-  <meta property="og:description" content="A map of the entire Claude documentation set. Your Claude reads the real, current page from Anthropic — never a stale copy. Two commands to install.">
+  <meta property="og:title" content="Live Docs for Claude Code — Search, cite and track Claude docs">
+  <meta property="og:description" content="Try a search without installing anything. Live Docs for Claude Code looks up official pages in a local cache and tracks changes to the docs.">
   <meta property="og:url" content="https://costiash.github.io/claude-code-docs/">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://costiash.github.io/claude-code-docs/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Claude Code Docs: the Claude Code plugin for every official Claude doc page, always live, never redistributed.">
+  <meta property="og:image:alt" content="Claude Code Docs community plugin and its install commands.">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Claude Code Docs — Every official Claude doc page, always live">
-  <meta name="twitter:description" content="Community Claude Code plugin. A map of the whole Claude documentation set; your Claude reads the real, current page from Anthropic. Two commands to install.">
+  <meta name="twitter:title" content="Live Docs for Claude Code — Search, cite and track Claude docs">
+  <meta name="twitter:description" content="Try a search without installing anything. Live Docs for Claude Code looks up official pages in a local cache and tracks changes to the docs.">
   <meta name="twitter:image" content="https://costiash.github.io/claude-code-docs/og-image.png">
   <meta name="theme-color" content="#0b0b0e">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0b0e'/%3E%3Cpath d='M20 18h24M20 32h24M20 46h14' stroke='%23f5a623' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E">
@@ -28,13 +28,13 @@
   {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
-    "name": "Claude Code Docs",
+    "name": "Live Docs for Claude Code",
     "alternateName": "claude-code-docs",
     "applicationCategory": "DeveloperApplication",
     "operatingSystem": "macOS, Linux",
     "url": "https://costiash.github.io/claude-code-docs/",
     "codeRepository": "https://github.com/costiash/claude-code-docs",
-    "description": "Community Claude Code plugin that indexes every official Claude documentation page and fetches each page live from Anthropic's servers. Auto-discovery, /docs lookups, interactive courses, changelog reports, and specialist agents for research, config audits, feature discovery, and upgrade checks.",
+    "description": "Community Claude Code plugin for local documentation lookup, citations and change reports. A session hook updates metadata and downloads official pages to your cache.",
     "license": "https://opensource.org/licenses/MIT",
     "isAccessibleForFree": true,
     "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
@@ -122,7 +122,7 @@
       .brand { white-space: nowrap; }
       .brand .tag { display: none; }
     }
-    /* With the live page-count tag ("live · 1220 pages"), the brand plus the
+    /* With the page-count tag ("1220 pages"), the brand plus the
        full link row need about 1080px, before page margins and a scrollbar.
        Narrower screens drop links in steps, so the row never breaks a link
        or the brand over two lines: Coverage and Safety at 1200px and below,
@@ -148,7 +148,7 @@
     .btn svg { width: 16px; height: 16px; }
 
     /* ---------- Hero ---------- */
-    .hero { position: relative; padding: 96px 0 72px; overflow: hidden; }
+    .hero { position: relative; padding: 68px 0 56px; overflow: hidden; }
     .hero canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; opacity: 0.7; }
     .hero::after {
       content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
@@ -163,13 +163,12 @@
       color: var(--amber-2); border: 1px solid rgba(245, 166, 35, 0.3); background: rgba(245, 166, 35, 0.06);
       padding: 6px 12px; border-radius: 999px;
     }
-    .eyebrow .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 3px rgba(110, 231, 160, 0.2); }
     h1 {
       font-family: var(--serif); font-weight: 400; letter-spacing: -0.02em;
       font-size: clamp(42px, 7vw, 82px); line-height: 1.02; margin: 26px auto 20px; max-width: 17ch;
     }
     h1 em { font-style: italic; color: var(--amber-2); }
-    .lede { font-size: clamp(17px, 2vw, 20px); color: var(--text-2); max-width: 62ch; margin: 0 auto 36px; }
+    .lede { font-size: clamp(17px, 2vw, 20px); color: var(--text-2); max-width: 56ch; margin: 0 auto 24px; }
     .lede strong { color: var(--text); font-weight: 500; }
 
     .install {
@@ -195,18 +194,24 @@
     .copy:hover { color: var(--text); border-color: var(--line-strong); background: rgba(255, 255, 255, 0.04); }
     .copy.done { color: var(--green); border-color: rgba(110, 231, 160, 0.4); }
     .copy svg { width: 13px; height: 13px; }
-    .sub { margin: 18px 0 0; color: var(--muted); font-size: 14px; }
+    .hero .sub { max-width: 76ch; margin: 18px auto 0; color: var(--text-2); font-size: 14px; }
+    .trial { margin: 0 auto 24px; }
+    #search, #install { scroll-margin-top: 72px; }
+    .wk > *, .demo > * { min-width: 0; }
+    .wk-line, .wk-final, .wk-panel, .demo, .intro, .sub, .results { overflow-wrap: anywhere; }
     .sub code { font-size: 13px; }
 
     .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; margin: 56px auto 0; max-width: 900px; }
     .stat { background: var(--bg-2); padding: 20px 16px; text-align: center; }
     .stat b { display: block; font-family: var(--serif); font-weight: 400; font-size: clamp(28px, 4vw, 40px); line-height: 1; color: var(--text); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
     .stat span { display: block; margin-top: 8px; font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; font-family: var(--mono); }
-    .stat .live { color: var(--green); }
+    #st-problems { letter-spacing: normal; text-transform: none; }
+    .stat .partial { color: var(--amber-2); }
     @media (max-width: 640px) {
+      .hero { padding: 44px 0; }
       .stats { grid-template-columns: repeat(2, 1fr); }
       .stat:last-child { grid-column: 1 / -1; }
-      .cmd code { white-space: pre-wrap; word-break: break-all; font-size: 13px; }
+      .cmd code { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 13px; }
       .eyebrow { font-size: 11px; }
     }
 
@@ -244,9 +249,7 @@
     th { font-family: var(--mono); font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); font-weight: 500; background: var(--bg-2); }
     tr:last-child td { border-bottom: 0; }
     td:first-child { color: var(--text-2); font-weight: 500; }
-    td.us, th.us { background: rgba(245, 166, 35, 0.06); color: var(--text); font-weight: 500; border-left: 1px solid rgba(245, 166, 35, 0.25); }
-    th.us { color: var(--amber-2); }
-    td.bad { color: var(--red); }
+    td.us { background: rgba(245, 166, 35, 0.06); color: var(--text); font-weight: 500; border-left: 1px solid rgba(245, 166, 35, 0.25); }
 
     /* ---------- Feature grid ---------- */
     .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
@@ -261,7 +264,6 @@
     .card .ic svg { width: 18px; height: 18px; }
     .card p { margin: 0; color: var(--text-2); font-size: 14.5px; }
     .card code { font-size: 12.5px; }
-    .card .pill { position: absolute; top: 18px; right: 18px; font-family: var(--mono); font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--amber-2); border: 1px solid rgba(245, 166, 35, 0.3); padding: 3px 7px; border-radius: 999px; }
 
     /* ---------- Watch it work ---------- */
     .wk { display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 20px; align-items: start; }
@@ -342,15 +344,18 @@
     .search { background: var(--surface); border: 1px solid var(--line-strong); border-radius: var(--radius); overflow: hidden; box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35); }
     .search .field { display: flex; align-items: center; gap: 10px; padding: 6px 8px 6px 16px; border-bottom: 1px solid var(--line); }
     .search .field svg { width: 18px; height: 18px; color: var(--muted); flex: none; }
-    .search input { flex: 1; background: none; border: 0; color: var(--text); font: 15px var(--sans); padding: 12px 0; outline: none; min-width: 0; }
+    .search input { flex: 1; background: none; border: 0; color: var(--text); font: 16px var(--sans); padding: 12px 0; outline: none; min-width: 0; }
+    .search .field:focus-within { box-shadow: inset 0 0 0 2px var(--amber); }
     .search input::placeholder { color: var(--muted); }
     .search .status { font-family: var(--mono); font-size: 11px; color: var(--muted); white-space: nowrap; padding: 4px 8px; }
     .results { list-style: none; margin: 0; padding: 6px; min-height: 240px; max-height: 420px; overflow-y: auto; }
     .results li a { display: block; padding: 12px 12px; border-radius: 9px; color: var(--text); }
     .results li a:hover, .results li a:focus-visible { background: rgba(255, 255, 255, 0.05); text-decoration: none; }
     .results .t { font-weight: 500; font-size: 15px; }
-    .results .m { display: flex; gap: 10px; align-items: center; margin-top: 4px; font-family: var(--mono); font-size: 11.5px; color: var(--muted); }
+    .results .m { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: center; margin-top: 4px; font-family: var(--mono); font-size: 11.5px; color: var(--muted); }
     .results .cat { color: var(--amber-2); }
+    #retry { margin: 0 auto 16px; display: block; }
+    #retry[hidden] { display: none; }
     .results .empty { padding: 40px 16px; text-align: center; color: var(--muted); font-size: 14px; }
     .results mark { background: rgba(245, 166, 35, 0.25); color: var(--text); border-radius: 3px; padding: 0 1px; }
     .chips { display: flex; flex-wrap: wrap; gap: 8px; padding: 10px 12px 12px; border-top: 1px solid var(--line); }
@@ -413,6 +418,17 @@
     footer a:hover { color: var(--amber-2); }
     footer .fine { border-top: 1px solid var(--line); padding-top: 22px; display: flex; flex-wrap: wrap; gap: 10px 24px; justify-content: space-between; font-size: 13px; }
 
+    /* Touch and narrow screens: a control on its own line is at least 44px tall; links inside a sentence or a sample report keep the line height. */
+    @media (max-width: 900px), (pointer: coarse) {
+      .brand, .nav-links a { min-height: 44px; }
+      .nav-links a { display: inline-flex; align-items: center; }
+      .copy, .chip, .tab, .wk-head .replay { min-height: 44px; }
+      .search input { min-height: 44px; }
+      footer li { margin: 0; }
+      footer li a { display: inline-flex; align-items: center; min-height: 44px; }
+      .wk-final .src a { display: inline-flex; align-items: center; min-height: 44px; }
+    }
+
     /* ---------- Reveal ---------- */
     html.js .rv { opacity: 0; transform: translateY(18px); transition: opacity 0.7s var(--ease), transform 0.7s var(--ease); }
     html.js .rv.in { opacity: 1; transform: none; }
@@ -459,22 +475,26 @@
     <section class="hero" aria-labelledby="hero-title">
       <canvas id="field" aria-hidden="true"></canvas>
       <div class="wrap">
-        <span class="eyebrow rv"><i class="dot" aria-hidden="true"></i> Community plugin · re-indexed every 3 hours</span>
-        <h1 id="hero-title" class="rv d1">The Claude Code plugin for <em>every</em> official Claude doc page.</h1>
-        <p class="lede rv d2"><strong>Always live, never redistributed.</strong> A map of the whole Claude documentation set, installed in seconds. Your Claude reads the <strong>real, current page</strong> straight from Anthropic before it answers, instead of guessing from training data.</p>
+        <span class="eyebrow rv">Live Docs · community plugin</span>
+        <h1 id="hero-title" class="rv d1">Ask Claude Code.<br>Check the <em>source.</em></h1>
+        <p class="lede rv d2">How do you resume a specific Agent SDK session? Find the official guide here, then use <strong>/docs</strong> in Claude Code for an answer with citations.</p>
+        <p class="trial rv d2"><a class="btn primary" href="#search" data-q="agent sdk sessions">Try search without installing ↓</a></p>
 
-        <div class="install rv d3" role="group" aria-label="Install commands">
-          <div class="bar"><i></i><i></i><i></i><span>claude code · two commands</span></div>
+        <div id="install" class="install rv d3" role="group" aria-label="Install commands">
+          <div class="bar"><i></i><i></i><i></i><span>claude code · install live-docs</span></div>
           <div class="cmd"><span class="prompt" aria-hidden="true">›</span><code id="cmd1">/plugin marketplace add costiash/claude-code-docs</code><button class="copy" data-copy="#cmd1" type="button"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="1.5"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg>copy</button></div>
           <div class="cmd"><span class="prompt" aria-hidden="true">›</span><code id="cmd2">/plugin install live-docs@claude-code-docs</code><button class="copy" data-copy="#cmd2" type="button"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="1.5"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg>copy</button></div>
         </div>
-        <p class="sub rv d3">No Python. No MCP server. No API keys. The client is pure <code>bash</code> + <code>curl</code> + <code>jq</code>.</p>
+        <p class="sub rv d3">Start a new Claude Code session in an empty folder. Try <code>/docs agent sdk sessions</code>. Check the link to <a href="https://code.claude.com/docs/en/agent-sdk/sessions">Work with sessions</a>. If the lookup fails, run <code>/docs status</code>.</p>
+        <p class="sub rv d3">Use Git, Bash, curl and jq on macOS or Linux. The public marketplace follows <a href="https://github.com/costiash/claude-code-docs#readme">main</a>. A development preview may be ahead. Install when the listing shows <code>live-docs</code>. <a href="#how">Review the session hook</a> or <a href="#safety">check migration steps</a>.</p>
 
-        <div class="stats rv d3" aria-label="Live index statistics">
-          <div class="stat"><b id="st-pages">839</b><span>pages indexed</span></div>
-          <div class="stat"><b id="st-ok">100%</b><span>fetched ok</span></div>
-          <div class="stat"><b id="st-updated">today</b><span id="st-updated-lbl">last re-index</span></div>
+        <!-- Keep these numbers and the static coverage from the same dated manifest. -->
+        <div class="stats rv d3" aria-label="Index statistics from a saved snapshot">
+          <div class="stat"><b id="st-pages">839</b><span>manifest pages</span></div>
+          <div class="stat"><b id="st-ok">839</b><span>fetched fresh</span><span id="st-problems">0 stale · 0 failed</span></div>
+          <div class="stat"><b id="st-updated">2026-09-21</b><span id="st-updated-lbl">saved snapshot</span></div>
         </div>
+        <p class="sub rv d3">These counts describe the upstream fetch. Your local cache may differ. <a href="#coverage">View coverage</a></p>
       </div>
     </section>
 
@@ -482,12 +502,12 @@
     <section id="how" aria-labelledby="how-title">
       <div class="wrap">
         <p class="kicker rv">How it works</p>
-        <h2 id="how-title" class="rv">The architecture <em>nobody else</em> uses.</h2>
-        <p class="intro rv d1">Most docs tools either <strong>mirror</strong> the docs into a repo (stale between syncs, ~100 MB clones, redistributes content that isn't theirs) or run an <strong>MCP server</strong> (another process, network round-trips, answers that flood your context). This does neither.</p>
+        <h2 id="how-title" class="rv">From official page to <em>local lookup.</em></h2>
+        <p class="intro rv d1">The plugin searches a local index of Claude Code, Agent SDK and API documentation. It downloads pages from Anthropic and links you to the source so you can check a claim yourself.</p>
 
         <div class="flow">
           <div class="node rv">
-            <div class="n">01 · every 3 hours</div>
+            <div class="n">01 · scheduled every 3 hours</div>
             <h3>GitHub Actions builds the map</h3>
             <p>CI reads Anthropic's two <code>llms.txt</code> files and two sitemaps, then commits a page manifest and a prose-free search index. Metadata only.</p>
             <div class="where">runs on: github.com</div>
@@ -496,34 +516,32 @@
           <div class="node rv d1">
             <div class="n">02 · each session</div>
             <h3>Your machine syncs the map</h3>
-            <p>A SessionStart hook hard-syncs the metadata repo and re-fetches only the pages that changed, in the background.</p>
+            <p>A SessionStart hook updates the clone from GitHub and starts downloading missing or changed pages in the background. A failed refresh can leave you with an older cached copy.</p>
             <div class="where">lives in: ~/.claude-code-docs/</div>
           </div>
           <div class="arrow rv d2" aria-hidden="true"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 14h20"/><path d="M17 8l6 6-6 6" stroke-dasharray="0"/></svg></div>
           <div class="node rv d2">
             <div class="n">03 · on demand</div>
             <h3>Claude reads the real page</h3>
-            <p>Search hits the index in shell. Claude fetches only the pages it needs, <code>.md</code> straight from Anthropic's servers, into a local cache.</p>
+            <p>The shell search returns candidate pages. Claude reads selected pages from the cache. The client can fetch missing pages on demand.</p>
             <div class="where">fetched from: platform.claude.com · code.claude.com</div>
           </div>
         </div>
 
         <div class="callout rv">
-          <strong>The compliance point is not a footnote.</strong> This repository contains zero documentation prose, not at the tip and not anywhere in its history. What you install is a map. The territory always comes fresh from Anthropic.
+          <strong>Before you install.</strong> The session hook resets the tracked files in <code>~/.claude-code-docs/</code> to the repository’s main branch and runs scripts from that clone. Keep your own edits elsewhere. Pages come from Anthropic’s docs sites and its GitHub repository. Anything Claude reads can enter model context, including configuration inspected during an optional audit. Keep secrets out of those files.
         </div>
 
-        <div class="table-wrap rv" style="margin-top:44px">
+        <div class="table-wrap rv" style="margin-top:44px" tabindex="0" role="region" aria-label="Compare lookup options">
           <table>
-            <caption class="sr-only">Comparison of documentation approaches</caption>
+            <caption class="sr-only">Three ways to answer a documentation question</caption>
             <thead>
-              <tr><th scope="col"></th><th scope="col">Web search</th><th scope="col">Docs mirrors</th><th scope="col">MCP docs servers</th><th scope="col" class="us">This plugin</th></tr>
+              <tr><th scope="col">When you need</th><th scope="col">Try</th><th scope="col">What to check</th></tr>
             </thead>
             <tbody>
-              <tr><td>Freshness</td><td>Search-engine lag</td><td>Stale between syncs</td><td>Usually current</td><td class="us">Live page, every read</td></tr>
-              <tr><td>Claude docs coverage</td><td>Hit-or-miss</td><td>Often partial</td><td>Generic libraries</td><td class="us">Every page, both sites</td></tr>
-              <tr><td>Runtime dependencies</td><td>None</td><td>git + disk</td><td>MCP server + config</td><td class="us">bash, curl, jq</td></tr>
-              <tr><td>Context cost per answer</td><td>Whole pages of noise</td><td>Full file reads</td><td>Large tool payloads</td><td class="us">Index hit → one targeted page</td></tr>
-              <tr><td>Redistributes Anthropic's docs</td><td>No</td><td class="bad">Yes, wholesale</td><td>Varies</td><td class="us">Never. You fetch from the source.</td></tr>
+              <tr><td>Help using Claude Code</td><td><a href="https://code.claude.com/docs/en/how-claude-code-works#ask-claude-code-for-help">Ask Claude Code directly</a>. Its built-in help may be enough.</td><td>Does the guidance fit your setup?</td></tr>
+              <tr><td>One known reference</td><td>Open the official page or give Claude its URL.</td><td>Does the relevant passage support the answer?</td></tr>
+              <tr><td>Repeated lookups and change reports</td><td class="us">Use Live Docs to search locally, cite pages and compare dated indexes.</td><td>Check the citation and the age of your cache.</td></tr>
             </tbody>
           </table>
         </div>
@@ -534,12 +552,12 @@
     <section id="watch" aria-labelledby="watch-title">
       <div class="wrap">
         <p class="kicker rv">Watch it work</p>
-        <h2 id="watch-title" class="rv">From question to <em>working hook</em>, grounded the whole way.</h2>
-        <p class="intro rv d1">A replay of a typical task, with illustrative timings. The user asks for a hook. The plugin finds the two official pages, Claude reasons from what they actually say, then writes, registers, and tests the hook. Every fact in the reasoning comes from the pages shown on the right.</p>
+        <h2 id="watch-title" class="rv">From question to <em>working hook.</em></h2>
+        <p class="intro rv d1">An illustrative walkthrough with sample timings. Follow the source links to check why this hook blocks an edit. The example shows the intended workflow and does not record a measured session.</p>
 
         <div class="wk">
           <div class="wk-session rv" id="wk">
-            <div class="wk-head"><i></i><i></i><i></i><span>claude code · session replay</span><button class="replay" type="button" id="wk-replay">↻ replay</button></div>
+            <div class="wk-head"><i></i><i></i><i></i><span>claude code · example</span><button class="replay" type="button" id="wk-replay">↻ replay</button></div>
             <div class="wk-log" id="wk-log" aria-live="polite">
               <div class="wk-user" data-step="1"><span class="who">you</span><span class="txt" id="wk-typed"></span></div>
 
@@ -596,9 +614,9 @@ exit 0</div>
             <div class="wk-panel rv d1">
               <h4>Grounding trace</h4>
               <ul>
-                <li data-on="3"><span class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" aria-hidden="true"><path d="M5 12l4 4L19 6"/></svg></span><span><b>Index searched in shell</b><small>search_index.json · no LLM tokens spent</small></span></li>
-                <li data-on="4"><span class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" aria-hidden="true"><path d="M5 12l4 4L19 6"/></svg></span><span><b>Automate actions with hooks</b><small>code.claude.com/docs/en/hooks-guide · live copy</small></span></li>
-                <li data-on="5"><span class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" aria-hidden="true"><path d="M5 12l4 4L19 6"/></svg></span><span><b>Hooks reference</b><small>code.claude.com/docs/en/hooks · live copy</small></span></li>
+                <li data-on="3"><span class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" aria-hidden="true"><path d="M5 12l4 4L19 6"/></svg></span><span><b>Index searched in shell</b><small>search_index.json · local ranking</small></span></li>
+                <li data-on="4"><span class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" aria-hidden="true"><path d="M5 12l4 4L19 6"/></svg></span><span><b>Automate actions with hooks</b><small>code.claude.com/docs/en/hooks-guide · cached copy</small></span></li>
+                <li data-on="5"><span class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" aria-hidden="true"><path d="M5 12l4 4L19 6"/></svg></span><span><b>Hooks reference</b><small>code.claude.com/docs/en/hooks · cached copy</small></span></li>
               </ul>
             </div>
             <div class="wk-panel rv d2">
@@ -612,12 +630,12 @@ exit 0</div>
               </ul>
             </div>
             <div class="wk-panel rv d3">
-              <h4>Context cost</h4>
-              <div class="wk-cost"><div><b id="wk-c1">0</b><span>pages read</span></div><div><b id="wk-c2">0</b><span>web searches</span></div><div><b id="wk-c3">0</b><span>guesses</span></div></div>
+              <h4>In this example</h4>
+              <div class="wk-cost"><div><b id="wk-c1">0</b><span>pages read</span></div><div><b id="wk-c2">0</b><span>web searches</span></div><div><b id="wk-c3">0</b><span>shell edits tested</span></div></div>
             </div>
             <div class="wk-panel warn rv d3">
-              <h4>Without the plugin</h4>
-              <p>Claude answers from training data. The likely slip here is <code>exit 1</code>, the conventional failure code. The reference states that exit 1 is treated as a non-blocking error and the edit proceeds. The hook would look right and fail without blocking the edit.</p>
+              <h4>What to verify</h4>
+              <p>Check the <a href="https://code.claude.com/docs/en/hooks#exit-code-2">blocking exit code</a> before relying on this example. Try a harmless test edit. Shell commands fall outside this hook’s Edit and Write matcher.</p>
             </div>
           </div>
         </div>
@@ -628,15 +646,14 @@ exit 0</div>
     <section id="features" aria-labelledby="features-title">
       <div class="wrap">
         <p class="kicker rv">What you get</p>
-        <h2 id="features-title" class="rv">Answers that <em>cite</em> the docs, not vibes.</h2>
-        <p class="intro rv d1">On your first session after install, Claude clones the metadata, warms the page cache in the background, and activates the skills. That's the whole setup.</p>
+        <h2 id="features-title" class="rv">Look up a page. <em>Follow a change.</em></h2>
+        <p class="intro rv d1">Start with a specific question. Use the linked page to check the answer and come back to see which documentation changed.</p>
 
         <div class="grid">
           <div class="card rv">
             <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3l1.8 4.6L18 9l-4.2 1.4L12 15l-1.8-4.6L6 9l4.2-1.4z"/><path d="M5 17l.8 2 2 .8-2 .8L5 22l-.8-1.4-2-.8 2-.8z"/><path d="M19 15l.6 1.4 1.4.6-1.4.6L19 19l-.6-1.4-1.4-.6 1.4-.6z"/></svg></div>
-            <span class="pill">the one you'll forget is on</span>
             <h3>Auto-discovery</h3>
-            <p>Ask anything about Claude Code, the API, SDKs, or prompting. Claude reads the relevant docs before answering. No prefix, no command. Your answers are just correct.</p>
+            <p>Claude can recognize a documentation question on its own. For an explicit lookup, start your question with <code>/docs</code>.</p>
           </div>
           <div class="card rv d1">
             <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 6l4 4-4 4"/><path d="M12 16h8"/></svg></div>
@@ -645,24 +662,23 @@ exit 0</div>
           </div>
           <div class="card rv d2">
             <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 19V5a1 1 0 011-1h9l5 5v10a1 1 0 01-1 1H5a1 1 0 01-1-1z"/><path d="M14 4v5h5"/><path d="M8 13h8M8 17h5"/></svg></div>
-            <span class="pill">unique</span>
             <h3>Interactive courses</h3>
-            <p><code>/docs --course hooks</code> turns any topic into a self-contained animated HTML course: protocol diagrams, quizzes, line-by-line code translations. One file, opens in your browser.</p>
+            <p>Try <code>/docs --course hooks</code> to generate an HTML lesson with diagrams, code examples and quizzes. Open the file in your browser.</p>
           </div>
           <div class="card rv">
             <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></div>
             <h3>Changelog reports</h3>
-            <p><code>/docs --report 7d</code> gives a visual HTML report of recent added, changed, and removed pages, with counts for every category, each with a one-click "Create Course" button.</p>
+            <p>With enough history, <code>/docs --report 7d</code> shows pages added, changed and removed. <a href="https://github.com/costiash/claude-code-docs/blob/main/WEEKLY.md">See a worked example</a>, then try <code>/docs --course desktop ssh</code>.</p>
           </div>
           <div class="card rv d1">
             <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg></div>
-            <h3>Token-efficient by design</h3>
-            <p>Search runs in shell against a prose-free index. Claude's context only ever pays for the specific pages it reads, never for the search itself.</p>
+            <h3>Local search</h3>
+            <p>The shell ranks metadata locally. Search results and the pages Claude reads still use context. <a href="https://github.com/costiash/claude-code-docs/blob/main/EVALUATION.md">See the retrieval checks</a>.</p>
           </div>
           <div class="card rv d2">
             <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 12a8 8 0 11-2.3-5.7"/><path d="M20 4v5h-5"/></svg></div>
             <h3>Session-start auto-updates</h3>
-            <p>Metadata syncs and changed pages re-fetch in the background every session. No cron jobs, no manual pulls. <code>/docs -t</code> checks freshness; <code>/docs sync</code> forces it.</p>
+            <p>Each session starts a metadata refresh and background page sync. Claude Code and Agent SDK pages also follow the dates in code.claude.com's sitemap, checked at most once every 10 minutes. <code>/docs -t</code> checks freshness; <code>/docs sync</code> runs the sync now.</p>
           </div>
         </div>
       </div>
@@ -673,20 +689,20 @@ exit 0</div>
       <div class="wrap">
         <p class="kicker rv">Specialist agents</p>
         <h2 id="agents-title" class="rv">Four specialists that <em>cite</em> the docs.</h2>
-        <p class="intro rv d1">Some questions take a dozen pages to answer, and some checks start with a look at your own setup. For those jobs the plugin ships four subagents. Each one works in a context window of its own, searches the same local index the skills use, is instructed to link a docs page for each thing it says about Claude, and sends back only its report. The output in every card is an illustrative sample we wrote for this page to show the report's shape. It is not captured from a real run.</p>
+        <p class="intro rv d1">Some questions take a dozen pages to answer, and some checks start with a look at your own setup. Four user-facing specialists handle these jobs. An internal fact-checker reviews agent-backed answers. Each specialist searches the local index in its own context and returns a report with citations. The output in every card is an illustrative sample we wrote for this page to show the report's shape. It is not captured from a real run.</p>
 
         <div class="ag-list">
           <article class="card ag rv" aria-labelledby="ag-researcher">
             <div>
               <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 5h6a3 3 0 013 3v11a2 2 0 00-2-2H3z"/><path d="M21 5h-6a3 3 0 00-3 3v11a2 2 0 012-2h7z"/></svg></div>
               <h3 id="ag-researcher">Docs researcher</h3>
-              <p>For questions that need more than three pages, compare two things, ask for "everything about" a topic, or span the API and Claude Code. It reads 3 to 15 pages in its own context and returns one cited synthesis, with a section on what the docs leave unsaid.</p>
-              <p class="ag-call"><b>How to call it</b>No command needed: when a question calls for it, the <code>claude-docs</code> skill has Claude hand the question over. To call it yourself, mention it: <code>@agent-live-docs:docs-researcher &lt;question&gt;</code></p>
+              <p>For questions that need more than three pages, compare two things, ask for "everything about" a topic, or span the API and Claude Code. It reads 3 to 15 pages in its own context and reports its findings with citations; Claude then writes your answer from that report, with a section on what the docs leave unsaid.</p>
+              <p class="ag-call"><b>How to call it</b>No command needed: when a question calls for it, the <code>claude-docs</code> skill hands the question over. To ask directly: <code>/docs &lt;question&gt;</code></p>
               <div class="ag-where">agent: live-docs:docs-researcher</div>
             </div>
             <figure class="ag-out" aria-label="Illustrative sample of a docs researcher answer, not real output">
               <figcaption class="wk-head"><i></i><i></i><i></i><span>illustrative sample · not real output</span></figcaption>
-<pre><span class="p">›</span> @agent-live-docs:docs-researcher hooks vs MCP to intercept tool calls
+<pre><span class="p">›</span> /docs hooks vs MCP to intercept tool calls
 <span class="t">TL;DR: intercept with a PreToolUse hook; it can match MCP tools too.</span>
 <span class="k">## Intercepting a call</span>
 `PreToolUse` runs before each matching tool call and can block it. MCP
@@ -762,30 +778,27 @@ every tool of a server you configured (a plugin's server gets a scoped name)
             <div>
               <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 17V5"/><path d="M6 11l6-6 6 6"/><path d="M5 21h14"/></svg></div>
               <h3 id="ag-upgrade">Upgrade check</h3>
-              <p>Asks whether recent doc changes touch your project. It reads the changed pages that record changes, such as changelogs and deprecation or migration pages, then searches your project for the settings, flags, model IDs, and other names they rename, remove, or change. You get a checklist of <code>file:line</code> places with a citation and a suggested edit each, or a plain "nothing is affected".</p>
+              <p>Checks whether a documented change falls inside the requested UTC window and applies to a line your project uses today. Each proposed edit needs both a dated source and a matching <code>file:line</code>. Uncertain dates and coverage gaps belong in the report without an edit.</p>
               <p class="ag-call"><b>How to call it</b><code>/docs upgrade-check [--since 7d|30d] [path]</code> checks the last 30 days unless <code>--since</code> gives days or hours.</p>
               <div class="ag-where">agent: live-docs:migration-guide</div>
             </div>
             <figure class="ag-out" aria-label="Illustrative sample of an upgrade check report, not real output">
               <figcaption class="wk-head"><i></i><i></i><i></i><span>illustrative sample · not real output</span></figcaption>
 <pre><span class="p">›</span> /docs upgrade-check --since 30d
-<span class="t">TL;DR: over 30d the diff lists 5 added, 48 changed and 0 removed pages;
-I read 1, left 0 unread, and found 1 affected place.</span>
+<span class="t">TL;DR: no confirmed edits in 30 days, with one date unresolved.</span>
 <span class="k">## Checklist</span>
-- [ ] **`.claude/settings.json:9`**: Claude Code 2.1.323 removed the
-  `subagentStatusLine` setting, cited as
-  [Claude Code changelog](<a href="https://code.claude.com/docs/en/changelog">https://code.claude.com/docs/en/changelog</a>).
-  Suggested edit (delete the whole block):
-  ```diff
-<span class="r">  - "subagentStatusLine": { … },</span>
-  ```
-<span class="c">⋯ then ## Changes considered and ## Sources</span></pre>
+No changes confirmed for this window.
+<span class="k">## Changes considered</span>
+- A setting in `.claude/settings.json:9` matched a version entry.
+  I could not verify its effective date. No edit suggested.
+<span class="k">## Sources</span>
+[Claude Code changelog](<a href="https://code.claude.com/docs/en/changelog">https://code.claude.com/docs/en/changelog</a>)</pre>
             </figure>
           </article>
         </div>
 
         <div class="callout rv">
-          <strong>They report; you decide.</strong> None of the four has a Write or Edit tool, and the three that read your files are instructed never to change them, so every fix comes back as a diff, a config line, or a command for you to review and apply. What an agent reads goes to the model as part of its conversation, the same as any file Claude reads in a session.
+          <strong>Review suggested edits.</strong> None of the four has a Write or Edit tool, and the three that read your files are instructed never to change them, so every fix comes back as a diff, a config line, or a command for you to review and apply. What an agent reads goes to the model as part of its conversation, the same as any file Claude reads in a session.
         </div>
       </div>
     </section>
@@ -794,18 +807,19 @@ I read 1, left 0 unread, and found 1 affected place.</span>
     <section id="search" aria-labelledby="search-title">
       <div class="wrap">
         <p class="kicker rv">Try it</p>
-        <h2 id="search-title" class="rv">Search the <em>real</em> index. Right here.</h2>
-        <p class="intro rv d1">This is the same search index the plugin ships, loaded into your browser and searched with plain JavaScript. Every result links to the official page.</p>
+        <h2 id="search-title" class="rv">Find the <em>source page.</em></h2>
+        <p class="intro rv d1">This browser preview ranks metadata and links to official docs. Your words stay in the browser. The plugin uses different ranking and reads selected pages to answer your question.</p>
 
         <div class="demo">
           <div class="search rv" role="search">
             <div class="field">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
               <label class="sr-only" for="q">Search the Claude documentation index</label>
-              <input id="q" type="search" placeholder="hooks matcher, prompt caching, agent sdk python…" autocomplete="off" spellcheck="false">
+              <input id="q" type="search" placeholder="agent sdk sessions" autocomplete="off" spellcheck="false" maxlength="160" aria-controls="results" aria-describedby="q-status">
               <span class="status" id="q-status" aria-live="polite">idle</span>
             </div>
-            <ul class="results" id="results" aria-label="Search results"><li class="empty">Start typing. The index loads on first keystroke.</li></ul>
+            <ul class="results" id="results" tabindex="-1" aria-label="Search results"><li class="empty">Type a keyword or choose an example below.</li></ul>
+            <button class="chip" id="retry" type="button" hidden>Retry search</button>
             <div class="chips" aria-label="Example searches">
               <button class="chip" type="button" data-q="hooks matcher">hooks matcher</button>
               <button class="chip" type="button" data-q="prompt caching">prompt caching</button>
@@ -815,12 +829,12 @@ I read 1, left 0 unread, and found 1 affected place.</span>
             </div>
           </div>
           <div class="demo-notes rv d1">
-            <h3>What you're looking at</h3>
-            <p>The plugin commits two files. A <strong>manifest</strong> maps every page to its official URL, category, and content hash. A <strong>search index</strong> holds each page's title, headings, and a lossy bag of stemmed terms with counts.</p>
+            <h3>How do I resume a specific SDK session?</h3>
+            <p>Search <strong>agent sdk sessions</strong> and open <a href="https://code.claude.com/docs/en/agent-sdk/sessions">Work with sessions</a>. Check what <code>resume</code> takes and how it differs from continuing the latest session.</p>
             <ul>
-              <li><strong>Lossy on purpose.</strong> You cannot rebuild a page from the index. That is what makes it safe to commit.</li>
-              <li><strong>Same data, different engine.</strong> Inside Claude Code the search runs in shell with <code>jq</code>. Here it runs in your browser. The hits come from identical files.</li>
-              <li><strong>Every result is a real link.</strong> Click one and you land on Anthropic's page, not a copy.</li>
+              <li>Use <strong>Tab</strong> or <strong>↓</strong> to reach the first result. Press <strong>Enter</strong> to open the link in a new tab.</li>
+              <li>To try it inside Claude Code, <a href="#install">install the plugin</a> and run <code>/docs agent sdk sessions</code> in a new session.</li>
+              <li>Wrong result? <a href="https://github.com/costiash/claude-code-docs/issues/new?template=docs-feedback.yml">Report a sanitized example</a>. Leave out private paths, credentials and transcripts.</li>
             </ul>
           </div>
         </div>
@@ -831,8 +845,8 @@ I read 1, left 0 unread, and found 1 affected place.</span>
     <section id="coverage" aria-labelledby="coverage-title">
       <div class="wrap">
         <p class="kicker rv">Coverage</p>
-        <h2 id="coverage-title" class="rv">Both sites. <em>Every</em> page.</h2>
-        <p class="intro rv d1">Discovery is the union of two <code>llms.txt</code> files and two sitemaps, keyed by canonical URL. The numbers below come from the live manifest served next to this page.</p>
+        <h2 id="coverage-title" class="rv">What the <em>manifest</em> covers.</h2>
+        <p class="intro rv d1">The manifest combines two <code>llms.txt</code> files, two sitemaps and the Claude Code changelog. Stale entries retain metadata from a prior fetch. Failed entries have no previous copy to carry forward. <span id="cov-src">These counts use a saved snapshot from 2026-09-21.</span></p>
         <div class="cov rv" id="cov"><div class="bar-row"><span class="lbl">Claude API</span><span class="cnt">387 pages</span><div class="track"><div class="fill" style="width:100.0%"></div></div></div><div class="bar-row"><span class="lbl">Claude Code CLI</span><span class="cnt">177 pages</span><div class="track"><div class="fill" style="width:45.7%"></div></div></div><div class="bar-row"><span class="lbl">Claude Documentation</span><span class="cnt">157 pages</span><div class="track"><div class="fill" style="width:40.6%"></div></div></div><div class="bar-row"><span class="lbl">Agents &amp; Tools</span><span class="cnt">42 pages</span><div class="track"><div class="fill" style="width:10.9%"></div></div></div><div class="bar-row"><span class="lbl">Claude Agent SDK</span><span class="cnt">32 pages</span><div class="track"><div class="fill" style="width:8.3%"></div></div></div><div class="bar-row"><span class="lbl">Release Notes</span><span class="cnt">21 pages</span><div class="track"><div class="fill" style="width:5.4%"></div></div></div><div class="bar-row"><span class="lbl">About Claude</span><span class="cnt">14 pages</span><div class="track"><div class="fill" style="width:3.6%"></div></div></div><div class="bar-row"><span class="lbl">Testing &amp; Evaluation</span><span class="cnt">7 pages</span><div class="track"><div class="fill" style="width:2.0%"></div></div></div><div class="bar-row"><span class="lbl">Getting Started</span><span class="cnt">1 page</span><div class="track"><div class="fill" style="width:2.0%"></div></div></div><div class="bar-row"><span class="lbl">Resources</span><span class="cnt">1 page</span><div class="track"><div class="fill" style="width:2.0%"></div></div></div></div>
         <div class="sources rv d1" id="sources">
           <span>platform.claude.com/llms.txt</span><span>platform.claude.com/sitemap.xml</span><span>code.claude.com/docs/llms.txt</span><span>code.claude.com/docs/sitemap.xml</span>
@@ -845,7 +859,7 @@ I read 1, left 0 unread, and found 1 affected place.</span>
       <div class="wrap">
         <p class="kicker rv">Usage</p>
         <h2 id="usage-title" class="rv">Or just <em>ask.</em></h2>
-        <p class="intro rv d1">With the plugin installed you don't need <code>/docs</code> at all. Claude recognizes a documentation question and reads the relevant docs before answering. The command is there when you want control.</p>
+        <p class="intro rv d1">Claude can pick up documentation questions automatically. For an explicit lookup, try one of these examples. The output is illustrative.</p>
 
         <div class="term rv" id="term">
           <div class="tabs" role="tablist" aria-label="Usage examples">
@@ -866,8 +880,8 @@ I read 1, left 0 unread, and found 1 affected place.</span>
 <span class="p">›</span> /docs how do I configure extended thinking for the API?
 <span class="p">›</span> /docs show me all Agent SDK pages
 
-<span class="o">Claude finds the right docs, reads them, and synthesizes</span>
-<span class="o">a clear answer with source links.</span></pre></div>
+<span class="o">Claude looks for relevant docs and drafts</span>
+<span class="o">an answer with source links.</span></pre></div>
           <div class="pane" id="pane-3" role="tabpanel" aria-labelledby="tab-3"><pre><span class="p">›</span> /docs --course hooks           <span class="c"># interactive HTML course</span>
 <span class="p">›</span> /docs --course tool use        <span class="c"># deep dive into the Tool Use API</span>
 <span class="p">›</span> /docs --course prompt caching  <span class="c"># master caching, visually</span>
@@ -881,9 +895,9 @@ I read 1, left 0 unread, and found 1 affected place.</span>
 <span class="p">›</span> /docs sync               <span class="c"># fetch changed pages now</span>
 <span class="p">›</span> /docs status             <span class="c"># cached / pending / stale pages</span>
 
-<span class="o">Manifest:</span>  <span class="g">up to date</span>  <span class="c">(re-indexed upstream every 3 hours)</span>
-<span class="o">Cache:</span>     <span class="g">839 / 839</span>  <span class="c">pages fetched ok</span>
-<span class="o">Stale:</span>     <span class="g">0</span></pre></div>
+<span class="c"># illustrative sample, not real output</span>
+<span class="o">Manifest:</span>  <span class="g">up to date</span>  <span class="c">(updates scheduled every 3 hours)</span>
+<span class="o">Cache:</span>     <span class="c">cached, pending and stale page counts for your machine</span></pre></div>
         </div>
       </div>
     </section>
@@ -895,10 +909,13 @@ I read 1, left 0 unread, and found 1 affected place.</span>
           <div>
             <p class="kicker rv">Teams</p>
             <h2 class="rv" style="font-size:clamp(28px,3.5vw,38px)">Roll it out to <em>everyone</em>.</h2>
-            <p class="intro rv d1" style="margin-bottom:0">Commit this to your project's <code>.claude/settings.json</code>. When a teammate trusts the folder, Claude Code prompts them to install the marketplace and plugin. No manual setup.</p>
+            <p class="intro rv d1" style="margin-bottom:0">Commit this to your project's <code>.claude/settings.json</code>. When a teammate trusts the folder, Claude Code adds the marketplace, but the setting does not install the plugin. Each teammate runs <code>claude plugin install live-docs@claude-code-docs --scope project</code> once, in a terminal from the project, then starts a new session.</p>
             <div class="code-block rv d1">
               <button class="copy" data-copy="#team-json" type="button"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="1.5"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg>copy</button>
 <pre id="team-json">{
+  <span class="s">"enabledPlugins"</span>: {
+    <span class="s">"live-docs@claude-code-docs"</span>: <span class="b">true</span>
+  },
   <span class="s">"extraKnownMarketplaces"</span>: {
     <span class="s">"claude-code-docs"</span>: {
       <span class="s">"source"</span>: {
@@ -906,24 +923,21 @@ I read 1, left 0 unread, and found 1 affected place.</span>
         <span class="s">"repo"</span>: <span class="s">"costiash/claude-code-docs"</span>
       }
     }
-  },
-  <span class="s">"enabledPlugins"</span>: {
-    <span class="s">"live-docs@claude-code-docs"</span>: <span class="b">true</span>
   }
 }</pre>
             </div>
-            <p class="intro rv d1" style="margin:16px 0 0;font-size:15px">Committed it before 3.0, under the old plugin name <code>claude-docs</code>? Claude Code v2.1.193 or later rewrites that <code>enabledPlugins</code> key to <code>live-docs@claude-code-docs</code> the first time you start a session in the project after a marketplace refresh; commit the change.</p>
+            <p class="intro rv d1" style="margin:16px 0 0;font-size:15px">Migrating from <code>claude-docs</code>? After a marketplace refresh, Claude Code v2.1.193 or later rewrites the project’s <code>enabledPlugins</code> key to <code>live-docs@claude-code-docs</code> at session start. Review and commit the team change. Your own session may have already rewritten it. Before you pull, save any local edits to <code>.claude/settings.json</code> in a private backup or a path-specific stash. Pull the team change, then reconcile your edits with the new <code>enabledPlugins</code> key.</p>
           </div>
           <div>
             <p class="kicker rv">Safety</p>
-            <h2 id="safety-title" class="rv" style="font-size:clamp(28px,3.5vw,38px)">Fail-closed at <em>every</em> layer.</h2>
-            <p class="intro rv d1" style="margin-bottom:0">A bad upstream day can delay an update. It cannot corrupt your docs. These guards exist because a broken sitemap once tried to delete most of the documentation in a single sync.</p>
+            <h2 id="safety-title" class="rv" style="font-size:clamp(28px,3.5vw,38px)">What a <em>failed sync</em> means.</h2>
+            <p class="intro rv d1" style="margin-bottom:0">A bad upstream day can delay an update, and a download that fails the client's checks never replaces a cached page. These guards exist because a broken sitemap once tried to delete most of the documentation in a single sync.</p>
             <div class="guards">
               <div class="guard rv d1"><div class="sh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12l4 4L19 6"/></svg></div><div><b>Discovery floor</b>Too few pages found means a broken source, never "these pages are gone". The run aborts before anything is written.</div></div>
               <div class="guard rv d2"><div class="sh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12l4 4L19 6"/></svg></div><div><b>Removal ceiling</b>A manifest transition that drops too large a share of live pages is refused instead of committed.</div></div>
-              <div class="guard rv d3"><div class="sh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12l4 4L19 6"/></svg></div><div><b>Carry-forward</b>A page that fails to fetch stays in the manifest marked stale. A transient error never drops a page.</div></div>
-              <div class="guard rv d3"><div class="sh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12l4 4L19 6"/></svg></div><div><b>Independent CI re-check</b>Every rule is re-run as a <code>jq</code> check before commit, pinned to the Python constants by tests. Bypassing one layer is not enough.</div></div>
-              <div class="guard rv d3"><div class="sh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12l4 4L19 6"/></svg></div><div><b>Hardened client</b>Domain allowlist, HTTPS-only with no redirects, atomic writes, sha256 integrity checks, path-traversal protection. 450+ automated tests on Linux, and the shell-script tests on macOS too.</div></div>
+              <div class="guard rv d3"><div class="sh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12l4 4L19 6"/></svg></div><div><b>Carry-forward</b>When a fetch fails, the manifest keeps the previous entry as stale. A new page with no previous entry is marked failed.</div></div>
+              <div class="guard rv d3"><div class="sh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12l4 4L19 6"/></svg></div><div><b>Independent CI re-check</b>A separate <code>jq</code> step checks the manifest before committing the update.</div></div>
+              <div class="guard rv d3"><div class="sh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12l4 4L19 6"/></svg></div><div><b>Hardened client</b>Domain allowlist, HTTPS-only with no redirects, atomic writes, path-traversal protection. The manifest's sha256 detects changed pages. A download that differs from it, such as a page Anthropic changed after the manifest was built, is saved only if it passes checks on its HTTP status, content type and body that catch empty, compressed, HTML, XML and error bodies; otherwise your cached copy stays. A sync also downloads again any cached page that no longer has the sha256 it was saved with. A hash cannot protect against a tampered manifest.</div></div>
             </div>
           </div>
         </div>
@@ -933,10 +947,10 @@ I read 1, left 0 unread, and found 1 affected place.</span>
     <!-- ================= CTA ================= -->
     <section aria-labelledby="cta-title" style="text-align:center">
       <div class="wrap">
-        <h2 id="cta-title" class="rv" style="margin-inline:auto">Two commands. <em>Correct answers.</em></h2>
-        <p class="intro rv d1" style="margin-inline:auto">Install takes seconds. Uninstall is one command too: <code>/plugin uninstall live-docs@claude-code-docs</code>. Had it before 3.0, when it was called <code>claude-docs</code>? Run <code>/plugin marketplace update claude-code-docs</code>, then start a new Claude Code session; the <a href="https://github.com/costiash/claude-code-docs#readme">README</a> covers the rest of the move, and <a href="https://github.com/costiash/claude-code-docs/blob/main/UNINSTALL.md">UNINSTALL.md</a> how to remove an older install.</p>
+        <h2 id="cta-title" class="rv" style="margin-inline:auto">Try your own <em>question.</em></h2>
+        <p class="intro rv d1" style="margin-inline:auto">Upgrading from <code>claude-docs</code>? On Claude Code v2.1.193 or later, run <code>/plugin marketplace update claude-code-docs</code> and start a new session. Check the <a href="#safety">project settings</a> if your team shares them. For removal, follow <a href="https://github.com/costiash/claude-code-docs/blob/main/UNINSTALL.md">the steps for your install scope</a>.</p>
         <div class="rv d2" style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
-          <a class="btn primary" href="#top">
+          <a class="btn primary" href="#install">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 19V5"/><path d="M6 11l6-6 6 6"/></svg>
             Back to install
           </a>
@@ -975,7 +989,7 @@ I read 1, left 0 unread, and found 1 affected place.</span>
       </div>
       <div class="fine">
         <span>MIT License · not affiliated with Anthropic</span>
-        <span id="foot-generated">Manifest generated 2026-09-21</span>
+        <span id="foot-generated">Saved snapshot of the manifest generated 2026-09-21</span>
       </div>
     </div>
   </footer>
@@ -992,11 +1006,6 @@ I read 1, left 0 unread, and found 1 affected place.</span>
       agents_and_tools: "Agents & Tools", core_documentation: "Claude Documentation", about_claude: "About Claude",
       get_started: "Getting Started", test_and_evaluate: "Testing & Evaluation", prompt_library: "Prompt Library",
       release_notes: "Release Notes", resources: "Resources"
-    };
-    // Fallback snapshot, used when the manifest cannot be fetched (e.g. opened from disk).
-    var FALLBACK = {
-      generated_at: "2026-09-21T00:21:40Z", total: 839, ok: 839,
-      cats: { api_reference: 387, claude_code: 177, core_documentation: 157, agents_and_tools: 42, agent_sdk: 32, release_notes: 21, about_claude: 14, test_and_evaluate: 7, get_started: 1, resources: 1 }
     };
 
     /* ---------- nav shadow ---------- */
@@ -1055,21 +1064,47 @@ I read 1, left 0 unread, and found 1 affected place.</span>
       });
     });
 
-    /* ---------- live stats + coverage from the manifest ---------- */
-    function relTime(iso) {
-      var t = Date.parse(iso); if (isNaN(t)) return { v: "recently", l: "last re-index" };
-      var mins = Math.max(0, Math.round((Date.now() - t) / 60000));
-      if (mins < 60) return { v: mins + "m", l: "since last re-index" };
-      var h = Math.round(mins / 60);
-      if (h < 48) return { v: h + "h", l: "since last re-index" };
-      return { v: Math.round(h / 24) + "d", l: "since last re-index" };
+    /* ---------- upstream fetch status, separate from the local cache ---------- */
+    async function metadata(file) {
+      var controller = new AbortController();
+      var timer = setTimeout(function () { controller.abort(); }, 15000);
+      try {
+        var response = await fetch(file, { cache: "no-cache", signal: controller.signal });
+        if (!response.ok) throw new Error("Metadata unavailable");
+        var data = await response.json();
+        if (data.schema_version !== 2 || !Array.isArray(data.pages) || !data.pages.length) throw new Error("Invalid metadata");
+        return data;
+      } finally { clearTimeout(timer); }
     }
-    function renderStats(d) {
-      $("#st-pages").textContent = d.total.toLocaleString();
-      $("#st-ok").textContent = Math.round((d.ok / d.total) * 100) + "%";
-      var r = relTime(d.generated_at);
-      $("#st-updated").textContent = r.v; $("#st-updated-lbl").textContent = r.l;
-      $("#foot-generated").textContent = "Manifest generated " + (d.generated_at || "").slice(0, 10);
+    function categoryLabel(key) {
+      return Object.prototype.hasOwnProperty.call(LABELS, key) ? LABELS[key] : key;
+    }
+    function renderStats(manifest) {
+      // The producer uses UTC with optional fractional seconds. Date.parse alone
+      // normalizes impossible dates like Feb 31, so also round-trip the timestamp.
+      var stamp = manifest.generated_at;
+      if (typeof stamp !== "string" || !/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:\.\d+)?Z$/.test(stamp)) return;
+      var time = new Date(stamp);
+      if (!(time <= Date.now()) || time.toISOString().slice(0, 19) !== stamp.slice(0, 19)) return;
+      var cats = Object.create(null), counts = { ok: 0, stale: 0, failed: 0 };
+      for (var p of manifest.pages) {
+        if (!p || typeof p.category !== "string" || !p.category.trim() ||
+            !["ok", "stale", "failed"].includes(p.fetch_status)) return;
+        cats[p.category] = (cats[p.category] || 0) + 1;
+        counts[p.fetch_status]++;
+      }
+      var date = stamp.slice(0, 10), hour = stamp.slice(11, 16) + " UTC";
+      $("#st-pages").textContent = manifest.pages.length.toLocaleString("en-US");
+      $("#st-ok").textContent = counts.ok.toLocaleString("en-US");
+      $("#st-problems").textContent = counts.stale + " stale · " + counts.failed + " failed";
+      $("#st-problems").classList.toggle("partial", counts.stale + counts.failed > 0);
+      $("#st-updated").textContent = date;
+      $("#st-updated-lbl").textContent = "Manifest · " + hour;
+      $("#foot-generated").textContent = "Manifest generated " + date + " at " + hour;
+      $(".stats").setAttribute("aria-label", "Upstream fetch statistics");
+      $("#cov-src").textContent = "Counts from the manifest generated " + date + " at " + hour + ".";
+      $("#nav-version").textContent = manifest.pages.length + " pages";
+      renderCoverage(cats);
     }
     function renderCoverage(cats) {
       var entries = Object.keys(cats).map(function (k) { return [k, cats[k]]; }).sort(function (a, b) { return b[1] - a[1]; });
@@ -1078,85 +1113,132 @@ I read 1, left 0 unread, and found 1 affected place.</span>
       entries.forEach(function (e) {
         var row = document.createElement("div"); row.className = "bar-row";
         row.innerHTML = '<span class="lbl"></span><span class="cnt"></span><div class="track"><div class="fill"></div></div>';
-        $(".lbl", row).textContent = LABELS[e[0]] || e[0];
+        $(".lbl", row).textContent = categoryLabel(e[0]);
         $(".cnt", row).textContent = e[1] + (e[1] === 1 ? " page" : " pages");
         box.appendChild(row);
         var fill = $(".fill", row);
         requestAnimationFrame(function () { requestAnimationFrame(function () { fill.style.width = Math.max(2, (e[1] / max) * 100) + "%"; }); });
       });
     }
-    renderStats(FALLBACK); renderCoverage(FALLBACK.cats);
-    fetch("paths_manifest.json", { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
-      .then(function (m) {
-        var pages = m.pages || []; var cats = {}; var ok = 0;
-        pages.forEach(function (p) { cats[p.category] = (cats[p.category] || 0) + 1; if (p.fetch_status === "ok") ok++; });
-        renderStats({ generated_at: m.generated_at, total: pages.length, ok: ok });
-        renderCoverage(cats);
-        $$(".stat b").forEach(function (b) { b.classList.add("live"); });
-        var v = $("#nav-version"); v.textContent = "live · " + pages.length + " pages";
-      }).catch(function () { /* keep the snapshot */ });
+    // Missing or malformed metadata leaves all three dated snapshot labels intact.
+    metadata("paths_manifest.json").then(renderStats).catch(function () {});
 
-    /* ---------- in-browser search over the real index ---------- */
-    var q = $("#q"), status = $("#q-status"), results = $("#results");
-    var index = null, loading = null;
-    function setStatus(s) { status.textContent = s; }
+    /* ---------- browser preview: rank metadata, never send the query ---------- */
+    var q = $("#q"), status = $("#q-status"), results = $("#results"), retry = $("#retry");
+    var loading;
+    function usablePage(p) {
+      if (!p || typeof p.title !== "string" || !p.title.trim() || typeof p.url !== "string" ||
+          typeof p.category !== "string" || !p.category.trim()) return false;
+      try {
+        var url = new URL(p.url);
+        return !url.username && !url.password && url.pathname.startsWith("/docs/") &&
+          (url.origin === "https://code.claude.com" || url.origin === "https://platform.claude.com");
+      } catch (e) { return false; }
+    }
     function loadIndex() {
-      if (index) return Promise.resolve(index);
-      if (loading) return loading;
-      setStatus("loading index…");
-      loading = fetch("search_index.json").then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
-        .then(function (j) { index = j.pages || []; setStatus(index.length + " pages"); return index; })
-        .catch(function () { loading = null; setStatus("offline"); results.innerHTML = '<li class="empty">The index could not be loaded here. Inside Claude Code it is on disk, so this never happens there.</li>'; throw new Error("index"); });
+      if (!loading) {
+        status.textContent = "loading…";
+        loading = metadata("search_index.json").then(function (data) {
+          var pages = data.pages.filter(usablePage);
+          if (!pages.length) throw new Error("No usable pages");
+          return pages;
+        }).catch(function (err) { loading = null; throw err; });
+      }
       return loading;
     }
-    function tokens(s) { return s.toLowerCase().replace(/[^a-z0-9+#./\- ]/g, " ").split(/\s+/).filter(function (t) { return t.length > 1; }); }
-    function stem(t) { return t.replace(/(ing|ings|ers|er|es|s|ed)$/, "").replace(/(tion|sion)$/, "").slice(0, 8); }
-    function score(p, toks, whole) {
-      var s = 0, title = p.title.toLowerCase(), heads = null;
-      if (whole.length > 2 && title.indexOf(whole) !== -1) s += 60;
-      if (whole.length > 2 && p.url.toLowerCase().indexOf(whole.replace(/\s+/g, "-")) !== -1) s += 40;
-      var terms = p.terms || {}; var keys = null;
+    function tokens(text) {
+      return Array.from(new Set(text.toLowerCase().match(/[a-z0-9]{2,}/g) || []));
+    }
+    // Same light suffix rules as scripts/build_search_index.py.
+    function stem(t) { return t.replace(/^(.{3,}?)(ing|ed|es|s)$/, "$1"); }
+    function score(p, toks) {
+      var title = p.title.toLowerCase(), path = p.url.toLowerCase().split("/docs/").pop().replace(/[\/-]+/g, " ");
+      var phrase = toks.join(" "), s = 0;
+      if (title.includes(phrase)) s += 60;
+      if (path === phrase || path.endsWith(" " + phrase)) s += 90;
+      var headings = Array.isArray(p.headings) ? p.headings.map(function (h) {
+        return h && typeof h.text === "string" ? h.text : "";
+      }).join(" ").toLowerCase() : "";
       toks.forEach(function (t) {
-        if (title.indexOf(t) !== -1) s += 14;
-        if (p.url.toLowerCase().indexOf(t) !== -1) s += 8;
-        if (heads === null) heads = (p.headings || []).map(function (h) { return h.text.toLowerCase(); }).join(" | ");
-        if (heads.indexOf(t) !== -1) s += 5;
-        var st = stem(t);
-        if (terms[t] !== undefined) s += Math.min(terms[t], 24) / 2;
-        else {
-          if (keys === null) keys = Object.keys(terms);
-          for (var i = 0; i < keys.length; i++) { if (keys[i].indexOf(st) === 0) { s += Math.min(terms[keys[i]], 24) / 3; break; } }
-        }
+        if (title.includes(t)) s += 14;
+        if (path.includes(t)) s += 8;
+        if (headings.includes(t)) s += 5;
+        var count = p.terms && p.terms[stem(t)];
+        if (Number.isFinite(count) && count > 0) s += Math.min(count, 24) / 2;
       });
       return s;
     }
-    function hl(text, toks) {
-      var esc = text.replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; });
-      if (!toks.length) return esc;
-      var re = new RegExp("(" + toks.map(function (t) { return t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); }).join("|") + ")", "ig");
-      return esc.replace(re, "<mark>$1</mark>");
+    function message(text) {
+      var row = document.createElement("li");
+      row.className = "empty";
+      row.textContent = text;
+      results.replaceChildren(row);
     }
-    var timer = null;
-    function run() {
-      var raw = q.value.trim();
-      if (!raw) { results.innerHTML = '<li class="empty">Start typing. The index loads on first keystroke.</li>'; setStatus(index ? index.length + " pages" : "idle"); return; }
-      loadIndex().then(function (idx) {
-        var toks = tokens(raw), whole = raw.toLowerCase();
-        var t0 = performance.now();
-        var hits = idx.filter(function (p) { return p.id !== "changelog"; }).map(function (p) { return { p: p, s: score(p, toks, whole) }; }).filter(function (h) { return h.s > 6; })
-          .sort(function (a, b) { return b.s - a.s || a.p.title.localeCompare(b.p.title); }).slice(0, 8);
-        var ms = (performance.now() - t0).toFixed(1);
-        setStatus(hits.length + " hits · " + ms + " ms");
-        if (!hits.length) { results.innerHTML = '<li class="empty">No pages match. Try fewer or different words.</li>'; return; }
-        results.innerHTML = hits.map(function (h) {
-          var p = h.p, host = p.url.replace(/^https?:\/\//, "").split("/")[0];
-          return '<li><a href="' + p.url + '" target="_blank" rel="noopener"><div class="t">' + hl(p.title, toks) + '</div><div class="m"><span class="cat">' + (LABELS[p.category] || p.category) + '</span><span>' + host + '</span><span>' + (p.word_count || 0).toLocaleString() + ' words</span></div></a></li>';
-        }).join("");
-      }).catch(function () { /* status already set */ });
+    function resultLink(p, pattern) {
+      var row = document.createElement("li"), link = document.createElement("a");
+      link.href = p.url; link.target = "_blank"; link.rel = "noopener noreferrer";
+      var title = document.createElement("div"), info = document.createElement("div");
+      title.className = "t"; info.className = "m";
+      p.title.split(pattern).forEach(function (part, i) {
+        if (i % 2) {
+          var mark = document.createElement("mark");
+          mark.textContent = part; title.appendChild(mark);
+        } else title.append(part);
+      });
+      var category = document.createElement("span"), host = document.createElement("span");
+      category.className = "cat"; category.textContent = categoryLabel(p.category);
+      host.textContent = link.hostname;
+      info.append(category, host);
+      if (Number.isInteger(p.word_count) && p.word_count > 0) info.append(p.word_count.toLocaleString() + " words");
+      link.append(title, info); row.appendChild(link);
+      return row;
     }
-    q.addEventListener("input", function () { clearTimeout(timer); timer = setTimeout(run, 120); });
-    q.addEventListener("focus", function () { loadIndex().catch(function () {}); }, { once: true });
-    $$(".chip").forEach(function (c) { c.addEventListener("click", function () { q.value = c.getAttribute("data-q"); q.focus(); run(); }); });
+    async function run() {
+      var raw = q.value.trim(), toks = tokens(raw);
+      retry.hidden = true;
+      if (!toks.length) {
+        status.textContent = "idle";
+        message(raw ? "Try a keyword of at least two letters or digits." : "Type a keyword or choose an example below.");
+        return;
+      }
+      var pages;
+      try { pages = await loadIndex(); }
+      catch (e) {
+        if (q.value.trim() !== raw) return;
+        status.textContent = "unavailable";
+        message("Could not load the search index. Retry or open the guide linked below.");
+        retry.hidden = false;
+        return;
+      }
+      if (q.value.trim() !== raw) return;
+      var hits = pages.map(function (p) { return { p: p, s: score(p, toks) }; })
+        .filter(function (h) { return h.s > 6; })
+        .sort(function (a, b) { return b.s - a.s || a.p.title.localeCompare(b.p.title); });
+      status.textContent = hits.length > 8 ? "top 8 of " + hits.length : hits.length + (hits.length === 1 ? " hit" : " hits");
+      if (!hits.length) { message("No pages match. Try fewer words or choose an example below."); return; }
+      // Only the alphanumeric tokens above can enter this expression.
+      var pattern = new RegExp("(" + toks.join("|") + ")", "ig");
+      results.replaceChildren(...hits.slice(0, 8).map(function (h) { return resultLink(h.p, pattern); }));
+      results.scrollTop = 0;
+    }
+    q.addEventListener("input", run);
+    q.addEventListener("keydown", function (e) {
+      var first = $("a", results);
+      if (e.key === "ArrowDown" && first) { e.preventDefault(); first.focus(); }
+    });
+    retry.addEventListener("click", function () { q.focus(); run(); });
+    $$("[data-q]").forEach(function (example) {
+      example.addEventListener("click", function (e) {
+        q.value = example.getAttribute("data-q");
+        if (example.tagName === "A") {
+          // Fragment navigation can take keyboard focus back from the field.
+          e.preventDefault();
+          $("#search").scrollIntoView();
+          q.focus({ preventScroll: true });
+        } else q.focus();
+        run();
+      });
+    });
 
     /* ---------- session replay ---------- */
     (function () {
@@ -1241,7 +1323,14 @@ I read 1, left 0 unread, and found 1 affected place.</span>
       };
       resize(); draw();
       window.addEventListener("resize", resize);
-      document.addEventListener("visibilitychange", function () { if (document.hidden) cancelAnimationFrame(raf); else raf = requestAnimationFrame(draw); });
+      // Off screen the field stops drawing, so its frames do not delay the search results' paint.
+      var onScreen = true;
+      var pause = function () { cancelAnimationFrame(raf); raf = 0; };
+      var resume = function () { if (!raf && onScreen && !document.hidden) raf = requestAnimationFrame(draw); };
+      document.addEventListener("visibilitychange", function () { if (document.hidden) pause(); else resume(); });
+      if ("IntersectionObserver" in window) {
+        new IntersectionObserver(function (entries) { onScreen = entries[0].isIntersecting; if (onScreen) resume(); else pause(); }).observe(canvas);
+      }
     }
   })();
   </script>

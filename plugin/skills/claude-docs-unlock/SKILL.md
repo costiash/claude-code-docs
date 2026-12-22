@@ -8,6 +8,13 @@ description: >
   config line or command and a citation, plus what the user already uses
   well; the scout has no Write or Edit tool and is instructed never to change
   the user's files.
+hooks:
+  Stop:
+    - hooks:
+        - type: command
+          command: '"${CLAUDE_PLUGIN_ROOT}"/hooks/answer-check.sh'
+          once: true
+          timeout: 30
 ---
 
 # Claude Docs Unlock Skill
@@ -46,35 +53,51 @@ offers for reading, not a path that is merely part of the description. If
 the user offers more than one path, ask which one the scout should read,
 and stop.
 
-If the path is exactly `~` or starts with `~/`, replace that `~` with
-`$HOME` before you use it, because `~` does not expand inside quotes (a
-`~user` form is not expanded: ask for the full path instead). If
-`[ -e "<path>" ]` is false, tell the user that the path does not exist and
-stop.
+In a command, write the path in single quotes, so the shell expands nothing
+in it, and write a `'` inside it as `'\''`. If the path is exactly `~` or
+starts with `~/`, first print your home directory with
+`printf '%s\n' "$HOME"` and put what it prints in place of that `~`,
+because neither `~` nor `$HOME` expands inside single quotes (a `~user`
+form is not expanded: ask for the full path instead). If `[ -e '<path>' ]`
+is false, tell the user that the path does not exist and stop.
 
 If the request has neither a description nor a path, ask the user what work
 they do by hand, and stop.
 
-## Step 3: Delegate to the scout
+## Step 3: Run the scout
 
-Delegate to the `live-docs:feature-scout` subagent. Hand it what the
-request holds: the user's description verbatim, the path from Step 2, or
-both. Do not read the path into this context yourself: the subagent reads
-it, checks the docs, and returns the result.
+Invoke the `live-docs:run-feature-scout` skill with the Skill tool. It runs
+the feature-scout agent and returns its scout report. Pass as its arguments
+what the request holds: the user's description verbatim, the path from
+Step 2, or both. Do not read the path into this context yourself. The
+report is for you, not the user.
 
-## Step 4: Present the result
+## Step 4: Write the answer from the report
 
-Relay the subagent's answer. You may trim or reformat it, but never add a
-claim the subagent did not cite, never change a finding's meaning, and
-never drop a qualifier that narrows a claim. Keep
-these parts: the one-line summary, the ranked items
-(at most 7), each with its config line or command and its citation, the
-`## Already using well` section, and the `## Sources` list. Put any note of
-your own after the answer, marked as yours. Keep every
-citation. If the subagent reports that no documented feature fits, say so
-plainly and do not add features of your own. If the answer stops short
-(for example, it has no `## Sources` list), tell the user that the scout
-stopped before it finished, and relay what it found.
+1. First line: one sentence naming the biggest saving the report found.
+2. `## Features that replace manual work`: the report's items in its rank
+   order, numbered, at most 7. Each says which manual step it replaces and
+   what the feature does, with the report's `[title](url)` citation, then
+   its setup line or command copied exactly in a fenced code block, and
+   where it goes.
+3. `## Already using well`: what the report says the user already uses, or
+   "Nothing found."
+4. `## Sources`: the pages your answer cites, as `[title](url)` copied from
+   the report.
+
+Take every item, condition and citation from the report: do not add,
+reorder or widen one. Add nothing the report does not state: no fact, example detail, code,
+consequence or advice of your own. Keep each hedge and condition as the
+report words it: "the search found no X" stays that, never "there is no X". If you doubt an item, keep it and say why in one
+sentence after it. Do not re-check the docs or the user's files. If the
+report stops before one of its parts, say the scout did not finish.
+
+Before you send the answer, fact-check it: invoke the
+`live-docs:run-fact-checker` skill with the Skill tool, passing your draft
+followed by the report's findings with their quoted docs lines. It returns
+each claim that says more than its docs line, with what to write instead.
+Apply every change it lists, then send the answer. A check reads your answer before the user sees it; if it lists problems,
+fix only those and write the whole answer again.
 
 The scout is meant never to change the user's files: it has no Write or
 Edit tool and is instructed not to change them through Bash or any other

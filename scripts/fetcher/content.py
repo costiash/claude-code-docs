@@ -13,7 +13,7 @@ import random
 import re
 import time
 from pathlib import Path
-from typing import Tuple, Union
+from typing import Optional, Tuple, Union
 
 import requests
 
@@ -117,37 +117,73 @@ def _reject_redirect(response, label: str) -> None:
         )
 
 
-def validate_markdown_content(content: str, filename: str) -> None:
+_BLANKS = b" \t\r\n\f\v"
+# Blanks and the three UTF-8 BOM bytes, removed from the lead before the markup test.
+_LEAD_SKIP = _BLANKS + b"\xef\xbb\xbf"
+# "<!" also catches a comment still open at byte 512, and a doctype cut off there.
+_MARKUP_STARTS = (b"<!", b"<?xml", b"<html", b"<head", b"<body")
+# Matched anywhere, so text or a tag before the document does not hide it.
+_HTML_ANYWHERE = (b"<html", b"<!doctype")
+_ERROR_PHRASES = (
+    b"page not found", b"404 not found", b"not found",
+    b"temporarily unavailable", b"under maintenance",
+)
+_FIRST_H1 = re.compile(rb"^# [^\n]*", re.MULTILINE)
+# grep matches line by line, so the blank after "#" is never the newline itself.
+_ANY_HEADING = re.compile(rb"^#[ \t\r\f\v]", re.MULTILINE)
+
+
+def body_problem(raw: bytes) -> Optional[str]:
     """
-    Validate that content is proper markdown.
+    Return why a fetched body is not a documentation page, or None.
+
+    These are the body rules of ``download_problem`` in plugin/scripts/fetch-docs.sh,
+    in the same order and on the same raw bytes. The client skips them for a download
+    whose sha256 matches the manifest, because CI has already applied them here.
+    tests/unit/test_body_rules_parity.py runs both on the same bodies.
+    """
+    nonblank = len(raw.translate(None, _BLANKS))
+    if nonblank < 50:
+        return "the body is empty or nearly empty"
+    if raw[:2] == b"\x1f\x8b":
+        return "the body is compressed"
+    top = raw[:512].lower()
+    if any(token in top for token in _HTML_ANYWHERE):
+        return "the body is an HTML or XML document"
+    lead = raw[:512].translate(None, _LEAD_SKIP).lower()
+    # Leading HTML comments are skipped, so a page that opens with one is still caught.
+    while lead.startswith(b"<!--") and b"-->" in lead:
+        lead = lead[lead.index(b"-->") + 3:]
+    if lead.startswith(_MARKUP_STARTS):
+        return "the body is an HTML or XML document"
+    h1 = _FIRST_H1.search(raw)
+    if h1 and h1.group(0).replace(b"\r", b"").rstrip(_BLANKS).lower() == b"# page not found":
+        return "the body is the Page Not Found page"
+    # A short error string saved here would match its own sha256 and skip the client's checks.
+    if nonblank < 300 and not _ANY_HEADING.search(raw):
+        lowered = raw.lower()
+        if any(phrase in lowered for phrase in _ERROR_PHRASES):
+            return "the body is an error message"
+    return None
+
+
+def validate_markdown_content(content: Union[str, bytes], filename: str) -> None:
+    """
+    Validate a fetched page before its sha256 enters the manifest.
 
     Args:
-        content: The content to validate
-        filename: The filename (for error messages)
+        content: The raw response bytes (a str is checked as its UTF-8 encoding)
+        filename: The filename (for warnings)
 
     Raises:
-        ValueError: If validation fails
+        ValueError: With :func:`body_problem`'s reason when the body is not a
+            documentation page. The caller carries the previous entry forward.
     """
-    # Check for HTML content
-    if not content or content.startswith('<!DOCTYPE') or '<html' in content[:100]:
-        raise ValueError("Received HTML instead of markdown")
-
-    # Check minimum length
-    if len(content.strip()) < 50:
-        raise ValueError(f"Content too short ({len(content)} bytes)")
-
-    # Soft-404 guard: a short body with an error/maintenance phrase and no markdown
-    # heading is an error page, not docs. Storing it would hash an error string as the
-    # page's authoritative content (the client re-fetches the same body, gets a matching
-    # sha256, and never flags it stale). Raising here routes it through carry-forward.
-    if len(content.strip()) < 300 and not re.search(r'^#\s', content, re.MULTILINE):
-        head = content.lower()
-        soft_404_markers = (
-            "page not found", "404 not found", "not found",
-            "temporarily unavailable", "under maintenance",
-        )
-        if any(marker in head for marker in soft_404_markers):
-            raise ValueError("looks like a soft-404 / error body, not documentation")
+    raw = content.encode('utf-8') if isinstance(content, str) else content
+    problem = body_problem(raw)
+    if problem:
+        raise ValueError(problem)
+    content = raw.decode('utf-8', errors='replace')
 
     # Check for common markdown elements
     lines = content.split('\n')
@@ -208,9 +244,9 @@ def fetch_markdown(md_url: str, session: requests.Session, label: str = "") -> b
 
     Returns the RAW RESPONSE BYTES: the sha256 in the manifest must be computed
     over exactly the bytes the client's own raw fetch hashes, regardless of any
-    Content-Type charset the server declares. Text-only processing (validation,
-    title extraction) decodes a UTF-8 copy with errors="replace" for that purpose
-    only. Redirects are NOT followed — see :func:`_reject_redirect`.
+    Content-Type charset the server declares. The body rules run on these bytes;
+    the text-only warnings and title extraction decode a UTF-8 copy with
+    errors="replace". Redirects are NOT followed: see :func:`_reject_redirect`.
 
     Args:
         md_url: The verbatim ``.md`` URL to fetch.
@@ -240,8 +276,7 @@ def fetch_markdown(md_url: str, session: requests.Session, label: str = "") -> b
             response.raise_for_status()
 
             raw = response.content
-            text = raw.decode('utf-8', errors='replace')
-            validate_markdown_content(text, label)
+            validate_markdown_content(raw, label)
             logger.info(f"Fetched and validated {label} ({len(raw)} bytes)")
             return raw
 
@@ -300,6 +335,7 @@ def fetch_changelog(session: requests.Session) -> Tuple[str, bytes]:
             # Basic validation
             if len(content.strip()) < 100:
                 raise ValueError(f"Changelog content too short ({len(content)} bytes)")
+            validate_markdown_content(content, filename)
 
             logger.info(f"Successfully fetched changelog ({len(content)} bytes)")
             return filename, content

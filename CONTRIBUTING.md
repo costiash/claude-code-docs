@@ -10,12 +10,18 @@ This repository is a **manifest + client-side fetch** system, not a documentatio
 
 CI fetches pages only to hash them and build a lossy, prose-free index, into the gitignored `.doc_fetch/` scratch dir. The client caches fetched pages under the gitignored `cache/`. The two committed data files store titles, headings, and stemmed word *counts* only — never sentences, previews, positions, or n-grams. If you ever see documentation prose staged for commit, stop.
 
+## Report one failed lookup
+
+[Send a small, public example](https://github.com/costiash/claude-code-docs/issues/new?template=docs-feedback.yml). Describe what you tried, what happened and, if known, the official URL you expected. Install failures, wrong citations, stale pages and missing history are equally useful. Use fictional names. Leave out secrets, logs, transcripts, screenshots and your settings. No pull request required.
+
+For maintainers, reproduce the smallest case with synthetic data. Label the affected step, add a regression, verify the correction on the reported version when possible and link the test in the resolution. Keep feedback voluntary. Use the [evaluation protocol](EVALUATION.md) for comparative claims and the [weekly example](WEEKLY.md) for change reports.
+
 ## Project philosophy
 
-**Plugin-first, zero user dependencies.**
+**Keep setup small.**
 
 - All user-facing features ship via the Claude Code plugin (skills, agents, hooks).
-- The client layer is **bash + curl + jq** — no Python on user machines.
+- The client layer is **Git, Bash, curl and jq** — no Python on user machines.
 - Python under `scripts/` is **CI-only** (discover pages, fetch + hash into scratch, build the manifest and index). It runs in GitHub Actions and is never installed with the plugin.
 - Single install path: the plugin marketplace. The plugin slug is `live-docs` (renamed in 3.0 from `claude-docs`, a name `claude plugin validate` rejects as reserved). Any further rename needs a new entry in the `renames` map in `.claude-plugin/marketplace.json`; never edit or drop an existing one.
 

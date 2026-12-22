@@ -1,5 +1,6 @@
 """v2 fetcher unit tests: paths, manifest, carry-forward, collisions, safeguards."""
 
+import gzip
 import json
 import sys
 from pathlib import Path
@@ -25,10 +26,51 @@ from fetcher.safeguards import (
     validate_manifest_transition,
 )
 from fetcher.cli import (
+    CHANGELOG_URL,
+    build_changelog_entry,
     build_page_entry,
     map_pages_to_filenames,
     parse_fetch_limit,
 )
+
+GOOD_PAGE = b"# Doc\n\nlots of **markdown** content about claude code here\n\n- a\n- b"
+# Bodies the previous checks accepted: their HTML test was case-sensitive and read only the
+# first 100 characters of decoded text, and they did not look for XML, gzip or Page Not Found.
+OLD_CHECKS_ACCEPTED = [
+    ("BOM and doctype",
+     b"\xef\xbb\xbf<!DOCTYPE html>\n<meta name=\"robots\" content=\"" + b"n" * 100 + b"\">\n<html><body>Error</body></html>",
+     "HTML or XML document"),
+    ("gzip", gzip.compress(GOOD_PAGE * 8, mtime=0), "compressed"),
+    ("BOM and uppercase HTML",
+     b"\xef\xbb\xbf<HTML>\n<HEAD><TITLE>Error</TITLE></HEAD>\n<BODY>Something went wrong.</BODY></HTML>",
+     "HTML or XML document"),
+    ("XML error",
+     b"<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<Error><Code>NoSuchKey</Code>"
+     b"<Message>The specified key does not exist.</Message></Error>",
+     "HTML or XML document"),
+    ("Page Not Found",
+     b"> ## Index note\n> A synthetic note line.\n\n# Page Not Found\n\nNo page lives at this address.\n",
+     "Page Not Found page"),
+]
+# Bodies the previous checks rejected for "<html" in the first 100 characters, though they do
+# not start with markup.
+OLD_CHECKS_REJECTED = [
+    ("meta tag before html", b"<meta charset=utf-8>\n<html><head></head><body>" + b"Server error. " * 6),
+    ("text line before html", b"Error\n<html><body>" + b"Server error. " * 6),
+    ("unclosed comment before doctype", b"<!-- open\n<!DOCTYPE html><html>" + b"Server error. " * 6),
+    ("FF before html", b"\f<html>" + b"Server error. " * 6),
+]
+
+
+def _ok_session(content: bytes) -> MagicMock:
+    resp = MagicMock()
+    resp.status_code = 200
+    resp.content = content
+    resp.headers = {}
+    resp.raise_for_status.return_value = None
+    session = MagicMock()
+    session.get.return_value = resp
+    return session
 
 
 class TestUrlToFilename:
@@ -182,6 +224,22 @@ class TestContentValidation:
         assert extract_title("# Hooks\n\nbody") == "Hooks"
         assert extract_title("no heading here") == "Untitled"
 
+    @pytest.mark.parametrize("body,reason", [c[1:] for c in OLD_CHECKS_ACCEPTED],
+                             ids=[c[0] for c in OLD_CHECKS_ACCEPTED])
+    def test_rejects_bodies_the_old_checks_accepted(self, body, reason):
+        with pytest.raises(ValueError, match=reason):
+            validate_markdown_content(body, "x.md")
+
+    @pytest.mark.parametrize("body", [c[1] for c in OLD_CHECKS_REJECTED], ids=[c[0] for c in OLD_CHECKS_REJECTED])
+    def test_rejects_bodies_the_old_checks_rejected(self, body):
+        text = body.decode()
+        assert not text.startswith("<!DOCTYPE") and "<html" in text[:100]
+        with pytest.raises(ValueError, match="HTML or XML document"):
+            validate_markdown_content(body, "x.md")
+
+    def test_accepts_raw_bytes(self):
+        validate_markdown_content("# Título\n\ncafé content about claude code.\n".encode() + GOOD_PAGE, "x.md")
+
 
 class TestFetchMarkdown:
     GOOD_MD = b"# Doc\n\nlots of **markdown** content about claude code here\n\n- a\n- b"
@@ -210,6 +268,12 @@ class TestFetchMarkdown:
         assert b"markdown" in content
         # Redirects must not be followed (client fetches with --max-redirs 0).
         assert session.get.call_args.kwargs.get("allow_redirects") is False
+
+    def test_gzip_body_rejected(self):
+        # Checked on the raw bytes: decoding with errors="replace" turns 1f 8b into 1f ef bf bd.
+        session = self._session(content=gzip.compress(self.GOOD_MD * 8, mtime=0))
+        with pytest.raises(ValueError, match="compressed"):
+            fetch_markdown("https://code.claude.com/docs/en/hooks.md", session, "hooks")
 
     def test_failure_raises_after_retries(self, monkeypatch):
         monkeypatch.setattr("time.sleep", lambda *_: None)  # no real backoff
@@ -296,6 +360,28 @@ class TestCarryForward:
         entry = build_page_entry(raw, "claude-code__newpage.md", session, tmp_path, {})
         assert entry["fetch_status"] == "failed"
         assert entry["sha256"] is None
+
+    @pytest.mark.parametrize("body", [c[1] for c in OLD_CHECKS_ACCEPTED], ids=[c[0] for c in OLD_CHECKS_ACCEPTED])
+    def test_bad_body_with_prev_is_stale(self, tmp_path, body):
+        raw = {"url": "https://code.claude.com/docs/en/hooks",
+               "md_url": "https://code.claude.com/docs/en/hooks.md", "title": "Hooks", "lastmod": None}
+        old_by_url = {"https://code.claude.com/docs/en/hooks": {"sha256": "OLDHASH", "title": "Hooks"}}
+        entry = build_page_entry(raw, "claude-code__hooks.md", _ok_session(body), tmp_path, old_by_url)
+        assert (entry["fetch_status"], entry["sha256"]) == ("stale", "OLDHASH")
+        assert not (tmp_path / "claude-code__hooks.md").exists()
+
+    def test_changelog_html_body_with_prev_is_stale(self, tmp_path):
+        # Long enough for the changelog's own 100-byte check, which was its only check before.
+        body = b"<!DOCTYPE html>\n<html><body>" + b"Rate limit exceeded. " * 10 + b"</body></html>"
+        entry = build_changelog_entry(_ok_session(body), tmp_path, {CHANGELOG_URL: {"sha256": "OLDCL"}})
+        assert (entry["fetch_status"], entry["sha256"]) == ("stale", "OLDCL")
+        assert not (tmp_path / "changelog.md").exists()
+
+    def test_changelog_markdown_is_saved(self, tmp_path):
+        body = b"# Changelog\n\n## 2.1.0\n\n- Added a synthetic entry for this test.\n- Fixed another one.\n" * 2
+        entry = build_changelog_entry(_ok_session(body), tmp_path, {CHANGELOG_URL: {"sha256": "OLDCL"}})
+        assert entry["fetch_status"] == "ok"
+        assert (tmp_path / "changelog.md").read_bytes() == body
 
 
 class TestCollisionCheck:

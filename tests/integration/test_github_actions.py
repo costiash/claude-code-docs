@@ -270,6 +270,26 @@ class TestSafeguardStepExecution:
         )
 
     @pytest.mark.integration
+    def test_parallel_runs_use_private_manifest_snapshots(self, project_root, tmp_path):
+        # The matrix executes the real workflow shell. Shared /tmp names let
+        # another run replace the baseline between git show and jq.
+        import yaml
+        workflow = yaml.safe_load((project_root / ".github/workflows/update-docs.yml").read_text())
+        steps = workflow["jobs"]["update-docs"]["steps"]
+        readers = [step["run"] for step in steps if "git show HEAD:paths_manifest.json" in step.get("run", "")]
+        assert len(readers) == 2
+        for script in readers:
+            assert "/tmp/old_manifest" not in script
+            assert "mktemp" in script and "trap " in script
+        temp = tmp_path / "private workspace"
+        temp.mkdir()
+        result = self._run(project_root, tmp_path, self._pages(ok=300), self._pages(ok=300),
+                           extra_env={"TMPDIR": str(temp)})
+        assert result.returncode == 0, result.stderr
+        assert "Previously-live pages removed: 0 of 300" in result.stdout
+        assert not list(temp.iterdir())
+
+    @pytest.mark.integration
     def test_step_passes_when_only_stale_pages_leave(self, project_root, tmp_path):
         # The 2026-09-10 shape: 300 ok + 133 stale at HEAD, new run keeps the 300 ok.
         old = self._pages(ok=300, stale=133)

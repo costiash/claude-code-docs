@@ -4,7 +4,7 @@
     "name": "costiash"
   },
   "metadata": {
-    "description": "Always up-to-date Claude documentation at your fingertips. Content search, fuzzy matching, and auto-discovery across Claude Code CLI, API, Agent SDK, and more. Ships specialist agents (research, config audit, feature discovery, upgrade checks)."
+    "description": "Search official Claude Code, API and Agent SDK docs with /docs. Check citations, compare weekly changes and review project settings. A session hook refreshes the local index and page cache."
   },
   "plugins": [
     {

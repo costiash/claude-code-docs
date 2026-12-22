@@ -17,6 +17,11 @@ fail=0
 total=0
 
 check() {
+    local top_three=false
+    if [ "$1" = "--top-three" ]; then
+        top_three=true
+        shift
+    fi
     local description="$1"
     local script="$2"
     shift 2
@@ -28,7 +33,13 @@ check() {
     local output
     output=$("$SCRIPTS_DIR/$script" "${args[@]}" 2>/dev/null) || output=""
 
-    if echo "$output" | grep -q "$expected"; then
+    local match=-q
+    if "$top_three"; then
+        # The inline skill reads at most three pages. Match whole filenames only.
+        output=$(awk -F '\t' 'NR <= 3 && NF == 3 {print $1}' <<< "$output")
+        match=-Fxq
+    fi
+    if grep "$match" -e "$expected" <<< "$output"; then
         pass=$((pass + 1))
     else
         fail=$((fail + 1))
@@ -44,12 +55,15 @@ check "content: streaming"         content-search.sh docs__en__build-with-claude
 check "content: prompt caching"    content-search.sh docs__en__build-with-claude__prompt-caching.md    "prompt" "caching"
 check "content: rate limits"       content-search.sh docs__en__api__rate-limits.md                     "rate" "limits"
 check "content: agent sdk python"  content-search.sh claude-code__agent-sdk__python.md                 "agent" "sdk" "python"
+check --top-three "content: agent sdk sessions" content-search.sh claude-code__agent-sdk__sessions.md "agent" "sdk" "sessions"
+check --top-three "content: agent sdk examples" content-search.sh claude-code__agent-sdk__examples.md "agent" "sdk" "examples"
 check "content: vision"            content-search.sh docs__en__build-with-claude__vision.md            "vision"
 
 # === Fuzzy Search Tests ===
 check "fuzzy: hooks"       fuzzy-search.sh claude-code__hooks.md       "hooks"
 check "fuzzy: mcp"         fuzzy-search.sh claude-code__mcp.md         "mcp"
-check "fuzzy: plugins"     fuzzy-search.sh claude-code__plugins.md     "plugins"
+# Upstream moved the plugins page to plugins/overview (fd58e8df); accept either name.
+check "fuzzy: plugins"     fuzzy-search.sh 'claude-code__plugins\(__overview\)\{0,1\}\.md' "plugins"
 check "fuzzy: agent sdk"   fuzzy-search.sh claude-code__agent-sdk      "agent sdk"
 check "fuzzy: streaming"   fuzzy-search.sh streaming                   "streaming"
 check "fuzzy: skills"      fuzzy-search.sh skills                      "skills"

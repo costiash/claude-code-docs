@@ -67,16 +67,16 @@ Before writing course HTML, deeply understand the topic by reading all relevant 
 
 **How to find documentation files:**
 
-Use the search scripts (they read the manifest + index, so they see every page whether or not it is cached):
+Use the search scripts (they read the manifest + index, so they see every page whether or not it is cached). Put each search word in single quotes, as the commands below do, so the shell expands nothing the user typed, and write a `'` inside one as `'\''`:
 
 1. **Content search** — for questions or compound topics:
    ```bash
-   bash ~/.claude-code-docs/plugin/skills/claude-docs/scripts/content-search.sh "<keyword1>" "<keyword2>"
+   bash ~/.claude-code-docs/plugin/skills/claude-docs/scripts/content-search.sh '<keyword1>' '<keyword2>'
    ```
 
 2. **Fuzzy search** — for approximate names:
    ```bash
-   bash ~/.claude-code-docs/plugin/skills/claude-docs/scripts/fuzzy-search.sh "<query>"
+   bash ~/.claude-code-docs/plugin/skills/claude-docs/scripts/fuzzy-search.sh '<query>'
    ```
 
 3. **By category** — list a whole product's pages:
@@ -84,8 +84,10 @@ Use the search scripts (they read the manifest + index, so they see every page w
    jq -r '.pages[] | select(.category=="claude_code") | .filename' ~/.claude-code-docs/paths_manifest.json
    ```
 
-**Reading a page:** pages are cached at `~/.claude-code-docs/cache/<filename>`. If a file
-isn't there yet, fetch it first, then read it:
+**Reading a page:** pages live in the cache directory. Print it once with
+`printf '%s\n' "${CLAUDE_DOCS_CACHE_DIR:-$HOME/.claude-code-docs/cache}"` and Read
+`<that path>/<filename>`, never a `~` path. If a file isn't there yet, fetch it first,
+then read it:
 ```bash
 ~/.claude-code-docs/plugin/scripts/fetch-docs.sh get "<filename>"
 ```

@@ -20,58 +20,77 @@ Generate a self-contained HTML report showing recent documentation changes. The 
 - User runs `/docs --report`, `/docs changelog`, or `/docs --report <timeframe>`
 - User asks for a visual summary of documentation changes
 
-## The Process (3 Phases)
+## The Process
 
 ### Phase 1: Discover Changes
 
 **Find what changed, from the manifest's git history:**
 
 ```bash
-~/.claude-code-docs/plugin/scripts/manifest-diff.sh --since <timeframe> --json | jq -r '(to_entries[] | .key as $k | .value | group_by(.category)[] | "count\t\($k)\t\(.[0].category)\t\(length)"), (to_entries[] | .key as $k | .value | group_by(.category)[] | sort_by(.title)[:5][] | [$k, .category, .filename, .title, .url] | @tsv)'
+set -o pipefail
+~/.claude-code-docs/plugin/scripts/manifest-diff.sh --since '<timeframe>' --json | jq -r '
+  to_entries as $kinds
+  | [$kinds[] | .key as $kind | .value | group_by(.category)[]
+     | {kind:$kind, category:.[0].category, total:length, pages:sort_by(.title,.id)[:5]}] as $groups
+  | [range(5) as $i | $groups[] | .kind as $kind | .pages[$i] // empty
+     | [$kind, .category, .filename, (.title // .id), .url]][:30] as $rows
+  | ($kinds[] | ["total", .key, (.value | length)]),
+    ($groups[] | . as $g
+     | ([$rows[] | select(.[0] == $g.kind and .[1] == $g.category)] | length) as $listed
+     | ["count", .kind, .category, .total, $listed, (.total - $listed)]),
+    $rows[] | @tsv'
 ```
 
 The raw `--json` output holds every field of every page and can run to hundreds of KB,
 so it is narrowed before you read it.
 
-**Default timeframe:** Last 7 days. The user can specify a different window:
+**Default timeframe:** Last 7 days. Write the timeframe in single quotes, as the command
+does, so the shell expands nothing in it, and write a `'` inside it as `'\''`. The user can
+specify a different window:
 - `/docs --report` → `--since 7d`
 - `/docs --report 24h` → `--since 24h`
 - `/docs --report 30d` → `--since 30d`
 - `/docs --report 2026-03-20` → `--since 2026-03-20`
 
-**Read the output** — tab-separated, in two parts. The kinds are:
-- `added` = new pages
-- `changed` = content changed (keyed off `sha256` deltas, so it catches every real update)
-- `removed` = pages dropped from the manifest
+**Check the exit status first.** If the pipeline fails, show the error and stop.
+For shallow history, suggest reconnecting and retrying or choosing a shorter window.
+If the manifest is missing or damaged, restart Claude Code to refresh the local clone.
+Never turn unavailable history into a report.
 
-First come `count` lines (`count`, kind, category, number of pages): use them for the stats
-bar and the section counts. Then come at most 5 pages for each kind and category, each as
-kind, category, filename, title, url — no filename-pattern categorization needed. Map `category` to a label
-via `manifest-reference.md`.
+Label the report with the requested window and the local snapshot time from
+`jq -r '.generated_at // "unknown"' ~/.claude-code-docs/paths_manifest.json`.
+Flag an unknown or outdated snapshot. A seven-day request uses a cutoff seven days
+before the run, even if the local copy is older.
 
-If there are no `count` lines, nothing changed in the window: tell the user and suggest a
-wider window.
+**Read the tab-separated output** in order.
 
-**Limit scope:** If there are more than 30 changed pages total, focus on the 30 most notable of the listed pages and note how many were omitted.
+- `total` gives the kind and its full count. Only three zero totals after a successful
+  run indicate no changes. In that case suggest a wider window.
+- `count` gives kind, category, total, listed and omitted. Copy all three numbers
+  for every group, including those with zero listed. Use the full totals for stats.
+- Each remaining row gives kind, category, filename, title and URL. The sample takes
+  one entry per group per round, up to five per group and 30 overall. Use these rows
+  for the cards. Map categories via `../claude-docs/manifest-reference.md`.
 
-### Phase 2: Analyze Changes
+### Phase 2: Review the sampled pages
 
-For each changed page (or the most significant ones if there are many):
+For `added` and `changed` entries, read the current page. Print the cache path with
+`printf '%s\n' "${CLAUDE_DOCS_CACHE_DIR:-$HOME/.claude-code-docs/cache}"` and Read
+`<that path>/<filename>`. For a missing page, run
+`~/.claude-code-docs/plugin/scripts/fetch-docs.sh get "<filename>"` first. If the
+page is unavailable, keep the link and mark it unread. Do not guess its contents.
 
-1. **Read the page** to understand its current content — it's cached at
-   `~/.claude-code-docs/cache/<filename>`; if missing, fetch it first with
-   `~/.claude-code-docs/plugin/scripts/fetch-docs.sh get "<filename>"`.
-2. v2 commits no prose history, so there is no line-level `git diff` — describe the page's
-   **current** content and why it matters (it appeared in `added`/`changed` for this window).
-3. **Extract key points:** What's new? What was updated? What are the highlights?
-4. **Write a 1-2 sentence summary** of the change
-5. **Extract 3-6 bullet points** describing specific additions or updates
+- `added` means the page entered the index. Describe what it covers today.
+- `changed` means the recorded sha256 differs. Give a practical question the
+  current page can answer. Only claim a specific change when a dated source
+  documents it within this window. Cite that source. This repository stores
+  no page text for historical comparisons.
+- `removed` means the entry left the index. Use the old title and category.
+  Avoid inferring a product removal or directing the user to a missing page.
 
-**For `added` entries:** Read the full page and summarize what it covers.
-**For `changed` entries:** The sha256 delta says the content changed but not where — read the current page and highlight the sections most likely to be new or updated.
-**For `removed` entries:** The page is gone from the manifest (no content to read) — note what was removed with a one-line description built from its `title` and `category`.
-
-Group related changes (e.g., if 6 SDK language docs were all updated the same way, combine them into one card).
+Summarize each reviewed page in one or two sentences and offer a useful next
+step. For example, after `/docs --report 7d` a reader exploring remote work
+could try `/docs --course desktop ssh`.
 
 ### Phase 3: Generate the HTML Report
 
@@ -88,13 +107,13 @@ Name the file: `~/.claude-code-docs/courses/changelog-<date>.html` (e.g., `chang
 ```
 ├── Header (title, date range, sync status badge)
 ├── Stats bar (count per category with colored numbers)
-├── Key Highlights box (3-6 most notable changes)
+├── Highlights from the reviewed sample
 ├── Section per category
-│   ├── Section heading (icon, label, count)
+│   ├── Section heading (icon, label, total, listed, omitted)
 │   └── Cards per changed doc
-│       ├── Title + tag (New/Updated/Removed)
+│       ├── Title + tag (Added to index/Hash changed/Left index)
 │       ├── Summary paragraph
-│       ├── Bullet list of key changes
+│       ├── Practical follow-up question
 │       ├── Source link → official docs URL
 │       └── "Create Course" button
 └── Footer (generated from, doc count, date)
@@ -151,9 +170,9 @@ body::after {
 - Inner shadow highlight: `inset 0 1px 0 rgba(255,255,255,0.04)`
 
 **Tags:**
-- `New` → green badge (`--green-dim` bg, `--green` text)
-- `Updated` → blue badge (`--blue-dim` bg, `--blue` text)
-- `Removed` → red badge (`--red-dim` bg, `--red` text)
+- `Added to index` → green badge (`--green-dim` bg, `--green` text)
+- `Hash changed` → blue badge (`--blue-dim` bg, `--blue` text)
+- `Left index` → red badge (`--red-dim` bg, `--red` text)
 - `Beta` → purple badge (`--purple-dim` bg, `--purple` text)
 
 **Category icons:**

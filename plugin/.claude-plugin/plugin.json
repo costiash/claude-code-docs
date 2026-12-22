@@ -1,7 +1,7 @@
 {
   "name": "live-docs",
   "version": "3.0.0",
-  "description": "Searchable local index of Claude documentation. Provides the /docs command for instant access to API references, guides, and tutorials. Auto-discovery Skill reads docs automatically when you ask Claude-related questions. Docs auto-update via SessionStart hook. Ships specialist agents (research, config audit, feature discovery, upgrade checks).",
+  "description": "Search official Claude Code, API and Agent SDK docs with /docs. Check citations, compare weekly changes and review project settings. A session hook refreshes the local index and page cache.",
   "author": {
     "name": "costiash"
   },

@@ -5,6 +5,11 @@ on:
     branches: [ main, master, development ]
   pull_request:
     branches: [ main, master ]
+  # The 3-hourly manifest bot commits with GITHUB_TOKEN, which never triggers
+  # this workflow, so upstream doc moves can break search tests unnoticed.
+  schedule:
+    - cron: '30 7 * * *'  # Daily at 07:30 UTC
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -64,7 +69,8 @@ jobs:
       # The jq safeguard mirror must behave identically on the runner's jq
       # (1.7.x on ubuntu-latest) and on jq 1.6 (the empty-input / error-path
       # quirks differ). Download both release binaries, verify their sha256,
-      # and re-run the step-execution tests under each explicitly. External
+      # and re-run the step-execution tests and the fetch-docs.sh tests, whose
+      # page states come from jq, under each explicitly. External
       # dependency: the two jqlang release assets below; the sha256 pins mean a
       # re-tagged or replaced asset fails loudly here rather than drifting.
       - name: Safeguard step tests under pinned jq 1.6 and 1.7.1
@@ -99,6 +105,7 @@ jobs:
             echo "== jq $v: $(PATH=/tmp/jqbin/$v:$PATH jq --version) =="
             PATH="/tmp/jqbin/$v:$PATH" pytest tests/integration/test_github_actions.py \
               -k "SafeguardStepExecution" -q --no-cov -p no:cacheprovider
+            PATH="/tmp/jqbin/$v:$PATH" pytest tests/unit/test_fetch_docs_sh.py -q --no-cov -p no:cacheprovider
           done
 
       - name: Run validation tests
@@ -171,7 +178,7 @@ jobs:
         run: python3 -m pip install pytest pytest-cov pytest-mock pyyaml requests
 
       - name: Run shell-script tests (BSD userland)
-        run: python3 -m pytest tests/unit/test_fetch_docs_sh.py tests/unit/test_manifest_diff_sh.py tests/unit/test_discover_config_sh.py tests/unit/test_upgrade_skill.py tests/unit/test_uninstall_sh.py tests/unit/test_content_search_sh.py tests/unit/test_fuzzy_search_sh.py tests/unit/test_install_sh.py --no-cov -q
+        run: python3 -m pytest tests/unit/test_fetch_docs_sh.py tests/unit/test_body_rules_parity.py tests/unit/test_manifest_diff_sh.py tests/unit/test_discover_config_sh.py tests/unit/test_uninstall_sh.py tests/unit/test_content_search_sh.py tests/unit/test_fuzzy_search_sh.py tests/unit/test_install_sh.py tests/unit/test_sync_docs_sh.py tests/unit/test_hooks_json.py tests/unit/test_router_routes.py tests/unit/test_hook_checks.py tests/unit/test_section_search_sh.py tests/unit/test_project_search_sh.py tests/unit/test_agent_binding.py --no-cov -q
 
       # Search-quality harness over the committed manifest/index (no page cache
       # needed). Wired into CI once the fuzzy-search awk rewrite cut it from

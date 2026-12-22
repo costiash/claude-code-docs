@@ -10,6 +10,13 @@ description: >
   cited checklist of `file:line` locations with suggested edits; the checker
   has no Write or Edit tool and is instructed never to change the user's
   files.
+hooks:
+  Stop:
+    - hooks:
+        - type: command
+          command: '"${CLAUDE_PLUGIN_ROOT}"/hooks/answer-check.sh'
+          once: true
+          timeout: 30
 ---
 
 # Claude Docs Upgrade Check Skill
@@ -54,64 +61,86 @@ before it, tell the user to write `--since` before it and stop.
 The project directory is the current working directory unless the request
 names one. A directory is named by a path: anything that starts with `/`,
 `.`, or `~`, or contains a `/`; other words in the request do not name it.
-In a named path that is exactly `~` or starts with `~/`, replace that `~`
-with `$HOME` before you use it, because `~` does not expand inside quotes
-(a `~user` form is not expanded: ask for the full path instead). If
-`[ -d "<project-dir>" ]` is false, tell the user that the directory does not
+In a command, write the path in single quotes, so the shell expands nothing
+in it, and write a `'` inside it as `'\''`. In a named path that is exactly
+`~` or starts with `~/`, first print your home directory with
+`printf '%s\n' "$HOME"` and put what it prints in place of that `~`,
+because neither `~` nor `$HOME` expands inside single quotes (a `~user`
+form is not expanded: ask for the full path instead). If
+`[ -d '<project-dir>' ]` is false, tell the user that the directory does not
 exist and stop.
 
 ## Step 3: Diff the docs
 
-Run the diff for the window, saving its JSON to a temporary file:
+Use the same UTC bounds for the history query and the recommendations. Replace
+`<window>` with the validated duration. The first output line gives the temporary
+path, the second the exact window, and the third the counts. Git includes
+commits at the comparison instant in the baseline, so compare against the
+preceding second to keep changes at the start of the window.
 
 ```bash
-f=$(mktemp) && printf '%s\n' "$f" && bash ~/.claude-code-docs/plugin/scripts/manifest-diff.sh --since "<window>" --json > "$f" && jq -rn --slurpfile m "${CLAUDE_DOCS_CLONE:-$HOME/.claude-code-docs}/paths_manifest.json" 'input | "added \(.added | length), changed \(.changed | length), removed \(.removed | length), manifest pages \($m[0].pages | length)"' "$f"
+f=$(mktemp) && printf '%s\n' "$f" &&
+bounds=$(jq -ern --arg w '<window>' '
+    (now | floor) as $until_ts
+    | (($w[:-1] | tonumber) * (if $w[-1:] == "h" then 3600 else 86400 end)) as $duration
+    | "\($until_ts - $duration | todate) to \($until_ts | todate)"') &&
+printf 'Window UTC: %s\n' "$bounds" &&
+baseline=$(jq -ern --arg start "${bounds%% *}" '$start | fromdate - 1 | todate') &&
+bash ~/.claude-code-docs/plugin/scripts/manifest-diff.sh --since "$baseline" --json > "$f" &&
+jq -rn --slurpfile m "${CLAUDE_DOCS_CLONE:-$HOME/.claude-code-docs}/paths_manifest.json" 'input | "added \(.added | length), changed \(.changed | length), removed \(.removed | length), manifest pages \($m[0].pages | length)"' "$f"
 ```
 
-The first line it prints is the path of the diff file; the second gives the
-number of pages added, changed, and removed, and the number of pages in the
-current manifest. Do not read the file into this context: it can hold more
-than a thousand entries. If the command fails, or prints no second line,
-show the user its error, remove the diff file (`rm -f "<diff-file>"`), and
-stop.
+If the command fails or prints fewer than three lines, show the error. A missing
+or unreadable baseline means the window could not be assessed. Remove the
+temporary file if one was created (`rm -f "<diff-file>"`) and stop. Leave the
+large JSON file for the checker to query.
 
 If added, changed, and removed are all 0, tell the user that no
-documentation page changed in the window, remove the diff file, and stop.
+page changes appeared between the available snapshots, remove the diff file, and stop.
 
 If changed and removed are both 0 and added equals the number of manifest
-pages, the diff found no earlier manifest it could compare against: the
-window starts before the history the docs clone holds (before the first
-manifest revision, or further back than the diff could fetch into a shallow
-clone, often because there is no network), or before the manifest's
-current format (the diff reads a revision in the older format as empty),
-so every page reads as added. Tell the user that, remove the diff file, and
-stop.
+pages, there is no usable earlier page set. Explain that the window
+may predate the first manifest, remove the diff file and stop.
 
-## Step 4: Delegate the check
+## Step 4: Run the checker
 
-Delegate to the `live-docs:migration-guide` subagent. Hand it the path of
-the diff file, the window, the counts line from Step 3, and the project
-directory. Do not search the project yourself: the subagent reads the
-changed pages, searches the project, and returns the checklist.
+Invoke the `live-docs:run-migration-guide` skill with the Skill tool. It
+runs the migration-guide agent and returns its checklist report. Pass as its
+arguments the path of the diff file, the duration, the exact
+`Window UTC:` line from Step 3 on its own line, the counts line and the project directory. Do not search the project yourself. The
+report is for you, not the user.
 
-## Step 5: Present the result
+Once the skill returns, or if it fails, remove the diff file:
+`rm -f "<diff-file>"`. After that, make no tool call other than the fact
+check in Step 5.
 
-Relay the subagent's answer. You may trim or reformat it, but never add a
-claim the subagent did not cite, never change a finding's meaning, and
-never drop a qualifier that narrows a claim. Keep
-these parts: the one-line summary, the
-`## Checklist` with each item's `file:line`, citation, and suggested edit
-(every item keeps its suggested edit), the `## Changes considered` section,
-and the `## Sources` list. Put any note of your own after the answer,
-marked as yours. Keep every citation. If the subagent reports that
-nothing in the project is affected, say so plainly and relay the changes it
-considered. If the answer stops short (for example, it has no `## Sources`
-list), tell the user that the check stopped before it finished, and relay
-what it found.
+## Step 5: Write the answer from the report
 
-Remove the diff file only after the subagent has returned its answer, not
-before, because the subagent reads it: `rm -f "<diff-file>"`. If the
-subagent is stopped or fails, still remove the file.
+1. First line: one sentence with the window, the number of checklist
+   items and the change that matters most, or that the review found no confirmed
+   change for the window. State if the review was incomplete.
+2. `## Checklist`: the report's items, each with its location, bracketed
+   date, change, citation and exact diff. First compare its window with
+   Step 3. If they differ, stop and say the window could not be verified.
+   Keep any item lacking an in-window date or a current applicable use in
+   `## Changes considered` instead, without a suggested edit.
+3. `## Changes considered`: the changes the report checked, with what its
+   search found for each.
+4. `## Sources`: the pages your answer cites, as `[title](url)` copied from
+   the report.
+
+Preserve all supported items, diffs and citations from the report. Add nothing the report does not state: no fact, example detail, code,
+consequence or advice of your own. Keep each hedge and condition as the
+report words it: "the search found no X" stays that, never "there is no X".
+Keep uncertain changes under Changes considered and explain the uncertainty.
+If the report stops before one of its parts, say the check did not finish.
+
+Before you send the answer, fact-check it: invoke the
+`live-docs:run-fact-checker` skill with the Skill tool, passing your draft
+followed by the Window UTC line and the report's findings with their quoted docs lines. It returns
+each claim that says more than its docs line, with what to write instead.
+Apply every change it lists, then send the answer. A check reads your answer before the user sees it; if it lists problems,
+fix only those and write the whole answer again.
 
 The checker is meant never to change the user's files: it has no Write or
 Edit tool and is instructed not to change them through Bash or any other

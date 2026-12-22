@@ -32,11 +32,13 @@ rather than the 2.2 the 2.1.0 entry announced.
   is needed. Background auto-update is off for this marketplace unless a
   user or an admin turns it on, so the old version keeps working until they
   refresh and start that new session. `UNINSTALL.md` gives the order that
-  removes a pre-3.0 install: refresh, start a new session, then uninstall
-  `live-docs`. Claude Code older than v2.1.193 ignores `renames`, so those
-  users update Claude Code first. Claude Code rewrites the key in a
-  project's committed `.claude/settings.json` too, and the team commits that
-  change. A test pins the name in both manifests, the map, and the absence
+  removes a pre-3.0 install: refresh, delete the plugin's entry from any
+  project's `.claude/settings.json` or `.claude/settings.local.json`, start
+  a new session, then uninstall `live-docs`. Claude Code older than
+  v2.1.193 ignores `renames`, so those users update Claude Code first.
+  Claude Code rewrites the key in a project's committed
+  `.claude/settings.json` too, and the team commits that change. Before you pull, save any local edits to `.claude/settings.json` in a private backup or a path-specific stash. Pull the team change, then reconcile your edits with the new `enabledPlugins` key. A
+  test pins the name in both manifests, the map, and the absence
   of the old namespace and install string from the text files under
   `plugin/`, from `README.md`, `UNINSTALL.md`, `install.sh`, `uninstall.sh`,
   and `index.html`, and from `CONTRIBUTING.md`, `ARCHITECTURE.md`,
@@ -44,85 +46,156 @@ rather than the 2.2 the 2.1.0 entry announced.
   (`og-image.png`) and the reinstall hint `uninstall.sh` prints show the new
   install command.
 
+### Finding and checking an answer
+
+- Start with [a single lookup](README.md#try-one-lookup) and follow it to the
+  official page. A [feedback form](.github/ISSUE_TEMPLATE/docs-feedback.yml)
+  accepts a short sanitized example.
+- Search gives more weight to matching filename words. The [evaluation](EVALUATION.md)
+  includes two dated indexes, misses and reproducible queries.
+- The browser preview labels its snapshot, reports incomplete fetches and
+  provides keyboard navigation and a retry after a failed load.
+- The [weekly example](WEEKLY.md) shows the difference between a changed page
+  and a dated product change. History checks surface missing baselines.
+  Upgrade recommendations require both a documented date and a project location.
+- Project search skips symlinks. A failed session refresh reports unknown
+  freshness and a failed fetch no longer triggers a hard reset.
+- Legacy hook removal uses a unique temporary file beside the settings target.
+
 ### Added
-- **`docs-researcher` agent and a delegation rule.** When a question needs
-  more than three pages, spans the API and Claude Code, is a comparison, or
-  asks for "everything about" a topic, the `claude-docs` skill hands it to
-  the `live-docs:docs-researcher` subagent, which reads the pages in its
-  own context and returns one cited synthesis with a "what the docs don't
-  say" section. Lookups that need at most three pages and hit no other
-  trigger stay inline.
+- **Four specialist agents, each bound to its own skill.** The plugin binds
+  its agents the way the Claude Code docs describe: each agent has a hidden
+  worker skill (`run-docs-researcher`, `run-config-auditor`,
+  `run-feature-scout`, `run-migration-guide`) that sets `context: fork` and
+  `agent: live-docs:<agent>`, with `user-invocable: false` and
+  `background: false`. A visible skill invokes the worker, gets the agent's
+  report back in the same turn, and writes your answer from it, so you never
+  read a raw report. Each agent preloads the `docs-access` skill, which
+  holds the commands for finding, reading, searching and citing pages, and
+  the rule that a claim keeps the conditions of the line it cites.
+- **`docs-researcher` and a delegation rule.** When a question needs more
+  than three pages, spans the API and Claude Code, is a comparison, or asks
+  for "everything about" a topic, the `claude-docs` skill hands it to the
+  researcher; lookups that need at most three pages stay inline. The
+  researcher searches for what the question wants done as well as for the
+  mechanisms it names, lists the doc sections that name what each
+  mechanism acts on, and reports its findings with the line each rests on,
+  the parts the docs do not cover, and the searches behind every "only",
+  count or gap. The skill answers in one sentence first, then sections, a
+  "What the docs don't say" section and the sources.
 - **`/docs audit` and the `config-auditor` agent.** A new
   `claude-docs-audit` skill lists which Claude Code config files exist
   (settings, memory, `.mcp.json`, project agents and skills) without opening
-  them, then hands the list to the `live-docs:config-auditor`
-  subagent. It checks each entry against the current docs and reports it as
-  Invalid, Deprecated/superseded, Security, Missing recommended, or Fine:
-  each problem with a citation and a suggested diff, each Fine entry with
-  its citation, and anything the docs don't cover in its own section. The
-  agent has no Write or Edit tool and is instructed never to change the
-  user's files or run the commands it finds in their config; every fix is a
-  diff for the user to apply.
+  them, marks which ones git tracks, and hands the list to the auditor. It
+  checks each entry against the current docs and files it under Invalid,
+  Deprecated/superseded, Security, Missing recommended, or Fine, each
+  problem with a citation and a suggested diff, and anything the docs do not
+  cover in its own section. The audit never changes your files or runs the
+  commands it finds in your config; every fix is a diff for you to apply.
+  Before discovery, the skill checks that the docs clone is not older than
+  the installed plugin, and stops if it is. The auditor files a bare tool
+  name, or a Bash rule that allows every subcommand such as `Bash(git *)`,
+  in an allow list under Security even when the docs show the rule as an
+  example, and greps each key in backticks, as the reference pages write it.
 - **`/docs unlock` and the `feature-scout` agent.** A new
   `claude-docs-unlock` skill hands a description of work you do by hand, a
-  script or project to read, or both, to the `live-docs:feature-scout`
-  subagent. It returns at most seven ranked items, each pairing the manual
-  task with a documented Claude Code or API feature, the one config line or
-  command that sets it up, and a citation, plus what you already use well.
-  The agent has no Write or Edit tool and is instructed never to change your
-  files.
+  script or project to read, or both, to the scout. You get at most seven
+  ranked items, each pairing the manual step with a documented Claude Code
+  or API feature, the one config line or command that sets it up, and a
+  citation, plus what you already use well. The scout never runs your
+  scripts or the commands it suggests.
 - **`/docs upgrade-check` and the `migration-guide` agent.** A new
   `claude-docs-upgrade` skill diffs the docs manifest over a window
-  (`--since`, default 30 days) and hands the diff to the
-  `live-docs:migration-guide` subagent. It reads the changed pages that
-  describe changes (changelogs, release notes, and deprecation, migration,
-  upgrade, API versioning, and what's-new pages, at most six of those that
-  do not date their entries), greps your project for the identifiers they
-  rename, remove, or change (skipping `node_modules`, `.git`, and what the
-  ignore rules of the project and of the git repository holding it
-  exclude), and returns a checklist of `file:line` locations, each with
-  what changed, a citation, and a suggested edit; when nothing is affected
-  it says so and lists the changes it considered. The agent has no Write or
-  Edit tool and is instructed never to change the user's files.
+  (`--since`, default 30 days) and hands the diff to the checker. It surveys
+  which Claude surfaces your project uses, reads the changelog and release
+  notes dated inside the window and the changed pages in those categories,
+  searches your project for every identifier the changes rename, remove or
+  change, and returns a checklist of `file:line` locations, each with what
+  changed, its date or version, a citation and a diff. Changes with no
+  matching line are listed separately.
+- **Two hooks check the agents' work against the docs before you see it.**
+  Every finding in an agent's report quotes the docs line it rests on, as
+  `filename:line` and the line's own words. `report-check.sh` runs on
+  `SubagentStop` for the four agents and opens each cited page in the
+  cache: it sends the report back once when a quote is not at its line, a
+  finding has no quote, a section is missing, a link is not in the manifest,
+  the researcher skipped its section search or made an "only", count or gap
+  claim with no whole-cache search behind it, or the upgrade checker lists
+  an identifier it never searched for. `answer-check.sh` runs as a `Stop`
+  hook in the frontmatter of the four visible skills, with `once: true`.
+  When a report came back that turn, it sends the answer back once if it
+  cites a page the report did not, its first line is more than one sentence
+  or over 40 words, a section is missing, or it runs past 1,000 words before
+  the sources. Both need jq and let the work through on any error of their
+  own.
+- **A fact checker reads each answer against the docs before you see it.**
+  The `fact-checker` agent, bound to the hidden `run-fact-checker` skill,
+  takes the skill's draft answer and the report's quoted lines, rereads each
+  line in the cache, and lists every claim that says more than its line.
+  The skill fixes those before it answers, and `answer-check.sh` sends the
+  answer back once if no fact check ran or a flagged claim is still in it.
+- **`project-search.sh` is the upgrade check's way into your project.** It
+  searches the files git would show (ignored files left out) inside the
+  project folder, never `node_modules` or `.git`, and prints only the
+  matching lines, so the checker reads those lines and the code around them,
+  never a whole file.
+- **`section-search.sh` lists the sections that name a thing.** It prints
+  every page title and heading in the search index that contains a phrase,
+  ignoring case, spacing and a plural `s`; a phrase of three or more words
+  also matches by two neighbouring words. The researcher finds a feature
+  the docs file under other words than the question's.
 - **Agents get only the tools they use.** Each plugin agent sets
-  `tools: Bash, Read, WebFetch` and lists Write, Edit,
-  NotebookEdit, and Agent in `disallowedTools`, so none of them can use
-  Claude Code's editing tools, start a nested subagent, or reach MCP,
-  skill, search, messaging, or scheduling tools. Bash stays for the docs
-  scripts, so keeping the user's files unchanged still rests on the
-  agents' instructions; WebFetch stays for the fallback the agent prompts
-  describe when a docs page cannot be fetched.
+  `tools: Bash, Read, WebFetch` and lists Write, Edit, NotebookEdit, and
+  Agent in `disallowedTools`, so none of them can use Claude Code's editing
+  tools or start a nested subagent. Bash stays for the docs scripts, so
+  keeping your files unchanged still rests on the agents' instructions;
+  WebFetch stays for the fallback when a docs page cannot be fetched.
 - **A landing page for the project.** `index.html`, which in 2.1.0 showed
   the install commands and redirected to the GitHub repository, is now the
   project's landing page, with an `og-image.png` social card for link
-  previews. It shows live index statistics read from `paths_manifest.json`,
-  searches `search_index.json` in the browser, and gives each specialist
+  previews. It shows live index statistics read from `paths_manifest.json`;
+  opened from disk, offline, or without JavaScript, it marks its numbers as
+  a snapshot dated 2026-09-21 instead. It searches `search_index.json` in
+  the browser on each keystroke, with no debounce wait, and its hero
+  animation stops drawing while it is off screen. It gives each specialist
   agent a card: what it is for, how to call it, and a short sample of its
   report, labelled illustrative. Its "Watch it work" hook demo was
   rewritten around an original guard script, in our own words, and cites
-  the hooks guide. A test pins the agent cards, their call forms, the
+  the hooks guide. Its freshness example is labelled as an illustrative
+  sample and shows no page count. On narrow windows and touch screens, its
+  copy buttons, example chips, tabs, nav links, footer links and the hook
+  demo's source links are at least 44 px tall. A test pins the agent cards, their call forms, the
   sample headings, and the citations.
 - **Shellcheck in CI, and more shell tests on macOS.** The test workflow
   now lints the plugin and installer scripts at `--severity=warning`, the
   same gate contributors run locally. The macOS job, which runs the
   shell-script tests against BSD userland, now also runs the tests for the
   audit's config discovery, the commands the upgrade check quotes, the
-  installer's and uninstaller's non-interactive output, and the stderr of
-  both search scripts. The search-script tests find a `jq` installed outside
-  `/usr/bin`, such as Homebrew's, instead of failing without it.
-- **Contract tests for plugin agents and the `/docs` router.** Every agent
-  under `plugin/agents/` must parse, use only the frontmatter fields Claude
-  Code supports for plugin agents, pin `model: opus`, allow exactly
-  Bash, Read, and WebFetch through `tools`, deny Write, Edit,
-  NotebookEdit, and Agent, and carry the docs-access, citation, and
-  locality contract; the
+  installer's and uninstaller's non-interactive output, the stderr of
+  both search scripts, the SessionStart hook and its `hooks.json`, the
+  docs-researcher fixture, and the router tests that run the lookup
+  skill's example searches. The search-script tests find a `jq` installed
+  outside `/usr/bin`, such as Homebrew's, instead of failing without it.
+- **Tests for the agent binding, its hooks and the `/docs` router.** The
+  tests check that each agent has exactly one worker skill bound by its
+  `live-docs:` name, that one visible skill invokes each worker and checks
+  its answer, that the `SubagentStop` matcher catches the four agents and
+  nothing else, and that the headings each agent and skill are told to write
+  are the ones the hooks demand. They feed both hooks the JSON Claude Code
+  sends and run every command the `docs-access` skill gives the agents. The
   router's help block and its routes are checked for one-to-one parity.
-  Cross-checks confirm that every agent a skill delegates to exists and
-  every agent is reached from some skill, and that every skill a route
-  hands off to exists and the router's description lists exactly those
-  skills. A six-page invented fixture runs every command the researcher
-  prompt quotes, and an invented docs clone and project run the diff,
-  page-filter, and project-search commands the upgrade check quotes.
+- **Claude Code and Agent SDK pages follow code.claude.com's sitemap.** At
+  most once every 10 minutes, `sync` reads `code.claude.com/docs/sitemap.xml`
+  and downloads each of these pages whose `lastmod` there is newer than the
+  manifest's. Once a change shows in the sitemap, the next sync that checks
+  it downloads the page, without waiting for the 3-hourly manifest build. A
+  sync that runs within 10 minutes of the last check skips it. If the
+  sitemap date moves before upstream serves the new page, the download
+  matches the cached copy and that page waits for the next manifest.
+  `CLAUDE_DOCS_SITEMAP_MINUTES` sets the interval, and `0` turns the check
+  off. A failed check keeps the previous sitemap table. The check starts
+  once the cache holds a page. `platform.claude.com` pages publish no
+  per-page date and still follow the manifest build.
 
 ### Changed
 - **The README documents the specialist agents.** A new Specialist Agents
@@ -135,13 +208,15 @@ rather than the 2.2 the 2.1.0 entry announced.
   size goes stale; the figures in that section's prose and comparison table
   are gone. The clean-machine measurements further down keep the page count
   they were taken at, and the cache and clone sizes are now ranges that
-  cover the docs set growing from 838 to 1,220 pages (clone 4–7 MB, cache
-  50–80 MB). The README also gives
+  cover the docs set growing from 838 to 1,220 pages (clone 4–8 MB, cache
+  50–80 MB); it says the 1,220-page figures are what `du -h` prints. The
+  README also gives
   the one-time download of the clone's full history that the first check of
   recent doc changes makes, and lists `/docs status` among the direct
   lookups.
-- **`CLAUDE.md` covers the agents.** The maintainer notes list the three
-  new skills, the four agents, and the delegation rule.
+- **`CLAUDE.md` covers the agents.** The maintainer notes list the new
+  skills, the four agents, the worker skill that binds each one, and the two
+  hooks that check their work.
 - **Plugin metadata mentions the agents.** The `plugin.json` and
   `marketplace.json` descriptions say the plugin ships specialist agents,
   and the `/docs` router's description lists the skills behind the new
@@ -150,9 +225,14 @@ rather than the 2.2 the 2.1.0 entry announced.
   who had the plugin before 3.0 to run
   `/plugin marketplace update claude-code-docs` and then start a new Claude
   Code session, the `/docs uninstall` route points them to `UNINSTALL.md`,
-  and the landing page's Teams snippet tells a team that committed the old
+  and the landing page's Teams section, which also names the install
+  command each teammate runs, tells a team that committed the old
   `enabledPlugins` key that Claude Code rewrites it, so they commit the
-  change.
+  change. The README's troubleshooting row for a plugin reported as not
+  cached after the rename follows the Claude Code docs: run
+  `/reload-plugins`, and if that does not clear it, run
+  `claude plugin install live-docs@claude-code-docs` in a terminal, then
+  `/reload-plugins` again.
 - **`/docs what's new` and the changelog report read a narrowed diff.**
   What's new read the text form of `manifest-diff.sh`, a category, title,
   and URL for every page that changed, near 100 KB over a busy week; it
@@ -166,8 +246,65 @@ rather than the 2.2 the 2.1.0 entry announced.
   fallback search over the cache used 30 files, too few to fill a pipe,
   so it also passed against the script before that release's fix. It now
   uses 2,500 cache files and fails against that script.
+- **Content search ranks results differently, on purpose.** It ranks the
+  page whose title or filename matches above long reference pages: each
+  keyword weighs by how rare it is across the index, heading hits and term
+  counts are saturated, term counts are normalised by page length, and a
+  page that matches more of the query's keywords ranks higher. The query
+  also drops the indexer's stop words and one-letter words, unless nothing
+  else is left, but keeps `use`, which names features such as tool use.
+  So the order and the scores for a query differ from 2.1.0: the query
+  `anthropic version header`, for example, moves the API versioning page
+  from outside the top 20 into the top two. Scores are rounded to two decimals.
+  The output format (`filename<TAB>title<TAB>score`, top 20) is unchanged,
+  fuzzy search ranks ordinary queries as before, and the lookup skill's
+  semantic-search example shows the new output.
+- **`manifest-diff.sh` names a `--since` value it does not recognise.** Git
+  reads almost any text as some date, so a mistyped window ran silently. A
+  value that is none of `<N>d`, `<N>h`, `YYYY-MM-DD` and `<N> days ago` (or
+  another unit) now gets a warning on stderr naming the date git read it
+  as; the JSON on stdout is unchanged.
+- **`UNINSTALL.md` covers a plugin that a project's shared settings turn
+  on.** For a project whose committed `.claude/settings.json` enables
+  `live-docs`, it gives
+  `claude plugin disable live-docs@claude-code-docs --scope local` to turn
+  it off for you alone, and
+  `claude plugin uninstall live-docs@claude-code-docs --scope project` to
+  remove it for everyone, and says that `/plugin uninstall` in a session
+  asks which of the two you want. It also says what to run when a pre-3.0
+  uninstall from a terminal fails because a project entry was still in
+  place when the new session started, and that deleting that entry from
+  `.claude/settings.json` removes the plugin from the project for the whole
+  team. The README's uninstall section and the
+  `/docs uninstall` route send users in either situation to `UNINSTALL.md`.
+- **`/docs status` counts `stale` from the page states.** `stale` now counts
+  the cached pages that differ from the manifest, all of which `cached`
+  includes. The old count read every sidecar on disk flagged as stale,
+  including those of pages no longer in the manifest. The five lines and
+  their labels are unchanged. The `/docs status` route tells the user that
+  stale pages passed the download checks and are the copies Claude reads,
+  and the `/docs sync` route passes on downloads that failed the checks.
 
+- **`/docs audit` reports carry a Scope line.** It says whether the audited
+  folder is a subdirectory of a git repository, with the root's path, and names
+  the CLAUDE.md files in parent directories, which Claude Code also loads but
+  the audit does not read. `discover-config.sh <dir> --parents` lists them.
+- **`/docs what's new` prints every count it reports.** For each category
+  the command itself prints the page count, how many titles it lists and how
+  many more it leaves out, so Claude copies numbers instead of working them
+  out.
+- **Content search also looks up identifiers in the cached pages.** The
+  index keeps 50 terms a page and no code, so an identifier typed whole
+  (`UPPER_SNAKE`, `kebab-case`, `dotted.names`, `camelCase`), and any keyword
+  the index matches on no page, is also counted in the cached copies. A table
+  row or heading that names the identifier adds a capped bonus, so the page
+  about it outranks a long reference page with one row for it. The lookup runs
+  only when every page the index ranks for the query has a cache file, so a
+  sync in progress leaves the index ranking as it was.
 ### Removed
+- **Two worked examples no skill loaded.** `claude-docs-changelog/examples/changelog-report.md`
+  and `claude-docs-course/examples/course-from-docs.md` were never named by their skills, so
+  Claude never read them, and their dates and counts were made up.
 - **The `plugin/agents/.gitkeep` placeholder.** It kept the empty
   directory in 2.1.0; the four agent files live there now.
 
@@ -198,6 +335,219 @@ rather than the 2.2 the 2.1.0 entry announced.
   session start completes the install either way. A test ends a clone of
   the hook's own with the timeout's KILL, with no other session running,
   and checks that the message does not say another session is installing.
+  An empty manifest left by such a clone also counts as unfinished: under
+  jq 1.6 the hook reported it as installed with a blank page count.
+- **`install.sh` no longer hard-resets a git repository that encloses the
+  docs folder.** When `~/.claude-code-docs` had lost its `.git` and the home
+  folder was itself a git repository (a dotfiles setup), the script
+  install's update fetched that repository's origin and ran
+  `git reset --hard origin/main` on it, which moved its HEAD and discarded
+  uncommitted edits, then reported success. The update now runs only when
+  git sees the folder as the top of its own repository, after clearing
+  git's repo-local variables such as an exported `GIT_DIR` (git config set
+  through the environment, such as a `url.insteadOf` mirror in
+  `GIT_CONFIG_COUNT`, still applies); otherwise the
+  script exits 1 and prints a shell-quoted `mv` command that moves the
+  folder aside.
+- **`install.sh` no longer suggests `rm -rf` on the docs folder when an
+  update fails.** The folder holds the user's generated `courses/`. The
+  hint now says to check the network and re-run, then gives a shell-quoted
+  `mv` command that moves the folder aside.
+- **`install.sh` says so when git is missing.** Without git on the `PATH`,
+  the script install printed `git: command not found` and then blamed the
+  network for the failed clone, or told the user to delete the docs folder
+  after a failed update. It now says that git is required and exits 1
+  before running git.
+- **A killed page fetch no longer fails the rest of the sync.** When one
+  of the parallel fetches died from a signal, `fetch-docs.sh sync` stopped
+  waiting for the others, counted pages that were still downloading as
+  failed, and could report that every fetch failed. It now waits for
+  every fetch and counts only the killed one as failed.
+- **`uninstall.sh` leaves `settings.json` alone when it holds no legacy
+  hook.** It rewrote the file through jq whenever `hooks.PreToolUse`
+  existed, which re-indented the user's own hooks, and printed
+  `Removed legacy hooks from settings.json` with nothing removed. It now
+  edits the file only when a hook command names `claude-code-docs`. The
+  cleanup `install.sh` offers interactively had the same flaw and has the
+  same fix.
+- **`uninstall.sh` keeps a symlinked `settings.json` a symlink.** Moving the
+  rewritten file into place replaced a link into a dotfiles repository with
+  a regular file and left the legacy hook in the link's target. It now
+  rewrites the file at the end of the link chain and keeps that file's
+  permissions, as does the interactive cleanup in `install.sh`. A read-only
+  `settings.json` now gets a warning instead of being replaced.
+- **The SessionStart hook no longer updates the repository an exported
+  `GIT_DIR` or `GIT_WORK_TREE` names.** With `GIT_DIR` pointing at another
+  repository, such as a dotfiles home, the hook fetched and hard-reset that
+  repository, whether or not `~/.claude-code-docs` still had its `.git`, and
+  reported the docs as updated. With `GIT_WORK_TREE` set, it did the same to
+  the repository around a docs folder that had lost its `.git`, and a
+  first-run clone did not check its files out into the docs folder and
+  reported `? pages indexed`. Like `install.sh`, the hook now clears the
+  variables `git rev-parse --local-env-vars` lists before its first-run
+  clone and before any update, and keeps git config set through the
+  environment.
+- **`manifest-diff.sh` diffs the docs clone even with `GIT_DIR` exported.**
+  It used to run every git command in the repository `GIT_DIR` named. The
+  what's-new diff then listed every page as added, and the fetch meant to
+  deepen a shallow docs clone deepened that other repository. Like
+  `install.sh` and the SessionStart hook, it now clears git's repo-local
+  variables first and keeps git config set through the environment.
+- **The SessionStart hook's recovery commands paste correctly whatever the
+  home path holds.** When an install or repair failed, the hook printed
+  `git clone` and `mv` commands with the path inserted bare: a home with a
+  space split it into extra words (`fatal: Too many arguments.`), and an
+  apostrophe left a quote unclosed. A path that needs quoting is now
+  single-quoted, with an apostrophe written as `'\''`; a path that needs
+  none prints exactly as before. A test pastes both commands for homes
+  holding an apostrophe, a tab, a double quote and a dollar sign, and
+  checks that the clone lands in the home and that `mv` moves the docs
+  folder aside.
+- **Without jq, the SessionStart hook escapes every control character.**
+  Its fallback escaped only the backslash and the double quote, so a home
+  path with a tab or a newline made the hook print invalid JSON, which
+  Claude Code treats as a parse failure and leaves out of the session. The
+  fallback now escapes as RFC 8259 requires and, for UTF-8 paths, prints
+  the same bytes as jq. A test compares the two outputs for homes holding
+  every control character.
+- **A session that starts during another session's first install no
+  longer reports `updated` or `? pages indexed`.** It found the half-made
+  clone and ran a fetch and a hard reset inside it while that clone was
+  still running. The cloning session now holds
+  `~/.claude-code-docs.install.lock` until its clone ends. A session that
+  finds a lock younger than 2 minutes leaves the clone alone, waits a
+  bounded time for the install, and reports it as installed or says it did
+  not finish. A session that clears a lock older than that now checks its
+  age and removes it in one `find` call instead of two steps, which a
+  second session starting at the same moment could fall between and then
+  clone as well. A test starts a second session in the middle of a slow clone
+  and checks that it runs no fetch or reset and that both sessions report
+  the install.
+- **Two sessions that find a stale repair lock no longer both repair the
+  docs clone.** The SessionStart hook checked the lock's age and removed it
+  in two steps, so one session could remove the lock another had just taken,
+  and both re-cloned and swapped the install. It now checks the age and
+  removes the lock in one `find` call, as it does for the install lock.
+- **An emptied or truncated cached page is fetched again.**
+  `fetch-docs.sh` counted such a page as cached because its sidecar still
+  named the current manifest hash, so `sync` never repaired it. `status`
+  and `sync` now also check that each cached page still hashes to the
+  `content_sha256` its sidecar recorded at fetch time; a page that hashes
+  neither to that nor to the manifest's sha256 is pending until `sync`
+  fetches it again. Both read every sidecar in one
+  `jq` pass and hash the cache in one process, so `status` on a 1,220-page
+  test cache takes 0.3 s instead of 19 s.
+- **A read-only cache is reported as read-only.** `fetch-docs.sh sync` said
+  another sync was already running and exited 0, and `get` blamed the
+  network. Both now say the cache directory cannot be written and exit 1
+  before any download. `get` still prints the page's source URL for the
+  WebFetch fallback, and `status` still reads the cache.
+- **A page that upstream redirects no longer stays pending forever.** When
+  the manifest carries a page forward as `stale` and its URL now
+  redirects, `sync` records the redirect in the page's sidecar, even an
+  empty one, says so
+  instead of blaming the network, and does not try the page again until
+  its manifest entry changes, so `status` can reach 0 pending. The
+  `/docs status` route explains why cached plus pending can then be lower
+  than syncable. A page the manifest still lists as `ok` keeps being tried.
+  `sync` no longer reports an HTTP error as being offline, it keeps its
+  work files in its lock directory so a killed sync leaves nothing in
+  `$TMPDIR`, and `prune` also removes sidecars whose page left the
+  manifest. The lookup skill's rule for falling back to WebFetch now lists
+  an HTTP error, a redirect and a read-only cache beside being offline.
+- **A bad download no longer replaces a cached page.** `fetch-docs.sh` saved
+  any body curl fetched without an error, so an empty body or an HTML error
+  page served with HTTP 200 could replace a good cached page. The client
+  still saves a download whose sha256 matches the manifest. It saves one
+  that differs only if the server answered HTTP 200 without labelling the
+  body as HTML, XML, JSON, zip, PDF, image, audio, video or font, and the
+  body has at least 50 non-blank bytes, is not gzip-compressed, has no
+  `<html` or `<!doctype` in its first 512 bytes, does not open with `<!`,
+  `<?xml`, `<html`, `<head` or `<body` in those 512 bytes once blanks, BOM
+  bytes and the HTML comments that close within them are skipped, is not the
+  Page Not Found page and is not a short body with no heading that says
+  not found, temporarily unavailable or under maintenance. A download that
+  fails leaves the cached copy and its sidecar as they were and prints its
+  source URL for the WebFetch fallback; a page that `sync` was downloading
+  stays pending for the next `sync`. The lookup skill
+  names that failure among those that fall back to WebFetch, and reads the
+  cached copy instead when there is one.
+- **CI checks a page's raw bytes before it hashes them.**
+  `validate_markdown_content` now runs `body_problem`, the body rules
+  `fetch-docs.sh` applies to a download that differs from the manifest: at
+  least 50 non-blank bytes, no gzip, no `<html` or `<!doctype` in the first
+  512 bytes, no `<!`, `<?xml`, `<html`, `<head` or `<body` start in those
+  bytes after blanks, BOM bytes and the HTML comments that close within
+  them, not the Page Not Found page, and not a short body with no
+  heading that says not found, temporarily unavailable or under maintenance. It
+  runs on the raw response bytes, for the changelog too, which before had
+  only a 100-byte length check. The previous checks accepted a gzip body, an
+  XML error, two BOM-prefixed HTML pages and the Page Not Found body. The
+  new rules still reject every body the previous checks rejected as HTML;
+  they also reject a page that names `<html` or `<!doctype` in its first
+  512 bytes, even in inline code. A
+  rejected page keeps its previous manifest entry, marked `stale`, and a
+  parity test runs both rule sets on the same bodies.
+- **A page that differs from the manifest is checked against the next
+  manifest.** The README, `ARCHITECTURE.md` and the landing page promised
+  sha256 integrity checks against the manifest, but the client kept a page
+  whose hash differed, because Anthropic edits pages between manifest
+  builds, and that page then stayed as it was until its own manifest entry
+  changed. The client still keeps and reads such a page once it passes the
+  download checks. Once a newer manifest is published, the page counts as
+  matching when that manifest records its sha256, with no download, and
+  `sync` downloads it again when it does not. A download identical to the
+  cached copy after the manifest entry moved on leaves the page pending, so
+  the next sync tries again, and `get` still exits 0 because the cached copy
+  is readable. A matching page whose sidecar was lost gets a new sidecar
+  without a download. Sidecars gain `manifest_generated_at` and
+  `sitemap_lastmod`, so the first sync after this update downloads each page
+  that differed from the manifest once. The README, `ARCHITECTURE.md` and
+  the landing page now list the download checks, the page states and the
+  sitemap check, and no longer say that every read gets the live page. The
+  README's troubleshooting table no longer says that `/docs sync` forces an
+  update: it downloads the pending pages, and a `platform.claude.com` page
+  that changed after the last manifest build waits for the next manifest.
+- **Content search no longer slows down by about 0.28 s per keyword.** It
+  keeps the first 64 distinct keywords, scores them in one jq pass and
+  sorts inside jq. In our test a 2,000-word query returned in 0.8 s on the
+  index and in 4 s on the grep fallback, instead of running for minutes.
+- **Content search reads every line of a multi-line argument.** It
+  searched only the first line.
+- **Fuzzy search treats a lone `--help` or `--version` as words to
+  search.** It returned unrelated pages with awk warnings. It also keeps
+  the first 64 words of a pasted query.
+- **Skills and agents put what the user typed in single quotes.** Their
+  command templates wrapped paths, search words and time windows in double
+  quotes, where `$( )` and backticks still run. The templates now use
+  single quotes and say how to write a `'` inside one.
+- **Lookups read pages from `CLAUDE_DOCS_CACHE_DIR` when it is set.** The
+  skills and their examples told Claude to read a page at a
+  `~/.claude-code-docs/cache/...` path, which ignores that variable. None
+  of them does now: the lookup skill prints the cache directory first and
+  uses that absolute path for every read and test of a page, and the
+  course and changelog skills and the examples do the same.
+- **The lookup skill's examples no longer promise exact search output.**
+  Their sample output names the manifest commit it came from, and no step
+  depends on a count or a rank the index can change.
+- **`/docs status` explains pending pages.** It reports each count exactly
+  as the script printed it, and tells the user that pending pages are not
+  an error and that `/docs sync` fetches them.
+- **A request that names a changelog page goes to a page lookup.** The
+  `/docs` router sent a request such as `claude code changelog` to the HTML
+  changelog report; only `--report` and a request that begins with
+  `changelog` or `docs report` go there now.
+- **The README no longer promises team setup with no manual step.** The
+  setting a team commits adds the marketplace but does not install the
+  plugin, so each teammate runs
+  `claude plugin install live-docs@claude-code-docs --scope project` once;
+  the README and the landing page say so, and both Teams snippets list
+  `enabledPlugins` first.
+- **The README's CI claim matches the workflow.** It says CI tests the
+  shell client on every push to `main` and every pull request into it,
+  except the metadata commits the update workflow pushes with
+  `GITHUB_TOKEN`, since GitHub starts no workflow run for a push made with
+  that token.
 
 ## [2.1.0] - 2026-09-17
 

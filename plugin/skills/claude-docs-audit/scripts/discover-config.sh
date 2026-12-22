@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # discover-config.sh — list the Claude Code config files present for an audit.
-# Usage: discover-config.sh [project-dir]   (default: the current directory;
-#        any further argument is ignored)
+# Usage: discover-config.sh [project-dir [--parents]]   (default: the current
+#        directory; other arguments are ignored)
 #
 # Existence checks only: never opens, reads, or prints file contents, and runs
 # no external command. Prints every candidate that exists, one path per line,
@@ -17,6 +17,9 @@
 # handed to a reader in another working directory. A file reached a second
 # way (the project directory can be $HOME itself, or a symlink to it) is
 # printed once, under the spelling seen first.
+# With --parents it prints instead the CLAUDE.md, .claude/CLAUDE.md and
+# CLAUDE.local.md files in every folder above the project's physical path,
+# nearest first: Claude Code loads those too, but the audit does not cover them.
 # Always exits 0: an empty list just means there is nothing to audit.
 # Note: one path per line means a path that itself contains a newline is
 # split across two lines; such a path is not a supported config location.
@@ -84,6 +87,32 @@ elif [ -n "$home" ]; then
     cfg="${home}.claude/"
 fi
 proj="$(canon "${1:-.}")/"
+
+if [ "${2-}" = --parents ]; then
+    # Physical path: the working directory as the kernel and git report it.
+    case ${1:-.} in
+        /*) t="${1:-.}" ;;
+        *) t="./${1:-.}" ;;
+    esac
+    d=$(cd -- "$t" 2>/dev/null && pwd -P) || exit 0
+    while :; do
+        case $d in
+            //*) d="${d#/}" ;;
+            *) break ;;
+        esac
+    done
+    d="${d%/}"
+    while [ -n "$d" ]; do
+        d="${d%/*}"
+        for f in "$d/CLAUDE.md" "$d/.claude/CLAUDE.md" "$d/CLAUDE.local.md"; do
+            [ -f "$f" ] || continue
+            # The user memory file is listed by the main mode, not as a parent.
+            if [ -n "$cfg" ] && [ "$f" -ef "${cfg}CLAUDE.md" ]; then continue; fi
+            emit "$f"
+        done
+    done
+    exit 0
+fi
 
 if [ -n "$cfg" ]; then if_file "${cfg}settings.json"; fi
 if [ -n "$home" ]; then if_file "${home}.claude/settings.local.json"; fi

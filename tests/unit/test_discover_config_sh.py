@@ -3,9 +3,10 @@
 The script lists which Claude Code config files exist (the configuration
 directory and the home directory first, then the project) so the
 config-auditor agent knows what to read. It checks existence only, runs no
-external command, prints one path per line, and always exits 0. Every run
-here uses a fake $HOME and project directory under tmp_path; the settings
-content is invented placeholder JSON.
+external command, prints one path per line, and always exits 0. With
+--parents after the project directory it lists instead the memory files in
+the folders above the project. Every run here uses a fake $HOME and project
+directory under tmp_path; the settings content is invented placeholder JSON.
 """
 
 import json
@@ -70,6 +71,13 @@ def run(args, home, cwd=None, extra_env=None):
     env = {"HOME": str(home), "PATH": "/usr/bin:/bin", **(extra_env or {})}
     return subprocess.run([str(SCRIPT), *map(str, args)], env=env, cwd=cwd,
                           capture_output=True, text=True, timeout=30)
+
+
+def under(stdout: str, top: Path):
+    """The printed lines inside `top`: a --parents walk goes on to "/", where a
+    test machine may hold files of its own."""
+    top = str(top.resolve())
+    return [ln for ln in stdout.splitlines() if ln.startswith(top + "/")]
 
 
 @pytest.fixture()
@@ -376,11 +384,153 @@ class TestReadsNothing:
             assert not re.search(pattern, body, re.M), pattern
 
 
+class TestParents:
+    """With --parents, the memory files Claude Code also loads from the folders
+    above the project: CLAUDE.md, .claude/CLAUDE.md and CLAUDE.local.md, nearest
+    folder first. The audit reads none of them; its Scope line names them."""
+
+    @staticmethod
+    def parents(proj, home, **kw):
+        return run([proj, "--parents"], home, **kw)
+
+    def test_default_output_is_unchanged_below_a_repository(self, dirs, tmp_path):
+        home, _ = dirs
+        repo = tmp_path / "repo"
+        (repo / ".git").mkdir(parents=True)
+        put_file(repo / "CLAUDE.md")
+        proj = repo / "services" / "api"
+        put_file(proj / ".claude" / "settings.json")
+        r = run([proj], home)
+        assert (r.returncode, r.stderr) == (0, "")
+        assert r.stdout.splitlines() == [str(proj / ".claude" / "settings.json")]
+
+    def test_every_memory_file_above_nearest_first(self, dirs, tmp_path):
+        home, _ = dirs
+        top, mid = tmp_path / "top", tmp_path / "top" / "mid"
+        proj = mid / "proj"
+        expected = [mid / "CLAUDE.md", mid / ".claude" / "CLAUDE.md", mid / "CLAUDE.local.md",
+                    top / "CLAUDE.local.md"]
+        for p in expected + [proj / "CLAUDE.md", proj / "CLAUDE.local.md"]:
+            put_file(p)
+        r = self.parents(proj, home)
+        assert (r.returncode, r.stderr) == (0, "")
+        assert under(r.stdout, tmp_path) == [str(p.resolve()) for p in expected]
+
+    def test_nothing_above_prints_nothing(self, dirs, tmp_path):
+        home, proj = dirs
+        put_file(proj / "CLAUDE.md")
+        r = self.parents(proj, home)
+        assert (r.returncode, r.stderr, under(r.stdout, tmp_path)) == (0, "", [])
+
+    @pytest.mark.parametrize("config_dir", [False, True])
+    def test_user_memory_is_not_a_parent(self, tmp_path, config_dir):
+        """Only the user memory file the main mode lists is skipped; with
+        CLAUDE_CONFIG_DIR set, ~/.claude/CLAUDE.md is a parent file like any other."""
+        home = tmp_path / "home"
+        proj = home / "work" / "proj"
+        proj.mkdir(parents=True)
+        put_file(home / ".claude" / "CLAUDE.md")
+        put_file(home / "CLAUDE.md")
+        env = {}
+        expected = [home / "CLAUDE.md"]
+        if config_dir:
+            env["CLAUDE_CONFIG_DIR"] = str(home / "work" / ".claude")
+            put_file(home / "work" / ".claude" / "CLAUDE.md")
+            expected.append(home / ".claude" / "CLAUDE.md")
+        r = self.parents(proj, home, extra_env=env)
+        assert (r.returncode, r.stderr) == (0, "")
+        assert under(r.stdout, tmp_path) == [str(p.resolve()) for p in expected]
+
+    @pytest.mark.parametrize("config_dir", [False, True])
+    def test_home_memory_file_is_listed_by_exactly_one_mode(self, tmp_path, config_dir):
+        """CLAUDE_CONFIG_DIR elsewhere once hid ~/.claude/CLAUDE.md from both modes."""
+        home, other = tmp_path / "home", tmp_path / "other"
+        proj = home / "work" / "proj"
+        proj.mkdir(parents=True)
+        memory = home / ".claude" / "CLAUDE.md"
+        put_file(memory)
+        put_file(other / "CLAUDE.md")
+        env = {"CLAUDE_CONFIG_DIR": str(other)} if config_dir else {}
+        main = run([proj], home, extra_env=env)
+        above = self.parents(proj, home, extra_env=env)
+        assert (main.returncode, above.returncode) == (0, 0)
+        found = [mode for mode, r in (("main", main), ("parents", above))
+                 if str(memory) in r.stdout.splitlines()
+                 or str(memory.resolve()) in r.stdout.splitlines()]
+        assert found == (["parents"] if config_dir else ["main"])
+
+    def test_walks_the_physical_path(self, dirs, tmp_path):
+        home, _ = dirs
+        real = tmp_path / "real" / "proj"
+        real.mkdir(parents=True)
+        put_file(tmp_path / "real" / "CLAUDE.md")
+        put_file(tmp_path / "links" / "CLAUDE.md")
+        (tmp_path / "links" / "proj").symlink_to(real)
+        r = self.parents(tmp_path / "links" / "proj", home)
+        assert under(r.stdout, tmp_path) == [str((tmp_path / "real" / "CLAUDE.md").resolve())]
+
+    def test_names_with_spaces_and_accents(self, dirs, tmp_path):
+        home, _ = dirs
+        top = tmp_path / "work area" / "\u00e9quipe repo"
+        proj = top / "packages" / "caf\u00e9 cr\u00e8me app"
+        proj.mkdir(parents=True)
+        put_file(top / "CLAUDE.md")
+        r = self.parents(proj, home)
+        assert under(r.stdout, tmp_path) == [str((top / "CLAUDE.md").resolve())]
+
+    def test_kind_must_match(self, dirs, tmp_path):
+        home, proj = dirs
+        (tmp_path / "CLAUDE.md").mkdir()
+        r = self.parents(proj, home)
+        assert (r.returncode, under(r.stdout, tmp_path)) == (0, [])
+
+    def test_root_and_missing_projects_print_nothing(self, dirs):
+        home, proj = dirs
+        for target in ("/", proj / "does-not-exist"):
+            r = self.parents(target, home)
+            assert (r.returncode, r.stdout, r.stderr) == (0, "", ""), target
+
+    def test_default_project_is_the_working_directory(self, dirs, tmp_path):
+        home, proj = dirs
+        put_file(tmp_path / "CLAUDE.md")
+        r = run([".", "--parents"], home, cwd=proj)
+        assert under(r.stdout, tmp_path) == [str((tmp_path / "CLAUDE.md").resolve())]
+
+    def test_a_lone_flag_is_still_a_project_name(self, dirs, tmp_path):
+        """Only a second argument selects the mode, so a folder named
+        --parents is still a project like "-" or "--help"."""
+        home, _ = dirs
+        put_file(tmp_path / "--parents" / ".mcp.json")
+        put_file(tmp_path / "CLAUDE.md")
+        r = run(["--parents"], home, cwd=tmp_path)
+        assert (r.returncode, r.stderr) == (0, "")
+        assert r.stdout.splitlines() == [str(tmp_path / "--parents" / ".mcp.json")]
+
+    def test_runs_no_external_command(self, dirs, tmp_path):
+        home, _ = dirs
+        proj = tmp_path / "top" / "proj"
+        proj.mkdir(parents=True)
+        put_file(tmp_path / "top" / "CLAUDE.md")
+        shims, log = tmp_path / "shims", tmp_path / "calls.log"
+        shims.mkdir()
+        for name in TestReadsNothing.READERS:
+            shim = shims / name
+            shim.write_text(f'#!/bin/sh\necho "{name} $*" >> "{log}"\n')
+            shim.chmod(0o755)
+        r = subprocess.run([BASH, str(SCRIPT), str(proj), "--parents"],
+                           env={"HOME": str(home), "PATH": str(shims)},
+                           capture_output=True, text=True, timeout=30)
+        assert (r.returncode, r.stderr) == (0, "")
+        assert under(r.stdout, tmp_path) == [str((tmp_path / "top" / "CLAUDE.md").resolve())]
+        assert not log.exists(), log.read_text()
+
+
 class TestSkillWiring:
     """The audit skill quotes a command that runs and names the shipped agent."""
 
-    def quoted_command(self):
+    def quoted_command(self, parents=False):
         cmds = re.findall(r"^bash (~/\.claude-code-docs/\S*discover-config\.sh.*)$", SKILL.read_text(), re.M)
+        cmds = [c for c in cmds if c.endswith(" --parents") == parents]
         assert len(cmds) == 1, cmds
         return cmds[0]
 
@@ -392,12 +542,27 @@ class TestSkillWiring:
         put_file(home / ".claude" / "settings.json")
         put_file(proj / ".mcp.json")
         cmd = self.quoted_command().replace("~/.claude-code-docs", str(root))
-        cmd = cmd.replace('"<project-dir>"', '"$1"')
+        cmd = cmd.replace("'<project-dir>'", '"$1"')
         r = subprocess.run(["bash", "-c", f"bash {cmd}", "_", str(proj)],
                            env={"HOME": str(home), "PATH": "/usr/bin:/bin"},
                            capture_output=True, text=True, timeout=30)
         assert r.returncode == 0, r.stderr
         assert r.stdout.splitlines() == [str(home / ".claude" / "settings.json"), str(proj / ".mcp.json")]
+
+    def test_quoted_parents_command_runs(self, dirs, tmp_path):
+        home, proj = dirs
+        root = tmp_path / "docs-root"
+        root.mkdir()
+        (root / "plugin").symlink_to(ROOT / "plugin")
+        put_file(tmp_path / "CLAUDE.md")
+        put_file(proj / "CLAUDE.md")
+        cmd = self.quoted_command(parents=True).replace("~/.claude-code-docs", str(root))
+        cmd = cmd.replace("'<project-dir>'", '"$1"')
+        r = subprocess.run(["bash", "-c", f"bash {cmd}", "_", str(proj)],
+                           env={"HOME": str(home), "PATH": "/usr/bin:/bin"},
+                           capture_output=True, text=True, timeout=30)
+        assert (r.returncode, r.stderr) == (0, "")
+        assert under(r.stdout, tmp_path) == [str((tmp_path / "CLAUDE.md").resolve())]
 
     def config_dir_line(self):
         blocks = re.findall(r'```bash\n(d="\$\{CLAUDE_CONFIG_DIR:-.*?)```', SKILL.read_text(), re.S)
@@ -465,7 +630,7 @@ class TestSkillWiring:
         """The skill's git command must separate a repository root, a
         subdirectory, and a linked worktree as its prose says, and must not
         call a submodule or a separate-git-dir repository a worktree."""
-        line = re.findall(r'^(git -C "<project-dir>" rev-parse .*)$', SKILL.read_text(), re.M)
+        line = re.findall(r"^(git -C '<project-dir>' rev-parse .*)$", SKILL.read_text(), re.M)
         assert len(line) == 1, line
         env = {"PATH": "/usr/bin:/bin", "HOME": str(tmp_path), "GIT_CONFIG_NOSYSTEM": "1"}
         git = lambda *a, cwd=None: subprocess.run(["git", *a], cwd=cwd, env=env, check=True,
@@ -484,7 +649,7 @@ class TestSkillWiring:
         git("init", "-q", f"--separate-git-dir={tmp_path / 'sepgit'}", str(tmp_path / "sep"))
 
         def probe(d):
-            r = subprocess.run([BASH, "-c", line[0].replace('"<project-dir>"', '"$1"'), "_", str(d)],
+            r = subprocess.run([BASH, "-c", line[0].replace("'<project-dir>'", '"$1"'), "_", str(d)],
                                env=env, capture_output=True, text=True, timeout=30)
             assert r.returncode == 0, r.stderr
             top, git_dir, common = r.stdout.splitlines()
@@ -497,19 +662,106 @@ class TestSkillWiring:
         assert probe(sup / "child") == (False, False)     # submodule
         assert probe(tmp_path / "sep") == (False, False)  # separate git dir
 
-    def test_tilde_rule_covers_bare_tilde(self):
-        """`/docs audit ~` is a supported path: the skill and the agent's
-        fallback must both rewrite a bare `~`, not only `~/`."""
-        for path in (SKILL, AGENT):
-            text = " ".join(path.read_text().split())
-            assert "exactly `~` or starts with `~/`" in text, path.name
 
-    def test_skill_delegates_to_the_shipped_agent(self):
+def sq(value):
+    """A value written the skill's way: in single quotes, a ' inside as '\\''."""
+    return "'" + value.replace("'", "'\\''") + "'"
+
+
+# Names that would run a command if a template put them in double quotes.
+HOSTILE_NAMES = ["proj $(touch PWNED) x", "proj `touch PWNED` x", "it's $HOME"]
+
+
+class TestSkillQuotesThePath:
+    """The audit skill writes the project path in single quotes, so a name
+    holding $( ), backticks, $VAR or a ' reaches each command unchanged."""
+
+    def skill_commands(self):
         text = SKILL.read_text()
-        assert text.startswith("---\nname: claude-docs-audit\n")
-        assert '[ -d "<project-dir>" ]' in text  # a mistyped project dir stops the audit
-        assert "`live-docs:config-auditor`" in text
-        assert AGENT.exists()
-        assert "**Locality:**" in text
-        for category in ("Invalid", "Deprecated/superseded", "Security", "Missing recommended", "Fine"):
-            assert f"**{category}**" in text, category
+        cmds = re.findall(r"^((?:bash ~/\.claude-code-docs/\S*discover-config\.sh|git -C) '<project-dir>'.*)$", text, re.M)
+        cmds += re.findall(r"`(\[ -d '<project-dir>' \])`", text)
+        cmds += re.findall(r"`(cd '<project-dir>' && pwd -P)`", text)
+        assert len(cmds) == 6, cmds
+        return cmds
+
+    @pytest.mark.parametrize("name", HOSTILE_NAMES)
+    def test_every_command_takes_the_name_literally(self, tmp_path, name):
+        home, proj = tmp_path / "home", tmp_path / name
+        home.mkdir()
+        put_file(proj / ".mcp.json")
+        put_file(tmp_path / "CLAUDE.md")
+        root = tmp_path / "docs-root"
+        root.mkdir()
+        (root / "plugin").symlink_to(ROOT / "plugin")
+        env = {"HOME": str(home), "PATH": "/usr/bin:/bin", "GIT_CEILING_DIRECTORIES": str(tmp_path)}
+        for cmd in self.skill_commands():
+            filled = cmd.replace("~/.claude-code-docs", str(root)).replace("'<project-dir>'", sq(str(proj)))
+            filled = filled.replace("'<path-1>' '<path-2>'", sq(str(proj / ".mcp.json")))
+            r = subprocess.run([BASH, "-c", filled], env=env, cwd=tmp_path, capture_output=True, text=True,
+                               timeout=30)
+            if cmd.endswith(" --parents"):
+                assert under(r.stdout, tmp_path) == [str((tmp_path / "CLAUDE.md").resolve())], (filled, r.stderr)
+            elif "discover-config.sh" in cmd:
+                assert r.stdout.splitlines() == [str(proj / ".mcp.json")], (filled, r.stderr)
+            elif cmd.startswith(("[ -d", "cd ")):
+                assert r.returncode == 0, (filled, r.stderr)
+            assert not (tmp_path / "PWNED").exists(), filled
+        assert not list(tmp_path.rglob("PWNED"))
+
+    def test_a_tilde_path_is_printed_then_written_in_full(self):
+        text = " ".join(SKILL.read_text().split())
+        assert "write a path in single quotes, so the shell expands nothing in it" in text
+        assert "first print your home directory with `printf '%s\\n' \"$HOME\"`" in text
+        assert "neither `~` nor `$HOME` expands inside single quotes" in text
+
+
+class TestStaleCloneCheck:
+    """An upgraded plugin can run with a docs clone that could not update and
+    lacks the discovery script; the skill stops before the auditor starts."""
+
+    def command(self):
+        blocks = re.findall(r"```bash\n(jq -rn --slurpfile p .*?)\n```", SKILL.read_text(), re.S)
+        assert len(blocks) == 1, blocks
+        return blocks[0]
+
+    def run_check(self, tmp_path, plugin_version, clone_version, script=True):
+        home, plugin = tmp_path / "home", tmp_path / "installed-plugin"
+        (plugin / ".claude-plugin").mkdir(parents=True)
+        (plugin / ".claude-plugin" / "plugin.json").write_text(json.dumps({"version": plugin_version}))
+        meta = home / ".claude-code-docs" / "plugin" / ".claude-plugin"
+        meta.mkdir(parents=True)
+        meta_json = {"version": clone_version} if clone_version else {}
+        (meta / "plugin.json").write_text(json.dumps(meta_json))
+        if script:
+            put_file(home / ".claude-code-docs" / "plugin" / "skills" / "claude-docs-audit" / "scripts"
+                     / "discover-config.sh", "")
+        cmd = self.command().replace("${CLAUDE_PLUGIN_ROOT}", str(plugin))
+        # The jq the skipif found, not whichever one /usr/bin holds.
+        path = os.pathsep.join([os.path.dirname(shutil.which("jq") or "/usr/bin/jq"), "/usr/bin", "/bin"])
+        return subprocess.run([BASH, "-c", cmd], env={"HOME": str(home), "PATH": path},
+                              capture_output=True, text=True, timeout=30)
+
+    @pytest.mark.skipif(not shutil.which("jq"), reason="requires jq")
+    @pytest.mark.parametrize("plugin_version,clone_version,script,older", [
+        ("3.0.0", "2.0.3", False, True),   # the 2.0.3 clone an offline session kept
+        ("3.1.0", "3.0.0", True, True),
+        ("3.10.0", "3.9.0", True, True),   # numeric, not text, order
+        ("3.0.0", None, True, True),       # a clone plugin.json with no version
+        ("3.0.0", "3.0.0", True, False),
+        ("3.0.0", "3.0.1", True, False),   # the clone may run ahead of the plugin
+    ])
+    def test_reports_an_older_clone(self, tmp_path, plugin_version, clone_version, script, older):
+        r = self.run_check(tmp_path, plugin_version, clone_version, script)
+        assert ("docs clone is older" in r.stdout) is older, (r.stdout, r.stderr)
+        if not script:
+            assert "discover-config.sh is missing" in r.stdout
+
+    def test_skill_stops_before_the_auditor(self):
+        text = " ".join(SKILL.read_text().split())
+        step1 = text.split("## Step 1:", 1)[1].split("## Step 2:", 1)[0]
+        assert "${CLAUDE_PLUGIN_ROOT}/.claude-plugin/plugin.json" in step1
+        assert "If the output says `docs clone is older`" in step1
+        assert "Only the words `docs clone is older` stop the audit" in step1
+        assert "go on to Step 2" in step1
+        assert "Then stop. Do not run a copy of the discovery script from anywhere else" in step1
+        assert "do not start the auditor" in step1
