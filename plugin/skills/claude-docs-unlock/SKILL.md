@@ -74,12 +74,17 @@ report is for you, not the user.
 
 ## Step 4: Write the answer from the report
 
-1. First line: one sentence naming the biggest saving the report found.
+Example opening: A formatting hook can replace the manual step after each edit.
+
+1. First line: one sentence of at most 40 words naming the biggest saving.
+   Keep prerequisites, steps and caveats in the body.
 2. `## Features that replace manual work`: the report's items in its rank
-   order, numbered, at most 7. Each says which manual step it replaces and
-   what the feature does, with the report's `[title](url)` citation, then
-   its setup line or command copied exactly in a fenced code block, and
-   where it goes.
+   order, numbered, at most 7. Copy each setup exactly in a fenced code
+   block. For a request for one command, start item 1 with the input and
+   the command. Put explanations after the block. Give the success check,
+   failure behavior and the report's `[title](url)` citation. For other
+   requests, give the manual step replaced, feature, citation and where
+   to use the setup for each item. Never run the command.
 3. `## Already using well`: what the report says the user already uses, or
    "Nothing found."
 4. `## Sources`: the pages your answer cites, as `[title](url)` copied from

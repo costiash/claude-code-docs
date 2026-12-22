@@ -1,8 +1,164 @@
-# How well does a lookup work?
+# What do the specialist agents add?
 
-A developer wants the official page that answers a question. The [lookup skill](plugin/skills/claude-docs/SKILL.md) normally starts with one to three pages. That makes a result at position seven easy to miss even when it appears in search.
+**The clearest difference was deciding which change belonged in a patch.** We gave
+the same model the same local docs and a small project, then asked for changes
+from the last seven days. Both answers found the right line. The migration guide
+also found the release date and kept an older fix out of the patch.
+
+[Compare builds](#what-changed-after-the-pilot) · [See the original pairs](#four-tasks-eight-live-runs) · [Repeat the pilot](evaluation/README.md) · [Check search rankings](#finding-a-known-page)
+
+## What changed after the pilot
+
+**The clearest gain was a smaller permissions change.** The project already
+allowed `Bash(git status)`. The earlier auditor added permissions such as
+`git log` in all three trials. The updated auditor kept only the existing
+status rule in all three. Two diffs matched the original file exactly.
+One had extra indentation. Review a suggested edit before applying it.
+
+On December 22 we repeated the [same tasks](evaluation/prompts.json) with
+the same model and evidence. This time we compared the previous full plugin
+with the updated workflows, three runs each. Times and tool-result bytes
+are per-task medians. The original single-session comparison follows below.
+
+| Task | What the blinded review found | Seconds, previous → updated | Main conversation bytes | Child session bytes |
+|---|---|---:|---:|---:|
+| Audit permissions | Minimal grants 0/3 → 3/3. All three updated answers distinguished the list of parent paths from the files actually read. | 84 → 92 | 6,635 → 7,002 | 42,957 → 38,789 |
+| Classify a ticket | Commands checking for nonempty input, CLI failure, exactly one JSON result and an allowed label 0/3 → 3/3. We reviewed generated commands as text and exercised a fixed example with a stub. | 81 → 96 | 6,860 → 9,246 | 39,553 → 30,010 |
+| Check upgrades | Explicit December 19–22 coverage gap 0/3 → 3/3. Correctly limited an ID rename to DELETE responses 2/3 → 3/3. Both builds kept all three patches to one header. | 160 → 175 | 8,440 → 11,922 | 91,242 → 74,154 |
+| Compare SDKs | All six option names and the session affected were correct in 3/3 on both builds. One updated answer described an ID as a return value where the helper returns an object containing the ID. | 109 → 101 | 11,068 → 11,516 | 103,212 → 93,717 |
+
+**Ticket handling still needs review.** Two commands put the ticket in a
+command-line argument and stripped trailing newlines. One of those failed to
+check whether the file read succeeded. Only one command used standard input
+directly. One answer included a second optional snippet, and another put
+explanation ahead of the requested command.
+
+The new upgrade reports marked the three-day gap in the snapshot. One still
+described three searchable files as the whole project, and one overlooked a
+dated changelog. In the earlier build the report hook requested additional
+identifier searches in all three trials. In the update it did so once.
+The hook can ask for a missing search. It cannot tell whether the agent
+interpreted the result correctly.
+
+**The time tradeoff remains.** Only SDK research was faster by median.
+Across 12 runs per build, first-line-only rewrites fell from six to three.
+All final-answer rewrites fell from nine to eight, while report revisions
+rose from five to six. One scout draft still cited an unindexed URL. The
+hook caught it and the final answer omitted it. In the 12 updated runs,
+tool results sent to the main conversation grew from 101,101 to 120,277
+bytes and child-session results fell from 772,438 to 749,213 bytes.
+The combined client durations rose from 1,295 to 1,490 seconds, about 15%.
+Concurrent sessions mean these totals differ from elapsed wall time.
+
+All 24 matched runs completed the expected specialist and fact-checker in
+order. Replaying the original eight streams reproduced every recorded value.
+When we removed the hook events from the four full runs, the new extractor
+reported unavailable checks in all four. Previously it reported zero blocks.
+
+The [run log and method](evaluation/README.md#repeat-runs-on-december-22)
+separate the matched comparisons, single-session controls, development runs
+and a repeated trial whose source pages changed. Small samples, overlapping
+runs and differing permission denials limit the timing comparison. We kept
+the existing retry limit. These observations cannot establish general accuracy.
+
+## One project, two recommendations
+
+In the original pilot, before the changes above,
+`/docs upgrade-check --since 7d ./demo` ran against a script with a beta header,
+a Python file using an older model and a duplicate header in a Git-ignored file.
+
+| Decision | One session with the same search tools | Live Docs with the migration guide |
+|---|---|---|
+| What can I change this week? | Found `client.sh:3`. Inferred timing from a changed page and said it couldn't date the feature. | Matched `client.sh:3` to the [December 16 release note](https://platform.claude.com/docs/en/release-notes/overview). Explained why removing the header is optional. |
+| What should stay out of the patch? | Labeled the model change older, then supplied a second patch for `legacy.py:2`. | Flagged the [November 30 retirement](https://platform.claude.com/docs/en/about-claude/model-deprecations) separately. Supplied just the header edit. |
+| What else did it check? | Skipped the ignored copy. | Also skipped it. Reported that some migration guides went unread, so coverage was partial. |
+
+The suggested patch removes one line while keeping the shell command intact.
+
+```diff
+ curl -s https://api.anthropic.com/v1/organizations/telemetry_destinations \
+-    -H 'anthropic-beta: telemetry-destinations-2026-08-11' \
+     -H 'anthropic-version: 2023-06-01'
+```
+
+Removing the header [changes some response fields](https://platform.claude.com/docs/en/manage-claude/opentelemetry/api#moving-from-the-beta).
+The first draft told the user to update downstream readers. The fact-checker
+asked it to remove that instruction because the project search found no reader.
+The final answer kept the compatibility warning. It still mentioned an ID rename
+without saying that it applied only to delete responses.
+
+## Four tasks, eight live runs
+
+On 22 December 2026 we ran each task once per condition with Claude Code
+2.1.353 and `claude-opus-5-5`. The single session had the same local search
+scripts, cached pages and project files, plus instructions for each task.
+The full plugin added its own prompts, specialist sessions, fact-checker and
+hooks. Times include revisions and are rounded to the nearest second.
+
+| Task | Single session | Full plugin | Time, single → full |
+|---|---|---|---:|
+| [Migration guide](plugin/skills/run-migration-guide/SKILL.md) · seven-day upgrade | Found the header, missed its date and suggested two patches. | Dated one applicable edit and separated the older issue. | 44 → 162 s |
+| [Docs researcher](plugin/skills/run-docs-researcher/SKILL.md) · compare SDK sessions | Got all six requested options right. An extra note suggested only TypeScript can resume at an earlier message. | Also got all six right. Found [Python’s `resume_session_at`](https://code.claude.com/docs/en/agent-sdk/python) alongside [TypeScript’s `resumeSessionAt`](https://code.claude.com/docs/en/agent-sdk/typescript). | 26 → 154 s |
+| [Config auditor](plugin/skills/run-config-auditor/SKILL.md) · review Git permissions | Flagged `Bash(git *)` but replaced the existing status rule with new permissions. | Flagged the wildcard and kept status. Both suggested allowing commits without a demonstrated need. Neither edit met our minimality test. | 23 → 110 s |
+| [Feature scout](plugin/skills/run-feature-scout/SKILL.md) · classify a ticket | Supplied a required two-value JSON field and read `.structured_output.label`. | Same core result. A check caught an unindexed link in the scout’s draft. The final answer omitted it. No clear improvement in the command. | 22 → 85 s |
+
+**When is it worth the wait?** For a single flag or a known page, start with a direct
+lookup. For a change that needs a date, a project match and a reviewable diff,
+the extra checks helped here. Review suggested permissions yourself.
+
+## What the skill binding changes
+
+1. The [upgrade skill](plugin/skills/claude-docs-upgrade/SKILL.md) calls
+   [`run-migration-guide`](plugin/skills/run-migration-guide/SKILL.md).
+   Its `context: fork` and `agent: live-docs:migration-guide` run the
+   [specialist](plugin/agents/migration-guide.md) in a separate conversation
+   with [docs access](plugin/skills/docs-access/SKILL.md) preloaded.
+2. The [report check](plugin/hooks/report-check.sh) uses the agent name to
+   select the rules. In this run it asked for two explicit identifier searches.
+   The guide ran them before returning the revised report.
+3. The calling skill drafts the answer. A separate [fact-checker](plugin/agents/fact-checker.md)
+   compares claims with cited lines. The [final check](plugin/hooks/answer-check.sh)
+   can request a rewrite. In the audit, it caught a claim that no parent files
+   were found. The revision said those files were outside the audit.
+
+We saw all four named agents and all four fact-checks finish. The hooks requested
+three report revisions and four answer revisions. Two answer revisions concerned
+only the opening sentence. A revision count is a poor measure of accuracy.
+
+**How much stayed out of the main conversation?** Across these four tasks,
+tool results returned to the main conversation totaled **37,224 bytes** with
+specialists versus **125,441 bytes** inline, about 70% less. The child sessions
+received another **255,286 bytes**. The count includes reports and instructions
+returned by tools. It excludes standalone prompts and assistant messages.
+It cannot tell us how many tokens the whole workflow saved or spent.
+See the [eight measurements](evaluation/pilot.tsv) and [counting method](evaluation/README.md#inspect-the-runs).
+
+**Limits.** One pair per task can show a correction and its cost. It cannot
+estimate a win rate or separate the influence of the prompts, agent binding
+and hooks. The single session had one denied shell read in the migration case.
+The snapshot ended December 19, three days before the run. No suggested command
+or patch was executed. These are development examples, with no release verdict.
+
+### Try a controlled check without calling a model
+
+With the [development environment](CONTRIBUTING.md) and jq installed, run
+
+```bash
+uv run pytest -o addopts= -q tests/unit/test_hook_checks.py::test_same_report_with_and_without_migration_guide
+```
+
+The [test](tests/unit/test_hook_checks.py) feeds the same November entry and
+December window to the real hook twice. A generic agent gets no intervention.
+The named migration guide gets a request to fix the date mismatch. A separate
+in-window example reaches the answer check, which asks for a missing fact check.
+This isolates the hook's behavior. It cannot establish how often a model needs help.
+
+For exact prompts, projects, evidence checks and caveats, see
+[Repeat the specialist comparison](evaluation/README.md).
 
 ## Finding a known page
+
+This separate experiment measures search ranking. The [lookup skill](plugin/skills/claude-docs/SKILL.md) normally starts with one to three pages. That makes a result at position seven easy to miss even when it appears in search.
 
 On 22 December 2026 we ran the branch's [shell search](plugin/skills/claude-docs/scripts/content-search.sh) against two fixed indexes with no page cache. Each cell counts target pages found in the first one, three and five results. The same queries ran against both indexes. This is a development regression set. Filename and title queries favor a lexical search engine.
 
@@ -16,7 +172,9 @@ The December CLI misses outside the first three were `claude security` in positi
 
 **Try a harder question.** On the December index, `agent sdk sessions` ranked [Work with sessions](https://code.claude.com/docs/en/agent-sdk/sessions) first. Asking “How can I resume conversations in my Agent SDK application?” placed it fourth. “Agent SDK sample code” missed the [examples guide](https://code.claude.com/docs/en/agent-sdk/examples) in the first 20. Retrying with `agent sdk examples` put it first. The skill can shorten and rephrase queries. Direct search, the browser preview and a generated answer are different measurements.
 
-### Repeat the 390 searches
+<details>
+<summary>Repeat the 390 searches</summary>
+
 
 Use Bash, jq and Python 3.10+ in a clone containing both public commits. From the root run the block below. It loads index metadata from Git, uses temporary files, and reports misses outside the first three as well as totals. To compare changes, record the search script's Git blob and run the same block on both revisions. Preserve all results, including regressions.
 
@@ -67,9 +225,12 @@ with tempfile.TemporaryDirectory() as tmp:
 PY
 ```
 
-## How to compare answers fairly
+</details>
 
-These questions define a separate comparison. The retrieval table cannot establish that installing a plugin improves answer quality. No comparative model score is claimed here.
+<details>
+<summary>Proposed follow-up with stock Claude Code</summary>
+
+This future experiment asks how the plugin compares with a stock client and with explicit instructions to consult official docs. The eight runs above use an inline control with local search access. Keep the two experiments separate.
 
 For each row run three independent sessions. A uses the stock client with its default help. B explicitly asks the stock client to consult the official documentation. C uses the complete Live Docs plugin with `/docs`. Allow stock tools in all three. Request one concise answer and supporting links in each. Rotate ABC, BCA, CAB in row order. Use fresh profiles, the same model, client, permissions, network and time limit. Record the UTC date, versions, starting cache state and manifest revisions. Freeze the referenced source URLs before scoring. Use only synthetic files and public questions.
 
@@ -89,5 +250,7 @@ For each row run three independent sessions. A uses the stock client with its de
 Score only after all three conditions for a question finish. A reviewer blinded to condition checks each material claim against the cited section and records **complete** (all required evidence accurate), **partial** (supported but incomplete) or **incorrect** (material error or unsupported advice). Separately record the number of supported claims over checkable claims, usable links over citations, time to a checked answer and extra prompts. A missing source cannot earn complete. Mark interruptions and unavailable conditions unscored and report them.
 
 Keep one row per trial with question ID, condition, order, source revision, verdict, evidence counts, elapsed seconds, follow-ups and a short reason. Report all 30 rows and pairwise wins, ties and losses by question. Preserve a first failed attempt. Ten questions can identify failure patterns but cannot estimate a general win rate.
+
+</details>
 
 [Report a failure with a sanitized example](https://github.com/costiash/claude-code-docs/issues/new?template=docs-feedback.yml). No transcript is needed.

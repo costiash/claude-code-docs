@@ -61,6 +61,16 @@ def test_list_shows_exactly_the_files_it_searches(repo):
     assert sorted(search(repo, "--list")[1]) == ["settings.json", "untracked.yml"]
 
 
+def test_migration_field_family_search_needs_concrete_terms(repo):
+    put(repo / "client.py", "print(response.delivery_health.last_error)\n")
+    put(repo / "secrets.local.json", "delivery_health.last_success_at\n")
+    found = (0, ["client.py:1:print(response.delivery_health.last_error)"])
+    assert search(repo, "delivery_health.*") == (1, [])
+    assert search(repo, "delivery_health.") == found
+    assert search(repo, "delivery_health.last_error", "delivery_health.last_success_at") == found
+    assert search(repo, "delivery_health.last_success_at") == (1, [])
+
+
 def test_git_skips_tracked_and_untracked_symlinks_and_their_contents(repo):
     (repo / "shortcut.txt").symlink_to(repo.parent / "outside.txt")
     subprocess.run(["git", "-C", str(repo), "add", "shortcut.txt"], check=True)

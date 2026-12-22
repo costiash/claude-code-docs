@@ -14,7 +14,7 @@ CI fetches pages only to hash them and build a lossy, prose-free index, into the
 
 [Send a small, public example](https://github.com/costiash/claude-code-docs/issues/new?template=docs-feedback.yml). Describe what you tried, what happened and, if known, the official URL you expected. Install failures, wrong citations, stale pages and missing history are equally useful. Use fictional names. Leave out secrets, logs, transcripts, screenshots and your settings. No pull request required.
 
-For maintainers, reproduce the smallest case with synthetic data. Label the affected step, add a regression, verify the correction on the reported version when possible and link the test in the resolution. Keep feedback voluntary. Use the [evaluation protocol](EVALUATION.md) for comparative claims and the [weekly example](WEEKLY.md) for change reports.
+For maintainers, reproduce the smallest case with synthetic data. Label the affected step, add a regression, verify the correction on the reported version when possible and link the test in the resolution. Keep feedback voluntary. Use the [evaluation protocol](EVALUATION.md) for comparative claims. The [sample report](WEEKLY.md) stays fixed so its numbers can be checked.
 
 ## Project philosophy
 

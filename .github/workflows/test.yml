@@ -178,7 +178,15 @@ jobs:
         run: python3 -m pip install pytest pytest-cov pytest-mock pyyaml requests
 
       - name: Run shell-script tests (BSD userland)
-        run: python3 -m pytest tests/unit/test_fetch_docs_sh.py tests/unit/test_body_rules_parity.py tests/unit/test_manifest_diff_sh.py tests/unit/test_discover_config_sh.py tests/unit/test_uninstall_sh.py tests/unit/test_content_search_sh.py tests/unit/test_fuzzy_search_sh.py tests/unit/test_install_sh.py tests/unit/test_sync_docs_sh.py tests/unit/test_hooks_json.py tests/unit/test_router_routes.py tests/unit/test_hook_checks.py tests/unit/test_section_search_sh.py tests/unit/test_project_search_sh.py tests/unit/test_agent_binding.py --no-cov -q
+        run: >-
+          python3 -m pytest tests/unit/test_fetch_docs_sh.py tests/unit/test_body_rules_parity.py
+          tests/unit/test_manifest_diff_sh.py tests/unit/test_discover_config_sh.py
+          tests/unit/test_uninstall_sh.py tests/unit/test_content_search_sh.py
+          tests/unit/test_fuzzy_search_sh.py tests/unit/test_install_sh.py tests/unit/test_sync_docs_sh.py
+          tests/unit/test_hooks_json.py tests/unit/test_router_routes.py tests/unit/test_hook_checks.py
+          tests/unit/test_section_search_sh.py tests/unit/test_project_search_sh.py
+          tests/unit/test_agent_binding.py tests/unit/test_pilot_setup.py tests/unit/test_evaluation_trace.py
+          tests/unit/test_scout_research_outcomes.py --no-cov -q
 
       # Search-quality harness over the committed manifest/index (no page cache
       # needed). Wired into CI once the fuzzy-search awk rewrite cut it from

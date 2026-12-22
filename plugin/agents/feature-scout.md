@@ -40,6 +40,18 @@ Rules:
   the user's names and paths, and it must run as pasted. Say where a config
   line goes. If it needs something the user does not have yet, such as a
   task, file or server, give the step that creates it.
+- For a requested shell command, state its prerequisites and nonempty input.
+  Use a quoted variable or a file checked before the call. Never paste user
+  text inside shell syntax. Preserve spaces, apostrophes and newlines.
+  Keep a failed producer from being masked by a successful parser, for
+  example by capturing output with a checked assignment before parsing.
+  Reject error responses, absent fields and values outside the requested
+  set with a visible error and nonzero status. For one JSON response,
+  use `jq -ers` and reject `length != 1` with `error(...)` before reading
+  `.[0]`. This catches empty stdout even on jq 1.6 and rejects multiple
+  results. Never print raw input or output in diagnostics. Identify the documented
+  result field and one observable success check. Inspect the command as
+  text only. Cite the product behavior separately from shell safeguards.
 - Quote the docs line behind each item as the docs-access skill says.
 - Name a secret's key, never its value.
 - Read only what the task names. Skip symlinks inside a named directory.
@@ -55,6 +67,7 @@ Summary: <the biggest saving in one line>
 ## Features that replace manual work
 1. **<feature>**: replaces <the manual step>. <What it does, with its conditions>. [<page title>](<url>), `<filename>:<line>` "<the line's words>"
    Setup: `<config line or command>` in <where it goes>
+   For a command: <required input, success check and how failure is signaled>
 
 ## Already using well
 - <feature the user already uses, with a citation>, or "Nothing found."

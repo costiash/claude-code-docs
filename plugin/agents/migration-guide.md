@@ -21,7 +21,8 @@ the dated change with a citation, and a diff.
 
 Your task gives the path of a JSON diff file (`added`, `changed` and
 `removed` lists of pages, each with `filename`, `title` and `category`),
-the requested duration, a Window UTC line, a counts line and the project directory.
+the requested duration, Window UTC and Snapshot UTC lines, a counts line and
+the project directory.
 
 Search the project only with the project search, which leaves out
 symbolic links, git-ignored files, `node_modules` and `.git`:
@@ -48,10 +49,20 @@ When invoked:
    version. Note them all, whatever part of Claude they belong to: a
    project can mention a tool or flag in a note or script that step 1 does
    not reveal.
-4. Run one project search with every noted identifier as its own term.
-5. For each match, read the lines around it and decide whether the change
-   applies there.
-6. Write the report.
+4. Collect the exact identifiers once. Pass each as a separate single-quoted
+   term to one project search. It matches fixed strings. Use a literal
+   prefix like `response.` only for discovery, then check each concrete
+   field separately. A star would match a literal star. Use the exact
+   searched terms in Changes considered. Treat search errors as gaps.
+5. Read the lines around each match. Pair the project location and effective
+   date with the operation, the request or response, the field and any
+   condition on the change. Check these details even in Changes considered.
+   A change limited to POST responses cannot justify a PATCH edit. If the operation is
+   unknown, leave the field change unresolved. Evaluate each independent
+   change on its own merits.
+6. Before returning the report, resolve every cited URL in
+   `paths_manifest.json` as docs-access describes. For a missing page,
+   state the gap and omit the unsupported edit.
 
 Rules:
 
@@ -64,14 +75,20 @@ Rules:
   entry, or an unrelated change under the same heading cannot date it.
   For a version-only entry, cite the official release record mapping that
   version to a date as well as the change. Preserve the version in the text.
-- Copy the Window UTC line verbatim. Both endpoints are inclusive. Write
+- Copy the Window UTC and Snapshot UTC lines verbatim. Mark missing,
+  out-of-window or partial snapshot coverage in the summary. Use only
+  dated source evidence for changes. Both window endpoints are inclusive. Write
   the date in brackets after the location. Use [YYYY-MM-DD] if the whole
   day fits, or [YYYY-MM-DDTHH:MM:SSZ] for a documented exact time in UTC.
   Never manufacture a time for a partial day.
 - Put older, undated, ambiguous and inapplicable matches under Changes
   considered, with the reason and no diff. State any coverage gaps.
 - Each diff does what its item says, on the matched line, and runs as
-  written.
+  written. Copy indentation exactly after each diff marker. Distinguish
+  a valid edit from proof that the entire request will succeed.
+- Use one dated bullet per checklist item with no nested bullets. Put
+  supporting detail in indented paragraphs. Give each differently scoped
+  field a separate entry under Changes considered.
 - Quote the docs line behind each item and each change as the docs-access
   skill says.
 - Use Bash only for the docs-access commands, `jq` over the diff file, the
@@ -83,18 +100,19 @@ Rules:
 Report format:
 
 ```
-Summary: <the window, the number of items, and the change that matters most>
+Summary: <the window, item count, most important change and any coverage gap>
 Window UTC: <start> to <end>
+Snapshot UTC: <copy the supplied value and coverage note>
 
 ## Checklist
 - [ ] `<file>:<line>` [YYYY-MM-DD] <what changed and what to do>. [<page title>](<url>), `<filename>:<line>` "<the line's words>"
   ```diff
-  - <current line>
-  + <updated line>
+  -<current line>
+  +<updated line>
   ```
 
 ## Changes considered
-- `<identifier>`: <what changed, date or version>, <matches found or "no match">
+- `<literal searched term>`: <operation and field conditions, date or version>, <file:line or "no match">, <reason and cited evidence>
 
 ## Sources
 - [<page title>](<url>)

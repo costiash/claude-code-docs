@@ -74,7 +74,8 @@ exist and stop.
 
 Use the same UTC bounds for the history query and the recommendations. Replace
 `<window>` with the validated duration. The first output line gives the temporary
-path, the second the exact window, and the third the counts. Git includes
+path, the second the exact window, the third the counts and the fourth
+the current manifest's generation time to the second. Git includes
 commits at the comparison instant in the baseline, so compare against the
 preceding second to keep changes at the start of the window.
 
@@ -87,16 +88,32 @@ bounds=$(jq -ern --arg w '<window>' '
 printf 'Window UTC: %s\n' "$bounds" &&
 baseline=$(jq -ern --arg start "${bounds%% *}" '$start | fromdate - 1 | todate') &&
 bash ~/.claude-code-docs/plugin/scripts/manifest-diff.sh --since "$baseline" --json > "$f" &&
-jq -rn --slurpfile m "${CLAUDE_DOCS_CLONE:-$HOME/.claude-code-docs}/paths_manifest.json" 'input | "added \(.added | length), changed \(.changed | length), removed \(.removed | length), manifest pages \($m[0].pages | length)"' "$f"
+jq -ern --arg bounds "$bounds" --slurpfile m "${CLAUDE_DOCS_CLONE:-$HOME/.claude-code-docs}/paths_manifest.json" '
+    ($bounds | split(" to ")) as $w
+    | (try ($m[0].generated_at | sub("[.][0-9]+Z$"; "Z")
+            | select((fromdate | todate) == .)) // null) as $t
+    | input
+    | "added \(.added | length), changed \(.changed | length), removed \(.removed | length), manifest pages \($m[0].pages | length)",
+      ("Snapshot UTC: " + (if $t == null then "unavailable"
+        elif $t < $w[0] then $t + " (before window start)"
+        elif $t < $w[1] then $t + " (before window end)"
+        elif $t == $w[1] then $t + " (at window end)"
+        else $t + " (after window end)" end))' "$f"
 ```
 
-If the command fails or prints fewer than three lines, show the error. A missing
+If the command fails or prints fewer than four lines, show the error. A missing
 or unreadable baseline means the window could not be assessed. Remove the
 temporary file if one was created (`rm -f "<diff-file>"`) and stop. Leave the
 large JSON file for the checker to query.
 
-If added, changed, and removed are all 0, tell the user that no
-page changes appeared between the available snapshots, remove the diff file, and stop.
+Show the window and snapshot together even when stopping early. If the
+snapshot precedes the start, the review cannot cover the requested window.
+Suggest `/docs sync`, remove the diff file and stop. For a snapshot before
+the end, specify the unobserved interval. For an unavailable or future
+timestamp, say freshness is unknown. Mark all these reviews incomplete.
+
+If added, changed, and removed are all 0, report zero page changes between
+the available snapshots, retain any coverage caveat, remove the diff file and stop.
 
 If changed and removed are both 0 and added equals the number of manifest
 pages, there is no usable earlier page set. Explain that the window
@@ -107,7 +124,8 @@ may predate the first manifest, remove the diff file and stop.
 Invoke the `live-docs:run-migration-guide` skill with the Skill tool. It
 runs the migration-guide agent and returns its checklist report. Pass as its
 arguments the path of the diff file, the duration, the exact
-`Window UTC:` line from Step 3 on its own line, the counts line and the project directory. Do not search the project yourself. The
+`Window UTC:` and `Snapshot UTC:` lines from Step 3 on separate lines,
+the counts line and the project directory. Do not search the project yourself. The
 report is for you, not the user.
 
 Once the skill returns, or if it fails, remove the diff file:
@@ -116,18 +134,23 @@ check in Step 5.
 
 ## Step 5: Write the answer from the report
 
-1. First line: one sentence with the window, the number of checklist
-   items and the change that matters most, or that the review found no confirmed
-   change for the window. State if the review was incomplete.
+1. Open with one sentence of at most 40 words. Give the duration, item count,
+   most important change or absence of confirmed changes, and any incomplete
+   coverage. On the next line give the exact window and snapshot from Step 3.
 2. `## Checklist`: the report's items, each with its location, bracketed
    date, change, citation and exact diff. First compare its window with
    Step 3. If they differ, stop and say the window could not be verified.
    Keep any item lacking an in-window date or a current applicable use in
    `## Changes considered` instead, without a suggested edit.
 3. `## Changes considered`: the changes the report checked, with what its
-   search found for each.
+   search found for each. Keep operation and request or response qualifiers
+   even when listing exclusions. Separate fields with different conditions
+   into distinct entries. If the report lacks the scope of a field rename,
+   leave it unresolved instead of applying it to every response.
 4. `## Sources`: the pages your answer cites, as `[title](url)` copied from
    the report.
+
+Example opening: This partial 30-day review found two settings updates, including a renamed key.
 
 Preserve all supported items, diffs and citations from the report. Add nothing the report does not state: no fact, example detail, code,
 consequence or advice of your own. Keep each hedge and condition as the
@@ -137,7 +160,9 @@ If the report stops before one of its parts, say the check did not finish.
 
 Before you send the answer, fact-check it: invoke the
 `live-docs:run-fact-checker` skill with the Skill tool, passing your draft
-followed by the Window UTC line and the report's findings with their quoted docs lines. It returns
+followed by the window and snapshot lines, the checklist and Changes considered.
+Include the report's quoted lines, dates, file locations, operations and
+field conditions for both sections. It returns
 each claim that says more than its docs line, with what to write instead.
 Apply every change it lists, then send the answer. A check reads your answer before the user sees it; if it lists problems,
 fix only those and write the whole answer again.

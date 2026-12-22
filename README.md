@@ -2,7 +2,7 @@
 
 Find the official page behind a Claude Code, API or Agent SDK answer. Use `/docs` for a cited lookup, then compare recent documentation changes against the settings and flags your project actually uses.
 
-[Try search in your browser](https://costiash.github.io/claude-code-docs/) · [See one week of changes](WEEKLY.md) · [How we measure search](EVALUATION.md) · [Report a missed lookup](https://github.com/costiash/claude-code-docs/issues/new?template=docs-feedback.yml)
+[Try search in your browser](https://costiash.github.io/claude-code-docs/) · [See a sample report](WEEKLY.md) · [What the specialists add](EVALUATION.md) · [Report a missed lookup](https://github.com/costiash/claude-code-docs/issues/new?template=docs-feedback.yml)
 
 ## Try one lookup
 
@@ -38,12 +38,14 @@ If your team tracks `.claude/settings.json`, commit the rewritten key once. A te
 ## What you can do next
 
 - **Look up a topic.** Ask naturally or use `/docs` to request a lookup explicitly. Single questions usually start with the first one to three search results.
-- **Follow changes.** Run `/docs --report 7d`, open a source and use `/docs --course desktop ssh` to explore a topic from the [weekly example](WEEKLY.md).
+- **Follow changes.** Run `/docs --report 7d` for a current report on demand. This [fixed example](WEEKLY.md) follows three new Desktop SSH guides from one week in December.
 - **Check a project.** Try `/docs upgrade-check --since 7d` on a sanitized copy. A changed page alone does not establish that you need to change your code.
 
 For scale, in three historical runs with 838 pages the first session was ready in 1–2 seconds and downloads finished in 45–50 seconds. Across 838 to 1,220 pages, the cache used 50–80 MB and the clone 4–8 MB. These are `du -h` measurements (1,024 KiB per MB). A different network or a larger index can change both time and space requirements.
 
 ## Specialist Agents
+
+In a [four-task comparison](EVALUATION.md), the updated auditor removed an overly broad Git rule without adding permissions in all three trials. Two suggested diffs matched the file exactly. The migration guide also showed where the local snapshot ended, so readers could see which days the review missed. Both checks took longer than in the previous build.
 
 Four specialists handle questions that span many pages or require project evidence. A fifth agent checks the draft against its cited lines. Two hooks can ask for a correction when a quote is missing, an answer adds a new source or a section is lost. Each can send the work back once. If a check cannot run, the response can still reach you. Verify the evidence before applying an edit.
 

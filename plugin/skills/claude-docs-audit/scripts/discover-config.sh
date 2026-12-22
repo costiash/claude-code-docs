@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # discover-config.sh — list the Claude Code config files present for an audit.
-# Usage: discover-config.sh [project-dir [--parents]]   (default: the current
+# Usage: discover-config.sh [project-dir [--parents [--status]]]   (default: the current
 #        directory; other arguments are ignored)
 #
 # Existence checks only: never opens, reads, or prints file contents, and runs
@@ -20,7 +20,9 @@
 # With --parents it prints instead the CLAUDE.md, .claude/CLAUDE.md and
 # CLAUDE.local.md files in every folder above the project's physical path,
 # nearest first: Claude Code loads those too, but the audit does not cover them.
-# Always exits 0: an empty list just means there is nothing to audit.
+# Append --status to --parents to distinguish an empty list from a failed
+# walk. The final status line is separate from the absolute paths.
+# Always exits 0. Without --status, a failed walk can yield an empty list.
 # Note: one path per line means a path that itself contains a newline is
 # split across two lines; such a path is not a supported config location.
 
@@ -89,12 +91,18 @@ fi
 proj="$(canon "${1:-.}")/"
 
 if [ "${2-}" = --parents ]; then
+    parent_status() {
+        if [ "$show_status" = --status ]; then
+            printf 'parent discovery: %s\n' "$1" 2>/dev/null || true
+        fi
+    }
+    show_status=${3-}
     # Physical path: the working directory as the kernel and git report it.
     case ${1:-.} in
         /*) t="${1:-.}" ;;
         *) t="./${1:-.}" ;;
     esac
-    d=$(cd -- "$t" 2>/dev/null && pwd -P) || exit 0
+    d=$(cd -- "$t" 2>/dev/null && pwd -P) || { parent_status unavailable; exit 0; }
     while :; do
         case $d in
             //*) d="${d#/}" ;;
@@ -102,8 +110,13 @@ if [ "${2-}" = --parents ]; then
         esac
     done
     d="${d%/}"
+    status=complete
     while [ -n "$d" ]; do
         d="${d%/*}"
+        # A failed existence test inside an unsearchable directory is inconclusive.
+        if [ ! -x "${d:-/}" ] || { [ -d "$d/.claude" ] && [ ! -x "$d/.claude" ]; }; then
+            status=incomplete
+        fi
         for f in "$d/CLAUDE.md" "$d/.claude/CLAUDE.md" "$d/CLAUDE.local.md"; do
             [ -f "$f" ] || continue
             # The user memory file is listed by the main mode, not as a parent.
@@ -111,6 +124,7 @@ if [ "${2-}" = --parents ]; then
             emit "$f"
         done
     done
+    parent_status "$status"
     exit 0
 fi
 

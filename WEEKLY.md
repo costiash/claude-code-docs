@@ -1,7 +1,16 @@
-# This week in the Claude docs · 15–22 December 2026
+# Example report · Claude Desktop SSH, 15–22 December 2026
+
+This example stays fixed so you can reproduce it. There is no weekly publishing task.
+
+**To see your last seven days**, run `/docs --report 7d` in Claude Code. The plugin
+compares the latest local manifest with an earlier snapshot and builds an HTML report
+on demand. It leaves this file alone. If the older snapshot is unavailable, reconnect
+and retry, or try a shorter window such as `/docs --report 24h`.
+
+## From a list of changed pages to a decision
 
 **Can I work on a remote project from Claude Desktop?** Three Desktop SSH
-guides entered the index this week. Try them in the order you need them.
+guides entered the index that week. Try them in the order you need them.
 
 1. Start with [Desktop SSH](https://code.claude.com/docs/en/desktop-ssh) to
    check what you need on the remote machine.
@@ -10,8 +19,13 @@ guides entered the index this week. Try them in the order you need them.
 3. If a connection fails, use [troubleshooting](https://code.claude.com/docs/en/desktop-ssh-troubleshooting)
    to narrow down where it failed.
 
-Run `/docs --report 7d` for your latest week, then `/docs --course desktop ssh`.
-A useful follow-up is `/docs When I use Desktop SSH, where does my code run?`
+For this example, try `/docs When I use Desktop SSH, where does my code run?`
+or generate a guided walkthrough with `/docs --course desktop ssh`.
+
+If your real question is “Which lines in my project need to change?”, use
+`/docs upgrade-check --since 7d ./demo` on a sanitized project. The
+[migration specialist](EVALUATION.md) checks dated changes against actual uses
+in that directory. A weekly report alone cannot answer that question.
 
 ## What the snapshots show
 
@@ -43,14 +57,3 @@ git show "$before:paths_manifest.json" "$after:paths_manifest.json" | jq -es '
      changed: ([$b|keys[] | select($a[.] and $a[.].sha256 != $b[.].sha256)]|length),
      guides: [$added[] | select(startswith("claude-code/desktop-ssh")) | $b[.].url]}'
 ```
-
-## Maintainer check for next week
-
-1. Choose two successful snapshots about seven days apart. Pin both commits,
-   verify their `generated_at` times and compare the totals above with those
-   from the three `manifest-diff.sh` sections for the same window.
-2. Pick one task and review three relevant links on the original sites.
-   Check the new snapshot's fetch status and verify any release claim against
-   a dated source. Skip the issue if the comparison or the links cannot be verified.
-3. Give the dates, totals, selection and omissions. Write an original question
-   and one next step. Keep source text and generated reports out of Git.

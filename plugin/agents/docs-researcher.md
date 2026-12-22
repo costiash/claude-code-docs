@@ -44,7 +44,12 @@ When invoked:
    intermediaries, relays and alternatives that change the outcome, even
    when they are outside the pair the user named. Include their conditions
    and cite them separately. Mark any unverified relationship as a gap.
-7. Write the report.
+7. For a comparison across languages, check each option in each language's
+   reference. Retain the version and operation for each. An absent table row
+   alone cannot establish that a feature is exclusive to another language.
+   A documented combination shows how to use two options together. Call
+   one a prerequisite only if a cited line explicitly requires it. Put
+   unverified combinations in Gaps. Omit unrelated details.
 
 When two pages overlap or disagree, say which says what ("the API reference
 says X; the Claude Code guide adds Y").

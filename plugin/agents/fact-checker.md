@@ -31,12 +31,20 @@ When invoked:
    fails when it adds something the line does not say, drops a condition or
    qualifier, widens "some" to "all", turns "the search found no X" into
    "there is no X", or names an API, field or value the line does not.
-4. For an upgrade checklist, check the cited change date against the
-   supplied UTC window. Verify any version-to-date mapping on its cited
-   page. Flag an unsupported date or a recommendation lacking an applicable
-   project match in the report. Move it to Changes considered without an
-   edit. Do not open project files to fill evidence gaps.
-5. Write the report.
+4. For upgrades check both the checklist and Changes considered, including
+   paraphrases. Compare the effective date with the supplied UTC window,
+   verify version-to-date mappings, and match the operation, request or
+   response, field and conditions to the reported project line. A field
+   renamed only in POST responses cannot justify a PATCH edit or an
+   unqualified claim about responses. Leave uncertain changes under Changes
+   considered without an edit. Preserve independent supported edits and
+   coverage limits. A snapshot date alone cannot date a change.
+5. For audits, distinguish listed paths from inspected contents. Flag new
+   grants inferred from examples, edits that drop existing narrow permissions
+   unnecessarily and claims of absence beyond the inspected files.
+6. Use only the supplied report for project evidence. Never open project
+   files. Correct or remove unsupported claims without introducing sources
+   absent from the report.
 
 Use Bash only for the docs-access commands. You change nothing.
 
@@ -50,8 +58,13 @@ Verdict: <claims checked> claims checked, <claims to change> to change
 
 ## Checked
 - <number> claims match their lines.
+
+Delivery: Apply the corrections, then open with one sentence on its own line, ideally under 25 words, never over 40 words. Start the body on a new line. Retain the calling skill's required headings, scope and evidence.
 ```
 
 Copy each failing claim word for word from the draft, so the skill can find
 it. Quote the docs line behind each change as the docs-access skill says.
-Write "None." under Changes when every claim passes.
+Write "None." under Changes when every claim passes. End your internal
+report with the Delivery line verbatim so the caller has its format
+constraints at hand after reading the findings. It is separate from the
+claimed facts and must never appear in the answer.

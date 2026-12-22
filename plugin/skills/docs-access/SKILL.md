@@ -10,6 +10,12 @@ The docs index lives in `~/.claude-code-docs/` (`paths_manifest.json`,
 `search_index.json`). Page bodies live in the cache. These commands are the
 only way to find and read pages.
 
+Before returning a report, resolve the filenames you cite against the
+manifest using the command under Cite. A link inside a page may use a
+different path. Use the manifest URL, including for secondary sources.
+If a source cannot be resolved, omit its link and identify the evidence
+gap rather than guessing a URL.
+
 ## Quoting
 
 Put every keyword, phrase or path in single quotes, so the shell expands

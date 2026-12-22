@@ -76,8 +76,8 @@ def run(args, home, cwd=None, extra_env=None):
 def under(stdout: str, top: Path):
     """The printed lines inside `top`: a --parents walk goes on to "/", where a
     test machine may hold files of its own."""
-    top = str(top.resolve())
-    return [ln for ln in stdout.splitlines() if ln.startswith(top + "/")]
+    prefix = str(top.resolve()) + "/"
+    return [ln for ln in stdout.splitlines() if ln.startswith(prefix)]
 
 
 @pytest.fixture()
@@ -490,6 +490,28 @@ class TestParents:
             r = self.parents(target, home)
             assert (r.returncode, r.stdout, r.stderr) == (0, "", ""), target
 
+    def test_parent_status_disambiguates_empty_and_unavailable(self, dirs):
+        home, proj = dirs
+        for target, status in [("/", "complete"), (proj / "missing", "unavailable")]:
+            r = run([target, "--parents", "--status"], home)
+            assert (r.returncode, r.stdout, r.stderr) == (0, f"parent discovery: {status}\n", "")
+
+    @pytest.mark.skipif(hasattr(os, "geteuid") and os.geteuid() == 0, reason="root ignores directory modes")
+    def test_inaccessible_parent_config_keeps_visible_paths(self, dirs, tmp_path):
+        home, proj = dirs
+        put_file(tmp_path / "CLAUDE.md")
+        put_file(tmp_path / ".claude" / "CLAUDE.md")
+        (tmp_path / ".claude").chmod(0o600)
+        try:
+            legacy = self.parents(proj, home)
+            r = run([proj, "--parents", "--status"], home)
+        finally:
+            (tmp_path / ".claude").chmod(0o700)
+        assert (r.returncode, r.stderr) == (0, "")
+        assert r.stdout == legacy.stdout + "parent discovery: incomplete\n"
+        assert under(r.stdout, tmp_path) == [str((tmp_path / "CLAUDE.md").resolve())]
+        assert SENTINEL not in r.stdout
+
     def test_default_project_is_the_working_directory(self, dirs, tmp_path):
         home, proj = dirs
         put_file(tmp_path / "CLAUDE.md")
@@ -530,7 +552,7 @@ class TestSkillWiring:
 
     def quoted_command(self, parents=False):
         cmds = re.findall(r"^bash (~/\.claude-code-docs/\S*discover-config\.sh.*)$", SKILL.read_text(), re.M)
-        cmds = [c for c in cmds if c.endswith(" --parents") == parents]
+        cmds = [c for c in cmds if c.endswith(" --parents --status") == parents]
         assert len(cmds) == 1, cmds
         return cmds[0]
 
@@ -563,6 +585,8 @@ class TestSkillWiring:
                            capture_output=True, text=True, timeout=30)
         assert (r.returncode, r.stderr) == (0, "")
         assert under(r.stdout, tmp_path) == [str((tmp_path / "CLAUDE.md").resolve())]
+        assert r.stdout.splitlines()[-1] in ("parent discovery: complete", "parent discovery: incomplete")
+        assert SENTINEL not in r.stdout
 
     def config_dir_line(self):
         blocks = re.findall(r'```bash\n(d="\$\{CLAUDE_CONFIG_DIR:-.*?)```', SKILL.read_text(), re.S)
@@ -699,7 +723,7 @@ class TestSkillQuotesThePath:
             filled = filled.replace("'<path-1>' '<path-2>'", sq(str(proj / ".mcp.json")))
             r = subprocess.run([BASH, "-c", filled], env=env, cwd=tmp_path, capture_output=True, text=True,
                                timeout=30)
-            if cmd.endswith(" --parents"):
+            if cmd.endswith(" --parents --status"):
                 assert under(r.stdout, tmp_path) == [str((tmp_path / "CLAUDE.md").resolve())], (filled, r.stderr)
             elif "discover-config.sh" in cmd:
                 assert r.stdout.splitlines() == [str(proj / ".mcp.json")], (filled, r.stderr)

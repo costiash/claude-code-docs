@@ -313,9 +313,7 @@ def test_changelog_example_accounts_for_every_omitted_page():
     assert sum(int(r[-1]) for r in counts) == 27
 
 
-@pytest.mark.parametrize("window,hours", [("7d", 168), ("24h", 24), ("30d", 720), ("1h", 1)])
-@pytest.mark.parametrize("broken", [False, True])
-def test_installed_upgrade_command_uses_one_window_and_the_requested_clone(repo, tmp_path, window, hours, broken):
+def run_upgrade_step(repo, tmp_path, window, end=None):
     # Execute the skill verbatim. Its scripts live in the installed package,
     # while an override can point at a different checkout of the metadata.
     home = tmp_path / "home with spaces"
@@ -324,12 +322,8 @@ def test_installed_upgrade_command_uses_one_window_and_the_requested_clone(repo,
     skill = DIFF.parents[1] / "skills/claude-docs-upgrade/SKILL.md"
     step = skill.read_text().split("## Step 3:", 1)[1].split("## Step 4:", 1)[0]
     command = step.split("```bash\n", 1)[1].split("```", 1)[0].replace("<window>", window)
-    if hours == 1:
-        # Freeze the clock so the second commit lands exactly on the lower endpoint.
-        commit_time = datetime.strptime(RECENT_DATE, "%Y-%m-%dT%H:%M:%S%z")
-        command = command.replace("(now | floor)", str(int(commit_time.timestamp()) + 3600))
-    if broken:
-        (repo / "paths_manifest.json").write_text("{}")
+    if end is not None:
+        command = command.replace("(now | floor)", str(int(end.timestamp())))
     result = subprocess.run(["bash", "-c", command], cwd=home, capture_output=True,
                             text=True, timeout=15, env=dict(os.environ, HOME=str(home),
                             CLAUDE_DOCS_CLONE=str(repo), TMPDIR=str(home)))
@@ -337,6 +331,18 @@ def test_installed_upgrade_command_uses_one_window_and_the_requested_clone(repo,
     diff = Path(lines[0])
     assert diff.is_file() and diff.parent == home
     assert len(lines) >= 2, result.stderr
+    return result, step, lines, diff
+
+
+@pytest.mark.parametrize("window,hours", [("7d", 168), ("24h", 24), ("30d", 720), ("1h", 1)])
+@pytest.mark.parametrize("broken", [False, True])
+def test_installed_upgrade_command_uses_one_window_and_the_requested_clone(repo, tmp_path, window, hours, broken):
+    # Freeze the clock for 1h so the second commit lands exactly on the lower endpoint.
+    commit_time = datetime.strptime(RECENT_DATE, "%Y-%m-%dT%H:%M:%S%z")
+    if broken:
+        (repo / "paths_manifest.json").write_text("{}")
+    result, step, lines, diff = run_upgrade_step(
+        repo, tmp_path, window, commit_time + timedelta(hours=1) if hours == 1 else None)
     start, end = lines[1].removeprefix("Window UTC: ").split(" to ")
     stamps = [datetime.strptime(t, "%Y-%m-%dT%H:%M:%SZ") for t in (start, end)]
     assert stamps[1] - stamps[0] == timedelta(hours=hours)
@@ -348,11 +354,30 @@ def test_installed_upgrade_command_uses_one_window_and_the_requested_clone(repo,
     elif hours == 720:
         # This complete repository starts only ten days ago. The skill stops here.
         assert result.returncode == 0, result.stderr
-        assert lines[2:] == ["added 3, changed 0, removed 0, manifest pages 3"]
+        assert lines[2:] == ["added 3, changed 0, removed 0, manifest pages 3", "Snapshot UTC: unavailable"]
         assert "no usable earlier page set" in step
     else:
         assert result.returncode == 0, result.stderr
-        assert lines[2:] == ["added 1, changed 1, removed 1, manifest pages 3"]
+        assert lines[2:] == ["added 1, changed 1, removed 1, manifest pages 3", "Snapshot UTC: unavailable"]
         assert json.loads(diff.read_text())["added"][0]["id"] == "claude-code/d"
     assert 'rm -f "<diff-file>"' in step
     diff.unlink()
+
+
+@pytest.mark.parametrize("stamp,expected", [
+    ("2026-12-22T16:55:14Z", "2026-12-22T16:55:14Z (at window end)"),
+    ("2026-12-19T00:22:23.200274Z", "2026-12-19T00:22:23Z (before window end)"),
+    ("2026-12-10T00:00:00Z", "2026-12-10T00:00:00Z (before window start)"),
+    ("2026-12-23T03:04:05Z", "2026-12-23T03:04:05Z (after window end)"),
+    ("2026-02-31T00:00:00Z", "unavailable"),
+    ("invalid\nnot a timestamp", "unavailable"),
+    (None, "unavailable"),
+])
+def test_upgrade_reports_the_manifest_timestamp_separately_from_the_requested_window(repo, tmp_path, stamp, expected):
+    manifest = repo / "paths_manifest.json"
+    manifest.write_text(json.dumps(dict(json.loads(manifest.read_text()), generated_at=stamp)))
+    end = datetime(2026, 12, 22, 16, 55, 14, tzinfo=timezone.utc)
+    result, _, lines, _ = run_upgrade_step(repo, tmp_path, "7d", end)
+    assert result.returncode == 0, result.stderr
+    assert lines[1] == "Window UTC: 2026-12-15T16:55:14Z to 2026-12-22T16:55:14Z"
+    assert lines[3:] == [f"Snapshot UTC: {expected}"]

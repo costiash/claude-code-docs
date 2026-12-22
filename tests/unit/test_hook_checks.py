@@ -12,6 +12,7 @@ it prints, the way Claude Code would.
 
 import json
 import os
+import re
 import shutil
 import subprocess
 from pathlib import Path
@@ -95,6 +96,30 @@ None
 """
 FULL_RUN = ["bash ~/.claude-code-docs/plugin/scripts/section-search.sh 'lifecycle events'",
             "grep -l -i -F -e 'hook' '/home/u/.claude-code-docs/cache'/*.md"]
+
+
+def test_same_report_with_and_without_migration_guide(env, tmp_path):
+    """Hold the text fixed, then follow the bound report through both real hooks."""
+    tx = transcript(tmp_path, [], worker="run-migration-guide")
+    report = (f"Summary: 1 item\nWindow UTC: 2026-12-15T12:00:00Z to 2026-12-22T12:00:00Z\n\n"
+              f"## Checklist\n- [ ] `demo.sh:3` [2026-11-30] Check the exit code. [Hooks]({HOOKS_URL}), {EV2}\n\n"
+              f"## Changes considered\nNone.\n\n## Sources\n- [Hooks]({HOOKS_URL})\n")
+    due = state_dir(env) / "answer-due-s1"
+    assert report_check(env, report, tx, agent="general-purpose") is None
+    assert not due.exists()
+
+    agent = "live-docs:migration-guide"
+    out = report_check(env, report, tx, agent=agent)
+    assert out is not None
+    assert out["decision"] == "block" and "window" in out["reason"]
+    assert not due.exists()
+
+    # Use an independent first attempt so the one-retry limit cannot hide a bad control.
+    valid = report.replace("2026-11-30", "2026-12-16")
+    assert report_check(env, valid, tx, agent=agent, agent_id="a2") is None
+    assert due.read_text().splitlines() == ["migration", HOOKS_URL]
+    unchecked = answer_check(env, valid, mark=False)
+    assert unchecked is not None and "No fact check ran" in unchecked["reason"]
 
 
 class TestReportCheck:
@@ -327,6 +352,30 @@ GOOD_ANSWER = f"""Interactive sessions answer prompts through Remote Control, wh
 
 
 class TestAnswerCheck:
+    @pytest.mark.parametrize(("skill", "kind", "body"), [
+        ("claude-docs", "researcher", GOOD_ANSWER.partition("\n")[2]),
+        ("claude-docs-audit", "auditor", AUDIT_REPORT.partition("\n")[2]),
+        ("claude-docs-unlock", "scout",
+         f"## Features that replace manual work\n1. **Hooks** [Hooks]({HOOKS_URL})\n"
+         "   ```json\n   {}\n   ```\n## Already using well\nNone.\n"
+         f"## Sources\n- [Hooks]({HOOKS_URL})\n"),
+        ("claude-docs-upgrade", "migration",
+         f"## Checklist\nNone.\n## Changes considered\nNone.\n## Sources\n- [Hooks]({HOOKS_URL})\n"),
+    ], ids=["lookup", "audit", "unlock", "upgrade"])
+    def test_skill_openings_satisfy_the_actual_stop_hook(self, env, skill, kind, body):
+        instructions = (HOOKS.parent / "skills" / skill / "SKILL.md").read_text()
+        opening, = re.findall(r"^Example opening: (.+)$", instructions, re.M)
+        assert "40 words" in instructions
+        assert answer_check(env, opening + "\n" + body, kind=kind) is None
+        missing = answer_check(env, opening + "\n" + body.replace("## Sources", ""), kind=kind)
+        assert missing is not None and "Sources" in missing["reason"]
+
+    def test_opening_limit_is_inclusive(self, env):
+        body = GOOD_ANSWER.partition("\n")[2]
+        assert answer_check(env, "word " * 39 + "end.\n" + body) is None
+        too_long = answer_check(env, "word " * 40 + "end.\n" + body)
+        assert too_long is not None and "41 words" in too_long["reason"]
+
     def test_a_good_answer_passes_and_uses_up_the_mark(self, env):
         assert answer_check(env, GOOD_ANSWER) is None
         assert not (state_dir(env) / "answer-due-s1").exists()
@@ -456,6 +505,17 @@ def test_the_transcript_rules_read_a_real_claude_code_transcript(env, tmp_path):
 
 
 class TestFactCheck:
+    def test_checker_handoff_keeps_delivery_advice_out_of_flagged_claims(self, env, tmp_path):
+        template = (HOOKS.parent / "agents/fact-checker.md").read_text()
+        reminder, = re.findall(r"^Delivery: (.+)$", template, re.M)
+        assert "one sentence" in reminder and "40 words" in reminder
+        report = (f'Verdict: 1 claim checked, 1 to change\n\n## Changes\n'
+                  f'- "All commands are approved" → remove. {EV2}\n\n'
+                  f'## Checked\n- 0 claims match.\n\nDelivery: {reminder}\n')
+        tx = transcript(tmp_path, [], worker="run-fact-checker")
+        assert report_check(env, report, tx, agent="live-docs:fact-checker") is None
+        assert (state_dir(env) / "factcheck-s1").read_text() == "All commands are approved\n"
+
     def test_report_check_records_the_flagged_claims_and_no_answer_mark(self, env, tmp_path):
         report = (f'Verdict: 3 claims checked, 1 to change\n\n## Changes\n'
                   f'- "Hooks can block every tool" → "A PreToolUse hook can block a tool call". {EV2}\n\n'

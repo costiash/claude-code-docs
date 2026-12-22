@@ -1,0 +1,6 @@
+{
+  "research": "Compare continuing the most recent conversation, resuming a specific session and forking in the Claude Agent SDK. Give exact Python and TypeScript option names, which session each choice affects, and source links.",
+  "audit": "audit permissions ./demo",
+  "unlock": "unlock I run claude -p to classify one ticket as bug or feature. I keep removing Markdown fences and rechecking the label by hand. Give me one pasteable Bash command that constrains the generated JSON to an object with a required label from those two values. Explain how I read the label from the CLI output. Do not run it.",
+  "upgrade": "upgrade-check --since 7d ./demo"
+}

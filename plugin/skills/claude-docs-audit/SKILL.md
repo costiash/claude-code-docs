@@ -99,14 +99,23 @@ subdirectory or a worktree, local settings and other project files kept at
 the repository root or in the main checkout. When
 the auditor mentions these, it cites the docs pages that describe them.
 
-Then list the memory files in the folders above the project, which Claude
-Code also loads and this audit does not read, and check the git layout:
+Then check the git layout and list parent memory paths. Their contents
+are outside this audit.
 
 ```bash
-bash ~/.claude-code-docs/plugin/skills/claude-docs-audit/scripts/discover-config.sh '<project-dir>' --parents
+bash ~/.claude-code-docs/plugin/skills/claude-docs-audit/scripts/discover-config.sh '<project-dir>' --parents --status
 echo 'git layout:'
 git -C '<project-dir>' rev-parse --path-format=absolute --show-toplevel --git-dir --git-common-dir
 ```
+
+The absolute paths before `parent discovery:` are for scope only. Keep
+them separate from the config list. Never read their contents. Pass one
+parent discovery result to the auditor.
+
+- `complete` with paths → “Parent memory paths listed” followed by the paths.
+- `complete` without paths → “Discovery listed no parent memory paths”.
+- `incomplete`, `unavailable`, failure or missing status (older script) →
+  “Parent discovery incomplete, coverage unknown” plus any paths listed.
 
 Read the layout from git's lines, below `git layout:`. If git fails with
 "not a git repository", the layout is "not in a git repository". If it fails
@@ -121,9 +130,9 @@ repository with a separate git directory is not a linked worktree. Step 3
 hands the layout and the parent files to the auditor, whose report states
 both in its Scope line.
 
-If the first discovery command printed nothing, tell the user that none of the
-files this audit covers were found (name them, as listed above), give the
-layout and the parent memory files, and stop: there is nothing to audit.
+If the first discovery command printed nothing, say it listed no files
+to review. Name the paths it checks, give the layout and parent discovery
+result, and stop. Do not claim the configuration is clean.
 
 Then check which listed paths git tracks, so the auditor does not guess
 whether a file is committed. Pass only the listed paths that sit inside the
@@ -149,7 +158,7 @@ the config-auditor agent and returns its audit report. Pass as its arguments
 the path list verbatim, one per line, then the marks from Step 2 on separate lines (each
 project path with tracked, untracked, or "tracked status unknown", or "not
 a git repository"), then the layout in Step 2's quoted words, unchanged,
-and the parent memory files from Step 2 (or "none"), plus any config area the
+and the separate parent discovery result from Step 2, plus any config area the
 user named as a focus
 (such as hooks or permissions), the project directory, and the configuration
 directory (`$CLAUDE_CONFIG_DIR` when set, otherwise `~/.claude`), spelled the
@@ -169,9 +178,11 @@ for you, not the user.
 
 ## Step 4: Write the answer from the report
 
-1. First line: one sentence with the number of findings in each category,
-   taken from the report. If the audit was narrowed to a focus area, say so
-   in that sentence.
+Example opening: This partial MCP audit recommends two edits, with two invalid entries, three fine entries and zero deprecated, security or missing findings.
+
+1. First line: one sentence of at most 40 words with the action count,
+   findings per category, focus if supplied and any incomplete coverage.
+   Use the report's counts.
 2. Second line: the report's `Scope:` line, word for word.
 3. `## Findings`, with these five headings in this order: `### Invalid`,
    `### Deprecated/superseded`, `### Security`, `### Missing recommended`,
@@ -179,6 +190,9 @@ for you, not the user.
    `file:path` location, what is wrong, why with the report's citation, and
    the suggested diff copied exactly. Write "None found." under an empty
    heading. Keep the prose to about 600 words; diffs do not count.
+   If a proposed fix for a broad allow rule would also add a grant or
+   remove a narrow rule, withhold that diff and explain the risk. Keep
+   the finding. Never substitute an example rule for a permission fix.
 4. `## Not covered by the docs`: the entries the report could not check
    against the docs.
 5. `## Sources`: the pages your answer cites, as `[title](url)` copied from

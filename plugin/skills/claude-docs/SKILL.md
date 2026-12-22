@@ -108,10 +108,12 @@ report is for you, not the user.
 
 ### Write the answer from the report
 
+Example opening: Use a project setting for a shared default and a local setting for a personal override.
+
 1. First line: one sentence of at most 40 words that answers the question,
    with nothing above it. For a question with several parts, cover every
    part in that sentence, or answer the main part and open the body with
-   the rest. Never put a second sentence on that line.
+   the rest. Never put a second sentence on that line. Put option lists in the body.
 2. Then headings that follow the question's parts. Aim for 600 words at
    most; bullets and short tables read better than long paragraphs.
 3. Take every claim from the report's findings, with its citation and the
@@ -122,7 +124,10 @@ report is for you, not the user.
    signatures the report states. Keep the documented alternatives and
    interactions that change the answer, including the conditions on each.
 4. `## What the docs don't say`: the report's gaps in plain words. If it has
-   none, say the docs cover every part of the question.
+   none, say the docs cover every part of the question. Check headings and
+   table labels against the gaps. If alternatives are unknown, describe the
+   documented pairing ("use A with B"). Reserve "A requires B" for an
+   explicit requirement in the cited lines.
 5. `## Sources`: each page your answer cites, as `[title](url)` copied from
    the report.
 6. Do not redo the research: make no new searches or page reads. When the
