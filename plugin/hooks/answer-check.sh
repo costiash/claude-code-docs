@@ -99,9 +99,13 @@ problems=$(
                     {
                         s = tolower($0)
                         gsub(/[`*]/, "", s)
-                        if (s ~ /(session|resum|transcript)/ &&
-                            s ~ /(must|needs? to|has to|requires?|only on) [^.!?;]*(current|same|original) (host|machine|computer)/ &&
-                            s !~ /(cannot|not |never |no |n\047t |n’t |by default|default (local|storage)|local (file|storage|lookup|backend)|file-backed|shared store|without (an? )?(external |session )?store)/) {
+                        if (s !~ /(session|resum|transcript)/) next
+                        # Negation attaches to a requirement, not the entire
+                        # row. "Not the latest" says nothing about storage.
+                        gsub(/(cannot|not|never|n\047t|n’t) (necessarily |always )?(must|needs? to|has to|requires?|only on) /, " ", s)
+                        gsub(/no (session |transcript )?(file |session )?(must|needs? to|has to|requires?) /, " ", s)
+                        if (s ~ /(must|needs? to|has to|requires?|only on) [^.!?;]*(this|current|same|original) (host|machine|computer)/ &&
+                            s !~ /(by default|default (local|storage)|local ((session |transcript )?file|storage|lookup|backend)|file-backed|shared store|without (an? )?(external |session ?)?store)/) {
                             print "Scope the host requirement to the storage backend the evidence covers. If the report lacks that scope, omit the restriction."
                             exit
                         }
@@ -109,7 +113,7 @@ problems=$(
             fi
             ;;
         auditor)
-            printf '%s\n' "$answer" | audit_count_problems
+            printf '%s\n' "$answer" | audit_summary_problems
             printf '%s\n' "$answer" | missing_headings '## Findings' '### Invalid' '### Deprecated/superseded' '### Security' '### Missing recommended' '### Fine' '## Not covered by the docs' '## Sources'
             printf '%s\n' "$answer" | awk 'NF { n++ } n == 2 { print; exit }' | grep -q '^Scope: ' \
                 || echo "The second line must be the report's Scope: line, word for word."

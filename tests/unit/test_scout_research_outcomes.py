@@ -64,7 +64,7 @@ def test_research_keeps_example_combinations_distinct_from_requirements():
     assert "explicit requirement" in caller
 
 
-# Fixed synthetic example. The only external program on PATH is jq.
+# Fixed synthetic example. Only grep and jq are available on PATH.
 # Use the actual single-result filter from the scout as data passed to jq,
 # never as shell source. The fake CLI records both argv and text on stdin.
 SCOUT_FIXTURE = r"""
@@ -79,6 +79,8 @@ claude() {
 command -v jq >/dev/null || { echo 'Missing jq' >&2; exit 1; }
 [ -f "$TICKET" ] && [ -r "$TICKET" ] && [ -s "$TICKET" ] ||
     { echo 'Missing or empty ticket' >&2; exit 1; }
+LC_ALL=C grep "$TEXT_PATTERN" < "$TICKET" >/dev/null ||
+    { echo 'Missing ticket text' >&2; exit 2; }
 response=$(claude -p "Classify the ticket on stdin as bug or feature" --output-format json \
     --json-schema '{"type":"object","properties":{"label":{"type":"string","enum":["bug","feature"]}},"required":["label"]}' < "$TICKET") ||
     { printf 'Classification failed\n' >&2; exit 1; }
@@ -91,16 +93,19 @@ TICKET = "It's broken\n$(printf unexpected) *\n\n"
 
 
 def run_scout(tmp_path, response, ticket=TICKET, status=0, parser=True):
-    bash, jq = shutil.which("bash"), shutil.which("jq")
-    if not bash or not jq:
-        pytest.skip("requires Bash and jq")
+    bash, jq, grep = shutil.which("bash"), shutil.which("jq"), shutil.which("grep")
+    if not bash or not jq or not grep:
+        pytest.skip("requires Bash, jq and grep")
     tmp_path.mkdir(exist_ok=True)
+    (tmp_path / "grep").symlink_to(Path(grep).resolve())
     if parser:
         (tmp_path / "jq").symlink_to(Path(jq).resolve())
-    single, = re.findall(r"`(if length == 1 [^`]+)`", (AGENTS / "feature-scout.md").read_text())
+    guide = (AGENTS / "feature-scout.md").read_text()
+    single, = re.findall(r"`(if length == 1 [^`]+)`", guide)
+    pattern, = re.findall(r"LC_ALL=C grep '([^']+)' <", guide)
     path = tmp_path / "ticket's contents.txt"
     env = {"PATH": str(tmp_path), "FAKE_RESPONSE": response, "FAKE_STATUS": str(status),
-           "TICKET": str(path), "SINGLE_RESULT": single}
+           "TICKET": str(path), "SINGLE_RESULT": single, "TEXT_PATTERN": pattern}
     if ticket is not None:
         path.write_text(ticket)
     return subprocess.run([bash, "--noprofile", "--norc", "-c", SCOUT_FIXTURE], env=env,
@@ -124,7 +129,7 @@ def test_scout_passes_the_ticket_literally_and_prints_one_validated_label(tmp_pa
     }
 
 
-@pytest.mark.parametrize("ticket", [None, ""])
+@pytest.mark.parametrize("ticket", [None, "", "\n", "\t  \r\n", " \v\f"])
 def test_scout_requires_input_before_calling_the_cli(tmp_path, ticket):
     result = run_scout(tmp_path, "", ticket=ticket)
     assert result.returncode != 0 and not result.stdout and result.stderr

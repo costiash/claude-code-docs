@@ -156,8 +156,9 @@ finding once. Keep the exclusions brief and state each coverage gap once.
    Limit a nested rename to responses containing the parent object. Name
    the operation the project uses. Evidence for one operation does not
    prove exclusivity. Reserve "only" for an explicit source restriction.
-   For unrelated unmatched terms give just the identifier, date, scope,
-   search result and citation. Omit advice and release summaries.
+   For unrelated unmatched terms give the literal terms and search
+   results together. Include dates and scope only when directly tied
+   to those identifiers by cited evidence. Omit release summaries.
 4. `## Sources`: the pages your answer cites, as `[title](url)` copied from
    the report.
 
@@ -167,9 +168,11 @@ Preserve all supported items, diffs and citations from the report. Add nothing t
 consequence or advice of your own. Keep each hedge and condition as the
 report words it: "the search found no X" stays that, never "there is no X".
 Keep uncertain changes under Changes considered and explain the uncertainty.
-Separate documented compatibility from runtime success. Limit downstream
-impact to consumers that use the changed fields. Leave unobserved callers
-and future snapshot coverage unknown. Omit unrelated diagnostics.
+Separate documented compatibility from runtime success. State which
+runtime conditions remain untested, even when the edit is valid. Limit
+downstream impact to consumers that use the changed fields. Leave unobserved
+callers and future snapshot coverage unknown. End at the last source.
+Omit process notes, predictions about sync and unrelated diagnostics.
 If the report stops before one of its parts, say the check did not finish.
 
 Before sending the answer invoke the `live-docs:run-fact-checker` skill

@@ -105,7 +105,11 @@ under Synthesis Rules) and delegate only if the answer is "both".
 
 To delegate, invoke the `live-docs:run-docs-researcher` skill with the
 Skill tool. Pass as its arguments the user's question verbatim, then, on new
-lines, any filenames your search already found. Add no expected answer or
+lines, any filenames your search already found. For a comparison of named
+choices with specific dimensions, append a final line
+`Requested columns: <dimensions copied from the request>`.
+This lists the fields to fill, with no proposed values. Skip it for
+open-ended questions. Add no expected answer or
 conclusion. The skill runs the docs-researcher agent and returns its research
 report: findings with citations, the gaps, and the searches behind them. The
 report is for you, not the user.
@@ -118,16 +122,21 @@ Example opening: Use a project setting for a shared default and a local setting 
    with nothing above it. For a question with several parts, cover every
    part in that sentence, or answer the main part and open the body with
    the rest. Never put a second sentence on that line. Put option lists in the body.
-2. Then headings that follow the question's parts. For a focused comparison,
-   reuse the findings in one short table with exact names, effects and
-   conditions. For a named option comparison go straight from the table
-   to the gaps heading. Omit helper functions, related details and
-   storage advice unless explicitly requested or essential to the result.
-   Never generalize a local file prerequisite to other backends. Keep a
-   storage restriction only with the checked scope and applicable exceptions.
-   State each fact once.
-   Aim for 150 words plus sources, or
-   up to 600 when the question or its qualifications need more space.
+2. Then headings that follow the question's parts. For named comparisons,
+   use one row per requested choice and columns for the requested dimensions.
+   Copy the exact names in each language, effects, targets and conditions
+   from the corresponding findings. Keep qualifications in their cells.
+   Go directly from this table to the gaps heading. Drop unasked details
+   before checking the draft, even if the researcher included them.
+   Do not count the options or assert exclusivity in a named comparison
+   unless explicitly requested and supported by the whole-cache searches.
+   For option names and effects, omit helper calls, retrieval mechanics,
+   storage, version history and other clients unless explicitly requested
+   or necessary to qualify a requested effect. Distinguish which object
+   changes from where or how the SDK can find it. Keep those lookup
+   details out of a question about the target alone.
+   Aim for 150 words plus sources. For broader questions expand up to
+   600 words as needed for evidence and alternatives.
 3. Take every claim from the report's findings, with its citation and the
    conditions it carries (scope, mode, platform, version). Do not widen a
    claim, join two the report keeps apart, or state one the report does not
@@ -135,8 +144,9 @@ Example opening: Use a project setting for a shared default and a local setting 
    searches back it. A code example uses only the names, fields and
    signatures the report states. Keep the documented alternatives and
    interactions that change the answer, including the conditions on each.
-4. `## What the docs don't say`: the report's gaps in plain words. If it has
-   none, say the docs cover every part of the question. Check headings and
+4. `## What the docs don't say`: unresolved parts of the request in plain
+   words. When fully covered, write “No gaps for this question.”
+   Skip guesses about other combinations. Check headings and
    table labels against the gaps. If alternatives are unknown, describe the
    documented pairing ("use A with B"). Reserve "A requires B" for an
    explicit requirement in the cited lines.
@@ -154,7 +164,8 @@ Pass the complete draft followed by its supporting findings. Map each
 claim to the report's `filename:line` and verbatim quotes, retaining all
 conditions and search evidence for gaps and exclusive claims. Reference
 draft rows by name instead of repeating their text. Include each shared
-quote once. Apply every change the checker lists. Start with its supported
+quote once. Send just the evidence supporting the draft, omitting unrelated
+findings. Apply every change the checker lists. Start with its supported
 `Delivery:` sentence alone, without the label. If missing or unsuitable,
 use rule 1. Put the first body heading on a new line. Keep the course
 prompt below. If the answer check lists problems,

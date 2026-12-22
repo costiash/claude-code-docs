@@ -269,6 +269,16 @@ lines; the agent lists each claim that says more than its docs line, and the ski
 those. The agent preloads the `docs-access` skill through its
 `skills` field.
 
+The two foreground skills return their reports as tool results. Only the
+evaluation harness saves a copy of a finished answer for blind review.
+For a named SDK comparison the caller passes the question verbatim and
+can repeat the requested columns. The researcher checks each language's
+reference and the relevant guide. Open comparisons still require discovery.
+Unresolved items, counts and exclusive claims require whole-cache searches.
+For a requested command the scout separates CLI guarantees from local
+input, exit status and output checks. The checker reviews the command as
+text. Neither agent executes it.
+
 Two hooks check the work. Plugin agents ignore `hooks` in their own frontmatter (sub-agents
 page, plugin subagents), so the report check lives in `hooks/hooks.json`:
 
@@ -284,8 +294,14 @@ cached pages. Missing, ambiguous or oversized sections send the auditor
 back to individual lookups. An unsafe or denied read stops the lookup.
 Each listed configuration still needs its own read. A listed parent
 memory path does not authorize reading that file.
-The report and answer hooks compare explicit numeric category totals
-against top-level findings, counting grouped entries once.
+The report and answer hooks look for a recognized Git layout phrase on
+the scope line and compare numeric category totals against top-level
+findings, counting grouped entries once. The checker compares the layout,
+tracking and parent discovery claims with the observations supplied by
+the caller. A tracked file alone cannot prove who received a copy.
+In fenced diffs the hooks flag an added JSON string immediately repeating
+a retained string after deletions. This catches a common trailing-comma
+mistake. It does not validate an entire patch.
 
 The report hook checks quoted text against available cached pages and consults
 the agent transcript for search commands and the requested upgrade window.
@@ -304,7 +320,8 @@ text against the first task message. Replacements require quoted evidence.
 The final check catches repeated text even across line breaks and common
 Markdown formatting. For research citing the SDK sessions or session
 storage guide it also flags common English same-host requirements that
-omit the storage condition on that line. This uses the existing single
+omit the storage condition on that line. Negating an unrelated statement
+in the same table row no longer exempts the whole row. This uses the existing single
 retry. The hook cannot establish that two paraphrases mean the same
 thing or that every assertion was submitted to the checker.
 
@@ -314,8 +331,16 @@ mark from `report-check.sh` keeps it from judging a turn that ran no agent. The 
 checker reaches the user's project only through `plugin/scripts/project-search.sh`, which
 leaves out git-ignored files, `node_modules` and `.git`. Project search skips
 symbolic links, including linked parent directories, when enumerating files.
-The check assumes a stable tree between enumeration and reading. Both scripts
-need jq and let the work through on any error of their own. Their state lives in
+It assumes a stable tree between enumeration and reading. In a plain
+directory it enumerates regular files. Git probe errors and signs of an
+unreadable or damaged repository can stop enumeration. The search buffers
+candidate paths before reading their contents. Diagnostics from
+`git ls-files` invalidate the list even on exit 0, since an unreadable
+ignore file could expose paths. A failed listing or search discards
+partial output and returns status 2. Only a completed
+term search without matches returns 1. Treat errors as gaps in coverage.
+
+Both hooks need jq and let the work through on errors of their own. Their state lives in
 `${TMPDIR:-/tmp}/live-docs-<uid>/` (mode 700); files older than a day are removed.
 
 ## Client layout

@@ -27,8 +27,10 @@ the project directory.
 Search the project only with the project search, which leaves out
 symbolic links, git-ignored files, `node_modules` and `.git`:
 `bash ~/.claude-code-docs/plugin/scripts/project-search.sh '<project-dir>' '<term>' '<term>'`
-prints `<file>:<line>:<text>` for each match; with `--list` in place of the
-terms it lists the files it searches. Read only the lines a search matched
+prints `<file>:<line>:<text>` for each match. With `--list` it lists the
+candidate paths, including dotfiles. Only status 1 from a term search
+means no matches. A failed listing or search leaves a gap. Omit file
+counts unless verified against the full list. Read only the lines a search matched
 and a few around them, with `sed -n '<start>,<end>p' '<project-dir>/<file>'`.
 Never open a whole project file.
 
@@ -85,6 +87,10 @@ Rules:
   by itself does not establish that a change applies.
 - Use the effective date of the specific entry. A page edit, a new index
   entry, or an unrelated change under the same heading cannot date it.
+  Pair each identifier with its nearest release heading. For unrelated
+  unmatched terms with no direct evidence, give the literal term and
+  search result only. A provider-wide release note cannot establish a
+  change to a particular resource.
   For a version-only entry, cite the official release record mapping that
   version to a date as well as the change. Preserve the version in the text.
 - Copy the Window UTC and Snapshot UTC lines verbatim. Mark missing,

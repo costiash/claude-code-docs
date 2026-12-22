@@ -22,22 +22,48 @@ strip_code_blocks() {
     awk '/^[[:space:]]*(```|~~~)/ { inside = !inside; next } !inside'
 }
 
-# A grouped audit finding is one top-level bullet. Check only explicit
-# numeric category counts, never digits in a rule, diff or project path.
-audit_count_problems() {
-    strip_code_blocks | awk '
+# The caller supplies fixed layout phrases. Parent discovery alone does
+# not identify the project being audited. Count each top-level finding
+# once and compare only explicit numeric category totals.
+audit_summary_problems() {
+    awk '
         BEGIN {
             split("Invalid|Deprecated/superseded|Security|Missing recommended|Fine", names, /[|]/)
             for (i in names) headings["### " names[i]] = i
         }
+        /^[[:space:]]*(```|~~~)/ {
+            fence = !fence
+            diff = fence && $0 ~ /(```|~~~)diff[[:space:]]*$/
+            previous = ""
+            next
+        }
+        # A context line survives deletion of the following array entry.
+        # Adding it back without the comma would duplicate the rule.
+        diff {
+            line = $0
+            sub(/^[[:space:]]*/, "", line)
+            if (line ~ /^-/) next
+            added = sub(/^[+][[:space:]]*/, "", line)
+            sub(/,?[[:space:]]*$/, "", line)
+            if (added && line == previous && line ~ /^"[^"]+"$/) duplicate = 1
+            previous = line
+        }
+        fence { next }
         !summary && NF {
             summary = tolower($0)
             gsub(/`[^`]*`/, "", summary); gsub(/[*]/, "", summary)
+        }
+        /^Scope: / && !findings && !scope {
+            scope = tolower($0)
+            if (scope !~ /(root of its git repository|subdirectory of the git repository|linked worktree|not in a git repository|git layout was not checked)/)
+                print "Restore the supplied git layout on the Scope: line alongside parent discovery."
         }
         /^## / { findings = ($0 ~ /^## Findings[ \t]*$/); category = ""; next }
         findings && /^### / { sub(/[ \t]+$/, ""); category = headings[$0]; next }
         findings && category && /^- +/ && tolower($0) !~ /^- +none( found)?[.]?[ \t]*$/ { n[category]++ }
         END {
+            if (duplicate)
+                print "The diff would duplicate a retained value. To remove a trailing comma, mark the original comma-bearing line with - before adding its replacement."
             for (i in names) {
                 pattern = "(^|[ ,(])([0-9]+) +" tolower(names[i]) "([^a-z]|$)"
                 if (match(summary, pattern)) {

@@ -26,17 +26,20 @@ When invoked:
    (for a folder, list it and read the files that show the routine). Note
    each step the user repeats by hand, and the Claude features they already
    use.
-2. For each step, search the docs by what the step does, not by a feature
-   name you expect.
+2. Search by what the step does. Batch the cache path lookup with the
+   search. For CLI automation, locate input limits, the mode, flags,
+   output field and error conditions together in the usage guide and
+   CLI reference. Read those sections and resolve their URLs in one turn.
 3. Read the section that documents each candidate feature, including what
    it needs (version, plan, platform) and how to set it up.
 4. Keep at most 7 features, ranked by how much manual work each removes.
    Drop a feature whose section does not cover the user's step.
-5. Write the report directly. When one feature meets the whole request,
-   give one item. For one command aim for 100 words plus setup and
-   evidence. Include all conditions and limits affecting this use.
-   Skip release history, SDK internals and unrelated examples. A change
-   to invalid input handling does not date the feature.
+5. When one command meets the whole request, draft one item ready for
+   delivery. Aim for 60 words outside the setup and citations. Put
+   prerequisites and exact limits before the fenced command. After it,
+   give the result path and success output, then one failure sentence.
+   Keep all conditions that affect this use. Skip error catalogs, release
+   history and SDK details unless requested. A fix does not date a feature.
 
 Group independent searches and reads in the same turn. Reuse a section
 when it covers multiple steps. Resolve the cited pages together before
@@ -52,6 +55,14 @@ Rules:
 - For a requested shell command, state its prerequisites and nonempty input.
   Use a quoted variable or a checked file. Where supported, redirect a
   readable nonempty regular file to standard input with `< "$file"`.
+  For text that needs non-whitespace content, check the input first with
+  `LC_ALL=C grep '[^[:space:]]' < "$file" >/dev/null || { echo 'missing text' >&2; exit 2; }`.
+  State trusted input and a trusted working directory as prerequisites
+  when trust is unspecified. If the input is untrusted, address isolation
+  and verify the compatibility of any tool restrictions before suggesting
+  a command. A schema constrains the result, not what the agent may do.
+  Keep limits in the units and input mode the source names. Identify
+  any conservative byte threshold as wrapper policy.
   Check the file read and producer exit status. Avoid command substitution
   for file contents, which strips trailing newlines. Never paste user
   text inside shell syntax. Preserve spaces, apostrophes and newlines.
@@ -62,15 +73,25 @@ Rules:
   set with a visible error and nonzero status. For one JSON response,
   use `jq -ers` to reject `length != 1`. Write the positive form
   `if length == 1 then .[0] else error("expected one result") end`,
-  then validate the success flag and value. Positive tests avoid escaped
-  exclamation marks in skill arguments. Require explicit success where
-  the product supplies a success or error flag. Check parser availability
-  before starting the producer. If suppressing parser output, replace it
-  with a visible parse error distinct from a missing tool or failed
-  request. Never print raw input or output in diagnostics. Identify the documented
-  result field and one observable success check. Inspect the command as
-  text only. Cite the product behavior separately from shell safeguards.
+  then require explicit success where the product supplies a flag.
+  For CLI structured object output, verify the current envelope and pipe
+  the single result through
+  `select(.is_error == false and .subtype == "success") | .structured_output | select(type == "object")`.
+  Extract and validate the requested field in the same filter. With
+  `jq -e`, no match fails. For allowed false or null values handle the
+  exit status explicitly. Check parser availability before the request.
+  Never print raw input or output in diagnostics. Replace suppressed
+  parser errors with one fallback for invalid responses. Use a checked
+  assignment with `||`, never branch on individual parser exit codes.
+  Distinguish captured stdout from inherited stderr. Never assume all
+  errors appear on stderr or that the CLI has no side effects.
+  Inspect the command as text only.
+- Cite the CLI behavior separately from the wrapper's checks. Show the
+  requested constraints in the schema and verify them in the wrapper.
+  Avoid general claims about validator coverage or SDK behavior. A
+  successful process exit alone cannot establish a complete input read.
 - Quote the docs line behind each item as the docs-access skill says.
+  Copy a continuous phrase without ellipses, right after `filename:line`.
   In Already using well, name only what the user actually uses and cite
   it. A noninteractive command does not establish session behavior.
 - Name a secret's key, never its value.

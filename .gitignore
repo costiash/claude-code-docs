@@ -21,13 +21,23 @@ venv/
 env/
 ENV/
 .env
+.env.*
+!.env.example
+!.env.sample
+
 # ============================================================================
 # Testing & Coverage
 # ============================================================================
 
 # Test outputs
 .coverage
+.coverage.*
+coverage.xml
 .pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.hypothesis/
+.tox/
 htmlcov/
 reports/
 *.test
@@ -65,7 +75,9 @@ Thumbs.db
 
 # General temp files
 temp/
+/tmp/
 *.tmp
+*.rej
 *.log
 *.bak
 *.orig
@@ -163,7 +175,7 @@ analysis/execution/
 # Package Manager Lock Files
 # ============================================================================
 
-# Project uses pip requirements.txt
+# CI uses pinned scripts/requirements.txt. Local sync can create a lock.
 uv.lock
 poetry.lock
 Pipfile.lock
@@ -184,6 +196,14 @@ autoresearch-results.tsv
 for-dummies/
 # Playwright MCP session scratch (snapshots, console logs)
 .playwright-mcp/
+/playwright-report/
+/test-results/
+# Private evaluation streams and isolated runs. Keep the reviewed TSVs
+# and the synthetic JSONL fixture under tests/ visible to Git.
+/*.jsonl
+/evaluation/**/*.jsonl
+/evaluation/runs/
+/evaluation/.scratch/
 # dev spec + handoff notes (local paths, handover docs)
 claude-code-docs-redistribution-spec.md
 HANDOFF.txt
@@ -194,4 +214,5 @@ hero-reduced-motion.jpeg
 # Codex CLI local scaffolding (mirrors .claude/, never checked in)
 .codex/
 .agents/
+/.omx/
 AGENTS.md

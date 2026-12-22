@@ -376,8 +376,9 @@ print(*times, len(args.encode("utf-8")), sep="\t")
 PY
 ```
 
-To reproduce either timing summary without calling a model, run from the
-repo root. Set `log` to `speed.tsv` for the earlier comparison. Use Python
+To reproduce a timing summary without calling a model, run from the
+repo root. Select `precision.tsv` for the latest comparison or
+`reliability.tsv` or `speed.tsv` for a previous comparison. Use Python
 with assertions enabled. Each comparison group needs three different
 repetitions per task, both named agents in order and complete hook data.
 
@@ -386,14 +387,16 @@ python3 - <<'PY'
 import csv
 from statistics import median
 
-log = "reliability.tsv"
+log = "precision.tsv"
 roles = {"audit": "config-auditor", "unlock": "feature-scout",
          "research": "docs-researcher", "upgrade": "migration-guide"}
 with open("evaluation/" + log) as f:
     rows = list(csv.DictReader(f, delimiter="\t"))
-for group_name in ("baseline", "intermediate", "focused", "updated"):
+for group_name in ("baseline", "intermediate", "focused", "columns", "updated"):
     trials = [r for r in rows if r["comparison"] == group_name]
     if group_name == "focused" and log == "speed.tsv":
+        continue
+    if group_name == "columns" and log != "precision.tsv":
         continue
     assert len(trials) == 12
     for task, role in roles.items():
@@ -501,3 +504,85 @@ claims separately, including advice after the requested answer.
 The offline properties test the commands, hooks and scoring rules. They
 cannot decide whether a new sentence is true. Use the [review results](../EVALUATION.md#audit-speed-and-answer-accuracy)
 alongside the timings.
+
+## Ticket and SDK follow-up
+
+The [latest log](precision.tsv) uses the [same four prompts](prompts.json),
+[inputs](#pin-the-evidence-before-comparing-answers), client, model,
+permissions and limits on December 22. Use the [timing procedure](#specialist-timing-comparison)
+and the [same review criteria](#what-a-pass-requires). Compare `baseline`
+and `updated` by the **comparison** column. The three repetitions per task
+come from the last change to each workflow. Each full run must finish the
+named specialist and then the fact-checker. Both return directly via
+the Skill tool. Hook corrections count toward the time.
+
+| Build | Trials | Git tree of `plugin/` |
+|---|---:|---|
+| `inline` | 4 | Same [control](inline.md) |
+| `baseline` | 12 | `8e0474391351874273b2bada8875c4849dee4a8a` at [4bf87b49](https://github.com/costiash/claude-code-docs/commit/4bf87b496565c1e7b882eaf5a4f5f4f5e3b241e2) |
+| `intermediate` | 12 | `f2e4318285dcebab89f9c4fb8907cedf0d330c57` |
+| `focused` | 12 | `8deb9923ab0dd9bae2a2b614d2c6d8237234be00` |
+| `columns` | 12 | `bbf0c2dc247bf7f39cfad36652d645fad3114816` |
+| `qualified` | 12 | `e681ac52e7a9260678bc3dfaaf89e59741e044ba` |
+| `scope` | 3 | `4533094aad9ac30d4a39d7c1fe2eb8b8338ca953` |
+| `input` | 3 | `c4d9dd135806c136212ed97cc61e4a1039e532c6` |
+
+The inline controls started first. Baseline and intermediate trials
+overlapped, with the baseline starting first for repetitions 1 and 3.
+Later builds started after those trials, with some overlap between
+batches. The log gives UTC start times. A repetition number identifies
+a trial within a task and build. It does not imply simultaneous starts.
+The full plugin comparisons use separate per-task medians and summed
+client durations. Keep the inline controls out of both statistics.
+
+The first revision batched lookups and shortened reports. The focused
+revision still required a report correction for every SDK answer.
+Two of those answers missed a storage qualification. Ticket trials
+2 and 3 each needed two evidence corrections across the two agents.
+The next revision passed the requested columns with the original
+question and asked the scout for short contiguous quotes. SDK answers
+then took 57.7 seconds by median. One ticket answer still promised
+visible errors despite capturing stdout. Audit K correctly withheld
+a diff that duplicated a retained rule. The log marks it `missing`.
+
+The qualified revision clarified stream handling and added checks for
+Git warnings, negated host requirements and duplicate rules. An offline
+mutation then exposed a false count warning when a duplicate was found
+before the final category. The scope revision changed only that audit
+check. We repeated the audit. Two ticket runs spent time on optional
+tool restrictions. One also equated a conservative byte cutoff with
+the documented cap. The input revision states the trust precondition
+and distinguishes wrapper policy from CLI behavior. We repeated the
+three ticket trials concurrently. The log marks the earlier qualified
+audits and tickets `superseded`. The six qualified SDK and upgrade
+results remain in `updated`. The packaged plugin tree
+`2fe0a31c32ef8d2f789e4de0fda88315822e7325` adds only the directory
+icon to the last measured build.
+
+All 70 attempts are included. After completion, check the fixture contents,
+Git tracking, plugin tree, metadata and hashes of all 1,485 cached pages
+in each profile. The 66 full runs returned 132 direct tool results for
+the two agents. The inline audit added grants, the inline upgrade
+suggested an out-of-window edit and the inline ticket omitted failure
+checks. Inline SDK research got the names right but overstated exclusivity.
+
+The [hook properties](../tests/unit/test_hook_properties.py),
+[Git failure tests](../tests/unit/test_project_search_sh.py) and
+[JSON checks](../tests/unit/test_scout_precision.py) exercise those
+failure modes outside the live client.
+
+| Task | Baseline labels | Updated labels |
+|---|---|---|
+| Audit | C, I, B | S, R, Q |
+| Ticket | D, J, C | Q, R, S |
+| SDK | C, F, B | O, N, P |
+| Upgrade | H, D, C | O, N, P |
+
+Labels are local to this comparison and listed by repetition. The final
+review used freshly shuffled copies of the baseline and updated answers
+without build names or timing data. Reviewers had access to the original
+questions, fixtures and cached sources. Review the [outcomes](../EVALUATION.md#ticket-and-sdk-follow-up)
+separately from timings. The original ticket check requires nonempty
+input. We also checked whether the wrapper rejects whitespace-only
+files and whether its explanation distinguishes CLI errors written
+to captured stdout from diagnostics on inherited stderr.

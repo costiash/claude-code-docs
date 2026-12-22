@@ -113,6 +113,37 @@ def test_audit_totals_ignore_code_nested_details_and_unrelated_lists(hook_env, t
             assert result and category in result["reason"]
 
 
+def test_audit_diff_must_not_add_a_rule_already_kept_as_context(hook_env, tmp_path):
+    tx = transcript(tmp_path, [], worker="run-config-auditor")
+    for i, rule in enumerate(("Bash(tool info)", "Read(src/**)", "Custom")):
+        for j, prefix in enumerate(("  ", "\t")):
+            lines = [f'       "{rule}",', '-      "other"', f'+      "{rule}"']
+            hunk = "\n".join(prefix + line for line in ["```diff", *lines, "```"])
+            bad = AUDIT_REPORT.replace("### Missing recommended", f"{hunk}\n### Missing recommended")
+            good = bad.replace(lines[0], "-" + lines[0][1:])
+            assert report_check(hook_env, good, tx, AUDITOR, f"valid{i}{j}") is None
+            assert answer_check(hook_env, good, kind="auditor") is None
+            for result in (report_check(hook_env, bad, tx, AUDITOR, f"duplicate{i}{j}"),
+                           answer_check(hook_env, bad, kind="auditor")):
+                assert result and "duplicate" in result["reason"]
+                assert "Fine total" not in result["reason"]
+
+
+def test_permission_scope_keeps_layout_even_with_parent_discovery(hook_env, tmp_path):
+    tx = transcript(tmp_path, [], worker="run-config-auditor")
+    for i, layout in enumerate((
+        "the root of its git repository", "a subdirectory of the git repository at /x",
+        "a linked worktree", "not in a git repository", "a folder whose git layout was not checked",
+    )):
+        report = AUDIT_REPORT.replace("the root of its git repository", layout)
+        assert report_check(hook_env, report, tx, AUDITOR, f"layout{i}") is None
+        assert answer_check(hook_env, report, kind="auditor") is None
+        missing = report.replace(layout, "the project")
+        for result in (report_check(hook_env, missing, tx, AUDITOR, f"lost{i}"),
+                       answer_check(hook_env, missing, kind="auditor")):
+            assert result and "layout" in result["reason"]
+
+
 def test_new_report_invalidates_previous_check_even_when_the_session_is_reused(hook_env, tmp_path):
     tx = transcript(tmp_path, [])
     for n in range(2):
@@ -145,13 +176,33 @@ def test_host_restrictions_need_storage_scope_in_sdk_session_answers(hook_env):
         absolute = f"The session file must exist on the {machine}."
         blocked = check(absolute)
         assert blocked and "storage" in blocked["reason"]
+        # Unrelated negative clauses used to suppress the whole table row.
+        for before, after in (
+            ("It does not have to be recent. ", ""),
+            ("Not necessarily the latest, but ", ""),
+            ("", " No ID lookup is needed."),
+            ("", " The other option does not affect history."),
+        ):
+            blocked = check(f"| Resume | {before}{absolute}{after} |")
+            assert blocked and "storage" in blocked["reason"]
+        for location in ("this machine", "that same host"):
+            blocked = check(f"Resume by ID. The session file must exist on {location}.")
+            assert blocked and "storage" in blocked["reason"]
         assert check("With default local storage, " + absolute) is None
+        assert check("Resuming from local session files: " + absolute) is None
+        assert check("Using local transcript files, " + absolute) is None
         assert check(absolute, sdk=False) is None
         for other in (
             f"Session resumption does not require the {machine}.",
             f"With a shared store, sessions do not need to run on the {machine}.",
             f"Sessions don't require the {machine}.",
             f"Sessions don’t require the {machine}.",
+            f"No session file must exist on the {machine}.",
+            f"The session does not have to run on the {machine}.",
+            f"Sessions do not necessarily need to run on the {machine}.",
+            f"Resuming a session does not always require the {machine}.",
+            f"The session file need not be on the {machine}.",
+            f"Without a SessionStore adapter, sessions need to run on the {machine}.",
             f"With file-backed storage, sessions need to run on the {machine}.",
             f"Only one session is active. The other project is on the {machine}.",
         ):

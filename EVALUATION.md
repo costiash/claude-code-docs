@@ -5,7 +5,58 @@ the same model the same local docs and a small project, then asked for changes
 from the last seven days. Both answers found the right line. The migration guide
 also found the release date and kept an older fix out of the patch.
 
-[Latest results](#audit-speed-and-answer-accuracy) · [Earlier timings](#specialist-execution-time) · [See the original pairs](#four-tasks-eight-live-runs) · [Repeat the pilot](evaluation/README.md) · [Check search rankings](#finding-a-known-page)
+[Latest results](#ticket-and-sdk-follow-up) · [Earlier audit results](#audit-speed-and-answer-accuracy) · [See the original pairs](#four-tasks-eight-live-runs) · [Repeat the pilot](evaluation/README.md) · [Check search rankings](#finding-a-known-page)
+
+## Ticket and SDK follow-up
+
+**Median response time fell 26.1% for ticket classification and 35.0%
+for SDK research.** In all three revised trials the ticket command
+checked the requested schema field and the SDK answer named all six
+options and identified the session each choice affects.
+
+We repeated the [four prompts](evaluation/prompts.json) on December 22.
+The starting point was a fresh run of [4bf87b49](https://github.com/costiash/claude-code-docs/commit/4bf87b496565c1e7b882eaf5a4f5f4f5e3b241e2).
+Each cell shows separate medians in seconds, from three runs per task
+before and three after. The full response includes the caller and any
+rewrites. The specialist and checker medians need not add up to it.
+
+| Task | Full response | Specialist | Checker | What reviewers verified in all three revised answers |
+|---|---:|---:|---:|---|
+| Classify a ticket | 96.7 → 71.5 | 39.3 → 24.7 | 21.1 → 22.4 | File input, CLI success, exactly one JSON value, error flag, success subtype and an allowed label. All three now reject ASCII whitespace alone. |
+| Compare SDKs | 81.9 → 53.3 | 32.4 → 20.1 | 20.0 → 10.5 | Both languages, the latest session in the current directory, a session selected by ID and a fork preserving its original. No unsupported host, helper or exclusivity claim. |
+| Audit permissions | 77.4 → 61.7 | 17.9 → 17.7 | 16.4 → 13.8 | Exact removal of the wildcard, preserved status grant, correct counts, Git layout, tracking and parent discovery. |
+| Check upgrades | 176.5 → 157.4 | 74.7 → 69.3 | 31.8 → 34.3 | Optional header removal alone, snapshot gap, three health mappings and the DELETE response restriction. |
+
+Across 12 requests, summed durations fell **19.9%**, from 1,267.1 to
+1,015.0 seconds. Specialist time fell 25.8%, checker time fell 1.6%
+and checker input fell 16.2% by bytes. Hooks requested three report
+corrections and four answer rewrites, down from five and eight.
+Permission denials stayed at zero. The ticket and upgrade checkers
+took longer by median. Against the [previous published measurements](#audit-speed-and-answer-accuracy),
+tickets and research were faster, while audits and upgrades took
+2.1 and 28.7 seconds longer respectively.
+
+The SDK caller now passes the requested columns with the original
+question. The researcher checks the relevant guide and each language
+reference, leaving unrelated options out of the comparison. The scout
+states its input assumptions and separates wrapper checks from CLI
+guarantees. Both specialists still return evidence directly to the
+caller, and a separate agent checks the draft. We also [tested a BM25
+scoring change](#finding-a-known-page) and kept the current search.
+
+**Remaining inaccuracies.** The revised ticket replies omitted utility
+prerequisites such as `grep`. Two omitted their symlink restriction.
+One gave the wrong wrapper message for a nonzero authentication failure.
+One upgrade answer overstated what a syntax check proves about execution.
+Another described the entire window in one claim despite disclosing
+the missing dates. Reviewers inspected commands as text and checked
+patches in memory. Live command execution and downstream compatibility
+remain unverified.
+
+The [method](evaluation/README.md#ticket-and-sdk-follow-up) and
+[70-run log](evaluation/precision.tsv) include intermediate builds.
+Sessions overlapped and the revised trials ran later. This small sample
+cannot establish typical wait times or isolate the effect of one change.
 
 ## Audit speed and answer accuracy
 
@@ -272,6 +323,29 @@ On 22 December 2026 we ran the branch's [shell search](plugin/skills/claude-docs
 
 The December CLI misses outside the first three were `claude security` in position 11 and `code review` in position four. The newer SDK title “Send messages to a running agent” did not surface the corresponding September page in the first 20.
 
+**Would changing BM25 help?** The [ranker](plugin/skills/claude-docs/scripts/content-search.sh#L118-L166)
+already uses inverse document frequency, term saturation and length
+normalization (`k1 = 1.2`, `b = 0.75`), plus title, filename, heading
+and query coverage weights. We tested replacing the upper median page
+length with the arithmetic mean. Of 390 searches, 384 target ranks
+stayed the same, four got worse and two improved.
+
+| Length used | First | Top three | Top five |
+|---|---:|---:|---:|
+| Upper median, shipped | 359 | 386 | 388 |
+| Arithmetic mean, experiment | 356 | 386 | 388 |
+
+The same ordered top three also appeared under both methods for six
+queries from earlier SDK and ticket runs against the pinned December 19
+index and cache. The queries were `json-schema structured_output`,
+`resume session`, `fork session`, `continue conversation`,
+`continue conversation sdk` and `continue conversation fork`.
+For the first query the SDK page ranked first and the CLI usage guide
+moved from tenth to ninth. The agents already had access to the relevant
+CLI guide and SDK signatures. We kept the existing ranking and changed
+how the agents use the evidence. This tests one scoring change and
+cannot measure the truth of a generated answer.
+
 **Try a harder question.** On the December index, `agent sdk sessions` ranked [Work with sessions](https://code.claude.com/docs/en/agent-sdk/sessions) first. Asking “How can I resume conversations in my Agent SDK application?” placed it fourth. “Agent SDK sample code” missed the [examples guide](https://code.claude.com/docs/en/agent-sdk/examples) in the first 20. Retrying with `agent sdk examples` put it first. The skill can shorten and rephrase queries. Direct search, the browser preview and a generated answer are different measurements.
 
 <details>
@@ -292,6 +366,12 @@ from pathlib import Path
 revisions = ["544b8c514a83d22aabb8c9e4023982dec90452a7", "7eebdd7f4d4f3a9dc291a1ce448ce3d710dbbff0"]
 search = "plugin/skills/claude-docs/scripts/content-search.sh"
 with tempfile.TemporaryDirectory() as tmp:
+    if os.environ.get("MEAN_LENGTH") == "1":
+        script = Path(search).read_text()
+        before = "sort | .[length / 2 | floor] // 1"
+        assert script.count(before) == 1
+        search = Path(tmp) / "mean.sh"
+        search.write_text(script.replace(before, "if length > 0 then add / length else 1 end"))
     indexes = {}
     for rev in revisions:
         path = Path(tmp) / rev
@@ -326,6 +406,12 @@ with tempfile.TemporaryDirectory() as tmp:
             print(rev[:8], group, [sum(rank <= k for rank in ranks) for k in (1, 3, 5)])
 PY
 ```
+
+For the BM25 comparison run that block twice, first with `MEAN_LENGTH=0`
+and then with `MEAN_LENGTH=1` exported. Both used search script blob
+`4e079b3c97be8b3e76362e3547d60e2e833d13ff`. For the six additional
+queries use the same two scripts, with `CLAUDE_DOCS_INDEX` and
+`CLAUDE_DOCS_CACHE_DIR` set to the [pinned inputs](evaluation/README.md#pin-the-evidence-before-comparing-answers).
 
 </details>
 

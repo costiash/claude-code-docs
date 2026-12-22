@@ -168,7 +168,7 @@ problems=$(
             fi
             ;;
         auditor)
-            printf '%s\n' "$report" | audit_count_problems
+            printf '%s\n' "$report" | audit_summary_problems
             printf '%s\n' "$report" | missing_headings '## Findings' '### Invalid' '### Deprecated/superseded' '### Security' '### Missing recommended' '### Fine' '## Not covered by the docs' '## Sources'
             printf '%s\n' "$report" | items_without_evidence '## Findings' '^- [*][*]' | head -n 5 | sed 's/^/No quoted docs line backs this finding: /'
             printf '%s\n' "$report" | grep -q '^Scope: ' \

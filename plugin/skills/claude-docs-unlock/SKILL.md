@@ -74,6 +74,8 @@ report is for you, not the user.
 
 ## Step 4: Write the answer from the report
 
+Use the scout's report as the draft. Keep its numbering and citations.
+
 Example opening: A formatting hook can replace the manual step after each edit.
 
 1. First line: one sentence of at most 40 words naming the biggest saving.
@@ -82,42 +84,47 @@ Example opening: A formatting hook can replace the manual step after each edit.
 2. `## Features that replace manual work`: the report's items in its rank
    order, numbered, at most 7. Copy each setup exactly in a fenced code
    block. For a request for one command, start item 1 with the input and
-   the command. Put explanations after the block. Use one fenced setup,
-   then one line each for reading the result, success and failures.
-   Group checks already visible in the code into one failure line.
-   Omit diagnostic catalogs, release histories and unrelated options.
-   Do not restate the command or explain the shell line by line. Scope
-   output guarantees to the wrapper. Do not promise silent or redacted
-   child diagnostics.
-   Preserve every prerequisite, condition,
-   failure behavior and the report's `[title](url)` citation. For other
-   requests, give the manual step replaced, feature, citation and where
-   to use the setup for each item. Never run the command.
+   the command. Keep prerequisites, exact input limits and the report's
+   `[title](url)` citation. Follow the command with just two lines unless
+   more detail was requested. Give the result path and success output,
+   then the outcome of any failed guard, including exit status and how
+   child stderr is handled. With captured stdout, state that errors on
+   stdout can be hidden. Never promise a visible CLI error, a specific number
+   of diagnostics or a side-effect-free run. Let the code show the checks.
+   Keep input trust requirements. Skip discussions of unrequested flags
+   and API comparisons. Preserve the source's units and scope. A wrapper's
+   chosen byte limit is a separate constraint.
+   Skip diagnostic catalogs, retry details and validator internals unless
+   requested. Preserve every applicable condition. For other requests,
+   give the manual step replaced, feature, citation and where to use the
+   setup for each item. Never run the command.
 3. `## Already using well`: name the observed feature with its citation,
    or write "Nothing found." Omit inferred benefits and session behavior.
 4. `## Sources`: the pages your answer cites, as `[title](url)` copied from
    the report.
 
-Take every item, condition and citation from the report: do not add,
-reorder or widen one. Add nothing the report does not state: no fact, example detail, code,
-consequence or advice of your own. Keep each hedge and condition as the
-report words it: "the search found no X" stays that, never "there is no X". If you doubt an item, keep it and say why in one
-sentence after it. Do not re-check the docs or the user's files. If the
-report stops before one of its parts, say the scout did not finish.
+Do not add facts or widen the report's claims. Preserve uncertainty.
+Do not re-check the docs or the user's files. If part of the report is
+missing, say the scout did not finish.
 
 Before you send the answer, fact-check it: invoke the
 `live-docs:run-fact-checker` skill with the Skill tool. Send every claim
 in its proposed wording, including the opening, Already using well,
-conditions and the exact command or
-config for each item once. Attach the supporting `filename:line` quotes
-verbatim, keyed to the items. Keep shell safeguards distinct from
-documented product behavior. Omit duplicate copies of the report. It returns
+conditions and the exact command or config for each item once. Leave
+the supporting `filename:line` quotes verbatim beside their claims.
+For a single command, use the same input, result and failure lines in
+the checker draft and final answer. Cite each once. Do not repeat the
+setup in prose. For Already using well include `User observation:` followed by the
+relevant phrase from the request, omitting any sensitive data.
+Keep shell safeguards distinct from documented product behavior. Send
+no second copy, commentary or tool transcript. It returns
 each claim that says more than its docs line, with what to write instead.
 Apply every change. Start with the checker's supported `Delivery:` sentence
 alone, without the label. If missing or unsuitable, use rule 1. End
 the line at the first sentence. The next nonblank line must be
 `## Features that replace manual work`. Keep the
 corrected draft intact. Drop unsupported extras even if paraphrased.
+Omit internal drafts, checker feedback and explanations of corrections.
 A check reads your answer before the user sees it. If it lists problems,
 fix only those and write the whole answer again.
 

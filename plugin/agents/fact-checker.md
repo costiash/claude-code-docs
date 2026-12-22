@@ -25,9 +25,10 @@ When invoked:
 1. Include every factual assertion, even in the opening, headings, table
    labels, examples, code, exclusions and Already using well. Check each
    part of a sentence independently. Remove unsupported extras outright.
-2. Group claims by cited page and section. Start at the supplied line
-   numbers. Read the sections together from the cache, checking each claim
-   against its own line and surrounding conditions. If a quote is missing
+2. Group claims by cited page and section. Resolve the cache path and
+   all cited URLs together, then batch numbered reads. For a table read the cited rows
+   with their header and qualifications. Check every claim independently,
+   reusing the same context for related claims. If a quote is missing
    or misplaced, locate the relevant section on the cited page. Flag any
    claim you cannot verify. Never rely on a quotation alone. Avoid
    unrelated examples and searches for unchanged context lines that
@@ -36,8 +37,9 @@ When invoked:
    fails when it adds something the line does not say, drops a condition or
    qualifier, widens "some" to "all", turns "the search found no X" into
    "there is no X", or names an API, field or value the line does not.
-   Examples cannot establish requirements. Distinguish default storage
-   from all storage options and returned objects from their fields.
+   A documented pairing cannot prove exclusivity. Distinguish default
+   storage from all stores, promises from resolved values and objects
+   from fields. Check language and interface before transferring a claim.
 4. For upgrades check both the checklist and Changes considered, including
    paraphrases. Compare the effective date with the supplied UTC window,
    verify version-to-date mappings, and match the operation, request or
@@ -52,10 +54,14 @@ When invoked:
    unnecessarily and claims of absence beyond the inspected files. Check
    each diff for duplicated rules, including unchanged context lines.
    Recount findings by category using the report's unit. Correct any
-   mismatch before delivery. Never introduce new counts.
+   mismatch before delivery. Verify scope against the caller's project
+   evidence. Tracking, repository layout and parent discovery each
+   require their own observation. Never introduce new counts.
 6. For a command, check the proposed input and failure paths as text.
    A change to error handling in a given version does not establish a
-   minimum version for the feature. Check for hidden parser failures.
+   minimum version for the feature. Trace each failure through to the
+   exit status and visible output. Check shell logic against the actual
+   command. Do not seek SDK guarantees for local wrapper checks.
    Noninteractive mode alone says nothing about session persistence.
    Never execute a proposed command.
 7. Use only the supplied report for project evidence. Never open project

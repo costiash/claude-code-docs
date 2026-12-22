@@ -5,12 +5,14 @@ shipped plugin, the user-facing files, the maintainer docs and CI workflows."""
 
 import json
 import re
+import struct
 from pathlib import Path
 
 import pytest
 
 PLUGIN_DIR = Path(__file__).parent.parent.parent / "plugin"
 PLUGIN_JSON = PLUGIN_DIR / ".claude-plugin" / "plugin.json"
+PLUGIN_ICON = PLUGIN_JSON.with_name("icon.png")
 
 
 def _plugin_name():
@@ -71,7 +73,8 @@ def _plugin_entry():
 
 
 def _files_scanned_for_old_name():
-    files = sorted(p for p in PLUGIN_DIR.rglob("*") if p.is_file() and "__pycache__" not in p.parts)
+    files = sorted(p for p in PLUGIN_DIR.rglob("*")
+                   if p.is_file() and p != PLUGIN_ICON and "__pycache__" not in p.parts)
     workflows = sorted(p for p in WORKFLOWS_DIR.glob("*.yml") if p.is_file())
     return (files + [REPO_ROOT / name for name in USER_FACING_FILES + MAINTAINER_FILES]
             + workflows)
@@ -90,6 +93,14 @@ def _resolve_rename(renames, old):
 
 
 class TestPluginIdentity:
+    def test_directory_icon_is_a_square_png_in_the_package(self):
+        assert not PLUGIN_ICON.is_symlink()
+        assert PLUGIN_ICON.stat().st_size < 2_000_000
+        with PLUGIN_ICON.open("rb") as icon:
+            assert icon.read(16) == b"\x89PNG\r\n\x1a\n\x00\x00\x00\rIHDR"
+            width, height = struct.unpack(">II", icon.read(8))
+        assert 512 <= width == height <= 2048
+
     def test_plugin_json_and_marketplace_entry_agree(self):
         assert _plugin_name() == PLUGIN_NAME
         assert _plugin_entry()["name"] == PLUGIN_NAME

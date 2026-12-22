@@ -165,3 +165,68 @@ def test_long_lines_are_cut(tmp_path):
     put(tmp_path / "a.txt", "oldKey " + "x" * 1000 + "\n")
     line = search(tmp_path, "oldKey")[1][0]
     assert line.startswith("a.txt:1:oldKey") and len(line) <= 260
+
+
+@pytest.mark.parametrize("partial", [False, True])
+def test_incomplete_search_is_never_an_empty_or_successful_search(repo, tmp_path, monkeypatch, partial):
+    """A late failure can leave plausible filenames or results on stdout."""
+    tools = tmp_path / "tools"
+    tools.mkdir()
+    monkeypatch.setenv("PATH", f"{tools}{os.pathsep}{os.environ['PATH']}")
+    for command in ("sort", "grep"):
+        real = shutil.which(command)
+        stub = tools / command
+        # Preserve Git environment discovery. Fail only the search pipeline.
+        stub.write_text(
+            f'#!/bin/sh\nif [ "$1" = "-v" ]; then exec "{real}" "$@"; fi\n'
+            + (f'"{real}" "$@"\n' if partial else "") + "exit 2\n"
+        )
+        stub.chmod(0o755)
+        for term in ("oldKey", "absent"):
+            assert search(repo, term) == (2, [])
+        if command == "sort":
+            assert search(repo, "--list") == (2, [])
+        stub.unlink()
+
+
+@pytest.mark.parametrize("mode", ["config", "marker", "worktree"])
+def test_unknown_git_state_cannot_expose_ignored_paths(repo, tmp_path, monkeypatch, mode):
+    """Only a genuine non-repository may fall back to filesystem enumeration."""
+    if mode == "config":
+        broken = tmp_path / "bad-config"
+        broken.write_text("[invalid\n")
+        monkeypatch.setenv("GIT_CONFIG_GLOBAL", str(broken))
+    elif mode == "marker":
+        # A corrupt .git directory can yield the same diagnostic as no repository.
+        (repo.parent / ".git" / "HEAD").unlink()
+    else:
+        repo = repo.parent / ".git"
+        put(repo / "private", "oldKey\n")
+    for arg in ("--list", "oldKey", "absent"):
+        assert search(repo, arg) == (2, [])
+
+
+def test_successful_git_listing_with_a_warning_is_not_safe_to_search(repo, tmp_path, monkeypatch):
+    """An unreadable ignore file can leave a zero status and unfiltered paths."""
+    tools = tmp_path / "tools"
+    tools.mkdir()
+    searched = tmp_path / "searched"
+    git = tools / "git"
+    git.write_text(
+        '#!/bin/sh\nif [ "$1" = ls-files ]; then\n'
+        "    printf 'settings.json\\0secrets.local.json\\0'\n"
+        "    echo 'warning: unable to access .gitignore' >&2\n"
+        '    exit 0\nfi\n'
+        f'exec "{shutil.which("git")}" "$@"\n'
+    )
+    grep = tools / "grep"
+    grep.write_text(
+        f'#!/bin/sh\nif [ "$1" = -n ]; then touch "{searched}"; fi\n'
+        f'exec "{shutil.which("grep")}" "$@"\n'
+    )
+    git.chmod(0o755)
+    grep.chmod(0o755)
+    monkeypatch.setenv("PATH", f"{tools}{os.pathsep}{os.environ['PATH']}")
+    for arg in ("--list", "oldKey", "absent"):
+        assert search(repo, arg) == (2, [])
+        assert not searched.exists()

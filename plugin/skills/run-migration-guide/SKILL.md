@@ -21,6 +21,8 @@ of every field mapping and all other identifiers you will list.
 Start each exclusion with the exact search argument. A decorated
 header, a version string and a field prefix are different strings.
 Report no matches only within the searched files.
+For a request edit, state separately what the docs allow and what
+the static check leaves untested. Do not diagnose a live deployment.
 
 For a nested rename, identify the containing object and the operation
 used here. A schema establishes field presence for that operation. It

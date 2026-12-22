@@ -193,7 +193,8 @@ Example opening: This permissions audit recommends 1 action with 0 Invalid, 0 De
    For permissions, limit explanations to the rule, its scope and the
    effect of the diff. Omit command examples and predictions about other
    users. Report tracking literally. It cannot establish who has a copy.
-2. Second line: the report's `Scope:` line, word for word.
+2. Second line: copy the report's `Scope:` line, including the project
+   layout, parent discovery status and limits on what was read.
 3. `## Findings`, with these five headings in this order: `### Invalid`,
    `### Deprecated/superseded`, `### Security`, `### Missing recommended`,
    `### Fine`. Under each, the report's findings in plain words: the
@@ -220,7 +221,10 @@ empty category proves nothing.
 Before you send the answer, fact-check it: invoke the
 `live-docs:run-fact-checker` skill with the Skill tool. Send every claim
 in its proposed wording, the exact diff for each edit, scope, file locations
-and tracking evidence once. Attach the supporting `filename:line` quotes
+and tracking evidence once. Label the layout, parent discovery result
+and tracking marks together as `Project evidence from Step 2`. Include
+all three in addition to the proposed Scope line. They come from
+different checks. Attach the supporting `filename:line` quotes
 verbatim, keyed to the findings. Reuse the report's concise wording
 instead of sending a second copy of the findings. It returns
 each claim that says more than its docs line, with what to write instead.
