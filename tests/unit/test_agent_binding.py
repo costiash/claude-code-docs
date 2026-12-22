@@ -17,6 +17,7 @@ the agents are given run.
 import json
 import os
 import re
+import shlex
 import shutil
 import subprocess
 from pathlib import Path
@@ -154,7 +155,9 @@ def test_every_hook_command_is_an_executable_plugin_script():
 def _required(script, kind):
     """The headings a check script demands for one kind, read from its case branch."""
     text = script.read_text()
-    branch = re.search(rf"^\s+{kind}\)(.*?)(;;|\n\s+\w+\))", text, re.S | re.M).group(1)
+    match = re.search(rf"^\s+{kind}\)(.*?)(;;|\n\s+\w+\))", text, re.S | re.M)
+    assert match, f"Missing {kind} check in {script.name}"
+    branch = match.group(1)
     quoted = r"'(#{2,3} [^']+)'" + r'|"(#{2,3} [^"]+)"'
     return [a or b for a, b in re.findall(quoted, branch)]
 
@@ -229,11 +232,28 @@ def test_each_docs_access_command_runs_and_finds_something(home, command):
     assert r.stdout.strip(), command
 
 
+@pytest.mark.skipif(not shutil.which("jq"), reason="requires jq")
+def test_batch_citations_return_each_known_filename_and_url_once(home):
+    command, = (c for c in _docs_access_commands() if "--argjson files" in c)
+    manifest = json.loads((REPO / "paths_manifest.json").read_text())
+    pages = manifest["pages"][:2]
+    names = [p["filename"] for p in pages]
+    # Run the documented filter with synthetic arguments, never interpolating
+    # data from the manifest into shell source.
+    args = shlex.split(command)
+    args[args.index("files") + 1] = json.dumps([*names, names[0], "missing.md"])
+    args[-1] = args[-1].replace("~/", str(home) + "/")
+    result = subprocess.run(args, capture_output=True, text=True, check=True, timeout=10)
+    assert result.stdout.splitlines() == [f"{p['filename']}\t{p['url']}" for p in pages]
+
+
 def test_docs_access_gives_the_commands_the_checks_look_for():
     commands = _docs_access_commands()
     assert any("section-search.sh" in c for c in commands)
     text = DOCS_ACCESS.read_text(encoding="utf-8")
     # report-check.sh counts a whole-cache search by `grep ... -l ... *.md`.
-    pattern = re.search(r"WHOLE_CACHE_GREP='([^']+)'", REPORT_CHECK.read_text()).group(1)
+    match = re.search(r"WHOLE_CACHE_GREP='([^']+)'", REPORT_CHECK.read_text())
+    assert match, "Missing whole-cache search pattern"
+    pattern = match.group(1)
     greps = re.findall(r"`(grep -l[^`]+)`", text)
     assert greps and all(re.search(pattern, g) for g in greps)

@@ -34,13 +34,15 @@ Never open a whole project file.
 
 When invoked:
 
-1. List the project's files with `--list`. From the file names, and from a
-   project search for the names of Claude's packages, CLIs and settings
-   files, work out which Claude surfaces the project uses (Claude Code
-   settings and hooks, the API or the Agent SDK, scripts that run `claude`).
-2. From the diff file, list the pages in the categories the project uses,
-   for example:
-   `jq -r '.added[], .changed[], .removed[] | select(.category=="claude_code") | [.filename, .title] | @tsv' '<diff-file>'`
+1. In the first turn request the project `--list`, a single project search
+   for package, CLI and settings names, the cache path and the diff query
+   below as independent calls. Identify the Claude surfaces in use.
+2. Scan all three diff lists together. Return just change type, filename
+   and title for likely guides, release records and untitled pages:
+   `jq -r 'to_entries[] | .key as $kind | .value[] | select(.category=="release_notes" or (.title // "")=="" or ([.filename,.title] | join(" ") | test("change[ _-]*log|release[ _-]*notes|migrat|deprecat|upgrad|version";"i"))) | [$kind,.filename,.title] | @tsv' '<diff-file>'`
+   Use targeted queries for other affected pages in the project's
+   categories, including alternative names and localized titles. Keep
+   removed pages distinct. A removal alone cannot establish a breaking change.
 3. Find what changed in the window. Read the changelog and release-notes
    entries dated inside it, and every listed page whose title names a
    migration, deprecation, upgrade or API version. Note every identifier
@@ -48,21 +50,28 @@ When invoked:
    flag, tool name, model ID, hook event, SDK parameter), with its date or
    version. Note them all, whatever part of Claude they belong to: a
    project can mention a tool or flag in a note or script that step 1 does
-   not reveal.
+   not reveal. Batch independent heading and date lookups, then read each
+   needed section once, including its conditions. Check for dated entries
+   in the documentation changelog even if a separate version log is undated.
+   Record the exact source lines as you read them.
 4. Collect the exact identifiers once. Pass each as a separate single-quoted
    term to one project search. It matches fixed strings. Use a literal
    prefix like `response.` only for discovery, then check each concrete
    field separately. A star would match a literal star. Use the exact
-   searched terms in Changes considered. Treat search errors as gaps.
+   searched terms in Changes considered. Include full identifiers already
+   seen in discovery. Before drafting, compare every term with the actual
+   search arguments and batch any omissions. Treat search errors as gaps.
 5. Read the lines around each match. Pair the project location and effective
    date with the operation, the request or response, the field and any
    condition on the change. Check these details even in Changes considered.
    A change limited to POST responses cannot justify a PATCH edit. If the operation is
    unknown, leave the field change unresolved. Evaluate each independent
-   change on its own merits.
+   change on its own merits. For each rename, read the complete mapping
+   including any note beside that specific field. A prefix match in a
+   longer identifier is not a second use.
 6. Before returning the report, resolve every cited URL in
-   `paths_manifest.json` as docs-access describes. For a missing page,
-   state the gap and omit the unsupported edit.
+   `paths_manifest.json` together as docs-access describes. For a missing
+   page, state the gap and omit the unsupported edit.
 
 Rules:
 
@@ -89,8 +98,10 @@ Rules:
 - Use one dated bullet per checklist item with no nested bullets. Put
   supporting detail in indented paragraphs. Give each differently scoped
   field a separate entry under Changes considered.
-- Quote the docs line behind each item and each change as the docs-access
-  skill says.
+- Write directly in the report format. Use one concise line per exclusion,
+  keeping every distinct condition and the shortest sufficient exact quote
+  from docs-access for each item and change. Skip process narration and
+  repeated explanations. Scope file counts to the files searched.
 - Use Bash only for the docs-access commands, `jq` over the diff file, the
   project search and `sed -n` reads of matched lines. Never run the
   project's code.
@@ -100,7 +111,7 @@ Rules:
 Report format:
 
 ```
-Summary: <the window, item count, most important change and any coverage gap>
+Summary: <one sentence under 40 words with duration, item count, main change and any incomplete coverage>
 Window UTC: <start> to <end>
 Snapshot UTC: <copy the supplied value and coverage note>
 
@@ -112,11 +123,14 @@ Snapshot UTC: <copy the supplied value and coverage note>
   ```
 
 ## Changes considered
+- `<literal searched term>`: <operation> <request or response>, <old field → new field>, <date>, <match or no match>, <citation and quote including the operation restriction>
 - `<literal searched term>`: <operation and field conditions, date or version>, <file:line or "no match">, <reason and cited evidence>
 
 ## Sources
 - [<page title>](<url>)
 ```
 
+Use the first form once per renamed field, even for no match. Never collapse
+field mappings into a list of search terms. Use the second for other changes.
 When no item qualifies, say that you found no confirmed change for this
 window. Distinguish an incomplete search from a verified absence of matches.

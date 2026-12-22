@@ -5,7 +5,54 @@ the same model the same local docs and a small project, then asked for changes
 from the last seven days. Both answers found the right line. The migration guide
 also found the release date and kept an older fix out of the patch.
 
-[Compare builds](#what-changed-after-the-pilot) · [See the original pairs](#four-tasks-eight-live-runs) · [Repeat the pilot](evaluation/README.md) · [Check search rankings](#finding-a-known-page)
+[Compare timings](#specialist-execution-time) · [See the original pairs](#four-tasks-eight-live-runs) · [Repeat the pilot](evaluation/README.md) · [Check search rankings](#finding-a-known-page)
+
+## Specialist execution time
+
+**The 12 requests took 216 fewer seconds in total, a 14.7% reduction.**
+Adding the individual response times gives 1,469 seconds before and 1,253
+after. Time inside the four specialists fell 16.9% (573 to 476 seconds).
+The separate fact-checker took 377 seconds before and 353 after.
+
+We repeated the four prompts with the full plugin at [47490bb6](https://github.com/costiash/claude-code-docs/commit/47490bb67d042800bc7e70376c10beab41a4329f)
+and the revised workflows. Each task had three trials per comparison group.
+The same model ran the specialist and a separate fact-checker. Both hooks
+kept their original checks and retry limits.
+
+The researcher now takes clear comparisons directly, avoiding a second
+round of initial searches. Agents can look up multiple source URLs at once,
+keep each quotation with the claim it supports and pass the checker one
+copy of a command or diff. The checker can return a verified first sentence
+for the caller to reuse.
+
+| Task | Full response (s) | Specialist (s) | Checker (s) | What reviewers checked |
+|---|---:|---:|---:|---|
+| Audit permissions | 88 → 83 | 24 → 28 | 31 → 22 | All three edits preserved the status rule and added no grants. Exact matches rose from two to three. |
+| Classify a ticket | 109 → 88 | 39 → 33 | 28 → 31 | Both builds checked input, CLI failure, one JSON result and an allowed label in all three runs. All three revised commands passed the file directly through standard input. |
+| Compare SDKs | 124 → 92 | 43 → 38 | 37 → 29 | Both builds gave all six option names and correct session effects in all three runs. |
+| Check upgrades | 174 → 151 | 76 → 63 | 32 → 39 | All three runs on each build flagged the December 19–22 gap, limited the ID rename to DELETE responses and removed only the optional header. |
+
+Each time is a separate median, before → after. Full response time includes
+the caller's work. The audit agent took longer, but its checker was faster.
+The ticket and upgrade checkers took longer. Across the 12 requests, the
+checker received 21% fewer bytes. Hooks requested 4 report corrections
+and 6 answer rewrites, down from 6 and 10. Tool permission denials rose
+from 2 to 5. All requests finished with the same permissions.
+
+Independent reviewers saw lettered answers, the synthetic projects and pinned
+sources. They reviewed generated commands as text. We checked edit hunks
+against the original files in memory. One audit summary undercounted the
+entries it listed as fine. One SDK answer overstated the same-machine
+restriction on resuming a session. One ticket answer incorrectly called
+print mode sessionless. One upgrade answer dismissed TLS compatibility
+without checking the runtime. The core checks held up, but extra claims
+still need review.
+
+The [timing log](evaluation/speed.tsv) includes intermediate builds and new
+inline controls. The [method](evaluation/README.md#specialist-timing-comparison)
+explains how to reproduce the timings. The sessions overlapped and the last
+revision ran later. With three observations per task, these results describe
+the measured runs and cannot predict a typical user's wait.
 
 ## What changed after the pilot
 
@@ -15,9 +62,10 @@ allowed `Bash(git status)`. The earlier auditor added permissions such as
 status rule in all three. Two diffs matched the original file exactly.
 One had extra indentation. Review a suggested edit before applying it.
 
-On December 22 we repeated the [same tasks](evaluation/prompts.json) with
-the same model and evidence. This time we compared the previous full plugin
-with the updated workflows, three runs each. Times and tool-result bytes
+Before the timing work, we repeated the [same tasks](evaluation/prompts.json)
+on December 22 with the same model and evidence. This earlier comparison
+covered the full plugin at `9de07e08` and the changes in `47490bb6`,
+three runs each. Times and tool-result bytes
 are per-task medians. The original single-session comparison follows below.
 
 | Task | What the blinded review found | Seconds, previous → updated | Main conversation bytes | Child session bytes |
@@ -40,7 +88,7 @@ identifier searches in all three trials. In the update it did so once.
 The hook can ask for a missing search. It cannot tell whether the agent
 interpreted the result correctly.
 
-**The time tradeoff remains.** Only SDK research was faster by median.
+**In this earlier comparison,** only SDK research was faster by median.
 Across 12 runs per build, first-line-only rewrites fell from six to three.
 All final-answer rewrites fell from nine to eight, while report revisions
 rose from five to six. One scout draft still cited an unindexed URL. The

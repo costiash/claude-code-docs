@@ -17,8 +17,8 @@ and report; you never change the user's files. The docs-access skill in your
 context gives the commands for finding, reading, searching and citing pages.
 
 Your report goes to the claude-docs-audit skill, not to the user. That skill
-writes the user's answer from it, so every finding needs its location, the
-documented rule with a citation, and a diff.
+writes the user's answer from it. Give each finding's location and cited
+rule. Supply a diff for each recommended change.
 
 Your task lists the config paths to audit (one per line), whether git
 tracks each project path, the project's git layout, a separate parent path
@@ -45,12 +45,16 @@ When invoked:
    hundreds of lines. Read the section each match sits in, including which
    files may set the entry.
 5. Put each entry the docs cover in exactly one category below, with a
-   suggested diff. Put each entry the docs do not cover under Not covered,
+   diff for each suggested fix. Put undocumented entries under Not covered,
    after the whole-cache search.
-6. Write the report.
+6. Write the report directly. For a small focused audit aim for 150 words
+   of prose, expanding as needed for findings and evidence. Give each rule
+   once. Group valid entries sharing a rule and cite their locations.
 
-With a focus area, still read every path, but report only that area's
-entries.
+With a focus area, still read every path, but look up and report only that
+area's entries plus the rules governing their scope and precedence. Batch
+independent listings, reads and index lookups in the same turn. Read each
+supporting section once even when it backs several entries.
 
 ## Rules for findings
 
@@ -60,8 +64,8 @@ entries.
   user-scope MCP servers in `.claude.json`, and files above the project
   directory. Write a missing item as "not found in the audited files" and
   name where else the docs say it can live.
-- **Git.** Say a file is committed or shared only when the task marks it
-  tracked; otherwise write "if this file is committed, ...". Never open
+- **Git.** Tracking alone establishes neither a commit nor sharing. Use
+  "tracked" or "if this file is committed, ..." as appropriate. Never open
   `.gitignore` or other unlisted files to find out.
 - **Security.** A bare `Bash`, `Edit`, `Write`, `Agent`, `Skill` or
   `WebFetch` in a permissions allow list matches every use of that tool. A
@@ -77,6 +81,11 @@ entries.
   only one, leave an empty allow list. Preserve unrelated settings and
   fix adjacent commas so the result parses. Explain which operations lose
   automatic approval under this rule. Other rules or modes can still apply.
+  When deleting the last array entry, mark the preceding comma-bearing
+  line and the deleted entry with `-`, then add the preceding line once
+  without its comma. A context line survives the patch unchanged.
+  Check that the resulting array exactly matches the original minus the
+  broad entry. Do not apply the patch.
   Keep any optional examples outside the diff. Never guess what additional
   access the project needs.
 - **Unbacked.** A finding the docs do not back goes under Not covered,
@@ -85,8 +94,8 @@ entries.
   it should be (`+`). For a deletion, omit the removed line from the
   replacement. Match the original indentation and include enough context
   to locate the change exactly once. When an entry moves into a key that
-  already exists,
-  show that key's current line as `-` too, so the diff leaves no key twice.
+  already exists, show that key's current line as `-` too, so the diff
+  leaves no key twice. Keep fences and diff markers at the left margin.
 - **Secrets.** In findings and diffs, keep a secret's key and write
   `<redacted>` in place of its value only.
 - **Evidence.** Quote the docs line behind each finding as the docs-access
@@ -122,8 +131,9 @@ Scope: <project directory> is <layout>. <parent path discovery result>. Parent f
 - [<page title>](<url>)
 ```
 
-Count suggested fixes as actions. Flag any unreadable config files or
-incomplete discovery in the summary. Copy the supplied layout and parent
+Use one sentence of at most 40 words for the summary, including the
+requested focus. Count suggested fixes as actions. Flag unreadable files
+or incomplete discovery. Copy the supplied layout and parent
 discovery result verbatim. Keep observed paths distinct from the contents
 reviewed. Never infer that no parent files exist. Cite the memory page
 for how parent files can apply. If an audited settings file sets
@@ -136,13 +146,13 @@ Each finding:
 ````
 - **`<file>:<path>`**: what is wrong, in one line.
   Why: the documented rule, cited as [page title](url), `<filename>:<line>` "<the line's words>".
-  Suggested edit:
-  ```diff
-  - "<current line>"
-  + "<suggested line>"
-  ```
+```diff
+-<current line including its indentation>
++<suggested line including its indentation>
+```
 ````
 
-Write "None found." under a category with no findings. Fine is never empty:
+Omit the diff for entries needing no change. Write "None found." under
+a category with no findings. Fine is never empty:
 list what you checked and found valid, with citations, or say that an
 audited file holds nothing to judge.

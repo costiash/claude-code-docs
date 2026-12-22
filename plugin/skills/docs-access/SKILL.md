@@ -16,6 +16,14 @@ different path. Use the manifest URL, including for secondary sources.
 If a source cannot be resolved, omit its link and identify the evidence
 gap rather than guessing a URL.
 
+For multiple pages, resolve their URLs together. Replace the array with
+the filenames you read, using the quoting rule below.
+`jq -r --argjson files '["<filename>","<filename>"]' '.pages[] | select(.filename as $f | $files | index($f)) | [.filename, .url] | @tsv' ~/.claude-code-docs/paths_manifest.json`
+Match rows by filename, regardless of order. A missing row is a gap.
+Combine independent lookups in the same turn. Read each relevant section
+once per agent, keeping the line numbers and conditions for all claims
+it supports. Check each lookup for errors before relying on its output.
+
 ## Quoting
 
 Put every keyword, phrase or path in single quotes, so the shell expands

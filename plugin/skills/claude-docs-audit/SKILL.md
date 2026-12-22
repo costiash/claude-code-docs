@@ -65,6 +65,11 @@ install directory, and do not start the auditor.
 
 ## Step 2: Discover the config files
 
+Only after Step 1 allows the audit and the directory exists, run both discovery
+commands, the git layout check, physical path and Step 3 configuration
+directory lookup in the same turn. Keep their outputs separate. Wait for
+the config list before the tracked-file check.
+
 Run the discovery script on the project directory (the current working
 directory unless the user named another one). In every command, write a
 path in single quotes, so the shell expands nothing in it, and write a `'`
@@ -182,16 +187,17 @@ Example opening: This partial MCP audit recommends two edits, with two invalid e
 
 1. First line: one sentence of at most 40 words with the action count,
    findings per category, focus if supplied and any incomplete coverage.
-   Use the report's counts.
+   Use the report's counts. Reuse its summary without the label when it fits.
 2. Second line: the report's `Scope:` line, word for word.
 3. `## Findings`, with these five headings in this order: `### Invalid`,
    `### Deprecated/superseded`, `### Security`, `### Missing recommended`,
    `### Fine`. Under each, the report's findings in plain words: the
    `file:path` location, what is wrong, why with the report's citation, and
    the suggested diff copied exactly. Write "None found." under an empty
-   heading. Keep the prose to about 600 words; diffs do not count.
+   heading. For a small audit aim for 150 words of prose. Expand as needed
+   to retain the evidence, up to about 600 words plus diffs.
    If a proposed fix for a broad allow rule would also add a grant or
-   remove a narrow rule, withhold that diff and explain the risk. Keep
+   remove or duplicate a narrow rule, withhold that diff and explain the risk. Keep
    the finding. Never substitute an example rule for a permission fix.
 4. `## Not covered by the docs`: the entries the report could not check
    against the docs.
@@ -207,10 +213,16 @@ report stops before one of its parts, say the audit did not finish, so an
 empty category proves nothing.
 
 Before you send the answer, fact-check it: invoke the
-`live-docs:run-fact-checker` skill with the Skill tool, passing your draft
-followed by the report's findings with their quoted docs lines. It returns
+`live-docs:run-fact-checker` skill with the Skill tool. Send every claim
+in its proposed wording, the exact diff for each edit, scope, file locations
+and tracking evidence once. Attach the supporting `filename:line` quotes
+verbatim, keyed to the findings. Reuse the report's concise wording
+instead of sending a second copy of the findings. It returns
 each claim that says more than its docs line, with what to write instead.
-Apply every change it lists, then send the answer. A check reads your answer before the user sees it; if it lists problems,
+Apply every change. Start with the checker's supported `Delivery:` sentence
+alone, without the label. If missing or unsuitable, use rule 1. Put
+`Scope:` immediately on the next line, then `## Findings`. No preamble.
+A check reads your answer before the user sees it. If it lists problems,
 fix only those and write the whole answer again.
 
 The audit is meant never to change the user's files: the auditor has no

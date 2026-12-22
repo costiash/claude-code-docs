@@ -1,6 +1,6 @@
 # Repeat the specialist comparison
 
-[What changed in the answers](../EVALUATION.md) · [Original pilot](pilot.tsv) · [Repeat runs](replay.tsv) · [Exact prompts](prompts.json)
+[What changed in the answers](../EVALUATION.md) · [Original pilot](pilot.tsv) · [Repeat runs](replay.tsv) · [Timing comparison](#specialist-timing-comparison) · [Exact prompts](prompts.json)
 
 There are two ways to check the result. The offline test holds the report
 constant and changes the agent name. The live comparison asks whether a user
@@ -12,7 +12,7 @@ model calls, which can incur charges.
 From the repository root with the [development tools](../CONTRIBUTING.md) and jq installed, run
 
 ```bash
-uv run pytest -o addopts= -q tests/unit/test_{agent_binding,hook_checks,evaluation_trace,pilot_setup,*_outcomes}.py
+uv run pytest -o addopts= -q tests/unit/test_{agent_binding,hook_checks,evaluation_trace,pilot_setup,*_outcomes,*_efficiency}.py
 ```
 
 Check that no tests were skipped. [Binding tests](../tests/unit/test_agent_binding.py)
@@ -274,5 +274,114 @@ for group in ("baseline", "updated"):
     print(group, "report and answer blocks",
           *(sum(int(r[k]) for r in runs) for k in ("report_blocks", "answer_blocks")))
     print(group, "opening alone", sum(r["answer_reasons"] == "opening" for r in runs))
+PY
+```
+
+## Specialist timing comparison
+
+The [timing log](speed.tsv) records a separate comparison on December 22.
+Use the same prompts, pinned history, cache, read-only projects, client,
+model and limits described above. Keep the earlier [repeat runs](replay.tsv)
+separate. Timing varies even when the plugin is unchanged.
+
+| Build | What ran | Git tree of `plugin/` |
+|---|---|---|
+| `inline` | One fresh single-session control per task | Same [control](inline.md) |
+| `baseline` | Three trials per task at [47490bb6](https://github.com/costiash/claude-code-docs/commit/47490bb67d042800bc7e70376c10beab41a4329f) | `1198eb9b29a373b38575c532592a12e297189864` |
+| `intermediate` | Three trials per task with batched reads and shorter reports | `1a44df2d32701b9749730867a4d0c806e23c34af` |
+| `opening` | Three trials per task with the checked opening and additional diff checks | `04bb0a9a3957a8a869eaff2b59043f49c2e9beba` |
+| `final` | Three further trials each for tickets and upgrades | `ce3c79eb8be98ee3883666960e53cb1f48155f74` |
+
+The intermediate and opening builds were local. The first six completed
+answers from the intermediate build all
+triggered an opening rewrite. One audit diff duplicated a permission by
+leaving a line as context and adding it again. We kept those observations
+and repeated all four workflows after revising the handoff. One of those
+upgrade answers omitted a DELETE condition. Ticket commands also took
+longer by median and had corrections for embedded links and escaped
+operators. The last change required individual field mappings, shorter
+source quotes and positive shell tests. Only the migration and scout
+agents and their two calling skills changed.
+
+Use `comparison` to find the three trials after the last change to each
+workflow. The `updated` group includes the audit and research results from
+`opening` and the ticket and upgrade results from `final`. The other six
+`opening` results are marked `superseded`. All 46 runs are in the log.
+
+Reviewers used the [same criteria](#review-answers-without-the-labels).
+They saw lettered answers in batches without build names. Check the
+original task first, then review extra claims. The following observations
+map the [results](../EVALUATION.md#specialist-execution-time) back to the log.
+
+| Task | Baseline labels | Updated labels | What to look for |
+|---|---|---|---|
+| Audit | H, D, E | F, B, G | H had an indentation mismatch. F listed three valid entries after counting two. |
+| Ticket | I, C, G | L, M, K | All updated answers used file redirection. L described print mode as sessionless. K suppressed parser diagnostics. |
+| SDK | A, F, G | J, C, E | J overstated the same-machine restriction despite getting the options and sessions right. |
+| Upgrade | G, H, J | L, M, K | L dismissed a runtime issue without inspecting the runtime. All three revised answers qualified the ID change by operation. |
+
+Every updated upgrade run triggered both a report correction and an
+answer rewrite. Across the 12 updated runs, only two final answers
+used the checker's proposed opening verbatim. Several instructions
+changed together, so the timing data cannot isolate the effect of
+that suggestion. The extra tool denials involved read commands.
+We kept those runs and did not expand their permissions.
+
+The baseline and intermediate runs alternated start order within each task.
+The updated runs started later. Sessions overlapped, and `pair` identifies
+the repetition within a task. Use the per-task medians and the sum of the
+12 client durations per full build. For future repeats, interleave the
+published builds and reverse the starting order on alternate trials.
+
+Run [trace.jq](trace.jq) first and keep its checks for ordered completion
+and observed hooks. For each validated full run, measure each child from the
+`written_at` time of `task_started` to the matching `task_notification`.
+The first is the specialist and the second is the checker. Time spent
+preparing a call or rewriting the answer is outside these intervals.
+`checker_input_bytes` counts UTF-8 bytes of the checker's Skill arguments,
+separately from tool-result bytes. These sizes do not measure billing.
+
+To extract these three columns from one validated full run, use
+
+```bash
+python3 - "$stream" <<'PY'
+import json, sys
+from datetime import datetime
+
+with open(sys.argv[1]) as f:
+    events = [json.loads(line) for line in f]
+def ms(event):
+    stamp = event["written_at"].replace("Z", "+00:00")
+    return round(datetime.fromisoformat(stamp).timestamp() * 1000)
+starts = [e for e in events if e.get("subtype") == "task_started"]
+ends = {e["task_id"]: e for e in events if e.get("subtype") == "task_notification"}
+times = [ms(ends[e["task_id"]]) - ms(e) for e in starts]
+args, = (t["input"]["args"] for e in events if e["type"] == "assistant"
+         for t in e["message"]["content"] if t.get("name") == "Skill"
+         and t["input"].get("skill") == "live-docs:run-fact-checker")
+assert len(times) == 2 and min(times) > 0
+print(*times, len(args.encode("utf-8")), sep="\t")
+PY
+```
+
+To reproduce the timing summary without calling a model, run from the repo root
+
+```bash
+python3 - <<'PY'
+import csv
+from statistics import median
+
+with open("evaluation/speed.tsv") as f:
+    rows = list(csv.DictReader(f, delimiter="\t"))
+for group_name in ("baseline", "intermediate", "updated"):
+    trials = [r for r in rows if r["comparison"] == group_name]
+    for task in ("audit", "unlock", "research", "upgrade"):
+        group = [r for r in trials if r["task"] == task]
+        assert len(group) == 3
+        fields = ("duration_ms", "specialist_ms", "checker_ms")
+        print(group_name, task, *(median(int(r[k]) for r in group) for k in fields))
+    fields = ("duration_ms", "specialist_ms", "checker_ms", "checker_input_bytes",
+              "report_blocks", "answer_blocks", "denials")
+    print(group_name, "totals", *(sum(int(r[k]) for r in trials) for k in fields))
 PY
 ```

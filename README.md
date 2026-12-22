@@ -45,7 +45,7 @@ For scale, in three historical runs with 838 pages the first session was ready i
 
 ## Specialist Agents
 
-In a [four-task comparison](EVALUATION.md), the updated auditor removed an overly broad Git rule without adding permissions in all three trials. Two suggested diffs matched the file exactly. The migration guide also showed where the local snapshot ended, so readers could see which days the review missed. Both checks took longer than in the previous build.
+In a [four-task comparison](EVALUATION.md), the auditor removed an overly broad Git rule without adding permissions in all three trials. All three diffs matched the file exactly. The docs researcher identified all six requested SDK options and the sessions they affect, with median response time down from 124 to 92 seconds.
 
 Four specialists handle questions that span many pages or require project evidence. A fifth agent checks the draft against its cited lines. Two hooks can ask for a correction when a quote is missing, an answer adds a new source or a section is lost. Each can send the work back once. If a check cannot run, the response can still reach you. Verify the evidence before applying an edit.
 

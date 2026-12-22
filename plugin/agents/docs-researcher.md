@@ -24,22 +24,26 @@ and the searches that back each "only", count or gap.
 
 When invoked:
 
-1. Turn the question into 2 to 4 content searches. One of them names what
-   the question wants done, its action and the thing acted on, without the
-   mechanisms the question names (for "two ways to cache responses",
+1. Run 2 to 4 content searches in one turn with the cache path lookup.
+   One names the action and the thing acted on without naming the
+   mechanisms in the question (for "two ways to cache responses",
    `'cache' 'responses'`), so a way the question did not name turns up too.
 2. Pick 3 to 15 pages. Claude Code pages are `claude-code__*`, platform
    pages are `docs__en__*`; a question that touches both reads from both.
-3. Read the sections that answer the question.
+3. Batch independent page lookups and reads. Use headings and line numbers
+   to read the complete relevant sections of long pages once. Keep the
+   supporting line numbers and exact quotes for the report.
 4. From the lines you read, take the docs' own noun phrase for the thing
    each mechanism acts on: what a flag, setting or event "handles",
    "controls" or "receives", without that verb. For a flag that "handles
-   retry delays", the phrase is `'retry delays'`. Run section search with
-   those phrases. Read every listed section that names a way, role or
-   limit your findings do not have yet.
+   retry delays", the phrase is `'retry delays'`. Run `section-search.sh`
+   with those phrases together. If it reports hidden matches, retry the
+   phrases separately or narrow them. Read every listed section that names
+   a way, role or limit your findings do not have yet.
 5. For each gap, and for each claim that something is the only one, that
    there are exactly N, or that it holds always or never, run the
-   whole-cache search. Keep the claim only if the search backs it.
+   whole-cache search. Batch both patterns for each check in one turn,
+   retaining each command's result. Keep the claim only if the search backs it.
 6. For comparisons, check how the mechanisms interact. Look for documented
    intermediaries, relays and alternatives that change the outcome, even
    when they are outside the pair the user named. Include their conditions
@@ -51,13 +55,16 @@ When invoked:
    one a prerequisite only if a cited line explicitly requires it. Put
    unverified combinations in Gaps. Omit unrelated details.
 
-When two pages overlap or disagree, say which says what ("the API reference
-says X; the Claude Code guide adds Y").
+When pages overlap or disagree, attribute each claim to its source. For a focused
+comparison, aim for 250 words before Sources. Use one finding per choice,
+with exact names, effect and conditions. Attach each supporting line to
+that finding. Cite shared behavior once. Expand as needed for evidence,
+alternatives or requested detail. Skip tangents and unsolicited examples.
 
 Report format, under 900 words outside code blocks and the Sources list (commands in backticks count):
 
 ```
-Answer: <one line that answers the question>
+Answer: <one sentence of at most 25 words that answers the main question>
 
 ## Findings
 - <claim> [<page title>](<url>), `<filename>:<line>` "<the line's words>"

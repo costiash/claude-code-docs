@@ -505,13 +505,15 @@ def test_the_transcript_rules_read_a_real_claude_code_transcript(env, tmp_path):
 
 
 class TestFactCheck:
-    def test_checker_handoff_keeps_delivery_advice_out_of_flagged_claims(self, env, tmp_path):
+    def test_checker_handoff_keeps_verified_opening_out_of_flagged_claims(self, env, tmp_path):
         template = (HOOKS.parent / "agents/fact-checker.md").read_text()
         reminder, = re.findall(r"^Delivery: (.+)$", template, re.M)
         assert "one sentence" in reminder and "40 words" in reminder
+        assert reminder.startswith("<")
+        opening = "This audit found one broad permission."
         report = (f'Verdict: 1 claim checked, 1 to change\n\n## Changes\n'
                   f'- "All commands are approved" → remove. {EV2}\n\n'
-                  f'## Checked\n- 0 claims match.\n\nDelivery: {reminder}\n')
+                  f'## Checked\n- 0 claims match.\n\nDelivery: {opening}\n')
         tx = transcript(tmp_path, [], worker="run-fact-checker")
         assert report_check(env, report, tx, agent="live-docs:fact-checker") is None
         assert (state_dir(env) / "factcheck-s1").read_text() == "All commands are approved\n"

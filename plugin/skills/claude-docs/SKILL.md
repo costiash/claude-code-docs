@@ -45,6 +45,10 @@ Activate when the user asks about:
 
 ## Search Strategy
 
+If the question already meets a Delegation trigger below, delegate before
+searching. The researcher runs the searches. Clarify ambiguous product
+requests first.
+
 The search scripts read the manifest + index, so they see **every** page whether or
 not it is cached yet. Prefer them over globbing the cache. Put each search word in
 single quotes, as the commands below do, so the shell expands nothing the user
@@ -114,8 +118,10 @@ Example opening: Use a project setting for a shared default and a local setting 
    with nothing above it. For a question with several parts, cover every
    part in that sentence, or answer the main part and open the body with
    the rest. Never put a second sentence on that line. Put option lists in the body.
-2. Then headings that follow the question's parts. Aim for 600 words at
-   most; bullets and short tables read better than long paragraphs.
+2. Then headings that follow the question's parts. For a focused comparison,
+   reuse the findings in one short table with exact names, effects and
+   conditions. State each fact once. Aim for 150 words plus sources, or
+   up to 600 when the question or its qualifications need more space.
 3. Take every claim from the report's findings, with its citation and the
    conditions it carries (scope, mode, platform, version). Do not widen a
    claim, join two the report keeps apart, or state one the report does not
@@ -137,13 +143,16 @@ Add nothing the report does not state: no fact, example detail, code,
 consequence or advice of your own. Keep each hedge and condition as the
 report words it: "the search found no X" stays that, never "there is no X".
 
-Before you send the answer, fact-check it: invoke the
-`live-docs:run-fact-checker` skill with the Skill tool, passing your draft
-followed by the report's findings with their quoted docs lines. It returns
-each claim that says more than its docs line, with what to write instead.
-Apply every change it lists, then send the answer. Then add the course prompt below. A check reads your answer before the user
-sees it; if it lists problems, fix only those and write the whole answer
-again.
+Before sending, invoke `live-docs:run-fact-checker` with the Skill tool.
+Pass the complete draft followed by its supporting findings. Map each
+claim to the report's `filename:line` and verbatim quotes, retaining all
+conditions and search evidence for gaps and exclusive claims. Reference
+draft rows by name instead of repeating their text. Include each shared
+quote once. Apply every change the checker lists. Start with its supported
+`Delivery:` sentence alone, without the label. If missing or unsuitable,
+use rule 1. Put the first body heading on a new line. Keep the course
+prompt below. If the answer check lists problems,
+fix only those and write the whole answer again.
 
 ## Reading a doc (cache-miss rule)
 

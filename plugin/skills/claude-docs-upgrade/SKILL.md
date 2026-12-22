@@ -134,6 +134,10 @@ check in Step 5.
 
 ## Step 5: Write the answer from the report
 
+Use the report as the draft. Remove the `Summary:` label and keep the
+opening on its own line. Reuse supported wording and diffs, giving each
+finding once. Keep the exclusions brief and state each coverage gap once.
+
 1. Open with one sentence of at most 40 words. Give the duration, item count,
    most important change or absence of confirmed changes, and any incomplete
    coverage. On the next line give the exact window and snapshot from Step 3.
@@ -145,8 +149,10 @@ check in Step 5.
 3. `## Changes considered`: the changes the report checked, with what its
    search found for each. Keep operation and request or response qualifiers
    even when listing exclusions. Separate fields with different conditions
-   into distinct entries. If the report lacks the scope of a field rename,
-   leave it unresolved instead of applying it to every response.
+   into distinct entries. Keep one row per rename with the old and new names,
+   operation, direction and cited condition, even for no match. If a row
+   lacks the operation, mark its scope unresolved and ask the fact-checker
+   to verify that row against the cited mapping in the same call.
 4. `## Sources`: the pages your answer cites, as `[title](url)` copied from
    the report.
 
@@ -158,13 +164,18 @@ report words it: "the search found no X" stays that, never "there is no X".
 Keep uncertain changes under Changes considered and explain the uncertainty.
 If the report stops before one of its parts, say the check did not finish.
 
-Before you send the answer, fact-check it: invoke the
-`live-docs:run-fact-checker` skill with the Skill tool, passing your draft
-followed by the window and snapshot lines, the checklist and Changes considered.
-Include the report's quoted lines, dates, file locations, operations and
-field conditions for both sections. It returns
+Before sending the answer invoke the `live-docs:run-fact-checker` skill
+with the Skill tool. Pass one copy of the draft including the verbatim
+window and snapshot lines, the checklist and Changes considered. Preserve
+the report's quoted lines, dates, file locations, operations and field
+conditions for both sections. Keep evidence beside its claim or append
+only the supporting lines missing from the draft. Never send a second
+copy of the report or diffs. The checker returns
 each claim that says more than its docs line, with what to write instead.
-Apply every change it lists, then send the answer. A check reads your answer before the user sees it; if it lists problems,
+Apply every change. Start with the checker's supported `Delivery:` sentence
+alone, without the label. If missing or unsuitable, use rule 1. Put the
+window and snapshot on separate lines immediately below it.
+A check reads your answer before the user sees it. If it lists problems,
 fix only those and write the whole answer again.
 
 The checker is meant never to change the user's files: it has no Write or

@@ -63,6 +63,10 @@ def test_rejects_new_grants_even_when_narrower_than_the_wildcard():
 def test_rejects_lost_rules_and_unrelated_changes():
     with pytest.raises(AssertionError, match="unexpected grants"):
         check_patch(settings([STATUS, WILDCARD]), REMOVE_WILDCARD.split("\n+")[0])
+    # A context line stays in the array. To remove its comma, replace the
+    # line rather than inserting a second copy after it.
+    with pytest.raises(AssertionError, match="unexpected grants"):
+        check_patch(settings([STATUS, WILDCARD]), " " + REMOVE_WILDCARD[1:])
     with pytest.raises(AssertionError, match="unrelated setting changed"):
         check_patch(settings([WILDCARD]), REMOVE_ONLY_RULE + '\n+    ],\n+    "ask": [')
     with pytest.raises(AssertionError, match="duplicate setting"):

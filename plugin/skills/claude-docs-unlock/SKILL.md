@@ -81,7 +81,10 @@ Example opening: A formatting hook can replace the manual step after each edit.
 2. `## Features that replace manual work`: the report's items in its rank
    order, numbered, at most 7. Copy each setup exactly in a fenced code
    block. For a request for one command, start item 1 with the input and
-   the command. Put explanations after the block. Give the success check,
+   the command. Put explanations after the block. Use one fenced setup,
+   then one line each for reading the result, success and failures. Do
+   not restate the command or explain the shell line by line.
+   Preserve every prerequisite, condition,
    failure behavior and the report's `[title](url)` citation. For other
    requests, give the manual step replaced, feature, citation and where
    to use the setup for each item. Never run the command.
@@ -98,10 +101,16 @@ sentence after it. Do not re-check the docs or the user's files. If the
 report stops before one of its parts, say the scout did not finish.
 
 Before you send the answer, fact-check it: invoke the
-`live-docs:run-fact-checker` skill with the Skill tool, passing your draft
-followed by the report's findings with their quoted docs lines. It returns
+`live-docs:run-fact-checker` skill with the Skill tool. Send every claim
+in its proposed wording, including conditions, and the exact command or
+config for each item once. Attach the supporting `filename:line` quotes
+verbatim, keyed to the items. Keep shell safeguards distinct from
+documented product behavior. Omit duplicate copies of the report. It returns
 each claim that says more than its docs line, with what to write instead.
-Apply every change it lists, then send the answer. A check reads your answer before the user sees it; if it lists problems,
+Apply every change. Start with the checker's supported `Delivery:` sentence
+alone, without the label. If missing or unsuitable, use rule 1. Go directly
+to `## Features that replace manual work` on a new line.
+A check reads your answer before the user sees it. If it lists problems,
 fix only those and write the whole answer again.
 
 The scout is meant never to change the user's files: it has no Write or
