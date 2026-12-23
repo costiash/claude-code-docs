@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-23T06:19:45.795273Z",
+  "generated_at": "2026-12-23T09:18:46.170199Z",
   "pages": [
     {
       "filename": "changelog.md",
@@ -10899,7 +10899,7 @@
         }
       ],
       "terms": {
-        "fix": 7960,
+        "fix": 7961,
         "session": 3567,
         "claude": 3242,
         "now": 2475,
@@ -10950,7 +10950,7 @@
         "say": 509,
         "call": 502
       },
-      "word_count": 279836
+      "word_count": 279846
     },
     {
       "filename": "claude-code__channels.md",
