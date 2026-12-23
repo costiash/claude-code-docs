@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-23T09:18:46.170199Z",
+  "generated_at": "2026-12-23T15:19:24.420340Z",
   "pages": [
     {
       "filename": "changelog.md",
@@ -31036,6 +31036,10 @@
           "level": 4
         },
         {
+          "text": "Color the title bar of a session window",
+          "level": 4
+        },
+        {
           "text": "Fix missing mod colors in the Desktop app",
           "level": 3
         },
@@ -31185,41 +31189,42 @@
         }
       ],
       "terms": {
-        "mod": 156,
+        "mod": 161,
         "code": 126,
-        "claude": 104,
+        "claude": 105,
         "draw": 97,
         "pane": 86,
-        "call": 81,
-        "session": 68,
+        "call": 82,
+        "session": 71,
         "one": 68,
         "hook": 65,
         "tab": 64,
+        "color": 64,
         "row": 56,
-        "color": 55,
         "each": 52,
+        "button": 48,
         "show": 48,
-        "button": 47,
         "terminal": 46,
         "user": 45,
-        "app": 42,
+        "app": 43,
         "text": 41,
+        "start": 41,
         "run": 41,
         "value": 41,
         "prompt": 40,
-        "start": 40,
-        "open": 38,
+        "open": 39,
         "change": 36,
+        "own": 35,
+        "add": 35,
         "backdrop": 34,
-        "own": 33,
-        "add": 33,
-        "write": 32,
+        "write": 33,
         "keep": 31,
+        "desktop": 31,
         "such": 30,
         "key": 30,
         "other": 30,
-        "desktop": 30,
         "theme": 29,
+        "see": 28,
         "doesn": 28,
         "again": 28,
         "message": 28,
@@ -31227,16 +31232,15 @@
         "while": 28,
         "band": 27,
         "field": 27,
-        "see": 27,
+        "example": 27,
         "check": 27,
         "line": 26,
-        "example": 26,
-        "new": 25,
+        "new": 26,
+        "after": 25,
         "focu": 25,
-        "set": 25,
-        "after": 24
+        "set": 25
       },
-      "word_count": 13837
+      "word_count": 13994
     },
     {
       "filename": "claude-code__plugins__mods__overview.md",

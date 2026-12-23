@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-23T09:18:38.953063Z",
+  "generated_at": "2026-12-23T15:19:17.744134Z",
   "sources": [
     "https://platform.claude.com/sitemap.xml",
     "https://code.claude.com/docs/sitemap.xml",
@@ -1852,8 +1852,8 @@
       "md_url": "https://code.claude.com/docs/en/plugins/mods/interface.md",
       "title": "Draw in the interface with a mod",
       "category": "claude_code",
-      "sha256": "c195b1ac3ea965b7cb51d8392557abd2a683b5c20ea737a04c8d4641be1d7c80",
-      "lastmod": "2026-12-18T20:59:54.573Z",
+      "sha256": "33c91b4cd71914f969c2be3b40880ccded707deb2766edc7996eb85e6ebe1f79",
+      "lastmod": "2026-12-23T13:17:24.279Z",
       "fetch_status": "ok"
     },
     {
