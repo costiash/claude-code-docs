@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-23T15:19:24.420340Z",
+  "generated_at": "2026-12-23T18:20:11.438932Z",
   "pages": [
     {
       "filename": "changelog.md",
@@ -10532,8 +10532,8 @@
         "claude": 72,
         "classifier": 53,
         "rul": 42,
-        "block": 40,
-        "action": 38,
+        "block": 39,
+        "action": 37,
         "code": 36,
         "add": 35,
         "mode": 34,
@@ -10544,20 +10544,19 @@
         "rule": 25,
         "run": 24,
         "entri": 24,
-        "allow": 22,
         "setting": 22,
         "session": 22,
+        "allow": 21,
         "trust": 20,
         "list": 18,
         "before": 15,
         "such": 15,
         "entry": 15,
-        "tab": 15,
         "row": 15,
         "name": 14,
+        "tab": 14,
         "organization": 13,
         "call": 13,
-        "see": 13,
         "each": 13,
         "environment": 12,
         "user": 12,
@@ -10567,9 +10566,8 @@
         "match": 12,
         "bucket": 11,
         "permission": 11,
-        "prompt": 11,
         "internal": 11,
-        "don": 11,
+        "see": 11,
         "retry": 11,
         "repo": 10,
         "next": 10,
@@ -10578,9 +10576,11 @@
         "project": 10,
         "host": 10,
         "domain": 9,
-        "without": 9
+        "without": 9,
+        "cloud": 9,
+        "only": 9
       },
-      "word_count": 4872
+      "word_count": 4844
     },
     {
       "filename": "claude-code__best-practices.md",
@@ -13566,8 +13566,8 @@
         "add": 40,
         "repositori": 38,
         "own": 34,
+        "move": 33,
         "message": 33,
-        "move": 32,
         "organization": 31,
         "plan": 28,
         "request": 28,
@@ -13588,7 +13588,7 @@
         "set": 22,
         "context": 22
       },
-      "word_count": 10604
+      "word_count": 10606
     },
     {
       "filename": "claude-code__claude-security.md",
@@ -13969,9 +13969,9 @@
         }
       ],
       "terms": {
-        "session": 112,
-        "claude": 109,
-        "code": 80,
+        "session": 113,
+        "claude": 111,
+        "code": 81,
         "prompt": 53,
         "flag": 46,
         "requir": 44,
@@ -13987,9 +13987,9 @@
         "only": 25,
         "print": 24,
         "command": 23,
+        "server": 23,
         "background": 23,
         "agent": 22,
-        "server": 22,
         "interactive": 19,
         "set": 19,
         "mcp": 19,
@@ -13999,15 +13999,15 @@
         "text": 17,
         "name": 16,
         "subagent": 16,
+        "still": 15,
         "without": 15,
+        "turn": 15,
         "model": 15,
         "instead": 14,
         "directory": 14,
         "setting": 14,
         "output": 14,
         "one": 14,
-        "still": 14,
-        "turn": 14,
         "permission": 14,
         "before": 13,
         "includ": 13,
@@ -14018,9 +14018,9 @@
         "terminal": 12,
         "runn": 12,
         "every": 12,
-        "accept": 11
+        "load": 12
       },
-      "word_count": 6295
+      "word_count": 6318
     },
     {
       "filename": "claude-code__cloud-environments.md",
@@ -20587,10 +20587,10 @@
         "setup": 20,
         "permission": 20,
         "install": 19,
-        "token": 19,
         "set": 18,
+        "token": 18,
+        "key": 18,
         "write": 18,
-        "key": 17,
         "trigger": 17,
         "comment": 16,
         "input": 16,
@@ -20606,21 +20606,21 @@
         "before": 10,
         "mention": 10,
         "add": 10,
-        "oauth": 10,
         "agent": 9,
+        "one": 9,
         "acces": 9,
+        "such": 9,
         "example": 9,
         "provider": 9,
+        "oauth": 9,
         "check": 9,
         "issu": 8,
         "chang": 8,
         "also": 8,
         "fil": 8,
-        "without": 8,
-        "one": 8,
-        "create": 8
+        "without": 8
       },
-      "word_count": 4065
+      "word_count": 4076
     },
     {
       "filename": "claude-code__github-actions-cloud-providers.md",
@@ -21827,24 +21827,24 @@
         }
       ],
       "terms": {
-        "claude": 107,
-        "run": 82,
-        "code": 77,
+        "claude": 109,
+        "run": 79,
+        "code": 78,
         "command": 44,
         "session": 34,
-        "start": 32,
-        "prompt": 31,
-        "wait": 30,
+        "start": 31,
+        "prompt": 30,
+        "wait": 28,
         "tool": 27,
-        "example": 26,
+        "example": 27,
+        "background": 27,
         "mode": 25,
         "skill": 25,
-        "background": 25,
+        "work": 25,
         "agent": 24,
+        "turn": 22,
         "field": 22,
-        "work": 21,
         "call": 21,
-        "turn": 21,
         "server": 20,
         "such": 19,
         "subagent": 19,
@@ -21858,27 +21858,27 @@
         "hook": 17,
         "permission": 17,
         "later": 17,
-        "without": 16,
         "only": 16,
         "pas": 15,
         "message": 15,
         "flag": 15,
         "conversation": 15,
-        "still": 15,
+        "without": 15,
         "script": 14,
         "output": 14,
         "exit": 14,
         "load": 14,
         "instead": 13,
         "auto": 13,
-        "one": 13,
+        "still": 13,
+        "while": 13,
         "list": 13,
+        "cap": 13,
         "follow": 13,
         "messag": 13,
-        "fork": 13,
-        "result": 12
+        "fork": 13
       },
-      "word_count": 5594
+      "word_count": 5609
     },
     {
       "filename": "claude-code__hipaa-setup.md",
@@ -24526,7 +24526,7 @@
         "still": 14,
         "path": 14
       },
-      "word_count": 6277
+      "word_count": 6278
     },
     {
       "filename": "claude-code__managed-settings.md",
@@ -34252,8 +34252,8 @@
       ],
       "terms": {
         "session": 245,
-        "claude": 214,
-        "code": 167,
+        "claude": 215,
+        "code": 168,
         "remote": 144,
         "control": 136,
         "run": 92,
@@ -34261,8 +34261,8 @@
         "server": 65,
         "connect": 55,
         "device": 49,
-        "app": 49,
         "set": 49,
+        "app": 47,
         "terminal": 43,
         "organization": 41,
         "sign": 38,
@@ -34284,11 +34284,11 @@
         "trust": 27,
         "mode": 27,
         "browser": 26,
-        "mobile": 26,
         "instead": 25,
-        "only": 25,
+        "mobile": 25,
         "keep": 24,
         "cloud": 24,
+        "only": 24,
         "again": 24,
         "default": 24,
         "member": 24,
@@ -34302,7 +34302,7 @@
         "desktop": 21,
         "auto": 21
       },
-      "word_count": 9745
+      "word_count": 9740
     },
     {
       "filename": "claude-code__routines.md",
@@ -34461,6 +34461,7 @@
         "start": 34,
         "click": 33,
         "cloud": 32,
+        "prompt": 32,
         "token": 32,
         "repository": 32,
         "see": 32,
@@ -34469,7 +34470,6 @@
         "dialog": 32,
         "edit": 32,
         "create": 31,
-        "prompt": 31,
         "page": 29,
         "new": 28,
         "code": 27,
@@ -34487,16 +34487,16 @@
         "usage": 19,
         "ask": 18,
         "next": 18,
-        "such": 17,
         "web": 17,
         "instead": 16,
         "change": 16,
         "setting": 16,
+        "such": 16,
+        "example": 16,
         "chang": 16,
-        "account": 16,
-        "branch": 16
+        "account": 16
       },
-      "word_count": 7355
+      "word_count": 7352
     },
     {
       "filename": "claude-code__sandbox-admin-config.md",
