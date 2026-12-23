@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-23T00:23:38.798534Z",
+  "generated_at": "2026-12-23T03:18:21.727870Z",
   "pages": [
     {
       "filename": "changelog.md",
@@ -12,6 +12,10 @@
         {
           "text": "Changelog",
           "level": 1
+        },
+        {
+          "text": "2.1.357",
+          "level": 2
         },
         {
           "text": "2.1.356",
@@ -1887,7 +1891,7 @@
         }
       ],
       "terms": {
-        "fix": 7753,
+        "fix": 7754,
         "session": 3567,
         "claude": 3238,
         "now": 2476,
@@ -1938,7 +1942,7 @@
         "say": 509,
         "call": 502
       },
-      "word_count": 277510
+      "word_count": 277518
     },
     {
       "filename": "claude-code__accessibility.md",
@@ -10895,7 +10899,7 @@
         }
       ],
       "terms": {
-        "fix": 7959,
+        "fix": 7960,
         "session": 3567,
         "claude": 3242,
         "now": 2475,
@@ -10946,7 +10950,7 @@
         "say": 509,
         "call": 502
       },
-      "word_count": 279826
+      "word_count": 279836
     },
     {
       "filename": "claude-code__channels.md",
@@ -53278,37 +53282,38 @@
         }
       ],
       "terms": {
-        "tool": 65,
-        "claude": 47,
+        "tool": 64,
+        "claude": 43,
         "schema": 22,
         "strict": 21,
-        "call": 19,
-        "model": 15,
+        "call": 17,
         "json": 12,
+        "model": 12,
+        "response": 11,
         "title": 10,
         "step": 10,
         "request": 10,
         "output": 9,
-        "response": 9,
-        "match": 9,
-        "agent": 8,
         "stable": 8,
+        "stop": 8,
         "block": 8,
         "card": 8,
         "platform": 7,
+        "agent": 7,
         "input": 7,
         "prompt": 7,
         "cach": 7,
         "opu": 7,
         "api": 7,
         "see": 7,
-        "stop": 7,
+        "match": 7,
         "bedrock": 6,
         "google": 6,
         "definition": 6,
         "parameter": 6,
-        "might": 6,
+        "doesn": 6,
         "codegroup": 6,
+        "end": 6,
         "phi": 6,
         "http": 5,
         "com": 5,
@@ -53316,20 +53321,19 @@
         "cover": 5,
         "only": 5,
         "validat": 5,
-        "doesn": 5,
+        "might": 5,
         "run": 5,
-        "end": 5,
         "data": 5,
         "last": 4,
+        "also": 4,
         "same": 4,
         "mytho": 4,
         "sonnet": 4,
         "amazon": 4,
         "cloud": 4,
-        "manag": 4,
-        "follow": 4
+        "manag": 4
       },
-      "word_count": 4454
+      "word_count": 4426
     },
     {
       "filename": "docs__en__agents-and-tools__tool-use__text-editor-tool.md",
@@ -53665,7 +53669,7 @@
           "level": 2
         },
         {
-          "text": "When output never matches its schema",
+          "text": "When output doesn\u2019t match its schema",
           "level": 3
         },
         {
@@ -53721,7 +53725,7 @@
         "tool": 154,
         "tab": 109,
         "runner": 84,
-        "claude": 58,
+        "claude": 57,
         "title": 53,
         "message": 48,
         "call": 44,
@@ -53747,10 +53751,11 @@
         "state": 14,
         "python": 14,
         "schema": 14,
-        "model": 13,
         "instead": 13,
         "json": 13,
+        "doesn": 13,
         "history": 13,
+        "model": 12,
         "define": 12,
         "block": 12,
         "function": 12,
@@ -53758,7 +53763,6 @@
         "messag": 12,
         "ruby": 11,
         "inside": 11,
-        "doesn": 11,
         "next": 11,
         "type": 10,
         "manag": 10,
@@ -53769,7 +53773,7 @@
         "content": 9,
         "input": 9
       },
-      "word_count": 7797
+      "word_count": 7791
     },
     {
       "filename": "docs__en__agents-and-tools__tool-use__tool-search-tool.md",
@@ -54139,7 +54143,7 @@
         "handle": 3,
         "wait": 3
       },
-      "word_count": 1235
+      "word_count": 1227
     },
     {
       "filename": "docs__en__agents-and-tools__tool-use__web-fetch-tool.md",
@@ -153062,18 +153066,18 @@
       "terms": {
         "error": 122,
         "request": 57,
-        "claude": 53,
         "see": 53,
+        "claude": 52,
         "api": 49,
         "stream": 42,
         "code": 39,
-        "model": 38,
+        "response": 37,
+        "model": 37,
         "every": 37,
-        "response": 36,
         "think": 36,
         "sdk": 33,
         "catch": 31,
-        "return": 30,
+        "return": 29,
         "such": 28,
         "handle": 26,
         "also": 24,
@@ -153084,8 +153088,8 @@
         "support": 20,
         "clas": 20,
         "one": 19,
+        "statu": 18,
         "tab": 18,
-        "statu": 17,
         "check": 17,
         "event": 17,
         "client": 17,
@@ -153101,17 +153105,17 @@
         "row": 13,
         "title": 12,
         "reach": 12,
-        "later": 12,
         "example": 12,
         "fail": 12,
         "mid": 12,
         "anthropic": 11,
+        "later": 11,
         "messag": 11,
         "tool": 11,
         "other": 10,
         "organization": 10
       },
-      "word_count": 6283
+      "word_count": 6281
     },
     {
       "filename": "docs__en__api__files.md",
@@ -183413,14 +183417,14 @@
       "terms": {
         "batch": 163,
         "request": 90,
-        "claude": 65,
+        "claude": 64,
         "api": 54,
         "mtok": 50,
         "result": 46,
         "process": 44,
         "message": 44,
         "messag": 22,
-        "model": 20,
+        "model": 19,
         "opu": 18,
         "accordion": 18,
         "limit": 17,
@@ -183445,9 +183449,9 @@
         "cache": 10,
         "tool": 10,
         "server": 10,
-        "output": 10,
         "because": 9,
         "search": 9,
+        "output": 9,
         "token": 9,
         "cost": 8,
         "statu": 8,
@@ -183462,7 +183466,7 @@
         "provid": 7,
         "example": 7
       },
-      "word_count": 7767
+      "word_count": 7756
     },
     {
       "filename": "docs__en__build-with-claude__cache-diagnostics.md",
@@ -185581,7 +185585,7 @@
         }
       ],
       "terms": {
-        "claude": 214,
+        "claude": 213,
         "block": 87,
         "compaction": 73,
         "opu": 66,
@@ -185591,8 +185595,8 @@
         "sonnet": 46,
         "messag": 39,
         "call": 35,
-        "model": 32,
         "thread": 32,
+        "model": 31,
         "fable": 31,
         "beta": 28,
         "conversation": 27,
@@ -185632,7 +185636,7 @@
         "new": 12,
         "compact": 11
       },
-      "word_count": 14308
+      "word_count": 14302
     },
     {
       "filename": "docs__en__build-with-claude__context-editing.md",
@@ -187683,7 +187687,7 @@
       "terms": {
         "tool": 72,
         "response": 35,
-        "claude": 28,
+        "claude": 26,
         "call": 24,
         "result": 23,
         "stop": 21,
@@ -187700,11 +187704,10 @@
         "field": 9,
         "run": 9,
         "after": 9,
-        "empty": 9,
         "send": 8,
         "one": 8,
+        "empty": 8,
         "api": 7,
-        "model": 7,
         "end": 7,
         "add": 7,
         "retry": 6,
@@ -187720,7 +187723,7 @@
         "pause": 6,
         "every": 5,
         "continue": 5,
-        "schema": 5,
+        "model": 5,
         "async": 5,
         "limit": 5,
         "resumable": 5,
@@ -187730,9 +187733,10 @@
         "code": 5,
         "same": 5,
         "title": 4,
+        "schema": 4,
         "runn": 4
       },
-      "word_count": 14074
+      "word_count": 14040
     },
     {
       "filename": "docs__en__build-with-claude__message-threads.md",
@@ -187786,7 +187790,7 @@
           "level": 3
         },
         {
-          "text": "After output that never matches",
+          "text": "After output that doesn\u2019t match",
           "level": 3
         },
         {
@@ -187859,13 +187863,13 @@
         "response": 62,
         "api": 57,
         "new": 53,
-        "claude": 51,
         "helper": 48,
+        "claude": 47,
         "create": 47,
         "continue": 42,
         "error": 42,
-        "model": 41,
         "message": 39,
+        "model": 37,
         "after": 33,
         "messag": 31,
         "block": 31,
@@ -187885,10 +187889,10 @@
         "tool": 20,
         "without": 20,
         "only": 19,
-        "later": 19,
         "sdk": 19,
         "breakpoint": 19,
         "stream": 19,
+        "doesn": 18,
         "csharp": 18,
         "php": 17,
         "token": 16,
@@ -187898,11 +187902,11 @@
         "earlier": 16,
         "java": 16,
         "first": 15,
+        "later": 15,
         "next": 15,
-        "might": 15,
-        "add": 14
+        "might": 15
       },
-      "word_count": 7950
+      "word_count": 7924
     },
     {
       "filename": "docs__en__build-with-claude__mid-conversation-effort-example.md",
@@ -194146,11 +194150,11 @@
       ],
       "terms": {
         "stream": 54,
-        "claude": 54,
+        "claude": 53,
         "event": 50,
         "block": 24,
-        "model": 21,
         "request": 21,
+        "model": 20,
         "tool": 19,
         "think": 19,
         "sdk": 17,
@@ -194196,7 +194200,7 @@
         "call": 5,
         "contain": 5
       },
-      "word_count": 5491
+      "word_count": 5487
     },
     {
       "filename": "docs__en__build-with-claude__structured-outputs.md",
@@ -194251,58 +194255,58 @@
         }
       ],
       "terms": {
-        "claude": 70,
-        "schema": 59,
-        "output": 57,
+        "claude": 67,
+        "output": 55,
+        "schema": 54,
         "structur": 38,
-        "json": 35,
-        "model": 22,
+        "json": 34,
+        "tool": 22,
         "tab": 22,
         "title": 20,
-        "tool": 19,
+        "model": 19,
+        "api": 18,
         "card": 18,
-        "api": 17,
         "sdk": 17,
         "response": 16,
         "platform": 12,
         "com": 11,
-        "field": 11,
+        "return": 11,
+        "see": 11,
         "http": 10,
         "doc": 10,
-        "respons": 10,
         "prompt": 10,
-        "return": 10,
-        "see": 10,
         "build": 9,
+        "respons": 9,
         "stable": 9,
+        "strict": 9,
+        "field": 9,
         "data": 9,
         "content": 9,
-        "type": 9,
         "token": 9,
         "transform": 9,
         "example": 9,
         "icon": 9,
         "href": 9,
-        "strict": 8,
-        "pars": 8,
-        "typ": 8,
+        "type": 8,
         "send": 8,
         "previou": 8,
         "cach": 7,
         "opu": 7,
+        "pars": 7,
         "text": 7,
+        "typ": 7,
         "request": 7,
+        "block": 7,
         "pas": 7,
         "use": 6,
         "bedrock": 6,
         "google": 6,
-        "error": 6,
-        "later": 6,
-        "match": 6,
+        "code": 6,
         "helper": 6,
-        "key": 6
+        "key": 6,
+        "clas": 6
       },
-      "word_count": 2891
+      "word_count": 2878
     },
     {
       "filename": "docs__en__build-with-claude__structured-outputs__classify-content.md",
@@ -194622,33 +194626,34 @@
       ],
       "terms": {
         "claude": 44,
-        "schema": 30,
+        "schema": 31,
         "output": 29,
         "model": 20,
         "json": 17,
-        "stop": 13,
+        "stop": 16,
         "tool": 13,
+        "request": 10,
+        "structur": 9,
         "later": 9,
         "google": 9,
-        "request": 9,
+        "doesn": 9,
         "match": 9,
         "call": 9,
-        "structur": 8,
         "stable": 8,
         "response": 8,
+        "error": 8,
         "property": 8,
         "strict": 7,
         "opu": 7,
-        "might": 7,
         "return": 7,
-        "error": 7,
         "stream": 6,
+        "early": 6,
         "api": 6,
         "bedrock": 6,
         "manag": 6,
-        "doesn": 6,
+        "reason": 6,
+        "might": 6,
         "one": 6,
-        "early": 5,
         "only": 5,
         "mytho": 5,
         "amazon": 5,
@@ -194669,15 +194674,14 @@
         "fable": 4,
         "sonnet": 4,
         "earlier": 4,
-        "never": 4,
-        "make": 4
+        "see": 4
       },
-      "word_count": 1248
+      "word_count": 1280
     },
     {
       "filename": "docs__en__build-with-claude__structured-outputs__output-that-never-matches.md",
       "id": "docs/en/build-with-claude/structured-outputs/output-that-never-matches",
-      "title": "Output that never matches",
+      "title": "Unmatched output",
       "category": "core_documentation",
       "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs/output-that-never-matches",
       "headings": [
@@ -194703,37 +194707,36 @@
         }
       ],
       "terms": {
-        "claude": 35,
-        "output": 15,
+        "claude": 33,
+        "output": 16,
         "schema": 13,
+        "stop": 11,
+        "reason": 11,
         "tool": 10,
-        "stop": 9,
-        "reason": 9,
+        "doesn": 9,
         "stream": 9,
         "call": 9,
         "match": 8,
+        "structur": 8,
         "stable": 8,
-        "model": 8,
         "json": 8,
         "error": 8,
         "request": 8,
+        "model": 7,
         "opu": 7,
-        "structur": 6,
-        "doesn": 6,
         "run": 6,
         "sdk": 6,
         "platform": 5,
         "strict": 5,
-        "later": 5,
+        "response": 5,
         "send": 5,
-        "never": 4,
         "test": 4,
+        "cover": 4,
         "only": 4,
         "mytho": 4,
         "sonnet": 4,
         "bedrock": 4,
         "result": 4,
-        "response": 4,
         "short": 4,
         "stay": 4,
         "follow": 4,
@@ -194743,6 +194746,7 @@
         "shell": 4,
         "codegroupitem": 4,
         "helper": 4,
+        "later": 4,
         "card": 4,
         "title": 3,
         "handl": 3,
@@ -194751,10 +194755,10 @@
         "doc": 3,
         "build": 3,
         "recover": 3,
-        "cover": 3,
-        "prompt": 3
+        "prompt": 3,
+        "same": 3
       },
-      "word_count": 1540
+      "word_count": 1567
     },
     {
       "filename": "docs__en__build-with-claude__structured-outputs__raw-json-schema.md",
@@ -195095,38 +195099,38 @@
         }
       ],
       "terms": {
-        "claude": 44,
-        "schema": 25,
-        "output": 23,
-        "structur": 16,
-        "model": 14,
+        "claude": 43,
+        "schema": 24,
+        "output": 22,
+        "structur": 15,
+        "model": 13,
         "tool": 10,
         "stable": 8,
-        "later": 8,
-        "only": 7,
         "json": 7,
         "opu": 7,
+        "later": 7,
         "request": 7,
         "match": 6,
         "error": 6,
+        "only": 6,
         "strict": 6,
-        "reason": 6,
         "might": 6,
         "valu": 5,
-        "stop": 5,
+        "reason": 5,
         "limit": 5,
         "response": 5,
         "see": 5,
-        "return": 5,
         "parameter": 5,
         "platform": 4,
         "com": 4,
         "don": 4,
         "mytho": 4,
         "sonnet": 4,
+        "stop": 4,
         "value": 4,
         "think": 4,
         "step": 4,
+        "return": 4,
         "enum": 4,
         "capitalization": 4,
         "object": 4,
@@ -195146,7 +195150,7 @@
         "refusal": 3,
         "rul": 3
       },
-      "word_count": 853
+      "word_count": 835
     },
     {
       "filename": "docs__en__build-with-claude__task-budgets.md",
@@ -199076,13 +199080,13 @@
       ],
       "terms": {
         "support": 64,
-        "claude": 58,
+        "claude": 57,
         "fully": 44,
         "field": 35,
         "api": 31,
         "ignor": 29,
-        "model": 23,
         "openai": 22,
+        "model": 22,
         "return": 20,
         "error": 20,
         "tab": 20,
@@ -199112,7 +199116,6 @@
         "follow": 6,
         "key": 6,
         "output": 6,
-        "later": 6,
         "hoist": 6,
         "conversation": 6,
         "info": 6,
@@ -199124,9 +199127,10 @@
         "any": 5,
         "instead": 5,
         "using": 5,
-        "function": 5
+        "function": 5,
+        "tool": 5
       },
-      "word_count": 2745
+      "word_count": 2740
     },
     {
       "filename": "docs__en__cli-sdks-libraries__middleware.md",
@@ -226068,7 +226072,7 @@
         "hold": 9,
         "check": 9
       },
-      "word_count": 4133
+      "word_count": 4138
     },
     {
       "filename": "docs__en__managed-agents__self-hosted__call-the-api.md",
@@ -227458,7 +227462,7 @@
         "namespace": 12,
         "own": 12
       },
-      "word_count": 6057
+      "word_count": 6067
     },
     {
       "filename": "docs__en__managed-agents__self-hosted__kubernetes__runc.md",
@@ -227895,19 +227899,19 @@
       "terms": {
         "tab": 60,
         "database": 42,
-        "backup": 40,
+        "backup": 41,
         "run": 35,
         "server": 28,
         "title": 22,
         "start": 20,
+        "command": 20,
         "compose": 20,
-        "command": 19,
         "fil": 18,
         "restore": 16,
         "key": 16,
         "old": 15,
-        "load": 14,
         "agent": 13,
+        "load": 13,
         "second": 13,
         "kubernet": 12,
         "release": 11,
@@ -227934,6 +227938,7 @@
         "terminal": 8,
         "each": 8,
         "client": 7,
+        "later": 7,
         "archive": 7,
         "one": 7,
         "connection": 7,
@@ -227941,10 +227946,9 @@
         "name": 7,
         "environment": 7,
         "self": 6,
-        "host": 6,
-        "need": 6
+        "host": 6
       },
-      "word_count": 3045
+      "word_count": 3055
     },
     {
       "filename": "docs__en__managed-agents__self-hosted__risk-detection.md",
@@ -229128,7 +229132,7 @@
         "might": 11,
         "only": 11
       },
-      "word_count": 4316
+      "word_count": 4321
     },
     {
       "filename": "docs__en__managed-agents__self-hosted__upgrade__special-cases.md",
@@ -232536,7 +232540,7 @@
           "level": 3
         },
         {
-          "text": "Structured outputs can stop without matching your schema",
+          "text": "Structured outputs have a new stop reason",
           "level": 3
         },
         {
@@ -232611,14 +232615,14 @@
         "think": 54,
         "request": 48,
         "block": 45,
+        "return": 41,
         "chang": 41,
-        "return": 40,
         "csharp": 39,
         "error": 38,
         "check": 34,
         "token": 34,
         "beta": 30,
-        "output": 28,
+        "output": 29,
         "send": 28,
         "prompt": 28,
         "codegroup": 26,
@@ -232639,20 +232643,20 @@
         "codegroupitem": 18,
         "make": 18,
         "remove": 18,
-        "schema": 18,
         "code": 17,
         "turn": 17,
         "default": 17,
         "one": 17,
+        "schema": 17,
         "read": 16,
-        "fail": 16,
         "conversation": 16,
         "each": 15,
         "change": 15,
         "only": 15,
-        "current": 15
+        "current": 15,
+        "retention": 15
       },
-      "word_count": 12155
+      "word_count": 12160
     },
     {
       "filename": "docs__en__models__opus-5-6__overview.md",
@@ -232776,7 +232780,7 @@
           "level": 3
         },
         {
-          "text": "Structured outputs can stop without matching your schema",
+          "text": "Structured outputs have a new stop reason",
           "level": 3
         },
         {
@@ -232828,7 +232832,7 @@
         "claude": 80,
         "opu": 70,
         "model": 23,
-        "return": 19,
+        "return": 20,
         "error": 18,
         "request": 18,
         "tool": 16,
@@ -232841,20 +232845,19 @@
         "prompt": 10,
         "output": 9,
         "might": 9,
+        "new": 8,
         "platform": 8,
+        "reason": 8,
         "server": 8,
         "such": 8,
         "turn": 7,
-        "schema": 7,
         "research": 7,
-        "new": 6,
         "chang": 6,
         "break": 6,
         "some": 6,
         "need": 6,
         "before": 6,
         "conversation": 6,
-        "reason": 6,
         "beta": 6,
         "category": 6,
         "card": 6,
@@ -232865,18 +232868,19 @@
         "requir": 5,
         "organization": 5,
         "edit": 5,
+        "schema": 5,
         "switch": 5,
         "send": 5,
         "system": 5,
-        "response": 5,
         "limit": 5,
         "summary": 5,
         "read": 5,
         "writ": 5,
         "also": 5,
-        "spe": 5
+        "spe": 5,
+        "fallback": 5
       },
-      "word_count": 1790
+      "word_count": 1788
     },
     {
       "filename": "docs__en__models__opus-5__overview.md",
@@ -233310,7 +233314,7 @@
           "level": 3
         },
         {
-          "text": "Structured outputs can stop without matching your schema",
+          "text": "Structured outputs have a new stop reason",
           "level": 3
         },
         {
@@ -233384,12 +233388,12 @@
         "think": 62,
         "tool": 62,
         "request": 43,
+        "return": 38,
         "error": 37,
-        "return": 36,
         "block": 32,
         "chang": 30,
         "token": 29,
-        "output": 25,
+        "output": 26,
         "prompt": 24,
         "code": 23,
         "earlier": 22,
@@ -233400,9 +233404,9 @@
         "default": 18,
         "send": 18,
         "limit": 18,
-        "schema": 18,
         "api": 17,
         "need": 17,
+        "schema": 17,
         "effort": 16,
         "also": 16,
         "before": 16,
@@ -233412,7 +233416,6 @@
         "turn": 15,
         "only": 15,
         "make": 15,
-        "response": 15,
         "level": 15,
         "beta": 15,
         "remove": 15,
@@ -233420,13 +233423,14 @@
         "update": 14,
         "java": 14,
         "php": 14,
+        "reason": 14,
         "fallback": 14,
         "edit": 13,
         "one": 13,
         "call": 13,
         "set": 13
       },
-      "word_count": 8790
+      "word_count": 8787
     },
     {
       "filename": "docs__en__models__sonnet-5-6__overview.md",
@@ -233554,7 +233558,7 @@
           "level": 3
         },
         {
-          "text": "Structured outputs can stop without matching your schema",
+          "text": "Structured outputs have a new stop reason",
           "level": 3
         },
         {
@@ -233603,7 +233607,7 @@
         "sonnet": 59,
         "model": 20,
         "think": 20,
-        "return": 17,
+        "return": 18,
         "error": 16,
         "tool": 14,
         "block": 11,
@@ -233613,22 +233617,22 @@
         "api": 9,
         "refusal": 8,
         "default": 8,
+        "reason": 8,
         "prompt": 8,
         "platform": 7,
         "chang": 7,
         "break": 7,
-        "schema": 7,
         "advisor": 7,
         "code": 6,
         "server": 6,
-        "reason": 6,
         "card": 6,
+        "new": 5,
         "spe": 5,
         "turn": 5,
+        "schema": 5,
         "accept": 5,
         "some": 5,
         "send": 5,
-        "response": 5,
         "system": 5,
         "beta": 5,
         "limit": 5,
@@ -233650,7 +233654,7 @@
         "keyword": 4,
         "mcp": 4
       },
-      "word_count": 1497
+      "word_count": 1495
     },
     {
       "filename": "docs__en__models__sonnet-5__overview.md",
