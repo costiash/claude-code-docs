@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-23T21:19:53.193748Z",
+  "generated_at": "2026-12-24T06:21:41.459206Z",
   "pages": [
     {
       "filename": "changelog.md",
@@ -12,6 +12,10 @@
         {
           "text": "Changelog",
           "level": 1
+        },
+        {
+          "text": "2.1.358",
+          "level": 2
         },
         {
           "text": "2.1.357",
@@ -1899,16 +1903,16 @@
         "code": 1563,
         "add": 1526,
         "chang": 1499,
-        "improv": 1340,
+        "improv": 1341,
         "command": 1291,
         "tool": 1241,
         "prompt": 1223,
         "show": 1185,
         "being": 1184,
-        "mode": 1181,
+        "mode": 1182,
         "vscode": 1153,
         "fail": 1045,
-        "instead": 1039,
+        "instead": 1040,
         "agent": 990,
         "model": 920,
         "plugin": 896,
@@ -1930,19 +1934,19 @@
         "read": 667,
         "message": 663,
         "run": 660,
-        "window": 652,
+        "window": 653,
         "permission": 649,
         "runn": 628,
         "remote": 581,
         "only": 572,
-        "auto": 570,
+        "auto": 571,
         "text": 545,
         "request": 533,
         "fil": 528,
         "say": 509,
         "call": 502
       },
-      "word_count": 277518
+      "word_count": 277550
     },
     {
       "filename": "claude-code__accessibility.md",
@@ -17208,10 +17212,10 @@
       ],
       "terms": {
         "simulator": 128,
-        "claude": 110,
-        "app": 70,
+        "claude": 112,
+        "app": 71,
         "pane": 67,
-        "device": 59,
+        "device": 60,
         "desktop": 34,
         "xcode": 34,
         "open": 29,
@@ -17219,8 +17223,8 @@
         "apple": 25,
         "click": 25,
         "ios": 24,
+        "screen": 24,
         "one": 24,
-        "screen": 23,
         "setting": 22,
         "sandbox": 22,
         "session": 21,
@@ -17251,14 +17255,14 @@
         "control": 11,
         "devic": 11,
         "duo": 11,
+        "acces": 11,
         "add": 11,
         "pro": 10,
         "organization": 10,
         "use": 10,
-        "example": 10,
-        "acces": 10
+        "example": 10
       },
-      "word_count": 4018
+      "word_count": 4046
     },
     {
       "filename": "claude-code__desktop-linux.md",

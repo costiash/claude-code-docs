@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-23T21:19:48.127826Z",
+  "generated_at": "2026-12-24T06:21:36.384860Z",
   "sources": [
     "https://platform.claude.com/sitemap.xml",
     "https://code.claude.com/docs/sitemap.xml",
@@ -15,7 +15,7 @@
       "md_url": "https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md",
       "title": "Claude Code Changelog",
       "category": "release_notes",
-      "sha256": "42c122125635d124107e4c6e8997e8edaafacf3b71f8e2ba66f050775dfd4d75",
+      "sha256": "41c273f528b08b5d5528e87f5e6d8d93bfc62d5b9a9746b506e28a756debc294",
       "lastmod": null,
       "fetch_status": "ok"
     },
@@ -1049,8 +1049,8 @@
       "md_url": "https://code.claude.com/docs/en/desktop-ios-simulator.md",
       "title": "Test iOS apps in the simulator",
       "category": "claude_code",
-      "sha256": "7f935b279051e91613a7028be6293f0749f3642f901ab24c0a863dc6f935f84a",
-      "lastmod": "2026-12-21T23:54:59.391Z",
+      "sha256": "0bdcb1e6e9dcacd612d22667d80d519c6a38fba30d0e052506b555e490f77627",
+      "lastmod": "2026-12-24T05:43:19.634Z",
       "fetch_status": "ok"
     },
     {
