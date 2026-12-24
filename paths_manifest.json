@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-24T09:18:41.934141Z",
+  "generated_at": "2026-12-24T21:19:32.851388Z",
   "sources": [
     "https://platform.claude.com/sitemap.xml",
     "https://code.claude.com/docs/sitemap.xml",
@@ -2061,8 +2061,8 @@
       "md_url": "https://code.claude.com/docs/en/remote-control.md",
       "title": "Continue local sessions from any device with Remote Control",
       "category": "claude_code",
-      "sha256": "644da9a8bdc86123489ee121fb406e952f2c596355455f9e4fb7dc6f2c1a56f3",
-      "lastmod": "2026-12-23T17:49:03.753Z",
+      "sha256": "94c130bf641aefdb86e8bbce341f754c5ceefb293a675406bd931678749ffc4e",
+      "lastmod": "2026-12-24T18:15:48.162Z",
       "fetch_status": "ok"
     },
     {
@@ -9266,7 +9266,7 @@
       "md_url": "https://platform.claude.com/docs/en/api/compliance.md",
       "title": "Compliance API",
       "category": "api_reference",
-      "sha256": "da3e41e27a33e90d206afa36367ef9123a97b69c9e36abe84dacd82f5c922caf",
+      "sha256": "38be76e0eddbdea5d91312d4976edaae41ad91963a8ff0ee0fda854f972f44b5",
       "lastmod": null,
       "fetch_status": "ok"
     },
@@ -9299,7 +9299,7 @@
       "md_url": "https://platform.claude.com/docs/en/api/compliance/apps.md",
       "title": "Apps",
       "category": "api_reference",
-      "sha256": "21bd80993922d1c76c639c0a1a548143635ec351836d5855b71972847d8ad4b1",
+      "sha256": "a6a8a5e2a10292b302850098dcad25b05891e9621c5ca160d39209f71a8ba5f2",
       "lastmod": null,
       "fetch_status": "ok"
     },
@@ -9475,7 +9475,7 @@
       "md_url": "https://platform.claude.com/docs/en/api/compliance/apps/code.md",
       "title": "Code",
       "category": "api_reference",
-      "sha256": "dc90d8bb38e29ef80e38d6ae84020d1bb2860a66e6cba32e9785af45daff9b2c",
+      "sha256": "bbbcb1933c14ac33024584936d8c6ea178cfed6b5e33a2f70e28644f96a2128a",
       "lastmod": null,
       "fetch_status": "ok"
     },
@@ -9486,7 +9486,7 @@
       "md_url": "https://platform.claude.com/docs/en/api/compliance/apps/code/artifacts.md",
       "title": "Artifacts",
       "category": "api_reference",
-      "sha256": "1c1e6475f244d238f837d7bf2539dd0dd0e19f11422fa81b8bd335d2f92562a7",
+      "sha256": "c187fbd7521826c33a69b2334741356c73425ec39780e96ebfcd10ec04ec9749",
       "lastmod": null,
       "fetch_status": "ok"
     },
@@ -9519,7 +9519,7 @@
       "md_url": "https://platform.claude.com/docs/en/api/compliance/apps/code/artifacts/list.md",
       "title": "List Code Artifacts",
       "category": "api_reference",
-      "sha256": "27d5c76a2e65dbfa67da57bf4c28085bce00625f89560e3625537c96bcb51cd3",
+      "sha256": "2976f2dc229f3aee72229d940de67b80885ab473eeab15f79aaa0b8a4a2efe4d",
       "lastmod": null,
       "fetch_status": "ok"
     },
@@ -9838,7 +9838,7 @@
       "md_url": "https://platform.claude.com/docs/en/api/compliance/organizations.md",
       "title": "Organizations",
       "category": "api_reference",
-      "sha256": "47f902d101714cdf8b59b75f836019fa4e8b15a71beff9efb0113d5e4e8c5f6c",
+      "sha256": "6fc19a2d4853bc682de2c6bafab0dfb3b1116bcdc9787b2ed2ce79ad75b52053",
       "lastmod": null,
       "fetch_status": "ok"
     },
@@ -9937,7 +9937,7 @@
       "md_url": "https://platform.claude.com/docs/en/api/compliance/organizations/settings.md",
       "title": "Settings",
       "category": "api_reference",
-      "sha256": "26be091df91fb348f429bf23d3aeda4cf5fe528182d3fea58e63154759a3f772",
+      "sha256": "16f188930563d5a3cbdfea3eb494d4c3e91a6457b82c02b169ab606048e2be4f",
       "lastmod": null,
       "fetch_status": "ok"
     },
@@ -9948,7 +9948,7 @@
       "md_url": "https://platform.claude.com/docs/en/api/compliance/organizations/settings/retrieve.md",
       "title": "Get effective organization settings",
       "category": "api_reference",
-      "sha256": "a9fb51e81e3a46eaa6880e99cbca548e9690ad9a21b4b1e28d959a770b98b3b2",
+      "sha256": "9c82011f641f6515a5f930d08d0c8a2a50d8722cc7af4f7350f5b3bf16aecc1d",
       "lastmod": null,
       "fetch_status": "ok"
     },
