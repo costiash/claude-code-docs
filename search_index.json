@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-24T06:21:41.459206Z",
+  "generated_at": "2026-12-24T09:18:48.394491Z",
   "pages": [
     {
       "filename": "changelog.md",
@@ -10911,16 +10911,16 @@
         "add": 1720,
         "chang": 1695,
         "code": 1567,
-        "improv": 1436,
+        "improv": 1437,
         "command": 1290,
         "tool": 1241,
         "prompt": 1223,
         "show": 1185,
         "being": 1184,
-        "mode": 1181,
+        "mode": 1182,
         "vscode": 1153,
         "fail": 1045,
-        "instead": 1040,
+        "instead": 1041,
         "agent": 991,
         "model": 919,
         "plugin": 896,
@@ -10942,19 +10942,19 @@
         "read": 667,
         "message": 663,
         "run": 660,
-        "window": 652,
+        "window": 653,
         "permission": 649,
         "runn": 628,
         "remote": 581,
         "only": 572,
-        "auto": 569,
+        "auto": 570,
         "text": 545,
         "request": 533,
         "fil": 528,
         "say": 509,
         "call": 502
       },
-      "word_count": 279846
+      "word_count": 279880
     },
     {
       "filename": "claude-code__channels.md",
