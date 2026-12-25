@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-24T21:19:32.851388Z",
+  "generated_at": "2026-12-25T18:19:54.937659Z",
   "sources": [
     "https://platform.claude.com/sitemap.xml",
     "https://code.claude.com/docs/sitemap.xml",
@@ -774,8 +774,8 @@
       "md_url": "https://code.claude.com/docs/en/claude-projects.md",
       "title": "Let Claude coordinate ongoing work with Projects",
       "category": "claude_code",
-      "sha256": "46b0384eeda04b8246cdb80bc5d3dcca7780d321ef1ac785d138080f8c4ded96",
-      "lastmod": "2026-12-23T17:49:03.753Z",
+      "sha256": "b86789a3d1810f414e07f013cdad792ef353dba446226e09117c6ddd3ef239b3",
+      "lastmod": "2026-12-25T17:24:36.119Z",
       "fetch_status": "ok"
     },
     {
