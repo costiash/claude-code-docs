@@ -1071,7 +1071,7 @@ A variant of the Group Chat Animation specifically designed for API and system i
       <div class="chat-avatar" style="background: var(--color-actor-1)">C</div>
       <div class="chat-bubble">
         <span class="chat-sender" style="color: var(--color-actor-1)">Client App</span>
-        <p>POST /v1/messages<br><code>{"model": "claude-opus-4-6", "tools": [...]}</code></p>
+        <p>POST /v1/messages<br><code>{"model": "claude-opus-5-5", "tools": [...]}</code></p>
       </div>
     </div>
 

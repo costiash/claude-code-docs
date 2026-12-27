@@ -84,6 +84,9 @@ def build_page_entry(
         if prev and prev.get("sha256"):
             entry["sha256"] = prev["sha256"]
             entry["title"] = entry["title"] or prev.get("title")
+            # Preserve the lastmod paired with the carried-forward sha256 so
+            # fetch-docs.sh's live sitemap freshness probe is never blinded.
+            entry["lastmod"] = prev.get("lastmod")
             entry["fetch_status"] = "stale"
         else:
             entry["fetch_status"] = "failed"
@@ -134,7 +137,8 @@ def map_pages_to_filenames(raw_pages: List[Dict]) -> List[Tuple[Dict, str]]:
     Raises:
         ValueError: On the first filename collision.
     """
-    seen: Dict[str, str] = {}
+    seen: Dict[str, str] = {"changelog.md": CHANGELOG_URL}
+    seen_ids: Dict[str, str] = {"changelog": CHANGELOG_URL}
     result: List[Tuple[Dict, str]] = []
     for raw in raw_pages:
         try:
@@ -146,7 +150,13 @@ def map_pages_to_filenames(raw_pages: List[Dict]) -> List[Tuple[Dict, str]]:
             raise ValueError(
                 f"Filename collision: {filename!r} from {raw['url']} and {seen[filename]}"
             )
+        page_id = page_id_from_filename(filename)
+        if page_id in seen_ids:
+            raise ValueError(
+                f"Page ID collision: {page_id!r} from {raw['url']} and {seen_ids[page_id]}"
+            )
         seen[filename] = raw["url"]
+        seen_ids[page_id] = raw["url"]
         result.append((raw, filename))
     return result
 
@@ -155,14 +165,18 @@ def parse_fetch_limit(raw: str) -> int:
     """Parse ``DOCS_FETCH_LIMIT`` with a clear error instead of a raw traceback.
 
     Whitespace-only counts as unset, matching ``_parse_env_number`` in
-    build_search_index.py.
+    build_search_index.py. Negative values are rejected so they cannot silently
+    enter preview mode and bypass safeguards.
     """
     raw = (raw or "").strip() or "0"
     try:
-        return int(raw)
+        value = int(raw)
+        if value < 0:
+            raise ValueError("negative")
+        return value
     except ValueError:
         logger.error(
-            f"Invalid DOCS_FETCH_LIMIT={raw!r}: must be an integer "
+            f"Invalid DOCS_FETCH_LIMIT={raw!r}: must be a non-negative integer "
             f"(e.g. DOCS_FETCH_LIMIT=8 for a preview run, or unset for a full run)."
         )
         sys.exit(1)

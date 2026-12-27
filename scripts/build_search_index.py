@@ -31,6 +31,7 @@ import math
 import os
 import re
 import sys
+import tempfile
 from collections import Counter
 from datetime import datetime, timezone
 from pathlib import Path
@@ -80,9 +81,37 @@ def slugify(text: str) -> str:
     return s.strip("-")
 
 
+_FENCE_OPEN_RE = re.compile(r"^ {0,3}(`{3,}|~{3,})(.*)$")
+
+
 def _strip_code_blocks(content: str) -> str:
-    """Remove fenced code blocks so their contents don't pollute headings/terms."""
-    return re.sub(r"```[\s\S]*?```", " ", content)
+    """Remove CommonMark fenced code blocks (3+ backticks or tildes, nesting-aware)."""
+    out: List[str] = []
+    fence_char: Optional[str] = None
+    fence_len = 0
+    for line in content.splitlines(keepends=True):
+        stripped = line.rstrip("\r\n")
+        if fence_char is None:
+            m = _FENCE_OPEN_RE.match(stripped)
+            if m:
+                marker, info = m.group(1), m.group(2)
+                # CommonMark: backtick fence info strings cannot contain backticks
+                # (prevents inline ```foo``` on one line from opening a multiline fence).
+                if marker[0] == "`" and "`" in info:
+                    out.append(line)
+                else:
+                    fence_char = marker[0]
+                    fence_len = len(marker)
+                    out.append("\n")
+            else:
+                out.append(line)
+        else:
+            close_re = rf"^ {{0,3}}{re.escape(fence_char)}{{{fence_len},}}[ \t]*$"
+            if re.match(close_re, stripped):
+                fence_char = None
+                fence_len = 0
+            out.append("\n")
+    return "".join(out)
 
 
 def extract_headings(content: str) -> List[Dict]:
@@ -95,9 +124,9 @@ def extract_headings(content: str) -> List[Dict]:
     """
     body = _strip_code_blocks(content)
     headings = []
-    for match in re.finditer(r"^(#{1,6})\s+(.+?)\s*#*\s*$", body, re.MULTILINE):
-        text = match.group(2).strip()
-        if not text:
+    for match in re.finditer(r"^(#{1,6})[ \t]+([^\r\n]+)\r?$", body, re.MULTILINE):
+        text = re.sub(r"[ \t]+#+[ \t]*$", "", match.group(2)).strip()
+        if not text or re.fullmatch(r"#+", text):
             continue
         headings.append({"text": text, "level": len(match.group(1))})
     return headings
@@ -156,6 +185,20 @@ def load_existing_index(path: Path) -> Dict[str, Dict]:
         return {}
 
 
+def _safe_scratch_path(scratch_dir: Path, filename: str) -> Optional[Path]:
+    """Resolve ``scratch_dir / filename`` strictly inside ``scratch_dir``, or None."""
+    if not filename or "\x00" in filename or "/" in filename or "\\" in filename or ".." in filename:
+        return None
+    try:
+        root = scratch_dir.resolve()
+        candidate = (scratch_dir / filename).resolve()
+    except (OSError, ValueError):
+        return None
+    if candidate.parent != root:
+        return None
+    return candidate
+
+
 def build_index(
     manifest: Dict, scratch_dir: Path, old_pages: Optional[Dict[str, Dict]] = None
 ) -> "tuple[Dict, int]":
@@ -177,25 +220,35 @@ def build_index(
     with_content = 0
     carried = 0
     for entry in manifest.get("pages", []):
-        md_path = scratch_dir / entry["filename"]
+        filename = entry["filename"]
         content = ""
-        if md_path.exists():
-            try:
-                content = md_path.read_text(encoding="utf-8", errors="ignore")
-                with_content += 1
-            except Exception as e:
-                print(f"  ! could not read {md_path}: {e}", file=sys.stderr)
+        # Only read fresh scratch files when the manifest marks this run's fetch
+        # as ok (defaulting to ok for synthetic manifests that omit fetch_status).
+        # This ensures a reused scratch dir cannot mask stale pages from check_carry_share.
+        if entry.get("fetch_status", "ok") == "ok":
+            md_path = _safe_scratch_path(scratch_dir, filename)
+            if md_path is None:
+                print(
+                    f"  ! refusing unsafe scratch filename {filename!r} (outside {scratch_dir})",
+                    file=sys.stderr,
+                )
+            elif md_path.exists():
+                try:
+                    content = md_path.read_text(encoding="utf-8", errors="ignore")
+                    with_content += 1
+                except Exception as e:
+                    print(f"  ! could not read {md_path}: {e}", file=sys.stderr)
 
         page = index_page(entry, content)
         if not content:
-            old = old_pages.get(entry["filename"])
+            old = old_pages.get(filename)
             if _record_has_content(old):
                 # Carry forward the old search data; metadata stays manifest-fresh.
                 page["headings"] = old.get("headings", [])
                 page["terms"] = old.get("terms", {})
                 page["word_count"] = old.get("word_count", 0)
                 carried += 1
-                print(f"  ~ carried forward search data for {entry['filename']} (scratch file missing)")
+                print(f"  ~ carried forward search data for {filename} (scratch file missing)")
         pages.append(page)
 
     print(
@@ -257,17 +310,20 @@ def check_carry_share(carried: int, total: int, max_share: float) -> None:
         sys.exit(1)
 
 
-def _parse_env_number(name: str, default, cast, disable: str = "0"):
+def _parse_env_number(
+    name: str, default, cast, disable: str = "0", max_value: Optional[float] = None
+):
     """
     Parse a numeric guard threshold from the environment with a clear error.
 
     An unset OR empty-string variable falls back to the default (the old
     ``or "0"`` idiom silently DISABLED the guard on empty values); a
     non-numeric, non-finite (nan/inf would silently disable the comparison),
-    or negative value exits with an actionable message instead of a raw
-    traceback. ``disable`` is the value the error hint names as turning the
-    guard off — ``0`` for the floor guards, ``1`` for the carry-share ceiling
-    (where ``0`` is the strictest setting, not off).
+    oversized (OverflowError), negative, or above-``max_value`` value exits
+    with an actionable message instead of a raw traceback. ``disable`` is the
+    value the error hint names as turning the guard off — ``0`` for the floor
+    guards, ``1`` for the carry-share ceiling (where ``0`` is the strictest
+    setting, not off).
     """
     raw = os.environ.get(name)
     if raw is None or raw.strip() == "":
@@ -276,10 +332,13 @@ def _parse_env_number(name: str, default, cast, disable: str = "0"):
         value = cast(raw)
         if not math.isfinite(value) or value < 0:
             raise ValueError
+        if max_value is not None and value > max_value:
+            raise ValueError
         return value
-    except ValueError:
+    except (ValueError, OverflowError):
+        bound = f" in [0, {max_value}]" if max_value is not None else " (finite, non-negative)"
         print(
-            f"ERROR: invalid {name}={raw!r}: must be a finite non-negative number "
+            f"ERROR: invalid {name}={raw!r}: must be a number{bound} "
             f"(e.g. {name}={default}; set {name}={disable} to disable the guard).",
             file=sys.stderr,
         )
@@ -287,7 +346,30 @@ def _parse_env_number(name: str, default, cast, disable: str = "0"):
 
 
 def save_index(index: Dict, path: Path) -> None:
-    path.write_text(json.dumps(index, indent=2) + "\n")
+    payload = json.dumps(index, indent=2) + "\n"
+    tmp_path: Optional[str] = None
+    try:
+        with tempfile.NamedTemporaryFile(
+            mode="w",
+            encoding="utf-8",
+            dir=path.parent,
+            prefix=f".{path.name}.",
+            suffix=".tmp",
+            delete=False,
+        ) as tmp:
+            tmp_path = tmp.name
+            tmp.write(payload)
+            tmp.flush()
+        mode = (path.stat().st_mode & 0o777) if path.exists() else 0o644
+        os.chmod(tmp_path, mode)
+        os.replace(tmp_path, path)
+    except BaseException:
+        if tmp_path:
+            try:
+                os.unlink(tmp_path)
+            except OSError:
+                pass
+        raise
     size_kb = path.stat().st_size / 1024
     print(f"Wrote v2 search index: {len(index['pages'])} pages, {size_kb:.1f} KB -> {path}")
 
@@ -304,28 +386,49 @@ def main() -> None:
         "DOCS_INDEX_MIN_FILES", default=250, cast=int
     )
     min_content_share = _parse_env_number(
-        "DOCS_INDEX_MIN_CONTENT_SHARE", default=DEFAULT_MIN_CONTENT_SHARE, cast=float
+        "DOCS_INDEX_MIN_CONTENT_SHARE",
+        default=DEFAULT_MIN_CONTENT_SHARE,
+        cast=float,
+        max_value=1.0,
     )
     max_carry_share = _parse_env_number(
-        "DOCS_INDEX_MAX_CARRY_SHARE", default=DEFAULT_MAX_CARRY_SHARE, cast=float,
+        "DOCS_INDEX_MAX_CARRY_SHARE",
+        default=DEFAULT_MAX_CARRY_SHARE,
+        cast=float,
         disable="1",
+        max_value=1.0,
     )
 
     if not manifest_path.exists():
         print(f"ERROR: manifest not found at {manifest_path}", file=sys.stderr)
         sys.exit(1)
 
-    md_count = len(list(scratch_dir.glob("*.md"))) if scratch_dir.exists() else 0
+    manifest = json.loads(manifest_path.read_text())
+    ok_doc_files = [
+        p["filename"]
+        for p in manifest.get("pages", [])
+        if p.get("id") != "changelog"
+        and p.get("fetch_status", "ok") == "ok"
+        and isinstance(p.get("filename"), str)
+    ]
+    md_count = (
+        sum(
+            1
+            for fn in ok_doc_files
+            if (mp := _safe_scratch_path(scratch_dir, fn)) is not None and mp.exists()
+        )
+        if scratch_dir.exists()
+        else 0
+    )
     if md_count < min_files:
         print(
-            f"ERROR: scratch dir {scratch_dir} has {md_count} .md files "
+            f"ERROR: scratch dir {scratch_dir} has {md_count} fresh ok documentation .md files "
             f"(minimum {min_files}). Refusing to build a content-less index. "
             f"Run the fetcher first, or set DOCS_INDEX_MIN_FILES=0 for a partial build.",
             file=sys.stderr,
         )
         sys.exit(1)
 
-    manifest = json.loads(manifest_path.read_text())
     old_pages = load_existing_index(index_path)
     index, carried = build_index(manifest, scratch_dir, old_pages)
     check_content_share(index, min_content_share)

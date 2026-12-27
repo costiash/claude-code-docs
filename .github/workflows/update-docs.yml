@@ -77,6 +77,20 @@ jobs:
       run: |
         # Scheduled runs must always show 0 here; only a ticked manual dispatch yields 1.
         echo "confirm_removals override: DOCS_CONFIRM_REMOVALS=${DOCS_CONFIRM_REMOVALS:-unset}"
+        # Each run must use private temp files, including concurrent local tests.
+        scratch=$(mktemp -d)
+        trap 'rm -f "$scratch/old.json" "$scratch/jq.err" "$scratch/new.err" "$scratch/git.err"; rmdir "$scratch"' EXIT
+        # Validate the NEW manifest BEFORE reading counts: without jq -rs, an empty or
+        # concatenated file yields "" or multi-line counts so bash `[ "$OK_DOCS" -lt 250 ]`
+        # exits 2 (which `if` treats as false!) and `null` page entries pass `null.id`.
+        NEW_KIND=$(jq -rs 'if length != 1 or (.[0] | type) != "object" then error("not a single JSON object")
+                           elif .[0].schema_version != 2 or (.[0].pages | type) != "array" then error("not a v2 manifest")
+                           elif (.[0].pages | any(type != "object")) then error("page entry is not an object")
+                           else "v2" end' paths_manifest.json 2>"$scratch/new.err") || NEW_KIND=invalid
+        if [ "$NEW_KIND" != "v2" ]; then
+          echo "::error::🚨 SAFEGUARD: new paths_manifest.json is not a valid v2 manifest object. Refusing to commit. jq: $(tr '\n' ' ' < "$scratch/new.err" 2>/dev/null)"
+          exit 1
+        fi
         DOCS=$(jq '[.pages[] | select(.id != "changelog")] | length' paths_manifest.json)
         OK_DOCS=$(jq '[.pages[] | select(.id != "changelog" and .fetch_status == "ok")] | length' paths_manifest.json)
         NOT_OK=$((DOCS - OK_DOCS))
@@ -97,23 +111,33 @@ jobs:
         # docs), or a v2 manifest with a non-object page entry, fails closed. A URL is
         # live if ANY of its rows is not stale/failed and dead only when every row is,
         # exactly like the Python set logic (conservative under duplicate rows).
-        if git show HEAD:paths_manifest.json > /tmp/old_manifest.json 2>/dev/null; then
+        # Distinguish "file genuinely absent at HEAD" from unexpected git/IO failures
+        # so a broken repo or disk error fails closed rather than reading as clean start.
+        if ! HEAD_ENTRY=$(git ls-tree --name-only HEAD -- paths_manifest.json 2>"$scratch/git.err"); then
+          echo "::error::🚨 SAFEGUARD: failed to inspect HEAD for paths_manifest.json. Refusing to commit. git: $(tr '\n' ' ' < "$scratch/git.err" 2>/dev/null)"
+          exit 1
+        fi
+        if [ -n "$HEAD_ENTRY" ]; then
+          if ! git show HEAD:paths_manifest.json > "$scratch/old.json" 2>"$scratch/git.err"; then
+            echo "::error::🚨 SAFEGUARD: failed to read committed paths_manifest.json at HEAD. Refusing to commit. git: $(tr '\n' ' ' < "$scratch/git.err" 2>/dev/null)"
+            exit 1
+          fi
           OLD_KIND=$(jq -rs 'if length != 1 or (.[0] | type) != "object" then error("not a single JSON object")
                              elif .[0].schema_version == 2 and (.[0].pages | type) == "array" then
                                (if (.[0].pages | any(type != "object")) then error("page entry is not an object") else "v2" end)
-                             else "other" end' /tmp/old_manifest.json 2>/tmp/old_manifest.err) || OLD_KIND=invalid
+                             else "other" end' "$scratch/old.json" 2>"$scratch/jq.err") || OLD_KIND=invalid
           [ -n "$OLD_KIND" ] || OLD_KIND=invalid
         else
           OLD_KIND=missing
         fi
         if [ "$OLD_KIND" = "invalid" ]; then
-          echo "::error::🚨 SAFEGUARD: committed paths_manifest.json at HEAD is not a valid JSON object. Refusing to commit. jq: $(tr '\n' ' ' < /tmp/old_manifest.err 2>/dev/null)"
+          echo "::error::🚨 SAFEGUARD: committed paths_manifest.json at HEAD is not a valid JSON object. Refusing to commit. jq: $(tr '\n' ' ' < "$scratch/jq.err" 2>/dev/null)"
           exit 1
         elif [ "$OLD_KIND" = "v2" ]; then
           # A url counts only when it is a non-empty string (same rule as the Python guard).
           OLD_LIVE=$(jq '[.pages[] | select((.url | type) == "string" and .url != "" and .fetch_status != "stale" and .fetch_status != "failed") | .url]
-            | unique | length' /tmp/old_manifest.json)
-          REMOVED_LIVE=$(jq -n --slurpfile old /tmp/old_manifest.json --slurpfile new paths_manifest.json '
+            | unique | length' "$scratch/old.json")
+          REMOVED_LIVE=$(jq -n --slurpfile old "$scratch/old.json" --slurpfile new paths_manifest.json '
             ([$new[0].pages[] | .url | select(type == "string" and . != "")] | map({(.): true}) | add // {}) as $keep
             | [$old[0].pages[] | select((.url | type) == "string" and .url != "" and .fetch_status != "stale" and .fetch_status != "failed") | .url]
             | unique | map(select($keep[.] | not)) | length')
@@ -125,7 +149,7 @@ jobs:
               jq -r --slurpfile new paths_manifest.json '
                 ([$new[0].pages[] | .url | select(type == "string" and . != "")] | map({(.): true}) | add // {}) as $keep
                 | [.pages[] | select((.url | type) == "string" and .url != "" and .fetch_status != "stale" and .fetch_status != "failed") | .url]
-                | unique | map(select($keep[.] | not)) | sort[] | "  removed: \(.)"' /tmp/old_manifest.json
+                | unique | map(select($keep[.] | not)) | sort[] | "  removed: \(.)"' "$scratch/old.json"
             else
               echo "::error::🚨 SAFEGUARD: $REMOVED_LIVE of $OLD_LIVE previously-live pages removed (>10%). Refusing to commit. Confirmed upstream removal? Re-run manually with confirm_removals=true."
               exit 1
@@ -160,8 +184,10 @@ jobs:
       if: steps.verify-changed-files.outputs.changed == 'true'
       id: commit-msg
       run: |
-        git show HEAD:paths_manifest.json > /tmp/old_manifest.json 2>/dev/null || echo '{"pages":[]}' > /tmp/old_manifest.json
-        SUMMARY=$(jq -rn --slurpfile old /tmp/old_manifest.json --slurpfile new paths_manifest.json '
+        scratch=$(mktemp -d)
+        trap 'rm -f "$scratch/old.json"; rmdir "$scratch"' EXIT
+        git show HEAD:paths_manifest.json > "$scratch/old.json" 2>/dev/null || echo '{"pages":[]}' > "$scratch/old.json"
+        SUMMARY=$(jq -rn --slurpfile old "$scratch/old.json" --slurpfile new paths_manifest.json '
           ($old[0].pages // [] | map({(.id): .}) | add // {}) as $o
           | ($new[0].pages // [] | map({(.id): .}) | add // {}) as $n
           | ([$n | to_entries[] | select($o[.key] == null)] | length) as $added

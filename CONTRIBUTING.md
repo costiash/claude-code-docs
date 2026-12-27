@@ -10,14 +10,20 @@ This repository is a **manifest + client-side fetch** system, not a documentatio
 
 CI fetches pages only to hash them and build a lossy, prose-free index, into the gitignored `.doc_fetch/` scratch dir. The client caches fetched pages under the gitignored `cache/`. The two committed data files store titles, headings, and stemmed word *counts* only — never sentences, previews, positions, or n-grams. If you ever see documentation prose staged for commit, stop.
 
+## Report one failed lookup
+
+[Send a small, public example](https://github.com/costiash/claude-code-docs/issues/new?template=docs-feedback.yml). Describe what you tried, what happened and, if known, the official URL you expected. Install failures, wrong citations, stale pages and missing history are equally useful. Use fictional names. Leave out secrets, logs, transcripts, screenshots and your settings. No pull request required.
+
+For maintainers, reproduce the smallest case with synthetic data. Label the affected step, add a regression, verify the correction on the reported version when possible and link the test in the resolution. Keep feedback voluntary. Use the [evaluation protocol](EVALUATION.md) for comparative claims. The [sample report](WEEKLY.md) stays fixed so its numbers can be checked.
+
 ## Project philosophy
 
-**Plugin-first, zero user dependencies.**
+**Keep setup small.**
 
-- All user-facing features ship via the Claude Code plugin (skills, commands, hooks).
-- The client layer is **bash + curl + jq** — no Python on user machines.
+- All user-facing features ship via the Claude Code plugin (skills, agents, hooks).
+- The client layer is **Git, Bash, curl and jq** — no Python on user machines.
 - Python under `scripts/` is **CI-only** (discover pages, fetch + hash into scratch, build the manifest and index). It runs in GitHub Actions and is never installed with the plugin.
-- Single install path: the plugin marketplace. The plugin slug `claude-docs` must not change.
+- Single install path: the plugin marketplace. The plugin slug is `live-docs` (renamed in 3.0 from `claude-docs`, a name `claude plugin validate` rejects as reserved). Any further rename needs a new entry in the `renames` map in `.claude-plugin/marketplace.json`; never edit or drop an existing one.
 
 ## Getting started
 
@@ -51,7 +57,7 @@ CLAUDE_DOCS_CACHE_DIR=/tmp/ccd-cache ./plugin/scripts/fetch-docs.sh sync
 ./plugin/skills/claude-docs-validate/scripts/validate-paths.sh --quick
 
 # Lint every shell script (must be clean at this severity)
-uv run shellcheck --severity=warning plugin/scripts/*.sh plugin/skills/*/scripts/*.sh plugin/hooks/*.sh
+uv run shellcheck --severity=warning plugin/scripts/*.sh plugin/skills/*/scripts/*.sh plugin/hooks/*.sh install.sh uninstall.sh
 ```
 
 **Files to work on:**
@@ -60,6 +66,10 @@ uv run shellcheck --severity=warning plugin/scripts/*.sh plugin/skills/*/scripts
 - `plugin/skills/claude-docs/` — search skill + `content-search.sh` / `fuzzy-search.sh`
 - `plugin/skills/claude-docs-validate/` — health / freshness checks
 - `plugin/skills/claude-docs-course/`, `plugin/skills/claude-docs-changelog/` — self-contained HTML generators
+- `plugin/skills/claude-docs-audit/` — `/docs audit` + `discover-config.sh` (hands off to the `config-auditor` agent)
+- `plugin/skills/claude-docs-unlock/` — `/docs unlock` (hands off to the `feature-scout` agent)
+- `plugin/skills/claude-docs-upgrade/` — `/docs upgrade-check` (runs `manifest-diff.sh`, hands off to the `migration-guide` agent)
+- `plugin/agents/` — plugin subagents (`docs-researcher`, `config-auditor`, `feature-scout`, `migration-guide`)
 - `plugin/scripts/fetch-docs.sh` — cache `sync` / `get` / `status` / `prune`
 - `plugin/scripts/manifest-diff.sh` — git-history manifest diff (what's-new / changelog)
 - `plugin/hooks/` — SessionStart auto-sync
@@ -133,8 +143,8 @@ Use [Conventional Commits](https://www.conventionalcommits.org/) (`feat:`, `fix:
 
 ## Code of Conduct
 
-Be respectful and inclusive, welcome newcomers, accept constructive criticism gracefully, and focus on what's best for the project. Harassment, trolling, personal attacks, and publishing others' private information are not tolerated. Report concerns to the maintainers via GitHub Issues.
+This project follows the [Contributor Covenant Code of Conduct](./CODE_OF_CONDUCT.md). Be respectful and inclusive, welcome newcomers, accept constructive criticism gracefully, and focus on what's best for the project. Harassment, trolling, personal attacks, and publishing others' private information are not tolerated. Report concerns to the maintainers via GitHub Issues.
 
 ## License
 
-By contributing, you agree to license your contributions under the MIT License (see [LICENSE](./LICENSE)). The MIT license covers the tool code and the generated metadata only — it grants no rights in Anthropic's documentation, which remains © Anthropic PBC and is fetched at runtime by the end user.
+By contributing, you agree to license your contributions under the MIT License (see [LICENSE](./LICENSE)). The MIT license covers the tool code and the generated metadata only — it grants no rights in Anthropic's documentation, which remains © Anthropic PBC and is fetched at runtime by the end user (see [NOTICE](./NOTICE)).

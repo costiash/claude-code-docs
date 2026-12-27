@@ -1,0 +1,9 @@
+trial	duration_ms	parent_bytes	child_bytes	denials	report_blocks	answer_blocks	completed_agents
+upgrade-inline	43742	53873	0	1	0	0	-
+upgrade-full	161636	9260	70985	0	1	1	live-docs:migration-guide,live-docs:fact-checker
+research-inline	26163	34111	0	0	0	0	-
+research-full	154324	12768	104983	0	1	1	live-docs:docs-researcher,live-docs:fact-checker
+audit-inline	23212	30642	0	0	0	0	-
+audit-full	110466	8803	55190	0	0	1	live-docs:config-auditor,live-docs:fact-checker
+unlock-inline	22277	6815	0	0	0	0	-
+unlock-full	85292	6393	24128	0	1	1	live-docs:feature-scout,live-docs:fact-checker

@@ -5,8 +5,20 @@
         "hooks": [
           {
             "type": "command",
-            "command": "${CLAUDE_PLUGIN_ROOT}/hooks/sync-docs.sh",
+            "command": "\"${CLAUDE_PLUGIN_ROOT}\"/hooks/sync-docs.sh",
             "timeout": 45
+          }
+        ]
+      }
+    ],
+    "SubagentStop": [
+      {
+        "matcher": "^live-docs:(docs-researcher|config-auditor|feature-scout|migration-guide|fact-checker)$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"${CLAUDE_PLUGIN_ROOT}\"/hooks/report-check.sh",
+            "timeout": 30
           }
         ]
       }

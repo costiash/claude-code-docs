@@ -1,7 +1,7 @@
 MIT License
 
 Copyright (c) 2025 Eric Buess
-Copyright (c) 2025 Constantin Shafranski (enhanced edition)
+Copyright (c) 2025-2026 Constantin Shafranski
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -20,15 +20,3 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
----
-
-Documentation Content
-
-This repository contains no Anthropic documentation content. Documentation is
-fetched at runtime by the end user directly from Anthropic's servers. All
-documentation content remains © Anthropic PBC.
-
-The MIT license above applies to the tool code (fetch pipeline, plugin, scripts,
-tests) and to the metadata this project generates (the page manifest and the
-lossy search index). It does not grant any rights in Anthropic's documentation.

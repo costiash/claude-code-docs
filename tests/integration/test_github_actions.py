@@ -243,8 +243,8 @@ class TestSafeguardStepExecution:
             for i in range(stale)
         ]
 
-    def _run(self, project_root, tmp_path, old_pages, new_pages, commit_old=True, old_raw=None, extra_env=None):
-        """old_raw, when given, is committed verbatim at HEAD instead of a v2 manifest."""
+    def _run(self, project_root, tmp_path, old_pages, new_pages, commit_old=True, old_raw=None, new_raw=None, extra_env=None):
+        """old_raw/new_raw, when given, are written verbatim instead of a v2 manifest."""
         import json
         env = {"PATH": __import__("os").environ["PATH"], "HOME": str(tmp_path), **(extra_env or {})}
         repo = tmp_path / "repo"
@@ -262,12 +262,33 @@ class TestSafeguardStepExecution:
             (repo / ".keep").write_text("")
             git("add", ".keep")
             git("commit", "-q", "-m", "empty")
-        (repo / "paths_manifest.json").write_text(json.dumps({"schema_version": 2, "pages": new_pages}))
+        new_text = new_raw if new_raw is not None else json.dumps({"schema_version": 2, "pages": new_pages})
+        (repo / "paths_manifest.json").write_text(new_text)
         return subprocess.run(
             # GitHub's default `run:` shell is `bash --noprofile --norc -eo pipefail {0}`.
             ["bash", "--noprofile", "--norc", "-eo", "pipefail", "-c", self._step_body(project_root)],
             cwd=repo, env=env, capture_output=True, text=True, timeout=60,
         )
+
+    @pytest.mark.integration
+    def test_parallel_runs_use_private_manifest_snapshots(self, project_root, tmp_path):
+        # The matrix executes the real workflow shell. Shared /tmp names let
+        # another run replace the baseline between git show and jq.
+        import yaml
+        workflow = yaml.safe_load((project_root / ".github/workflows/update-docs.yml").read_text())
+        steps = workflow["jobs"]["update-docs"]["steps"]
+        readers = [step["run"] for step in steps if "git show HEAD:paths_manifest.json" in step.get("run", "")]
+        assert len(readers) == 2
+        for script in readers:
+            assert "/tmp/old_manifest" not in script
+            assert "mktemp" in script and "trap " in script
+        temp = tmp_path / "private workspace"
+        temp.mkdir()
+        result = self._run(project_root, tmp_path, self._pages(ok=300), self._pages(ok=300),
+                           extra_env={"TMPDIR": str(temp)})
+        assert result.returncode == 0, result.stderr
+        assert "Previously-live pages removed: 0 of 300" in result.stdout
+        assert not list(temp.iterdir())
 
     @pytest.mark.integration
     def test_step_passes_when_only_stale_pages_leave(self, project_root, tmp_path):
@@ -435,6 +456,51 @@ class TestSafeguardStepExecution:
         r = self._run(project_root, tmp_path, [], self._pages(ok=300), old_raw=head_text)
         assert r.returncode != 0, r.stdout + r.stderr
         assert "not a valid JSON object" in r.stdout
+
+    @pytest.mark.integration
+    def test_step_fails_closed_on_corrupt_or_concatenated_new_manifest(self, project_root, tmp_path):
+        # INV-PY-19: the new manifest must be validated as a single v2 JSON object
+        # with object-only page entries BEFORE reading DOCS/OK_DOCS, closing all
+        # empty, concatenated, wrong-schema, and null-entry bypasses on jq 1.6 & 1.7.1.
+        import json
+        ok300 = self._pages(ok=300)
+        stale300 = [dict(p, fetch_status="stale") for p in ok300]
+        cases = [
+            ("concat_stale_and_empty", json.dumps({"schema_version": 2, "pages": stale300}) + '\n{"pages":[]}', True, None, {}),
+            ("concat_empty_with_override", '{"schema_version":2,"pages":[]} {"schema_version":2,"pages":[]}', True, None, {"DOCS_CONFIRM_REMOVALS": "1"}),
+            ("empty_new_on_clean_head", "", False, None, {}),
+            ("empty_new_on_v1_head", "", True, '{"metadata":{"version":1},"categories":{}}', {}),
+            ("null_page_entry_in_new", json.dumps({"schema_version": 2, "pages": ok300 + [None]}), True, None, {}),
+            ("wrong_schema_version_in_new", json.dumps({"schema_version": 999, "pages": ok300}), True, None, {}),
+            ("array_new_manifest", "[]", True, None, {}),
+        ]
+        for label, new_raw, commit_old, old_raw, extra_env in cases:
+            sub = tmp_path / label
+            sub.mkdir()
+            r = self._run(
+                project_root, sub, ok300, [], commit_old=commit_old,
+                old_raw=old_raw, new_raw=new_raw, extra_env=extra_env,
+            )
+            assert r.returncode != 0, f"{label} bypassed safeguard!\nstdout={r.stdout}\nstderr={r.stderr}"
+            assert "new paths_manifest.json is not a valid v2 manifest object" in r.stdout, label
+
+    @pytest.mark.integration
+    def test_step_fails_closed_on_git_error_inspecting_head(self, project_root, tmp_path):
+        # INV-PY-20: a non-repo / broken git HEAD must fail closed instead of
+        # silently reading as OLD_KIND=missing and skipping the removal guard.
+        import json
+        not_a_repo = tmp_path / "no_git"
+        not_a_repo.mkdir()
+        (not_a_repo / "paths_manifest.json").write_text(
+            json.dumps({"schema_version": 2, "pages": self._pages(ok=300)})
+        )
+        env = {"PATH": __import__("os").environ["PATH"], "HOME": str(tmp_path)}
+        r = subprocess.run(
+            ["bash", "--noprofile", "--norc", "-eo", "pipefail", "-c", self._step_body(project_root)],
+            cwd=not_a_repo, env=env, capture_output=True, text=True, timeout=30,
+        )
+        assert r.returncode != 0, r.stdout + r.stderr
+        assert "failed to inspect HEAD" in r.stdout
 
 
 class TestWorkflowOutputs:

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://costiash.github.io/claude-code-docs/sitemap.xml

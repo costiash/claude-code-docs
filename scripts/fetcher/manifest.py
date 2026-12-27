@@ -24,7 +24,9 @@ dropped, so a transient network error never deletes a page from the manifest.
 """
 
 import json
+import os
 import sys
+import tempfile
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Dict, List, Optional
@@ -124,6 +126,29 @@ def build_manifest(pages: List[Dict], sources: List[str], generated_at: Optional
 
 
 def save_manifest(path: Path, manifest: Dict) -> None:
-    """Write a v2 manifest to disk (pretty-printed, trailing newline)."""
-    path.write_text(json.dumps(manifest, indent=2) + "\n")
+    """Atomically write a v2 manifest to disk (pretty-printed, trailing newline)."""
+    payload = json.dumps(manifest, indent=2) + "\n"
+    tmp_path: Optional[str] = None
+    try:
+        with tempfile.NamedTemporaryFile(
+            mode="w",
+            encoding="utf-8",
+            dir=path.parent,
+            prefix=f".{path.name}.",
+            suffix=".tmp",
+            delete=False,
+        ) as tmp:
+            tmp_path = tmp.name
+            tmp.write(payload)
+            tmp.flush()
+        mode = (path.stat().st_mode & 0o777) if path.exists() else 0o644
+        os.chmod(tmp_path, mode)
+        os.replace(tmp_path, path)
+    except BaseException:
+        if tmp_path:
+            try:
+                os.unlink(tmp_path)
+            except OSError:
+                pass
+        raise
     logger.info(f"Wrote v2 manifest: {len(manifest.get('pages', []))} pages -> {path}")

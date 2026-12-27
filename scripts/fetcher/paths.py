@@ -20,6 +20,7 @@ Filename convention (kept identical to v1 for existing pages):
   ``/`` → ``__`` (yields the existing ``docs__en__...`` names).
 """
 
+import re
 from urllib.parse import urlparse
 
 _CODE_HOST = "code.claude.com"
@@ -31,11 +32,15 @@ def url_to_filename(url: str) -> str:
     Convert a canonical page URL to its flattened cache filename.
 
     Raises:
-        ValueError: If the URL has no page slug (e.g. the bare ``/docs/en/`` root)
-            or otherwise produces an empty/invalid filename.
+        ValueError: If the URL has no page slug (e.g. the bare ``/docs/en/`` root),
+            contains a ``..`` path-traversal segment, or otherwise produces an
+            empty/unsafe filename.
     """
     parsed = urlparse(url)
     path = parsed.path.rstrip("/")
+
+    if ".." in path.split("/"):
+        raise ValueError(f"URL contains path-traversal segment: {url}")
 
     if parsed.netloc == _CODE_HOST:
         if path.startswith(_CODE_PREFIX + "/"):
@@ -53,14 +58,16 @@ def url_to_filename(url: str) -> str:
             raise ValueError(f"URL produces empty filename (no page slug): {url}")
         safe = rest.replace("/", "__")
 
-    # Sanitize: only alphanumerics, hyphen, underscore, dot (path-traversal safe).
-    safe = "".join(c for c in safe if c.isalnum() or c in "-_.")
-
-    if not safe or safe == ".md":
+    # Sanitize: ASCII alphanumerics, hyphen, underscore, dot only (matches fetch-docs.sh valid_filename).
+    safe = "".join(c for c in safe if c.isascii() and (c.isalnum() or c in "-_."))
+    # Strip optional .md extension before collapsing dots and trimming leading/trailing
+    # dots/hyphens so ".md", ".-.md", "-foo", and "...foo" never produce leading "."/"-" or "..".
+    if safe.endswith(".md"):
+        safe = safe[:-3]
+    safe = re.sub(r"\.{2,}", ".", safe).lstrip(".-").rstrip(".")
+    if not safe or ".." in safe or safe[0] in ".-":
         raise ValueError(f"URL produces empty filename: {url}")
-    if not safe.endswith(".md"):
-        safe += ".md"
-    return safe
+    return safe + ".md"
 
 
 def page_id_from_filename(filename: str) -> str:

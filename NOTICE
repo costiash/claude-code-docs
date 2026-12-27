@@ -1,0 +1,10 @@
+Documentation Content Notice
+
+This repository contains no Anthropic documentation content. Documentation is
+fetched at runtime by the end user directly from Anthropic's servers. All
+documentation content remains copyright Anthropic PBC.
+
+The MIT license in LICENSE applies to the tool code (fetch pipeline, plugin,
+scripts, tests) and to the metadata this project generates (the page manifest
+and the lossy search index). It does not grant any rights in Anthropic's
+documentation.

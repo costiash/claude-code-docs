@@ -27,16 +27,17 @@ from typing import Dict, List, Optional
 
 import requests
 
-from .config import LLMS_TXT_URLS, logger
+from .config import LLMS_TXT_URLS, is_allowed_discovery_record, logger
 from .content import discovery_get
 
 # A markdown list entry linking to a .md page, with an optional description that
 # may follow either a ":" (code.claude.com) or "-" (platform.claude.com) separator.
+# An empty description after a trailing ":" / "-" is accepted as description=None.
 _ENTRY_RE = re.compile(
     r"^\s*[-*]\s*"                              # list bullet
     r"\[(?P<title>[^\]]+)\]"                    # [title]
     r"\((?P<md_url>https?://[^)\s]+\.md)\)"     # (https://host/path.md)
-    r"\s*(?:[:\-]\s*(?P<desc>.*\S))?\s*$"       # optional ": desc" or "- desc"
+    r"(?:\s*[:\-]\s*(?P<desc>.*))?\s*$"         # optional ": [desc]" or "- [desc]"
 )
 
 
@@ -108,16 +109,32 @@ def discover_from_llms_txt(
                 f"Discovery source failed: llms.txt {url}: {e} — aborting the run "
                 f"(a dead source must not silently drop its pages)."
             ) from e
-        parsed = parse_llms_txt(response.text)
+        # Decode raw bytes as UTF-8 when available: requests defaults to ISO-8859-1
+        # on Content-Type: text/plain lacking an explicit charset, causing mojibake.
+        raw_bytes = getattr(response, "content", None)
+        if isinstance(raw_bytes, (bytes, bytearray)):
+            text = raw_bytes.decode("utf-8", errors="replace")
+        else:
+            text = response.text
+        parsed = parse_llms_txt(text)
         if not parsed:
             # Zero link entries from a file that exists is upstream format drift
             # (or an error body). Proceeding would silently degrade discovery to
             # sitemap-only (llms-only pages drop, titles -> Untitled) — abort.
             raise RuntimeError(
                 f"Discovery source failed: llms.txt {url}: 0 entries parsed from "
-                f"{len(response.text)} bytes — possible format drift (the _ENTRY_RE "
+                f"{len(text)} bytes — possible format drift (the _ENTRY_RE "
                 f"regex may need updating). Aborting the run (fail closed)."
             )
-        logger.info(f"llms.txt {url}: parsed {len(parsed)} entries")
-        records.extend(parsed)
+        allowed = [
+            r for r in parsed if is_allowed_discovery_record(r["url"].rstrip("/"), r["md_url"])
+        ]
+        if not allowed:
+            raise RuntimeError(
+                f"Discovery source failed: llms.txt {url}: 0 allowed entries "
+                f"(all {len(parsed)} parsed entries had disallowed scheme/host) — "
+                f"aborting the run (fail closed)."
+            )
+        logger.info(f"llms.txt {url}: parsed {len(parsed)} entries ({len(allowed)} allowed)")
+        records.extend(allowed)
     return records

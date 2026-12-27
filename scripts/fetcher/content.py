@@ -8,12 +8,15 @@ This module handles:
 - Fetching the Claude Code changelog
 """
 
+from collections.abc import Mapping
 import hashlib
+import os
 import random
 import re
+import tempfile
 import time
 from pathlib import Path
-from typing import Tuple, Union
+from typing import List, Optional, Tuple, Union
 
 import requests
 
@@ -117,37 +120,73 @@ def _reject_redirect(response, label: str) -> None:
         )
 
 
-def validate_markdown_content(content: str, filename: str) -> None:
+_BLANKS = b" \t\r\n\f\v"
+# Blanks and the three UTF-8 BOM bytes, removed from the lead before the markup test.
+_LEAD_SKIP = _BLANKS + b"\xef\xbb\xbf"
+# "<!" also catches a comment still open at byte 512, and a doctype cut off there.
+_MARKUP_STARTS = (b"<!", b"<?xml", b"<html", b"<head", b"<body")
+# Matched anywhere, so text or a tag before the document does not hide it.
+_HTML_ANYWHERE = (b"<html", b"<!doctype")
+_ERROR_PHRASES = (
+    b"page not found", b"404 not found", b"not found",
+    b"temporarily unavailable", b"under maintenance",
+)
+_FIRST_H1 = re.compile(rb"^# [^\n]*", re.MULTILINE)
+# Match ATX headings (# through ###### followed by space or tab, never bare #\r\n).
+_ANY_HEADING = re.compile(rb"^#{1,6}[ \t]", re.MULTILINE)
+
+
+def body_problem(raw: bytes) -> Optional[str]:
     """
-    Validate that content is proper markdown.
+    Return why a fetched body is not a documentation page, or None.
+
+    These are the body rules of ``download_problem`` in plugin/scripts/fetch-docs.sh,
+    in the same order and on the same raw bytes. The client skips them for a download
+    whose sha256 matches the manifest, because CI has already applied them here.
+    tests/unit/test_body_rules_parity.py runs both on the same bodies.
+    """
+    nonblank = len(raw.translate(None, _BLANKS))
+    if nonblank < 50:
+        return "the body is empty or nearly empty"
+    if raw[:2] == b"\x1f\x8b":
+        return "the body is compressed"
+    top = raw[:512].lower()
+    if any(token in top for token in _HTML_ANYWHERE):
+        return "the body is an HTML or XML document"
+    lead = raw[:512].translate(None, _LEAD_SKIP).lower()
+    # Leading HTML comments are skipped, so a page that opens with one is still caught.
+    while lead.startswith(b"<!--") and b"-->" in lead:
+        lead = lead[lead.index(b"-->") + 3:]
+    if lead.startswith(_MARKUP_STARTS):
+        return "the body is an HTML or XML document"
+    h1 = _FIRST_H1.search(raw)
+    if h1 and h1.group(0).replace(b"\r", b"").rstrip(_BLANKS).lower() == b"# page not found":
+        return "the body is the Page Not Found page"
+    # A short error string saved here would match its own sha256 and skip the client's checks.
+    if nonblank < 300 and not _ANY_HEADING.search(raw):
+        lowered = raw.lower()
+        if any(phrase in lowered for phrase in _ERROR_PHRASES):
+            return "the body is an error message"
+    return None
+
+
+def validate_markdown_content(content: Union[str, bytes], filename: str) -> None:
+    """
+    Validate a fetched page before its sha256 enters the manifest.
 
     Args:
-        content: The content to validate
-        filename: The filename (for error messages)
+        content: The raw response bytes (a str is checked as its UTF-8 encoding)
+        filename: The filename (for warnings)
 
     Raises:
-        ValueError: If validation fails
+        ValueError: With :func:`body_problem`'s reason when the body is not a
+            documentation page. The caller carries the previous entry forward.
     """
-    # Check for HTML content
-    if not content or content.startswith('<!DOCTYPE') or '<html' in content[:100]:
-        raise ValueError("Received HTML instead of markdown")
-
-    # Check minimum length
-    if len(content.strip()) < 50:
-        raise ValueError(f"Content too short ({len(content)} bytes)")
-
-    # Soft-404 guard: a short body with an error/maintenance phrase and no markdown
-    # heading is an error page, not docs. Storing it would hash an error string as the
-    # page's authoritative content (the client re-fetches the same body, gets a matching
-    # sha256, and never flags it stale). Raising here routes it through carry-forward.
-    if len(content.strip()) < 300 and not re.search(r'^#\s', content, re.MULTILINE):
-        head = content.lower()
-        soft_404_markers = (
-            "page not found", "404 not found", "not found",
-            "temporarily unavailable", "under maintenance",
-        )
-        if any(marker in head for marker in soft_404_markers):
-            raise ValueError("looks like a soft-404 / error body, not documentation")
+    raw = content.encode('utf-8') if isinstance(content, str) else content
+    problem = body_problem(raw)
+    if problem:
+        raise ValueError(problem)
+    content = raw.decode('utf-8', errors='replace')
 
     # Check for common markdown elements
     lines = content.split('\n')
@@ -191,12 +230,73 @@ def validate_markdown_content(content: str, filename: str) -> None:
         logger.warning(f"Content for {filename} doesn't contain expected documentation patterns")
 
 
+_FENCE_OPEN_RE = re.compile(r"^ {0,3}(`{3,}|~{3,})(.*)$")
+_DISALLOWED_CTYPE_SUBSTRINGS = ("html", "xml", "json", "zip", "pdf")
+_DISALLOWED_CTYPE_PREFIXES = ("image/", "audio/", "video/", "font/")
+
+
+def _content_type(response) -> str:
+    """Return the response's Content-Type header (case-insensitive), or empty string."""
+    headers = getattr(response, "headers", None)
+    if not isinstance(headers, Mapping):
+        return ""
+    for key, val in headers.items():
+        if isinstance(key, str) and key.lower() == "content-type" and isinstance(val, str):
+            return val
+    return ""
+
+
+def _validate_response_meta(response) -> None:
+    """Require HTTP 200 and non-HTML/XML/JSON/binary Content-Type (parity with fetch-docs.sh)."""
+    if response.status_code != 200:
+        raise ValueError(f"upstream answered HTTP {response.status_code}")
+    ctype = _content_type(response)
+    ctype_lower = ctype.strip().lower()
+    if any(tok in ctype_lower for tok in _DISALLOWED_CTYPE_SUBSTRINGS) or ctype_lower.startswith(
+        _DISALLOWED_CTYPE_PREFIXES
+    ):
+        clean = re.sub(r"[\x00-\x1f\x7f]", "", ctype)
+        raise ValueError(f"upstream sent {clean}")
+
+
+def _strip_fenced_code_blocks(content: str) -> str:
+    """Remove CommonMark fenced code blocks (3+ backticks or tildes, nesting-aware)."""
+    out: List[str] = []
+    fence_char: Optional[str] = None
+    fence_len = 0
+    for line in content.splitlines(keepends=True):
+        stripped = line.rstrip("\r\n")
+        if fence_char is None:
+            m = _FENCE_OPEN_RE.match(stripped)
+            if m:
+                marker, info = m.group(1), m.group(2)
+                if marker[0] == "`" and "`" in info:
+                    out.append(line)
+                else:
+                    fence_char = marker[0]
+                    fence_len = len(marker)
+                    out.append("\n")
+            else:
+                out.append(line)
+        else:
+            close_re = rf"^ {{0,3}}{re.escape(fence_char)}{{{fence_len},}}[ \t]*$"
+            if re.match(close_re, stripped):
+                fence_char = None
+                fence_len = 0
+            out.append("\n")
+    return "".join(out)
+
+
 def extract_title(content: Union[str, bytes]) -> str:
-    """Extract the page title from markdown (first ``# `` heading), else ``"Untitled"``."""
+    """Extract the page title from markdown (first ``# `` heading outside code fences), else ``"Untitled"``."""
     if isinstance(content, bytes):
         content = content.decode('utf-8', errors='replace')
-    match = re.search(r'^#\s+(.+)$', content, re.MULTILINE)
-    return match.group(1).strip() if match else "Untitled"
+    body = _strip_fenced_code_blocks(content)
+    for match in re.finditer(r'^#[ \t]+([^\r\n]+)\r?$', body, re.MULTILINE):
+        text = re.sub(r'[ \t]+#+[ \t]*$', '', match.group(1)).strip()
+        if text and not re.fullmatch(r'#+', text):
+            return text
+    return "Untitled"
 
 
 def fetch_markdown(md_url: str, session: requests.Session, label: str = "") -> bytes:
@@ -208,9 +308,9 @@ def fetch_markdown(md_url: str, session: requests.Session, label: str = "") -> b
 
     Returns the RAW RESPONSE BYTES: the sha256 in the manifest must be computed
     over exactly the bytes the client's own raw fetch hashes, regardless of any
-    Content-Type charset the server declares. Text-only processing (validation,
-    title extraction) decodes a UTF-8 copy with errors="replace" for that purpose
-    only. Redirects are NOT followed — see :func:`_reject_redirect`.
+    Content-Type charset the server declares. The body rules run on these bytes;
+    the text-only warnings and title extraction decode a UTF-8 copy with
+    errors="replace". Redirects are NOT followed: see :func:`_reject_redirect`.
 
     Args:
         md_url: The verbatim ``.md`` URL to fetch.
@@ -231,17 +331,18 @@ def fetch_markdown(md_url: str, session: requests.Session, label: str = "") -> b
             response = session.get(md_url, headers=HEADERS, timeout=30, allow_redirects=False)
 
             if response.status_code == 429:  # Rate limited
-                wait_time = _retry_after_seconds(response)
-                logger.warning(f"Rate limited. Waiting {wait_time} seconds...")
-                time.sleep(wait_time)
+                if attempt < MAX_RETRIES - 1:  # no pointless sleep after the last try
+                    wait_time = _retry_after_seconds(response)
+                    logger.warning(f"Rate limited. Waiting {wait_time} seconds...")
+                    time.sleep(wait_time)
                 continue
 
             _reject_redirect(response, label)
             response.raise_for_status()
+            _validate_response_meta(response)
 
             raw = response.content
-            text = raw.decode('utf-8', errors='replace')
-            validate_markdown_content(text, label)
+            validate_markdown_content(raw, label)
             logger.info(f"Fetched and validated {label} ({len(raw)} bytes)")
             return raw
 
@@ -282,13 +383,15 @@ def fetch_changelog(session: requests.Session) -> Tuple[str, bytes]:
             response = session.get(changelog_url, headers=HEADERS, timeout=30, allow_redirects=False)
 
             if response.status_code == 429:  # Rate limited
-                wait_time = _retry_after_seconds(response)
-                logger.warning(f"Rate limited. Waiting {wait_time} seconds...")
-                time.sleep(wait_time)
+                if attempt < MAX_RETRIES - 1:  # no pointless sleep after the last try
+                    wait_time = _retry_after_seconds(response)
+                    logger.warning(f"Rate limited. Waiting {wait_time} seconds...")
+                    time.sleep(wait_time)
                 continue
 
             _reject_redirect(response, filename)
             response.raise_for_status()
+            _validate_response_meta(response)
 
             content = response.content
 
@@ -300,6 +403,7 @@ def fetch_changelog(session: requests.Session) -> Tuple[str, bytes]:
             # Basic validation
             if len(content.strip()) < 100:
                 raise ValueError(f"Changelog content too short ({len(content)} bytes)")
+            validate_markdown_content(content, filename)
 
             logger.info(f"Successfully fetched changelog ({len(content)} bytes)")
             return filename, content
@@ -342,12 +446,30 @@ def save_markdown_file(docs_dir: Path, filename: str, content: Union[str, bytes]
     file_path = docs_dir / filename
     data = content.encode('utf-8') if isinstance(content, str) else content
 
+    tmp_path: Optional[str] = None
     try:
-        file_path.write_bytes(data)
+        with tempfile.NamedTemporaryFile(
+            mode="wb",
+            dir=file_path.parent,
+            prefix=f".{file_path.name}.",
+            suffix=".tmp",
+            delete=False,
+        ) as tmp:
+            tmp_path = tmp.name
+            tmp.write(data)
+            tmp.flush()
+        mode = (file_path.stat().st_mode & 0o777) if file_path.exists() else 0o644
+        os.chmod(tmp_path, mode)
+        os.replace(tmp_path, file_path)
         content_hash = hashlib.sha256(data).hexdigest()
         logger.info(f"Saved: {filename}")
         return content_hash
-    except Exception as e:
+    except BaseException as e:
+        if tmp_path:
+            try:
+                os.unlink(tmp_path)
+            except OSError:
+                pass
         logger.error(f"Failed to save {filename}: {e}")
         raise
 

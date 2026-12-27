@@ -16,8 +16,10 @@ Actions every 3 hours with safeguards against catastrophic manifest changes.
 
 ## Delivery: the `/docs` skill and its sibling skills
 
-Documentation ships as a Claude Code plugin rooted at `plugin/` (the `source` in
-`.claude-plugin/marketplace.json`). `plugin/skills/docs/SKILL.md` is a lean router
+Documentation ships as the `live-docs` Claude Code plugin rooted at `plugin/` (the
+`source` in `.claude-plugin/marketplace.json`, whose `renames` map carries the old
+`claude-docs` name's enabled setting over; skill names such as `claude-docs` and
+`claude-docs-audit` did not change). `plugin/skills/docs/SKILL.md` is a lean router
 (manual-only via `disable-model-invocation`, so it fires only on an explicit `/docs`;
 auto-discovery is the `claude-docs` skill's job) that delegates to:
 
@@ -28,8 +30,45 @@ auto-discovery is the `claude-docs` skill's job) that delegates to:
 - **`claude-docs-validate`** — freshness checks (`-t`) and health validation
 - **`claude-docs-course`** — interactive course generation (`--course <topic>`)
 - **`claude-docs-changelog`** — HTML changelog reports (`--report`)
+- **`claude-docs-audit`** — config audit (`audit [path]`, plus optional area words),
+  handed to the `config-auditor` agent
+- **`claude-docs-unlock`** — feature discovery (`unlock <what you do>`), handed to the
+  `feature-scout` agent
+- **`claude-docs-upgrade`** — upgrade check (`upgrade-check [--since 7d|30d] [path]`),
+  handed to the `migration-guide` agent
 - **`plugin/scripts/manifest-diff.sh`** — "what's new" queries (added/changed/removed
   pages between manifest revisions; there is no mirror-era `git log -- docs/`)
+
+Plugin subagents live in `plugin/agents/`, auto-namespaced `live-docs:<name>` (no `agents`
+key in `plugin.json`; the directory is discovered by convention). Each sets `model: opus`,
+an allowlist `tools: Bash, Read, WebFetch`, `disallowedTools: Write, Edit, NotebookEdit,
+Agent`, `omitClaudeMd: true`, and preloads the `docs-access` skill (the docs commands and
+citation rules) through `skills`.
+
+Each agent is bound to one hidden worker skill, as the Claude Code docs' "Run skills in a
+subagent" describes: `run-<agent>` sets `context: fork`, `agent: live-docs:<agent>` (the bare
+name silently runs general-purpose), `user-invocable: false` and `background: false`. A
+visible skill invokes the worker with the Skill tool, gets the report back in the same turn,
+and writes the user's answer from it; the user never sees a raw report.
+
+- **`docs-researcher`** ← `run-docs-researcher` ← `claude-docs` (its `## Delegation` rule)
+- **`config-auditor`** ← `run-config-auditor` ← `claude-docs-audit` (`/docs audit`)
+- **`feature-scout`** ← `run-feature-scout` ← `claude-docs-unlock` (`/docs unlock`)
+- **`migration-guide`** ← `run-migration-guide` ← `claude-docs-upgrade` (`/docs upgrade-check`)
+- **`fact-checker`** ← `run-fact-checker` ← each of the four skills above, on its draft answer
+  before it sends it (checks each claim against its quoted docs line)
+
+Delegation rule: `claude-docs` hands a question to the researcher when it needs more than 3
+pages, spans the API and Claude Code, is a comparison, or asks for "everything about" a
+topic; single-page lookups stay inline.
+
+Two hooks check the agents' work. `plugin/hooks/report-check.sh` runs on `SubagentStop`
+(matcher in `hooks/hooks.json`; plugin agents cannot carry hooks in their own frontmatter),
+checks each finding's quoted docs words against the cached page at its `filename:line`,
+and sends a report back once. `plugin/hooks/answer-check.sh` is a `Stop` hook with
+`once: true` in each visible skill's frontmatter and sends the answer back once; it acts only
+when report-check marked the session that turn. `tests/unit/test_agent_binding.py` keeps
+the agents' and skills' formats in step with what the hooks demand.
 
 A SessionStart hook keeps the metadata current via `git reset --hard origin/main`.
 

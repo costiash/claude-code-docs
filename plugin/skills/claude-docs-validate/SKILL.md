@@ -28,7 +28,7 @@ Verify `~/.claude-code-docs/paths_manifest.json` exists. If not:
 > Documentation not found. Run this in Claude Code to install:
 > ```
 > /plugin marketplace add costiash/claude-code-docs
-> /plugin install claude-docs@claude-code-docs
+> /plugin install live-docs@claude-code-docs
 > ```
 
 ### Step 2: Check freshness
@@ -70,7 +70,7 @@ jq -r '.pages[].category' ~/.claude-code-docs/paths_manifest.json | sort | uniq 
 
 | Issue | Solution |
 |---|---|
-| "Documentation not found" | Plugin not installed or docs not cloned. Re-run `/plugin install claude-docs@claude-code-docs` |
+| "Documentation not found" | Plugin not installed or docs not cloned. Re-run `/plugin install live-docs@claude-code-docs` |
 | Many broken URLs | Likely a sitemap change. Run `git pull` first, then re-validate |
 | Timeout errors | Network issue or Anthropic site is slow. Try again later |
 | "Permission denied" | Check that `~/.claude-code-docs/` is readable |
