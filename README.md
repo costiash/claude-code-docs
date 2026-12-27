@@ -4,6 +4,11 @@ Find the official page behind a Claude Code, API or Agent SDK answer. Use `/docs
 
 [Try search in your browser](https://costiash.github.io/claude-code-docs/) · [See a sample report](WEEKLY.md) · [What the specialists add](EVALUATION.md) · [Report a missed lookup](https://github.com/costiash/claude-code-docs/issues/new?template=docs-feedback.yml)
 
+- **Audit your Claude Code config** (`/docs audit`) — checks settings, hooks, permissions, memory, and `.mcp.json` against current official docs and returns reviewable diffs.
+- **Scan your repo for doc/API changes** (`/docs upgrade-check --since 7d`) — matches dated changelog and migration updates against `file:line` references in your project.
+- **Replace manual workflows** (`/docs unlock <what you do>`) — pairs hand-run scripts or steps with documented Claude Code and API features.
+- **Cited cross-product lookups, changelogs & courses** (`/docs`, `/docs --report`, `/docs --course <topic>`) — searches a local prose-free index across `code.claude.com` and `platform.claude.com`.
+
 ## Try one lookup
 
 For a quick question about Claude Code, [ask its built-in guide](https://code.claude.com/docs/en/how-claude-code-works#ask-claude-code-for-help). Live Docs adds a searchable local index across products, links you can check and reports that compare documentation snapshots.
@@ -243,7 +248,7 @@ Installed it before 3.0, when it was called `claude-docs`, or turned it on in a 
 - `sync` and `status` hash every cached page and compare it with the sha256 it was saved with, so `sync` downloads an emptied, truncated or edited page again. No hash protects you from a tampered manifest, which supplies the URL as well as the sha256: HTTPS, the host allowlist, the redirect ban and the filename checks limit what any manifest can make the client fetch
 - CI checks include discovery floors, manifest transition guards (removal share, stale share, fetched-OK floor), index carry-forward ceilings, and an independent jq re-check of all three transition rules before any commit — pinned to the Python constants by tests and executed, not just read
 - The shell client is tested on both Linux and macOS (BSD userland, bash 3.2) on pushes to `main` and pull requests targeting it. The metadata bot uses `GITHUB_TOKEN`, so its pushes do not trigger this workflow. A daily run checks for upstream drift.
-- 450+ automated tests, including a mocked-curl harness that exercises the client's security guards directly and an integration harness that executes the CI safeguard step against synthetic manifests
+- 1,400+ automated tests, including a mocked-curl harness that exercises the client's security guards directly, an integration harness that executes the CI safeguard step against synthetic manifests, and property test suites covering historical fixes and cross-layer invariants
 
 ## Contributing
 
@@ -266,4 +271,4 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for architecture overview, development se
 
 ## License
 
-MIT License. Documentation content belongs to Anthropic. Tool code is open source — see [LICENSE](LICENSE).
+MIT License. Documentation content belongs to Anthropic — see [NOTICE](NOTICE). Tool code is open source — see [LICENSE](LICENSE).

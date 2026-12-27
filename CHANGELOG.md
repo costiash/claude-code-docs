@@ -196,6 +196,15 @@ rather than the 2.2 the 2.1.0 entry announced.
   off. A failed check keeps the previous sitemap table. The check starts
   once the cache holds a page. `platform.claude.com` pages publish no
   per-page date and still follow the manifest build.
+- **Offline property test suites for historical bug fixes and invariants.**
+  161 randomized offline property tests (`test_bug_history_python_properties.py`,
+  `test_bug_history_shell_properties.py`, `test_bug_history_hooks_properties.py`,
+  and `test_invariant_shell_properties.py`) lock down every active historical
+  fix and cross-layer invariant across the Python fetcher, CI workflows, shell
+  client, and hooks, and run on macOS Bash 3.2 in `test.yml`.
+- **GitHub Pages `sitemap.xml` and `robots.txt`, plus community files.**
+  Adds `sitemap.xml`, `robots.txt`, `CODE_OF_CONDUCT.md`, and
+  `.github/PULL_REQUEST_TEMPLATE.md` at the repository root.
 
 ### Changed
 - **The README documents the specialist agents.** A new Specialist Agents
@@ -301,6 +310,11 @@ rather than the 2.2 the 2.1.0 entry announced.
   about it outranks a long reference page with one row for it. The lookup runs
   only when every page the index ranks for the query has a cache file, so a
   sync in progress leaves the index ranking as it was.
+- **`LICENSE` holds the verbatim MIT License and `NOTICE` carries the Anthropic copyright notice.**
+  Moving the documentation content disclaimer out of `LICENSE` into `NOTICE`
+  allows GitHub and package tools to detect the `MIT` SPDX identifier cleanly.
+  `README.md` also adds a four-bullet summary of the specialist workflows and
+  links both files.
 ### Removed
 - **Two worked examples no skill loaded.** `claude-docs-changelog/examples/changelog-report.md`
   and `claude-docs-course/examples/course-from-docs.md` were never named by their skills, so
@@ -548,6 +562,18 @@ rather than the 2.2 the 2.1.0 entry announced.
   except the metadata commits the update workflow pushes with
   `GITHUB_TOKEN`, since GitHub starts no workflow run for a push made with
   that token.
+- **Fetcher, CI, and client input guards stay in lockstep on edge cases.**
+  `update-docs.yml` parses new manifests with `jq -rs` before checking
+  transition floors, Expat sitemap parsing rejects DTD/entity declarations
+  across UTF-16 and other encodings, Python and Bash enforce matching
+  `https://` host allowlist, ASCII filename, Content-Type, and Markdown
+  heading checks, and atomic file writes preserve `0644` permissions.
+- **Shell locks, path validation, and hooks handle edge cases on Bash 3.2 and `mawk 1.3.4`.**
+  `sync-docs.sh` uses PID-owned locks for install and heal and preserves live
+  `.sync.lock` directories during rescue; `validate-paths.sh` enforces the
+  host allowlist and NUL-safe `xargs`; and hook checks track CommonMark
+  fences, quoted command substitutions, and bracketed permission rules without
+  GNU `awk` or Bash 4+ extensions.
 
 ## [2.1.0] - 2026-09-17
 
