@@ -186,7 +186,7 @@ printf '%s\n' "${CLAUDE_DOCS_CACHE_DIR:-$HOME/.claude-code-docs/cache}"
 1. Read `<that path>/<filename>`.
 2. **If it is not there** (not fetched yet), fetch it first, then read:
    ```bash
-   ~/.claude-code-docs/plugin/scripts/fetch-docs.sh get "<filename>"
+   ~/.claude-code-docs/plugin/scripts/fetch-docs.sh get '<filename>'
    ```
    then Read `<that path>/<filename>`: the script saves the page in that same
    directory.
@@ -201,7 +201,7 @@ printf '%s\n' "${CLAUDE_DOCS_CACHE_DIR:-$HOME/.claude-code-docs/cache}"
 structure from the index (title + headings) first — often the headings alone answer the
 question and you skip loading a multi-KB body:
 ```bash
-jq -r '.pages[] | select(.filename=="<filename>") | .title, (.headings[]|"  "+.text)' ~/.claude-code-docs/search_index.json
+jq -r --arg f '<filename>' '.pages[] | select(.filename == $f) | .title, (.headings[]|"  "+.text)' ~/.claude-code-docs/search_index.json
 ```
 
 ## Synthesis Rules
@@ -245,7 +245,7 @@ Always cite source links. Get the **exact** URL from the manifest — never reco
 from the filename (filenames are lossy; the manifest stores the verbatim URL):
 
 ```bash
-jq -r '.pages[] | select(.filename=="<filename>") | .url' ~/.claude-code-docs/paths_manifest.json
+jq -r --arg f '<filename>' '.pages[] | select(.filename == $f) | .url' ~/.claude-code-docs/paths_manifest.json
 ```
 
 Example: `claude-code__hooks.md` → `https://code.claude.com/docs/en/hooks`.

@@ -95,14 +95,18 @@ if [ -d "$HOME/.claude" ]; then
         echo ""
 
         if [ -t 0 ]; then
-            read -p "Clean up legacy artifacts? (y/N): " -n 1 -r
+            REPLY=""
+            read -p "Clean up legacy artifacts? (y/N): " -n 1 -r || REPLY=""
             echo
             if [[ $REPLY =~ ^[Yy]$ ]]; then
                 # Remove legacy /docs command if it references the helper script
                 if [ -f "$HOME/.claude/commands/docs.md" ]; then
                     if grep -q "claude-docs-helper" "$HOME/.claude/commands/docs.md" 2>/dev/null; then
-                        rm -f "$HOME/.claude/commands/docs.md"
-                        echo "  Removed legacy /docs command"
+                        if rm -f "$HOME/.claude/commands/docs.md" 2>/dev/null; then
+                            echo "  Removed legacy /docs command"
+                        else
+                            echo "  Warning: could not remove legacy /docs command ($HOME/.claude/commands/docs.md)"
+                        fi
                     fi
                 fi
 

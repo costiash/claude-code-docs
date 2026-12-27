@@ -43,6 +43,11 @@ cd "$CLONE_ROOT" || { echo "clone root not found: $CLONE_ROOT" >&2; exit 1; }
 
 unavailable() { echo "manifest comparison unavailable: $1" >&2; exit 1; }
 
+# Without its own .git, git finds an enclosing repo (e.g. a dotfiles $HOME) and
+# git fetch --unshallow below would mutate it; only the clone's own top level passes.
+[ "$(git rev-parse --show-toplevel 2>/dev/null)" = "$(pwd -P)" ] \
+    || unavailable "clone root is not a git repository ($CLONE_ROOT)"
+
 # Translate 7d / 24h into a git date expression.
 is_count() { case "$1" in ''|*[!0-9]*) return 1 ;; esac; return 0; }
 git_since="$since"; checked=false

@@ -87,18 +87,21 @@ done < <(printf '%s\n' "$@" | LC_ALL=C tr -cs 'A-Za-z0-9._-' '\n' | LC_ALL=C awk
 # a heading naming it in code (### `someKey`). A word under 4 characters or all
 # digits matches whole words only, so "429" skips "14290".
 cache_hits() {
-    local w=$1 flag=-F hits files re
+    local w=$1 flag=-F hits re f
+    local files=()
     case $w in *[!0-9]*) [ ${#w} -ge 4 ] || flag=-Fw ;; *) flag=-Fw ;; esac
     hits=$(cd "$CACHE_DIR" 2>/dev/null && LC_ALL=C grep -c -H -i "$flag" -e "$w" -- *.md 2>/dev/null \
         | grep -v ':0$')
     [ -n "$hits" ] || return 0
     printf '%s\n' "$hits" | json_rows "$w" "$2"
     [ "$2" = 1 ] || return 0
-    files=$(printf '%s\n' "$hits" | sed 's/:[0-9]*$//')
+    while IFS= read -r f; do
+        [ -n "$f" ] && files+=("$f")
+    done < <(printf '%s\n' "$hits" | sed 's/:[0-9]*$//')
+    [ "${#files[@]}" -gt 0 ] || return 0
     re=${w//./\\.}
-    # shellcheck disable=SC2086 # cache filenames hold no spaces or glob characters
     (cd "$CACHE_DIR" 2>/dev/null && LC_ALL=C grep -c -H -i -E \
-        -e "^ {0,3}([|] *\`(--)?$re( [<[][^\`]*)?\` *[|]|#+ .*\`(--)?$re\`)" -- $files 2>/dev/null) \
+        -e "^ {0,3}([|] *\`(--)?$re( [<[][^\`]*)?\` *[|]|#+ .*\`(--)?$re\`)" -- "${files[@]}" 2>/dev/null) \
         | grep -v ':0$' | json_rows "$w" 2
 }
 json_rows() {
@@ -135,8 +138,12 @@ JQ_DEFS='
 if [ -f "$INDEX" ] && command -v jq >/dev/null 2>&1; then
     has_cache=""
     [ -d "$CACHE_DIR" ] && has_cache=1
-    results=$(jq -r --arg cache "$has_cache" --arg wholes "${wholes[*]-}" --args "$JQ_DEFS"'
-        def hit: .[0] or .[1] or .[2] > 0 or .[3] > 0;
+    jq_rc=0
+    results=$(jq -rs --arg cache "$has_cache" --arg wholes "${wholes[*]-}" --args "$JQ_DEFS"'
+        if length != 1 or (.[0] | type) != "object" or (.[0].pages | type) != "array"
+           or (all(.[0].pages[]; type == "object") | not)
+        then error("invalid index") else .[0] end
+        | def hit: .[0] or .[1] or .[2] > 0 or .[3] > 0;
         ($ARGS.positional | map(stem) | unique) as $q
         | ($q | length) as $k
         | (.pages | length) as $n
@@ -173,58 +180,60 @@ if [ -f "$INDEX" ] && command -v jq >/dev/null 2>&1; then
             ({n: $n, q: $q, hits: $hits, pages: [.pages[] | [.filename, (.title // "")]]} | tojson),
             ($hits | rank($n; $k))
           end
-    ' "${keywords[@]}" < "$INDEX" 2>/dev/null)
+    ' "${keywords[@]}" < "$INDEX" 2>/dev/null) || jq_rc=$?
 
-    # The index keeps each page's top 50 terms and no code, so keywords it
-    # matches on no page, and identifiers kept whole, are counted in the cache.
-    # A line scores like a saturated term hit, unnormalised: a missed word's x3,
-    # an identifier's x1 and a defining line's x3. An identifier's column stands
-    # in for the words it splits into (times their number, under its own IDF),
-    # so those words are not looked up on their own.
-    case $results in
-    '#cache'*)
-        missing=$(printf '%s\n' "$results" | awk -F '\t' 'NR == 1 { print $2 }')
-        plain=$(printf '%s\n' "$results" | awk 'NR > 2')
-        # A page the index ranks with no cache file yet (a sync still running, a
-        # failed download) would lose to cached pages, so the index ranking is printed.
-        uncached=$(printf '%s\n' "$plain" | cut -f1 | while IFS= read -r f; do
-            [ -z "$f" ] || [ -f "$CACHE_DIR/$f" ] || echo "$f"; done)
-        if [ -n "$uncached" ]; then
-            results=$plain
-        else
-            # shellcheck disable=SC2086 # $missing is a space-separated word list
-            results=$({ printf '%s\n' "$results" | awk 'NR == 2'
-                { printf '%s 1\n' ${wholes[@]+"${wholes[@]}"}; printf '%s 0\n' $missing; } \
-                    | awk -v max="$MAX_CACHE_WORDS" 'NF == 2 && ++n <= max' \
-                    | while read -r w whole; do cache_hits "$w" "$whole"; done
-                } | jq -n -r "$JQ_DEFS"'
-                    input as $d
-                    | [inputs] as $g
-                    | ($d.q | length) as $k
-                    | ($d.q + ([$g[] | select(.[3] > 0) | .[0]] | unique - $d.q)) as $words
-                    | (reduce range(0; $words | length) as $j ({}; .[$words[$j]] = $j)) as $slot
-                    | (reduce $d.hits[] as $h ({}; .[$h.f] = $h.c)) as $ci
-                    | (reduce $g[] as [$w, $f, $lines, $kind] ({};
-                         (if $kind == 0 then 3
-                          else ([$w | split("_")[] | split("-")[] | split(".")[] | select(length > 0)]
-                                | length) * (if $kind == 2 then 3 else 1 end) end) as $weight
-                         | .[$f][$slot[$w] | tostring] += $weight * ($lines | sat))) as $cc
-                    | [ $d.pages[] as [$f, $t]
-                        | select($ci[$f] or $cc[$f])
-                        | ($ci[$f] // []) as $base
-                        | {f: $f, t: $t,
-                           c: [ range(0; $words | length) as $j
-                                | ($base[$j] // 0) + ($cc[$f][$j | tostring] // 0) ]} ] as $p
-                    | ($k + ([ range($k; $words | length) as $j
-                               | select(any($p[]; .c[$j] > 0)) ] | length)) as $kk
-                    | $p | rank($d.n; $kk)
-                ' 2>/dev/null)
+    if [ "$jq_rc" -eq 0 ]; then
+        # The index keeps each page's top 50 terms and no code, so keywords it
+        # matches on no page, and identifiers kept whole, are counted in the cache.
+        # A line scores like a saturated term hit, unnormalised: a missed word's x3,
+        # an identifier's x1 and a defining line's x3. An identifier's column stands
+        # in for the words it splits into (times their number, under its own IDF),
+        # so those words are not looked up on their own.
+        case $results in
+        '#cache'*)
+            missing=$(printf '%s\n' "$results" | awk -F '\t' 'NR == 1 { print $2 }')
+            plain=$(printf '%s\n' "$results" | awk 'NR > 2')
+            # A page the index ranks with no cache file yet (a sync still running, a
+            # failed download) would lose to cached pages, so the index ranking is printed.
+            uncached=$(printf '%s\n' "$plain" | cut -f1 | while IFS= read -r f; do
+                [ -z "$f" ] || [ -f "$CACHE_DIR/$f" ] || echo "$f"; done)
+            if [ -n "$uncached" ]; then
+                results=$plain
+            else
+                # shellcheck disable=SC2086 # $missing is a space-separated word list
+                results=$({ printf '%s\n' "$results" | awk 'NR == 2'
+                    { printf '%s 1\n' ${wholes[@]+"${wholes[@]}"}; printf '%s 0\n' $missing; } \
+                        | awk -v max="$MAX_CACHE_WORDS" 'NF == 2 && ++n <= max' \
+                        | while read -r w whole; do cache_hits "$w" "$whole"; done
+                    } | jq -n -r "$JQ_DEFS"'
+                        input as $d
+                        | [inputs] as $g
+                        | ($d.q | length) as $k
+                        | ($d.q + ([$g[] | select(.[3] > 0) | .[0]] | unique - $d.q)) as $words
+                        | (reduce range(0; $words | length) as $j ({}; .[$words[$j]] = $j)) as $slot
+                        | (reduce $d.hits[] as $h ({}; .[$h.f] = $h.c)) as $ci
+                        | (reduce $g[] as [$w, $f, $lines, $kind] ({};
+                             (if $kind == 0 then 3
+                              else ([$w | split("_")[] | split("-")[] | split(".")[] | select(length > 0)]
+                                    | length) * (if $kind == 2 then 3 else 1 end) end) as $weight
+                             | .[$f][$slot[$w] | tostring] += $weight * ($lines | sat))) as $cc
+                        | [ $d.pages[] as [$f, $t]
+                            | select($ci[$f] or $cc[$f])
+                            | ($ci[$f] // []) as $base
+                            | {f: $f, t: $t,
+                               c: [ range(0; $words | length) as $j
+                                    | ($base[$j] // 0) + ($cc[$f][$j | tostring] // 0) ]} ] as $p
+                        | ($k + ([ range($k; $words | length) as $j
+                                   | select(any($p[]; .c[$j] > 0)) ] | length)) as $kk
+                        | $p | rank($d.n; $kk)
+                    ' 2>/dev/null)
+            fi
+            ;;
+        esac
+
+        if [ -n "$results" ]; then
+            printf '%s\n' "$results" 2>/dev/null || true
         fi
-        ;;
-    esac
-
-    if [ -n "$results" ]; then
-        printf '%s\n' "$results" 2>/dev/null || true
         exit 0
     fi
 fi

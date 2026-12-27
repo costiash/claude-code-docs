@@ -31,8 +31,10 @@ INSTALLED_NOTE="Pages download to the local cache in the background; /docs works
 # harness timeout. Overridable only for tests.
 HOOK_BUDGET="${CLAUDE_DOCS_HOOK_BUDGET:-40}"
 # Non-integer override ("40s", "4.5") would blow up every $((...)) below.
+# Force base 10 so leading zeros ("08", "09") are never parsed as octal.
 case "$HOOK_BUDGET" in
     ''|*[!0-9]*) HOOK_BUDGET=40 ;;
+    *) HOOK_BUDGET=$((10#$HOOK_BUDGET)) ;;
 esac
 
 # Seconds left in the budget, never below 1 (a 0 would mean "no timeout" to
@@ -201,6 +203,41 @@ maybe_background_sync() {
     return 0
 }
 
+# True when $1 holds nothing beyond empty .meta/ and .sync.lock/ scaffolding
+# (what a racing ensure_dirs / sync-lock probe creates before any page lands).
+cache_is_scaffold_only() {
+    local dir="$1" entry meta_entry
+    for entry in "$dir"/* "$dir"/.[!.]* "$dir"/..?*; do
+        [ -e "$entry" ] || [ -L "$entry" ] || continue
+        case "${entry##*/}" in
+            .meta)
+                [ -d "$entry" ] && [ ! -L "$entry" ] || return 1
+                for meta_entry in "$entry"/* "$entry"/.[!.]* "$entry"/..?*; do
+                    [ -e "$meta_entry" ] || [ -L "$meta_entry" ] || continue
+                    return 1
+                done ;;
+            .sync.lock) ;;
+            *) return 1 ;;
+        esac
+    done
+    return 0
+}
+
+# True when $1 (.sync.lock) appears to belong to a live fetch-docs.sh sync.
+sync_lock_live() {
+    local lock="$1" pid
+    [ -d "$lock" ] && [ ! -L "$lock" ] || return 1
+    pid=$(cat "$lock/pid" 2>/dev/null)
+    case "$pid" in
+        ''|0*|*[!0-9]*)
+            [ -z "$pid" ] && [ -z "$(find "$lock" -maxdepth 0 -mmin +1 2>/dev/null)" ] && return 0
+            return 1 ;;
+        *)
+            kill -0 "$pid" 2>/dev/null && [ -z "$(find "$lock" -maxdepth 0 -mmin +30 2>/dev/null)" ] && return 0
+            return 1 ;;
+    esac
+}
+
 # Rescue cache/ and courses/ from a swap dir into the install. Existing
 # NON-EMPTY data in the install always wins (never overwritten); an EMPTY
 # recreated dir (a background fetch's mkdir -p racing the swap) is cleared
@@ -213,19 +250,18 @@ rescue_user_data() {
         [ -d "$src/$sub" ] || continue
         # A racing sync child recreates cache/ with scaffolding — an empty
         # .meta/ (ensure_dirs) and possibly a .sync.lock/ — never bare-empty.
-        # Scaffolding is disposable and must not defeat the empty-dir
-        # heuristic below, or a populated parked corpus gets discarded in
-        # favor of an effectively-empty cache. Real content (.md pages,
-        # sidecar files) makes the rmdir fail and the install win as before.
-        # Known ceiling — two narrow races, both crash-cleanup-only and benign:
-        # removing a contender's live lock at worst duplicates one sync
-        # (atomic per-file writes); and a sync that acquired but has not yet
-        # written any page can have its scaffold-only cache swapped for the
-        # rescued corpus mid-run — its children then write into the rescued
-        # cache, which is exactly where the pages belong.
+        # Only clear scaffolding when cache/ holds NO real content AND no live
+        # fetch-docs.sh sync owns .sync.lock (deleting a live .sync.lock wipes
+        # its plan/pending/results work files and aborts the running sync).
         if [ "$sub" = "cache" ] && [ -d "$DOCS_DIR/$sub" ]; then
-            rmdir "$DOCS_DIR/$sub/.meta" 2>/dev/null || true  # empty .meta only
-            rm -rf "$DOCS_DIR/$sub/.sync.lock" 2>/dev/null || true
+            if cache_is_scaffold_only "$DOCS_DIR/$sub"; then
+                if sync_lock_live "$DOCS_DIR/$sub/.sync.lock"; then
+                    failed=1
+                    continue
+                fi
+                rmdir "$DOCS_DIR/$sub/.meta" 2>/dev/null || true  # empty .meta only
+                rm -rf "$DOCS_DIR/$sub/.sync.lock" 2>/dev/null || true
+            fi
         fi
         rmdir "$DOCS_DIR/$sub" 2>/dev/null || true  # only removes an EMPTY dir
         # Real data present: install wins BY DESIGN — a second parked copy in
@@ -276,12 +312,40 @@ install_lock_busy() {
     lock_busy "$INSTALL_LOCK"
 }
 
-# One find checks the age and deletes, so no process start separates the two; it
-# starts from the parent because BSD find will not -delete a path with a slash.
+# Reap a stale hook lock (>2 min) in a single find step: find checks -mmin +2
+# and renames the entry aside via mv so two racing sessions cannot judge the
+# same lock stale and delete a successor's fresh lock (and non-empty PID-owned
+# lock dirs are reaped cleanly on both GNU and BSD).
 clear_stale_lock() {
-    find "${1%/*}/" -mindepth 1 -maxdepth 1 -name "${1##*/}" -mmin +2 -delete 2>/dev/null
-    if [ -d "$1" ] && ! lock_busy "$1"; then
-        rm -rf "$1" 2>/dev/null
+    local lock="$1" reap="$1.reap.$$"
+    [ -e "$lock" ] || [ -L "$lock" ] || return 0
+    find "$lock" -maxdepth 0 -mmin +2 -exec mv -- {} "$reap" \; 2>/dev/null
+    if [ -L "$reap" ]; then
+        rm -f "$reap" 2>/dev/null
+    elif [ -e "$reap" ]; then
+        rmdir "$reap" 2>/dev/null \
+            || { chmod -R u+rwx "$reap" 2>/dev/null; rm -rf "$reap" 2>/dev/null; }
+    fi
+}
+
+# Acquire a PID-owned hook lock dir ($INSTALL_LOCK or $HEAL_LOCK).
+acquire_hook_lock() {
+    local lock="$1"
+    mkdir "$lock" 2>/dev/null || return 1
+    if ! { echo "$$" > "$lock/pid"; } 2>/dev/null; then
+        rmdir "$lock" 2>/dev/null \
+            || { chmod -R u+rwx "$lock" 2>/dev/null; rm -rf "$lock" 2>/dev/null; }
+        return 1
+    fi
+    return 0
+}
+
+# Release a hook lock only if this session still owns it ($lock/pid == $$),
+# preventing a delayed/reaped session from removing a successor's live lock.
+release_hook_lock() {
+    local lock="$1"
+    if [ "$(cat "$lock/pid" 2>/dev/null)" = "$$" ]; then
+        rm -rf "$lock" 2>/dev/null || true
     fi
 }
 
@@ -330,13 +394,13 @@ if [ ! -d "$DOCS_DIR" ]; then
     # Only the lock holder clones. git clone accepts an existing empty
     # directory, so two racing clones could otherwise write the same one.
     clear_stale_lock "$INSTALL_LOCK"
-    if mkdir "$INSTALL_LOCK" 2>/dev/null; then
-        trap 'rmdir "$INSTALL_LOCK" 2>/dev/null' EXIT
+    if acquire_hook_lock "$INSTALL_LOCK"; then
+        trap 'release_hook_lock "$INSTALL_LOCK"' EXIT
         unset_repo_env
         run_with_timeout "$(cap 30)" git clone --depth 1 "$REPO_URL" "$DOCS_DIR" >/dev/null 2>&1
         clone_rc=$?
         # Untrap on release: a later session may take a new lock at this path.
-        rmdir "$INSTALL_LOCK" 2>/dev/null; trap - EXIT
+        release_hook_lock "$INSTALL_LOCK"; trap - EXIT
         if [ "$clone_rc" -eq 0 ]; then
             prune_swap_orphans
             maybe_background_sync
@@ -419,11 +483,11 @@ if [ "$(git -C "$DOCS_DIR" rev-parse --show-toplevel 2>/dev/null)" != "$(pwd -P)
     # "another session is repairing" while docs stay broken.
     HEAL_LOCK="$DOCS_DIR.heal.lock"
     clear_stale_lock "$HEAL_LOCK"
-    if ! mkdir "$HEAL_LOCK" 2>/dev/null; then
+    if ! acquire_hook_lock "$HEAL_LOCK"; then
         output_context "Claude docs installation needs repair; another session is already repairing it. It will be ready on the next session start."
         exit 0
     fi
-    trap 'rmdir "$HEAL_LOCK" 2>/dev/null || rm -rf "$HEAL_LOCK" 2>/dev/null' EXIT
+    trap 'release_hook_lock "$HEAL_LOCK"' EXIT
 
     NEW_DIR="$DOCS_DIR.new.$$"
     OLD_DIR="$DOCS_DIR.old.$$"

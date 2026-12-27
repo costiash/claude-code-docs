@@ -1103,7 +1103,7 @@ No changes confirmed for this window.
       $("#foot-generated").textContent = "Manifest generated " + date + " at " + hour;
       $(".stats").setAttribute("aria-label", "Upstream fetch statistics");
       $("#cov-src").textContent = "Counts from the manifest generated " + date + " at " + hour + ".";
-      $("#nav-version").textContent = manifest.pages.length + " pages";
+      $("#nav-version").textContent = manifest.pages.length + (manifest.pages.length === 1 ? " page" : " pages");
       renderCoverage(cats);
     }
     function renderCoverage(cats) {
@@ -1163,7 +1163,7 @@ No changes confirmed for this window.
         if (title.includes(t)) s += 14;
         if (path.includes(t)) s += 8;
         if (headings.includes(t)) s += 5;
-        var count = p.terms && p.terms[stem(t)];
+        var count = p.terms && typeof p.terms === "object" && !Array.isArray(p.terms) && Object.prototype.hasOwnProperty.call(p.terms, stem(t)) ? p.terms[stem(t)] : 0;
         if (Number.isFinite(count) && count > 0) s += Math.min(count, 24) / 2;
       });
       return s;
@@ -1216,8 +1216,8 @@ No changes confirmed for this window.
         .sort(function (a, b) { return b.s - a.s || a.p.title.localeCompare(b.p.title); });
       status.textContent = hits.length > 8 ? "top 8 of " + hits.length : hits.length + (hits.length === 1 ? " hit" : " hits");
       if (!hits.length) { message("No pages match. Try fewer words or choose an example below."); return; }
-      // Only the alphanumeric tokens above can enter this expression.
-      var pattern = new RegExp("(" + toks.join("|") + ")", "ig");
+      // Only the alphanumeric tokens above can enter this expression; longest-first avoids prefix splits.
+      var pattern = new RegExp("(" + toks.slice().sort(function (a, b) { return b.length - a.length; }).join("|") + ")", "ig");
       results.replaceChildren(...hits.slice(0, 8).map(function (h) { return resultLink(h.p, pattern); }));
       results.scrollTop = 0;
     }

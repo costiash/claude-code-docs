@@ -77,7 +77,7 @@ before the run, even if the local copy is older.
 For `added` and `changed` entries, read the current page. Print the cache path with
 `printf '%s\n' "${CLAUDE_DOCS_CACHE_DIR:-$HOME/.claude-code-docs/cache}"` and Read
 `<that path>/<filename>`. For a missing page, run
-`~/.claude-code-docs/plugin/scripts/fetch-docs.sh get "<filename>"` first. If the
+`~/.claude-code-docs/plugin/scripts/fetch-docs.sh get '<filename>'` first. If the
 page is unavailable, keep the link and mark it unread. Do not guess its contents.
 
 - `added` means the page entered the index. Describe what it covers today.
@@ -297,7 +297,7 @@ After generating the HTML:
 
 Each page row from Phase 1 already includes the exact `url` — use it directly.
 (If you need a URL for a filename not in the diff output, look it up:
-`jq -r '.pages[] | select(.filename=="<filename>") | .url' ~/.claude-code-docs/paths_manifest.json`.)
+`jq -r --arg f '<filename>' '.pages[] | select(.filename == $f) | .url' ~/.claude-code-docs/paths_manifest.json`.)
 
 ## Topic Extraction for Course Buttons
 

@@ -35,7 +35,12 @@ links=$(jq -ers '
 
 # Match by heading rather than line number. Never truncate a qualification
 # to fit the output budget or treat a heading inside a sample as a boundary.
-CDPATH='' cd -- "$cache" || unavailable
+# Prefix relative paths with ./ so CLAUDE_DOCS_CACHE_DIR="-" enters ./- instead of $OLDPWD.
+case "$cache" in
+    /*) cache_cd="$cache" ;;
+    *)  cache_cd="./$cache" ;;
+esac
+CDPATH='' cd -- "$cache_cd" || unavailable
 sections=$(LC_ALL=C awk '
     BEGIN {
         want[ARGV[1], "wildcard patterns"] = 1
@@ -46,9 +51,9 @@ sections=$(LC_ALL=C awk '
         want[ARGV[3], "how claude.md files load"] = 1
     }
     FNR == 1 { if (fence) exit 1; print FILENAME; section = "" }
-    /^[[:space:]]*(```|~~~)/ {
+    /^ ? ? ?(```|~~~)/ {
         line = $0
-        sub(/^[[:space:]]*/, "", line)
+        sub(/^ +/, "", line)
         match(line, /^`+|^~+/)
         mark = substr(line, 1, RLENGTH)
         suffix = substr(line, RLENGTH + 1)

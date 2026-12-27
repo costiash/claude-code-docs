@@ -360,7 +360,7 @@ def test_installed_upgrade_command_uses_one_window_and_the_requested_clone(repo,
         assert result.returncode == 0, result.stderr
         assert lines[2:] == ["added 1, changed 1, removed 1, manifest pages 3", "Snapshot UTC: unavailable"]
         assert json.loads(diff.read_text())["added"][0]["id"] == "claude-code/d"
-    assert 'rm -f "<diff-file>"' in step
+    assert "rm -f '<diff-file>'" in step
     diff.unlink()
 
 

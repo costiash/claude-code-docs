@@ -61,7 +61,8 @@ if [ -d "$INSTALL_DIR" ]; then
     echo ""
 
     if [ -t 0 ]; then
-        read -p "Remove local documentation? (y/N): " -n 1 -r
+        REPLY=""
+        read -p "Remove local documentation? (y/N): " -n 1 -r || REPLY=""
         echo
         if [[ $REPLY =~ ^[Yy]$ ]]; then
             rm -rf "$INSTALL_DIR"
@@ -80,8 +81,11 @@ fi
 # Clean up any legacy artifacts
 if [ -f "$HOME/.claude/commands/docs.md" ]; then
     if grep -q "claude-docs-helper" "$HOME/.claude/commands/docs.md" 2>/dev/null; then
-        rm -f "$HOME/.claude/commands/docs.md"
-        echo "Removed legacy /docs command"
+        if rm -f "$HOME/.claude/commands/docs.md" 2>/dev/null; then
+            echo "Removed legacy /docs command"
+        else
+            echo "Warning: could not remove legacy /docs command ($HOME/.claude/commands/docs.md)"
+        fi
     fi
 fi
 

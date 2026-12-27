@@ -47,7 +47,7 @@ When presenting results to users:
 verbatim source URL for every page. Look it up:
 
 ```bash
-jq -r '.pages[] | select(.filename=="<filename>") | .url' ~/.claude-code-docs/paths_manifest.json
+jq -r --arg f '<filename>' '.pages[] | select(.filename == $f) | .url' ~/.claude-code-docs/paths_manifest.json
 ```
 
 Example: `claude-code__hooks.md` → `https://code.claude.com/docs/en/hooks`.

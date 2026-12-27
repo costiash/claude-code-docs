@@ -108,6 +108,7 @@ REJECTED = [
     ("short Not Found text", b"Not Found\n" + words(50), ERROR_TEXT),
     ("maintenance in capitals", b"UNDER MAINTENANCE\n\n" + words(60), ERROR_TEXT),
     ("bare # line is no heading", b"#\nThe page was not found.\n" + words(40), ERROR_TEXT),
+    ("bare # CRLF line is no heading", b"#\r\nThe page was not found.\r\n" + words(40), ERROR_TEXT),
     ("299 non-blank bytes with a phrase", b"404 not found " + words(299 - 11), ERROR_TEXT),
 ]
 
@@ -124,6 +125,7 @@ ACCEPTED = [
     ("BOM before the title", b"\xef\xbb\xbf" + TITLE_PAGE),
     ("exactly 50 non-blank bytes", b"# " + words(49)),
     ("404 errors page with not found", b"# 404 errors\n\nA 404 means the resource was not found.\n" + words(20)),
+    ("H2 heading page with not found", b"## Status\n\nThe page was not found when disabled.\n" + words(20)),
     ("300 non-blank bytes with a phrase", b"404 not found " + words(300 - 11)),
     ("Page Not Found with more words", b"# Page Not Found and other errors\n\n" + words(60)),
     ("Page Not Found as a second heading", b"# Errors\n\n# Page Not Found\n\n" + words(60)),

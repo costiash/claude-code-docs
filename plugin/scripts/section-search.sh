@@ -26,8 +26,15 @@ if [ $# -eq 0 ]; then
 fi
 command -v jq >/dev/null 2>&1 || { echo "jq is required" >&2; exit 2; }
 [ -f "$INDEX" ] || { echo "Search index not found: $INDEX" >&2; exit 2; }
-[ "$(jq -r '.pages | type' "$INDEX" 2>/dev/null)" = "array" ] \
-    || { echo "Search index has no .pages array (malformed?): $INDEX" >&2; exit 2; }
+[ "$(jq -rs '
+    if length == 1 and (.[0] | type) == "object" and (.[0].pages | type) == "array"
+       and all(.[0].pages[];
+           type == "object"
+           and (.filename | type == "string")
+           and ((.headings == null) or ((.headings | type) == "array" and all(.headings[]; type == "object"))))
+    then "ok" else "bad" end
+' "$INDEX" 2>/dev/null)" = "ok" ] \
+    || { echo "Search index has no valid .pages array (malformed?): $INDEX" >&2; exit 2; }
 
 # One phrase per line, lowercased, spaces collapsed, a trailing "s" dropped from
 # words of four letters or more so singular and plural both match.
@@ -41,7 +48,10 @@ phrases=$(for p in "$@"; do printf '%s\n' "$p"; done \
 [ -n "$phrases" ] || { echo "No phrase given" >&2; exit 2; }
 
 # ENVIRON, not awk -v, so a backslash in a phrase stays literal.
-matches=$(jq -r '.pages[] | .filename as $f | (.title, (.headings[]?.text)) | select(type == "string") | $f + "\t" + .' "$INDEX" \
+entries=$(jq -r '.pages[] | .filename as $f | (.title, (.headings[]?.text)) | select(type == "string") | $f + "\t" + .' "$INDEX" 2>/dev/null) \
+    || { echo "Failed to read search index: $INDEX" >&2; exit 2; }
+[ -n "$entries" ] || exit 1
+matches=$(printf '%s\n' "$entries" \
     | PHRASES="$phrases" LC_ALL=C awk -F '\t' '
         BEGIN { n = split(ENVIRON["PHRASES"], p, "\n") }
         {
@@ -52,7 +62,7 @@ matches=$(jq -r '.pages[] | .filename as $f | (.title, (.headings[]?.text)) | se
 
 [ -n "$matches" ] || exit 1
 total=$(printf '%s\n' "$matches" | wc -l | tr -d ' ')
-printf '%s\n' "$matches" | head -n "$MAX_LINES"
+printf '%s\n' "$matches" 2>/dev/null | head -n "$MAX_LINES"
 if [ "$total" -gt "$MAX_LINES" ]; then
     printf '(%s more matches not shown: use a longer phrase)\n' "$((total - MAX_LINES))"
 fi

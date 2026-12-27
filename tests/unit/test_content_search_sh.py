@@ -273,7 +273,7 @@ class TestQueryParsing:
         assert _ranked(run_search(env, *filler, "zz000", "sprocket")) == [
             "claude-code__fixture-page-9999.md"]  # repeats do not use up the cap
         r = run_search(env, *filler, "zzlast", "sprocket")
-        assert r.returncode == 1 and "No search index or cache found" in r.stderr
+        assert r.returncode == 0 and r.stdout == "" and r.stderr == ""
 
     def test_stop_words_match_the_indexer(self):
         import re

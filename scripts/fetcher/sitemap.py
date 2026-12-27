@@ -9,12 +9,13 @@ This module handles:
 
 import re
 import xml.etree.ElementTree as ET
+from xml.parsers import expat
 from typing import Dict, List, Optional
 from urllib.parse import urlparse
 
 import requests
 
-from .config import SITEMAP_URLS, logger
+from .config import SITEMAP_URLS, is_allowed_discovery_record, logger
 from .content import discovery_get
 
 
@@ -86,6 +87,9 @@ def discover_sitemap_entries(
                 continue
 
             canonical = f"{parsed.scheme}://{parsed.netloc}{path}"
+            if not is_allowed_discovery_record(canonical, canonical + ".md"):
+                logger.warning(f"Ignoring disallowed sitemap URL: {canonical!r}")
+                continue
 
             lastmod_elem = url_elem.find("ns:lastmod", namespace)
             if lastmod_elem is None:
@@ -119,15 +123,17 @@ def discover_sitemap_entries(
 def _parse_xml_safely(content: bytes) -> ET.Element:
     """
     Parse XML content safely, rejecting DTD/entity declarations (XXE / billion
-    laughs defense).
+    laughs defense) across ALL XML encodings (UTF-8, UTF-16 LE/BE with or
+    without BOM, ISO-8859-1, etc.).
 
     Stdlib ``ET.XMLParser`` has no ``forbid_dtd``-style kwargs (those belong to
-    defusedxml), so the defense is a pre-parse content check: any ``<!DOCTYPE``
-    or ``<!ENTITY`` anywhere in the document rejects it outright. The scan must
-    cover the FULL content, not a fixed-size prefix: XML permits arbitrary
-    comments before the DOCTYPE, so a bounded prefix check is bypassable with
-    padding. Neither token can appear legitimately in a sitemap (``<`` inside
-    element text/attributes must be escaped as ``&lt;``), so this loses nothing.
+    defusedxml), and a raw ASCII regex alone misses UTF-16 XML where every ASCII
+    byte is interleaved with NUL. We apply BOTH:
+    1. A fast full-document raw-byte regex (catches malformed bare ``<!ENTITY``
+       even outside a well-formed DOCTYPE).
+    2. An encoding-agnostic ``xml.parsers.expat`` validation pass whose
+       ``StartDoctypeDeclHandler`` / ``EntityDeclHandler`` / external-entity
+       handlers raise ``ValueError`` before any entity expansion can occur.
 
     Args:
         content: Raw XML content bytes
@@ -144,4 +150,27 @@ def _parse_xml_safely(content: bytes) -> ET.Element:
             "(possible XXE / billion-laughs payload) — sitemaps never declare DTDs."
         )
         raise ValueError("XML contains DTD/ENTITY declaration; refusing to parse")
+
+    def _reject_dtd(*_args):
+        logger.error(
+            "Rejecting XML containing a DTD/ENTITY declaration "
+            "(possible XXE / billion-laughs payload) — sitemaps never declare DTDs."
+        )
+        raise ValueError("XML contains DTD/ENTITY declaration; refusing to parse")
+
+    validator = expat.ParserCreate()
+    validator.StartDoctypeDeclHandler = _reject_dtd
+    validator.EntityDeclHandler = _reject_dtd
+    validator.UnparsedEntityDeclHandler = _reject_dtd
+    validator.NotationDeclHandler = _reject_dtd
+    validator.ExternalEntityRefHandler = _reject_dtd
+    try:
+        validator.Parse(content, True)
+    except ValueError:
+        raise
+    except expat.ExpatError:
+        # Malformed XML (no DTD triggered): fall through to ET.fromstring so
+        # callers still receive ET.ParseError as usual.
+        pass
+
     return ET.fromstring(content)

@@ -1026,9 +1026,10 @@ def test_only_the_reaper_and_the_holder_remove_the_heal_lock():
     lines = [line.strip() for line in HOOK.read_text().splitlines()]
     removals = [line for line in lines
                 if re.search(r"\brm(dir)?\b", line) and re.search(r"heal\.lock|HEAL_LOCK", line)]
-    assert removals == [
-        "trap 'rmdir \"$HEAL_LOCK\" 2>/dev/null || rm -rf \"$HEAL_LOCK\" 2>/dev/null' EXIT"
-    ], removals
+    assert removals == [], removals
+    releases = [line for line in lines
+                if re.search(r"release_hook_lock\b", line) and re.search(r"heal\.lock|HEAL_LOCK", line)]
+    assert releases == ["trap 'release_hook_lock \"$HEAL_LOCK\"' EXIT"], releases
     reaps = [line for line in lines if re.match(r'clear_stale_lock "\$(DOCS_DIR\.heal\.lock|HEAL_LOCK)"$', line)]
     assert len(reaps) == 2, reaps
 

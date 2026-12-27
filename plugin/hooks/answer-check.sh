@@ -13,8 +13,10 @@ command -v jq >/dev/null 2>&1 || exit 0
 input=$(cat)
 field() { printf '%s' "$input" | jq -r --arg k "$1" '.[$k] // empty' 2>/dev/null; }
 
+raw_session=$(field session_id)
+[ -n "$raw_session" ] || exit 0
 state=$(live_docs_state_dir) || exit 0
-due="$state/answer-due-$(safe_id "$(field session_id)")"
+due="$state/answer-due-$(safe_id "$raw_session")"
 [ -f "$due" ] || exit 0
 kind=$(head -n 1 "$due" 2>/dev/null)
 report_links=$(tail -n +2 "$due" 2>/dev/null)
@@ -37,23 +39,57 @@ manifest="${CLAUDE_DOCS_CLONE:-$HOME/.claude-code-docs}/paths_manifest.json"
 WORD_LIMIT=1000
 
 # Keep exact matching, including case-sensitive identifiers. Also catch
-# emphasis, inline links and line wrapping around a rejected statement.
+# single/multi-word emphasis (*...*, _..._, **...**, __...__), inline links,
+# punctuation-adjacent emphasis, and line wrapping around a rejected statement,
+# while preserving internal underscores in identifiers and literal wildcards.
 surviving_claims() {
     awk '
-        function plain(s, label) {
-            while (match(s, /\[[^]]+\]\([^)]*\)/)) {
-                label = substr(s, RSTART+1, RLENGTH-1)
-                sub(/\]\(.*/, "", label)
-                s = substr(s, 1, RSTART-1) label substr(s, RSTART+RLENGTH)
+        function plain(s, pre, inner, post, depth, k, ch) {
+            while (match(s, /\[[^]]+\]\(/)) {
+                pre = substr(s, 1, RSTART - 1)
+                inner = substr(s, RSTART + 1, RLENGTH - 3)
+                post = substr(s, RSTART + RLENGTH)
+                depth = 1; k = 1
+                while (k <= length(post) && depth > 0) {
+                    ch = substr(post, k, 1)
+                    if (ch == "(") depth++
+                    else if (ch == ")") depth--
+                    k++
+                }
+                if (depth == 0) s = pre inner substr(post, k)
+                else break
             }
             gsub(/`|\*\*/, "", s)
             gsub(/[[:space:]]+/, " ", s)
-            # Only remove emphasis around whole words, keeping internal
-            # underscores in option names and literal wildcards intact.
-            while (match(s, /(^| )(_[^_ ]+_|\*[^* ]+\*)( |$)/)) {
-                label = substr(s, RSTART, RLENGTH)
-                gsub(/[_*]/, "", label)
-                s = substr(s, 1, RSTART-1) label substr(s, RSTART+RLENGTH)
+            while (match(s, /(^|[^A-Za-z0-9_])__[^_]([^_]|_[^_])*__([^A-Za-z0-9_]|$)/)) {
+                pre = substr(s, 1, RSTART - 1)
+                inner = substr(s, RSTART, RLENGTH)
+                post = substr(s, RSTART + RLENGTH)
+                sub(/__/, "", inner)
+                k = length(inner) - 1
+                while (k >= 1 && substr(inner, k, 2) != "__") k--
+                if (k >= 1) inner = substr(inner, 1, k - 1) substr(inner, k + 2)
+                s = pre inner post
+            }
+            while (match(s, /(^|[^A-Za-z0-9*])\*[^* ]([^*]*[^* ])?\*([^A-Za-z0-9*]|$)/)) {
+                pre = substr(s, 1, RSTART - 1)
+                inner = substr(s, RSTART, RLENGTH)
+                post = substr(s, RSTART + RLENGTH)
+                sub(/\*/, "", inner)
+                k = length(inner)
+                while (k >= 1 && substr(inner, k, 1) != "*") k--
+                if (k >= 1) inner = substr(inner, 1, k - 1) substr(inner, k + 1)
+                s = pre inner post
+            }
+            while (match(s, /(^|[^A-Za-z0-9_])_[^_ ]([^_]*[^_ ])?_([^A-Za-z0-9_]|$)/)) {
+                pre = substr(s, 1, RSTART - 1)
+                inner = substr(s, RSTART, RLENGTH)
+                post = substr(s, RSTART + RLENGTH)
+                sub(/_/, "", inner)
+                k = length(inner)
+                while (k >= 1 && substr(inner, k, 1) != "_") k--
+                if (k >= 1) inner = substr(inner, 1, k - 1) substr(inner, k + 1)
+                s = pre inner post
             }
             return s
         }
@@ -72,14 +108,16 @@ surviving_claims() {
 
 problems=$(
     first=$(printf '%s\n' "$answer" | awk 'NF { print; exit }')
-    case "$first" in
+    first_trimmed=$(printf '%s' "$first" | sed -E 's/^[[:space:]]+//')
+    case "$first_trimmed" in
         '#'*) echo "The answer starts with a heading. Start with one sentence that answers the question." ;;
         *)
             # A full stop, ? or ! followed by more text is a second sentence.
-            # Inline code, link targets and common abbreviations are left out first.
+            # Inline code, link targets and common abbreviations (case-insensitive) are left out first.
+            # shellcheck disable=SC1112
             if printf '%s\n' "$first" \
-                | sed -E 's/`[^`]*`/x/g; s/\]\([^)]*\)/]/g; s/(e\.g|i\.e|vs|etc|approx)\./\1/g' \
-                | grep -q -E '[.!?]["'"'"')*_]*[[:space:]]+[^[:space:]]'; then
+                | sed -E 's/`[^`]*`/x/g; s/\]\([^)]*\)/]/g; s/([Ee]\.[Gg]|[Ii]\.[Ee]|[Vv][Ss]|[Ee][Tt][Cc]|[Aa]pprox|[Uu]\.[Ss])\./\1/g' \
+                | grep -q -E '[.!?][]"'"'"')*_”’]*[[:space:]]+[^[:space:]]'; then
                 echo "The first line holds more than one sentence. Make it one sentence that answers every part of the question, and move the rest into the body."
             fi
             n=$(printf '%s\n' "$first" | count_words)
@@ -95,21 +133,65 @@ problems=$(
                 # Match both straight and typographic apostrophes in prose.
                 # shellcheck disable=SC1112
                 printf '%s\n' "$answer" | strip_code_blocks | awk '
-                    /^## Sources/ { exit }
-                    {
-                        s = tolower($0)
-                        gsub(/[`*]/, "", s)
-                        if (s !~ /(session|resum|transcript)/) next
-                        # Negation attaches to a requirement, not the entire
-                        # row. "Not the latest" says nothing about storage.
-                        gsub(/(cannot|not|never|n\047t|n’t) (necessarily |always )?(must|needs? to|has to|requires?|only on) /, " ", s)
+                    function clean(s, pre, inner, post) {
+                        s = tolower(s)
+                        while (match(s, /\[[^]]+\]\([^)]*\)/)) {
+                            pre = substr(s, 1, RSTART - 1)
+                            inner = substr(s, RSTART + 1, RLENGTH - 1)
+                            sub(/\]\(.*/, "", inner)
+                            post = substr(s, RSTART + RLENGTH)
+                            s = pre inner post
+                        }
+                        gsub(/[`*_]/, "", s)
+                        gsub(/[[:space:]]+/, " ", s)
+                        return s
+                    }
+                    function check_seg(raw, row_ctx, row_scoped, s) {
+                        s = clean(raw)
+                        if (!row_ctx && s !~ /(session|resum|transcript)/) return 0
+                        # Negation attaches to a requirement, not the entire row.
+                        gsub(/(do not|don\047t|don’t|never) assume [^.!?;]*(must|needs? to|has to|requires?|only on|can only)/, " ", s)
+                        gsub(/must not [^.!?;]*(only on|run on|be on|exist on)/, " ", s)
+                        gsub(/(cannot|not|never|n\047t|n’t) (necessarily |always |strictly )?(must|needs? to|has to|requires?|only on) /, " ", s)
                         gsub(/no (session |transcript )?(file |session )?(must|needs? to|has to|requires?) /, " ", s)
-                        if (s ~ /(must|needs? to|has to|requires?|only on) [^.!?;]*(this|current|same|original) (host|machine|computer)/ &&
+                        if (s ~ /(must|needs? to|has to|requires?|only on|can only (be )?(resumed|run|loaded|used|accessed)[^.!?;]*on) [^.!?;]*(this|current|same|original) (host|machine|computer)/ &&
+                            !row_scoped &&
                             s !~ /(by default|default (local|storage)|local ((session |transcript )?file|storage|lookup|backend)|file-backed|shared store|without (an? )?(external |session ?)?store)/) {
                             print "Scope the host requirement to the storage backend the evidence covers. If the report lacks that scope, omit the restriction."
-                            exit
+                            hit = 1
+                            return 1
                         }
-                    }'
+                        return 0
+                    }
+                    function flush_para() {
+                        if (para != "" && !hit) check_seg(para, 0, 0)
+                        para = ""
+                    }
+                    /^## Sources/ { flush_para(); exit }
+                    /^[[:space:]]*$/ { flush_para(); if (hit) exit; next }
+                    /^[[:space:]]*\|/ {
+                        flush_para()
+                        if (hit) exit
+                        row_clean = clean($0)
+                        row_has_sess = (row_clean ~ /(session|resum|transcript)/)
+                        # Propagate an explicit storage-backend label from another cell
+                        # (e.g. "| Default local storage | ... |"), without letting an
+                        # unrelated "by default" clause in another column exempt the row.
+                        row_scoped = (row_clean ~ /(default (local|storage)|local ((session |transcript )?file|storage|lookup|backend)|file-backed|shared store|without (an? )?(external |session ?)?store)/)
+                        nc = split($0, cells, "|")
+                        for (c = 1; c <= nc; c++) {
+                            if (check_seg(cells[c], row_has_sess, row_scoped)) exit
+                        }
+                        next
+                    }
+                    /^[[:space:]]*(#+ |[-*+] |[0-9]+[.)] )/ {
+                        flush_para()
+                        if (hit) exit
+                        para = $0
+                        next
+                    }
+                    { para = (para == "" ? $0 : para " " $0) }
+                    END { flush_para() }'
             fi
             ;;
         auditor)
@@ -120,21 +202,42 @@ problems=$(
             ;;
         scout)
             printf '%s\n' "$answer" | missing_headings '## Features that replace manual work' '## Already using well' '## Sources'
-            n=$(printf '%s\n' "$answer" | section_body '## Features that replace manual work' | grep -c -E '^[0-9]+\. ')
+            n=$(printf '%s\n' "$answer" | section_body '## Features that replace manual work' | strip_code_blocks | grep -c -E '^[0-9]+\. ')
             [ "$n" -le 7 ] || echo "The answer lists $n features. Keep it to the report's top 7."
-            printf '%s\n' "$answer" | FENCE='```' awk -v h='## Features that replace manual work' '
-                function flush() { if (cur != "" && !(index(cur, ENVIRON["FENCE"]) && cur ~ /\]\(https?:/)) print first; cur = "" }
-                { line = $0; sub(/[ \t]+$/, "", line) }
-                /^[[:space:]]*(```|~~~)/ { fence = !fence; if (cur != "") cur = cur "\n" $0; next }
-                !fence && line ~ /^## / { if (on) flush(); on = (line == h); next }
+            printf '%s\n' "$answer" | awk -v h='## Features that replace manual work' '
+                function flush() { if (cur != "" && !(has_fence && cur ~ /\]\(https?:/)) print first; cur = ""; first = ""; has_fence = 0 }
+                {
+                    line = $0; sub(/[ \t]+$/, "", line)
+                    trimmed = $0; sub(/^[[:space:]]*/, "", trimmed)
+                }
+                !fence && (trimmed ~ /^```+/ || trimmed ~ /^~~~+/) {
+                    match(trimmed, /^(`+|~+)/)
+                    mark = substr(trimmed, 1, RLENGTH)
+                    rest = substr(trimmed, RLENGTH + 1)
+                    if (!(substr(mark, 1, 1) == "`" && index(rest, "`") > 0)) {
+                        fence = mark; fchar = substr(mark, 1, 1); flen = length(mark)
+                        if (cur != "") has_fence = 1
+                        next
+                    }
+                }
+                fence {
+                    if (substr(trimmed, 1, 1) == fchar) {
+                        match(trimmed, /^(`+|~+)/)
+                        mark = substr(trimmed, 1, RLENGTH)
+                        rest = substr(trimmed, RLENGTH + 1)
+                        if (length(mark) >= flen && rest ~ /^[[:space:]]*$/) fence = ""
+                    }
+                    next
+                }
+                line ~ /^## / { if (on) flush(); on = (line == h); next }
                 !on { next }
-                !fence && $0 ~ /^[0-9]+[.] / { flush(); cur = $0; first = $0; next }
+                $0 ~ /^[0-9]+[.] / { flush(); cur = $0; first = $0; has_fence = 0; next }
                 cur != "" { cur = cur "\n" $0 }
                 END { if (on) flush() }' | head -n 3 | sed 's/^/This item needs its setup in a fenced code block and a [title](url) citation: /'
             ;;
         migration) printf '%s\n' "$answer" | missing_headings '## Checklist' '## Changes considered' '## Sources' ;;
     esac
-    if ! printf '%s\n' "$answer" | section_body '## Sources' | grep -q -E '\]\(https?://'; then
+    if ! printf '%s\n' "$answer" | section_body '## Sources' | strip_code_blocks | grep -q -E '\]\(<?https?://'; then
         echo "The Sources list has no [title](url) link."
     fi
     bad=$(printf '%s\n' "$answer" | unknown_doc_links "$manifest" | head -n 5)
@@ -143,8 +246,7 @@ problems=$(
         printf '%s\n' "$bad" | sed 's/^/  /'
     fi
     # Every docs page the answer cites must be one the agent read and cited.
-    unread=$(printf '%s\n' "$answer" | grep -o -E '\]\(https://(code|platform)\.claude\.com/[^) ]*\)' \
-        | sed -E 's/^\]\(//; s/\)$//; s/#.*$//' | LC_ALL=C sort -u \
+    unread=$(printf '%s\n' "$answer" | extract_doc_links \
         | LC_ALL=C comm -23 - <(printf '%s\n' "$report_links" | LC_ALL=C sort -u) | head -n 5)
     if [ -n "$unread" ]; then
         echo "These pages are not in the report. Cite only pages the report cites, and drop any claim that rests on another page:"
@@ -159,7 +261,8 @@ problems=$(
             printf '%s\n' "$still" | sed 's/^/  /'
         fi
     fi
-    body=$(printf '%s\n' "$answer" | awk 'NF && !seen { seen = 1; next } seen' | sed '/^## Sources[[:space:]]*$/,$d' | count_words)
+    # Strip code fences BEFORE cutting at ## Sources so a fenced ## Sources cannot bypass the limit.
+    body=$(printf '%s\n' "$answer" | strip_code_blocks | awk 'NF && !seen { seen = 1; next } seen' | sed '/^## Sources[[:space:]]*$/,$d' | count_words)
     [ "$body" -le "$WORD_LIMIT" ] || echo "The answer runs to $body words before Sources. Keep it to $WORD_LIMIT: cut background the question did not ask for first."
 )
 

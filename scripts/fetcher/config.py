@@ -6,6 +6,8 @@ used throughout the fetcher package.
 """
 
 import logging
+from typing import Optional
+from urllib.parse import urlparse
 
 # =============================================================================
 # LOGGING CONFIGURATION
@@ -62,6 +64,39 @@ ALLOWED_DOMAINS = (
     "platform.claude.com",
     "raw.githubusercontent.com",  # changelog.md source
 )
+
+# Exact raw GitHub URL pinned for the changelog (matches plugin/scripts/fetch-docs.sh).
+# Multi-tenant raw.githubusercontent.com must never accept arbitrary repos/paths.
+CHANGELOG_RAW_MD_URL = "https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md"
+_CHANGELOG_RAW_BASE_URL = CHANGELOG_RAW_MD_URL[:-3]
+
+
+def is_allowed_url(url: Optional[str], *, is_md_url: bool = False) -> bool:
+    """True iff ``url`` is HTTPS on an exact allowlisted host (no port/userinfo/uppercase drift).
+
+    ``raw.githubusercontent.com`` is multi-tenant and pinned strictly to the
+    Claude Code changelog URL (``CHANGELOG_RAW_MD_URL`` for ``md_url``, or its
+    ``.md``-stripped canonical twin for ``url``), matching ``fetch-docs.sh``.
+    """
+    if not url or not isinstance(url, str):
+        return False
+    if any(ord(c) <= 0x20 or ord(c) == 0x7F for c in url):
+        return False
+    if not url.startswith("https://"):
+        return False
+    parsed = urlparse(url)
+    if parsed.scheme != "https" or parsed.netloc not in ALLOWED_DOMAINS:
+        return False
+    if parsed.netloc == "raw.githubusercontent.com":
+        if is_md_url:
+            return url == CHANGELOG_RAW_MD_URL
+        return url in (CHANGELOG_RAW_MD_URL, _CHANGELOG_RAW_BASE_URL)
+    return True
+
+
+def is_allowed_discovery_record(url: Optional[str], md_url: Optional[str]) -> bool:
+    """True iff both ``url`` and ``md_url`` pass the allowlist and raw-GitHub pin."""
+    return is_allowed_url(url, is_md_url=False) and is_allowed_url(md_url, is_md_url=True)
 
 
 # =============================================================================

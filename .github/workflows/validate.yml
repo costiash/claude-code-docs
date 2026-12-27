@@ -48,7 +48,8 @@ jobs:
             # --max-redirs 0, fetcher rejects redirects), so following redirects
             # here would monitor a contract nothing else honors — a URL that
             # redirects is a broken URL for every consumer of the manifest.
-            code=$(curl -s -o /dev/null -w '%{http_code}' -I --max-redirs 0 --proto '=https' --max-time 20 "$url" || echo "000")
+            code=$(curl -s -o /dev/null -w '%{http_code}' -I --max-redirs 0 --proto '=https' --max-time 20 "$url" || true)
+            [ -n "$code" ] || code="000"
             if [ "$code" != "200" ]; then
               echo "::warning::HTTP $code for $url (3xx counts as broken: clients fetch with --max-redirs 0)"
               FAIL=$((FAIL + 1))
@@ -61,8 +62,10 @@ jobs:
             echo "::error::No ok pages with an md_url in the manifest — nothing to validate."
             exit 1
           fi
-          # Tolerate the odd transient failure; fail the run only on a broad outage.
-          if [ "$FAIL" -gt 5 ]; then
+          # Tolerate the odd transient failure on a full sample; fail the run on a
+          # broad outage (>5 failures OR >20% of the sample, so a small manifest
+          # with TOTAL <= 5 cannot pass at 100% failure).
+          if [ "$FAIL" -gt 5 ] || [ $((FAIL * 5)) -gt "$TOTAL" ]; then
             echo "::error::$FAIL of $TOTAL sampled URLs unreachable — likely a discovery/host problem."
             exit 1
           fi

@@ -67,16 +67,42 @@ have_jq() { command -v jq >/dev/null 2>&1; }
 require_manifest() {
     have_jq || die "jq is required"
     [ -f "$MANIFEST" ] || die "manifest not found: $MANIFEST"
-    [ "$(jq -r 'type' "$MANIFEST" 2>/dev/null)" = "object" ] || die "manifest is not a valid JSON object: $MANIFEST"
-    [ "$(jq -r '.pages | type' "$MANIFEST" 2>/dev/null)" = "array" ] || die "manifest has no .pages array (wrong schema?): $MANIFEST"
+    [ "$(jq -rs '
+        if length == 1 and (.[0] | type) == "object" and (.[0].pages | type) == "array"
+           and all(.[0].pages[];
+               type == "object"
+               and (.filename | type == "string" and length > 0)
+               and ((.md_url == null) or (.md_url | type == "string"))
+               and ((.sha256 == null) or (.sha256 | type == "string")))
+        then "ok" else "bad" end
+    ' "$MANIFEST" 2>/dev/null)" = "ok" ] || die "manifest is invalid or has malformed .pages entries: $MANIFEST"
+}
+
+valid_filename() {
+    case "$1" in
+        ""|.*|-*|*/*|*..*|*\\*|*[[:space:][:cntrl:]]*) return 1 ;;
+        *) return 0 ;;
+    esac
 }
 
 url_host() { printf '%s' "$1" | sed -E 's#^https?://([^/]+).*#\1#'; }
 
 host_allowed() {
-    case " $ALLOWED_HOSTS " in
-        *" $1 "*) return 0 ;;
-        *) return 1 ;;
+    local candidate="$1" h
+    [ -n "$candidate" ] || return 1
+    case "$candidate" in
+        *[[:space:][:cntrl:]]*) return 1 ;;
+    esac
+    for h in $ALLOWED_HOSTS; do
+        [ "$candidate" = "$h" ] && return 0
+    done
+    return 1
+}
+
+is_positive_pid() {
+    case "$1" in
+        ''|0*|*[!0-9]*) return 1 ;;
+        *) return 0 ;;
     esac
 }
 
@@ -149,40 +175,45 @@ acquire_sync_lock() {
         pid=$(cat "$LOCK_DIR/pid" 2>/dev/null)
         # Lock vanished between the failed mkdir and the read (owner released,
         # or a contender's reap landed): retry the mkdir — returning 1 here
-        # would skip the sync on a false "already running". -e, not -d: a
-        # plain FILE at the lock path (a heartbeat touch racing a lock
-        # removal) must fall through to the staleness checks and the mv reap
-        # below (both handle files), or it poisons every future sync. With no
-        # lock in the way, an unwritable cache is why mkdir failed.
-        [ -e "$LOCK_DIR" ] || [ -w "$CACHE_DIR" ] || return 3
-        [ -e "$LOCK_DIR" ] || continue
-        if [ -n "$pid" ] && kill -0 "$pid" 2>/dev/null; then
+        # would skip the sync on a false "already running". Check -L alongside
+        # -e so a dangling symlink at the lock path falls through to the mv reap
+        # instead of spinning forever, and a plain FILE also reaches the reap.
+        # With no lock in the way, an unwritable cache is why mkdir failed.
+        [ -e "$LOCK_DIR" ] || [ -L "$LOCK_DIR" ] || [ -w "$CACHE_DIR" ] || return 3
+        [ -e "$LOCK_DIR" ] || [ -L "$LOCK_DIR" ] || continue
+        if [ -L "$LOCK_DIR" ]; then
+            :  # acquire_sync_lock never creates a symlink; reap it via mv below.
+        elif is_positive_pid "$pid" && kill -0 "$pid" 2>/dev/null; then
             # Live owner wins — unless the lock mtime is ancient: a running
             # sync heartbeats per fetched page (each bounded by curl
             # --max-time, far under 30 min), so 30+ idle minutes means the
             # PID was recycled by an unrelated process (kill -0 lies alive).
             if [ -z "$(find "$LOCK_DIR" -maxdepth 0 -mmin +30 2>/dev/null)" ]; then
-                [ -e "$LOCK_DIR" ] || continue  # vanished mid-check
+                [ -e "$LOCK_DIR" ] || [ -L "$LOCK_DIR" ] || continue  # vanished mid-check
                 return 1
             fi
         elif [ -z "$pid" ]; then
             # Pidless: the owner may be inside its mkdir->pid-write window.
             # Fresh (<1 min) = treat as live; older = crashed mid-acquire.
             if [ -z "$(find "$LOCK_DIR" -maxdepth 0 -mmin +1 2>/dev/null)" ]; then
-                [ -e "$LOCK_DIR" ] || continue  # vanished mid-check
+                [ -e "$LOCK_DIR" ] || [ -L "$LOCK_DIR" ] || continue  # vanished mid-check
                 return 1
             fi
         fi
-        # Stale by evidence (dead PID / recycled-PID backstop / old pidless).
+        # Stale by evidence (dead/invalid PID, symlink, recycled-PID backstop, or old pidless).
         # Reap via rename: only one contender wins the mv, losers loop and
         # re-evaluate the fresh lock. Known ceiling: the read->mv gap is a
         # microsecond TOCTOU; worst case is one duplicate sync writing
         # atomically to the same cache, not corruption or lock loss.
         if mv "$LOCK_DIR" "$LOCK_DIR.reap.$$" 2>/dev/null; then
-            # Same BSD-rm caveat as the backout: make the moved-aside lock
-            # readable before recursing so an unreadable dir can't litter.
-            rmdir "$LOCK_DIR.reap.$$" 2>/dev/null \
-                || { chmod -R u+rwx "$LOCK_DIR.reap.$$" 2>/dev/null; rm -rf "$LOCK_DIR.reap.$$"; }
+            # Never chmod -R through a symlink; otherwise keep the BSD-rm
+            # rmdir-first + chmod fallback for unreadable dirs.
+            if [ -L "$LOCK_DIR.reap.$$" ]; then
+                rm -f "$LOCK_DIR.reap.$$"
+            else
+                rmdir "$LOCK_DIR.reap.$$" 2>/dev/null \
+                    || { chmod -R u+rwx "$LOCK_DIR.reap.$$" 2>/dev/null; rm -rf "$LOCK_DIR.reap.$$"; }
+            fi
         fi
         # Brief backoff so multi-contender reaping isn't a tight CPU spin
         # (fractional sleep is non-POSIX; fall back to a whole second).
@@ -201,13 +232,13 @@ acquire_sync_lock() {
 # gets the successful call's "<http_code>\t<content_type>".
 fetch_url() {
     local url="$1" out="$2" rc
-    FETCH_META=$(curl -fsSL --proto '=https' --proto-redir '=https' --max-redirs 0 --max-time 30 \
-        -w '%{http_code}\t%{content_type}' -o "$out" "$url" 2>/dev/null) && return 0
+    FETCH_META=$(curl -fsSLg --proto '=https' --proto-redir '=https' --max-redirs 0 --max-time 30 \
+        -w '%{http_code}\t%{content_type}' -o "$out" -- "$url" 2>/dev/null) && return 0
     rc=$?
     case "$rc" in 23|47) return "$rc" ;; esac
     sleep 1
-    FETCH_META=$(curl -fsSL --proto '=https' --proto-redir '=https' --max-redirs 0 --max-time 30 \
-        -w '%{http_code}\t%{content_type}' -o "$out" "$url" 2>/dev/null) && return 0
+    FETCH_META=$(curl -fsSLg --proto '=https' --proto-redir '=https' --max-redirs 0 --max-time 30 \
+        -w '%{http_code}\t%{content_type}' -o "$out" -- "$url" 2>/dev/null) && return 0
     return $?
 }
 
@@ -230,11 +261,22 @@ manifest_gen() {
 write_sidecar() {
     local filename="$1" manifest_sha="$2" content_sha="$3" gen="$4" lastmod="$5" stale="$6"
     # Atomic like the content write: temp file in the same dir, then rename.
-    local tmp="$META_DIR/.tmp.$filename.json.$$"
-    printf '{"manifest_sha256":"%s","content_sha256":"%s","manifest_generated_at":"%s","sitemap_lastmod":"%s","fetched_at":"%s","stale_manifest":%s}\n' \
-        "$manifest_sha" "$content_sha" "$gen" "$lastmod" "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "$stale" > "$tmp" 2>/dev/null \
+    # Build JSON with jq so arbitrary manifest sha256 values cannot corrupt JSON.
+    local tmp="$META_DIR/.tmp.$filename.json.$$" now stale_json="false"
+    now=$(date -u +%Y-%m-%dT%H:%M:%SZ)
+    [ "$stale" = "true" ] && stale_json="true"
+    { jq -cn \
+        --arg msha "$manifest_sha" \
+        --arg csha "$content_sha" \
+        --arg gen "$gen" \
+        --arg lastmod "$lastmod" \
+        --arg now "$now" \
+        --argjson stale "$stale_json" \
+        '{manifest_sha256:$msha,content_sha256:$csha,manifest_generated_at:$gen,sitemap_lastmod:$lastmod,fetched_at:$now,stale_manifest:$stale}' \
+        > "$tmp"; } 2>/dev/null \
+        && [ -s "$tmp" ] \
         && mv -f "$tmp" "$META_DIR/$filename.json" 2>/dev/null && return 0
-    rm -f "$tmp"
+    rm -f "$tmp" 2>/dev/null
     return 1
 }
 
@@ -244,22 +286,25 @@ mark_redirected() {
     local filename="$1" sha="$2" meta="$META_DIR/$1.json"
     local tmp="$META_DIR/.tmp.$filename.json.$$"
     # jq exits 0 with no output on an empty sidecar, so an empty result also gets the new record.
-    if ! { [ -f "$meta" ] && jq -c --arg s "$sha" '. + {redirected_sha256: $s}' "$meta" > "$tmp" 2>/dev/null \
+    if ! { [ -f "$meta" ] && { jq -c --arg s "$sha" 'if type == "object" then . + {redirected_sha256: $s} else error("not object") end' "$meta" > "$tmp"; } 2>/dev/null \
         && [ -s "$tmp" ]; }; then
-        printf '{"manifest_sha256":"","content_sha256":"","fetched_at":"","stale_manifest":false,"redirected_sha256":"%s"}\n' \
-            "$sha" > "$tmp" 2>/dev/null || { rm -f "$tmp"; return 1; }
+        { jq -cn --arg s "$sha" \
+            '{manifest_sha256:"",content_sha256:"",fetched_at:"",stale_manifest:false,redirected_sha256:$s}' \
+            > "$tmp"; } 2>/dev/null && [ -s "$tmp" ] || { rm -f "$tmp" 2>/dev/null; return 1; }
     fi
-    mv -f "$tmp" "$meta" 2>/dev/null || { rm -f "$tmp"; return 1; }
+    mv -f "$tmp" "$meta" 2>/dev/null || { rm -f "$tmp" 2>/dev/null; return 1; }
 }
 
 # "<sha256>  ./<name>" for every file in the cache dir, from one hashing process. No name
 # filter: a manifest filename need not end in .md, and sync fetches an unhashed page every time.
+# Uses POSIX find -exec ... + so an empty cache runs the hasher 0 times on both GNU and BSD
+# (GNU xargs -0 without -r would otherwise invoke sha256sum on /dev/null as "-").
 hash_cached_pages() {
     [ -d "$CACHE_DIR" ] || return 0
     local hasher="sha256sum"
     command -v sha256sum >/dev/null 2>&1 || hasher="shasum -a 256"
     # shellcheck disable=SC2086  # $hasher is a command plus its flags
-    (cd "$CACHE_DIR" && find . -maxdepth 1 -type f -print0 | xargs -0 $hasher) 2>/dev/null
+    (cd "$CACHE_DIR" && find . -maxdepth 1 -type f -exec $hasher {} +) 2>/dev/null
 }
 
 # "./<name>\t<manifest_sha256>\t<content_sha256>\t<redirected_sha256>\t<manifest_generated_at>
@@ -269,8 +314,8 @@ sidecar_rows() {
     # awk tags each line with its file, as jq -R would join a sidecar cut off mid-line to the next
     # file's first line. Paths stay relative: a tab in the cache path would split the first field.
     # shellcheck disable=SC2016  # $0 belongs to the awk program
-    (cd "$META_DIR" >/dev/null && find . -maxdepth 1 -type f -name '*.json' -print0 \
-        | xargs -0 awk '{ print FILENAME "\t" $0 }') 2>/dev/null \
+    (cd "$META_DIR" >/dev/null && find . -maxdepth 1 -type f -name '*.json' \
+        -exec awk '{ print FILENAME "\t" $0 }' {} +) 2>/dev/null \
         | jq -R -r 'split("\t") as $f | ($f[1:] | join("\t") | fromjson? // null)
             | (if type == "object" then . else null end) as $m
             | [$f[0], ($m.manifest_sha256 // "" | tostring),
@@ -311,7 +356,7 @@ plan_pages() {
             f = $2; e = $4 ""; mlm = $7 ""; lm = (($6 in live) ? live[$6] : "")
             have = (f in hash)
             intact = have && (f in csha) && csha[f] != "" && hash[f] == csha[f]
-            if (have && hash[f] == e) s = ((f in csha) && csha[f] == hash[f]) ? "match" : "adopt"
+            if (have && hash[f] == e) s = ((f in csha) && csha[f] == hash[f] && msha[f] == e) ? "match" : "adopt"
             else if (intact && msha[f] == e && mgen[f] == gen) s = "differs"
             else if ((f in rsha) && rsha[f] == e && $5 != "ok") s = "gone"
             else if (!have) s = "pending:missing"
@@ -356,7 +401,7 @@ download_problem() {
     h1=$(LC_ALL=C grep -a -m1 '^# ' "$file" | LC_ALL=C tr -d '\r' | LC_ALL=C tr '\000A-Z' '\001a-z' \
         | LC_ALL=C sed 's/[[:space:]]*$//')
     [ "$h1" != '# page not found' ] || { echo "the body is the Page Not Found page"; return 0; }
-    if [ "$nonblank" -lt 300 ] && ! LC_ALL=C grep -aq '^#[[:space:]]' "$file" \
+    if [ "$nonblank" -lt 300 ] && ! LC_ALL=C grep -aqE '^#{1,6}[ 	]' "$file" \
         && LC_ALL=C grep -aqiE 'page not found|404 not found|not found|temporarily unavailable|under maintenance' "$file"; then
         echo "the body is an error message"; return 0
     fi
@@ -386,8 +431,8 @@ probe_code_sitemap() {
     [ -z "$(find "$SITEMAP_STAMP" -maxdepth 0 -mmin -"$minutes" 2>/dev/null)" ] || return 0
     touch "$SITEMAP_STAMP" 2>/dev/null || return 0
     local xml="$LOCK_DIR/sitemap.xml" rows="$LOCK_DIR/sitemap.tsv"
-    if meta=$(curl -fsS --compressed --proto '=https' --max-redirs 0 --max-time 15 \
-            -w '%{http_code}\t%{content_type}' -o "$xml" "$SITEMAP_URL" 2>/dev/null); then
+    if meta=$(curl -fsSg --compressed --proto '=https' --max-redirs 0 --max-time 15 \
+            -w '%{http_code}\t%{content_type}' -o "$xml" -- "$SITEMAP_URL" 2>/dev/null); then
         code=${meta%%"$TAB"*}
         ctype=$(printf '%s' "${meta#*"$TAB"}" | LC_ALL=C tr 'A-Z' 'a-z')
         case "$code:$ctype" in
@@ -411,13 +456,13 @@ probe_code_sitemap() {
 fetch_one() {
     local filename="$1" md_url="$2" expected="$3" live="${4:-}"
     # Filename comes from the manifest and is used to build cache/sidecar paths.
-    # Reject anything that could escape the cache dir (defense in depth: the CI
-    # generator flattens names, but a tampered manifest must not traverse paths).
-    case "$filename" in
-        */*|*..*|"")
-            echo "fetch-docs: refusing invalid filename '$filename'" >&2
-            return 1 ;;
-    esac
+    # Reject anything that could escape the cache dir, collide with internal
+    # dotfiles (.meta, .sync.lock, .code-sitemap.*), inject CLI options (leading
+    # -), or break TSV/hasher output (\, whitespace, control characters).
+    if ! valid_filename "$filename"; then
+        echo "fetch-docs: refusing invalid filename '$filename'" >&2
+        return 1
+    fi
     # https-only: reject any non-https scheme before touching the network (defense in depth beside the host allowlist)
     case "$md_url" in
         https://*) ;;
@@ -591,12 +636,16 @@ cmd_sync() {
     fi
 
     # A page that already matches the manifest needs only a new sidecar.
-    local adopt="$LOCK_DIR/adopt" adopted=0 file sha live
+    local adopt="$LOCK_DIR/adopt" adopted=0 adopt_failed=0 file sha live
     awk -F '\t' '$1 == "adopt" { print $2 "\t" $4 "\t" $5 }' "$plan" 2>/dev/null > "$adopt"
     while IFS="$TAB" read -r file sha live; do
-        [ "$(sha256_of "$CACHE_DIR/$file")" = "$sha" ] \
-            && write_sidecar "$file" "$sha" "$sha" "$FETCH_DOCS_GEN" "$(ts_chars "$live")" false \
-            && adopted=$((adopted + 1))
+        if [ "$(sha256_of "$CACHE_DIR/$file")" = "$sha" ]; then
+            if write_sidecar "$file" "$sha" "$sha" "$FETCH_DOCS_GEN" "$(ts_chars "$live")" false; then
+                adopted=$((adopted + 1))
+            else
+                adopt_failed=$((adopt_failed + 1))
+            fi
+        fi
     done < "$adopt"
     rm -f "$plan" "$adopt"
     if [ "$adopted" -gt 0 ]; then
@@ -606,6 +655,10 @@ cmd_sync() {
     local count; count=$(wc -l < "$pending" | tr -d ' ')
     if [ "$count" -eq 0 ]; then
         rm -f "$pending" "$results"
+        if [ "$adopt_failed" -gt 0 ]; then
+            echo "fetch-docs: could not write $adopt_failed sidecar(s) to $META_DIR (disk full or read-only?)" >&2
+            return 1
+        fi
         echo "fetch-docs: cache up to date (0 fetches)"
         return 0
     fi
@@ -651,6 +704,10 @@ cmd_sync() {
     fi
     if [ "$unwritable" -gt 0 ]; then
         echo "fetch-docs: could not write $unwritable page(s) to the cache (disk full or read-only?)" >&2
+        return 1
+    fi
+    if [ "$adopt_failed" -gt 0 ]; then
+        echo "fetch-docs: could not write $adopt_failed sidecar(s) to $META_DIR (disk full or read-only?)" >&2
         return 1
     fi
     if [ "$fetched" -eq 0 ] && [ "$failed" -gt 0 ]; then
@@ -733,8 +790,8 @@ cmd_prune() {
     for f in "$CACHE_DIR"/*.md; do
         [ -e "$f" ] || continue
         local base; base=$(basename "$f")
-        if ! grep -qxF "$base" "$keep"; then
-            rm -f "$f" "$META_DIR/$base.json"
+        if ! grep -qxF -e "$base" -- "$keep"; then
+            rm -f -- "$f" "$META_DIR/$base.json"
             removed=$((removed + 1))
         fi
     done
@@ -743,8 +800,8 @@ cmd_prune() {
     for f in "$META_DIR"/*.json; do
         [ -e "$f" ] || continue
         side=${f##*/}
-        if ! grep -qxF "${side%.json}" "$keep"; then
-            rm -f "$f"
+        if ! grep -qxF -e "${side%.json}" -- "$keep"; then
+            rm -f -- "$f"
             removed=$((removed + 1))
         fi
     done

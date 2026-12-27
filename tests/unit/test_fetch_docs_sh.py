@@ -1088,7 +1088,7 @@ def build_plan_cases(root):
 
 PLAN_STATES = {  # filename: (state under a manifest with generated_at, state under one without)
     "A_match.md": ("match", "match"),
-    "B_adopt.md": ("match", "match"),
+    "B_adopt.md": ("adopt", "adopt"),
     "C_nosidecar.md": ("adopt", "adopt"),
     "D_differs.md": ("differs", "pending:recheck"),
     "E_recheck.md": ("pending:recheck", "pending:recheck"),

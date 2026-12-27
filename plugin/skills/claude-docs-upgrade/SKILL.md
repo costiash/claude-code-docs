@@ -103,7 +103,7 @@ jq -ern --arg bounds "$bounds" --slurpfile m "${CLAUDE_DOCS_CLONE:-$HOME/.claude
 
 If the command fails or prints fewer than four lines, show the error. A missing
 or unreadable baseline means the window could not be assessed. Remove the
-temporary file if one was created (`rm -f "<diff-file>"`) and stop. Leave the
+temporary file if one was created (`rm -f '<diff-file>'`) and stop. Leave the
 large JSON file for the checker to query.
 
 Show the window and snapshot together even when stopping early. If the
@@ -129,7 +129,7 @@ the counts line and the project directory. Do not search the project yourself. T
 report is for you, not the user.
 
 Once the skill returns, or if it fails, remove the diff file:
-`rm -f "<diff-file>"`. After that, make no tool call other than the fact
+`rm -f '<diff-file>'`. After that, make no tool call other than the fact
 check in Step 5.
 
 ## Step 5: Write the answer from the report

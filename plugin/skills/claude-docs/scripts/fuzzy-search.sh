@@ -29,8 +29,15 @@ command -v jq >/dev/null 2>&1 || { echo "jq is required" >&2; exit 1; }
 # Validate the manifest BEFORE the pipeline: a malformed/truncated manifest must
 # fail loudly here, not surface as "no results, exit 0". (jq -e alone is not
 # enough — jq 1.6 exits 0 on empty input; the type test rejects that too.)
-[ "$(jq -r '.pages | type' "$MANIFEST" 2>/dev/null)" = "array" ] \
-    || { echo "Manifest has no .pages array (malformed?): $MANIFEST" >&2; exit 1; }
+[ "$(jq -rs '
+    if length == 1 and (.[0] | type) == "object" and (.[0].pages | type) == "array"
+       and all(.[0].pages[];
+           type == "object"
+           and ((.filename == null) or (.filename | type == "string"))
+           and ((.title == null) or (.title | type == "string")))
+    then "ok" else "bad" end
+' "$MANIFEST" 2>/dev/null)" = "ok" ] \
+    || { echo "Manifest has no valid .pages array (malformed?): $MANIFEST" >&2; exit 1; }
 
 # Single awk pass over the whole manifest. The old per-page shell loop forked
 # grep up to ~10 times per page (~7,000 processes, ~17s per query); awk's

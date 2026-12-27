@@ -89,7 +89,7 @@ Use the search scripts (they read the manifest + index, so they see every page w
 `<that path>/<filename>`, never a `~` path. If a file isn't there yet, fetch it first,
 then read it:
 ```bash
-~/.claude-code-docs/plugin/scripts/fetch-docs.sh get "<filename>"
+~/.claude-code-docs/plugin/scripts/fetch-docs.sh get '<filename>'
 ```
 (Fetching several? Run `~/.claude-code-docs/plugin/scripts/fetch-docs.sh sync` once instead.)
 

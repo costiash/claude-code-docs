@@ -18,11 +18,10 @@ build (A2), keeping this module purely about *which pages exist*.
 """
 
 from typing import Dict, List, Optional
-from urllib.parse import urlparse
 
 import requests
 
-from .config import ALLOWED_DOMAINS, logger
+from .config import ALLOWED_DOMAINS, is_allowed_discovery_record, is_allowed_url, logger
 from .llms_txt import discover_from_llms_txt
 from .sitemap import discover_sitemap_entries
 
@@ -32,31 +31,30 @@ def _canonical(url: str) -> str:
     return url.rstrip("/")
 
 
-def _url_allowed(url: Optional[str]) -> bool:
-    """True if the URL is https and its host is in ``ALLOWED_DOMAINS``."""
-    if not url:
-        return False
-    parsed = urlparse(url)
-    return parsed.scheme == "https" and parsed.hostname in ALLOWED_DOMAINS
+def _url_allowed(url: Optional[str], *, is_md_url: bool = False) -> bool:
+    """True if the URL is https on an exact allowlisted host (raw-GitHub pinned)."""
+    return is_allowed_url(url, is_md_url=is_md_url)
 
 
 def _filter_allowed(pages: List[Dict[str, Optional[str]]]) -> List[Dict[str, Optional[str]]]:
     """
     Enforce ``ALLOWED_DOMAINS`` at the single choke point where records enter
     the pipeline: drop (loudly) any record whose ``url`` or ``md_url`` is not
-    https on an allowed host. A poisoned upstream source (llms.txt/sitemap
-    injection) must never make the fetcher request — or the manifest publish —
-    an attacker-controlled URL.
+    https on an exact allowed host (with raw.githubusercontent.com pinned to
+    the changelog). A poisoned upstream source (llms.txt/sitemap injection)
+    must never make the fetcher request — or the manifest publish — an
+    attacker-controlled URL.
     """
     kept = []
     for page in pages:
-        if _url_allowed(page.get("url")) and _url_allowed(page.get("md_url")):
+        if is_allowed_discovery_record(page.get("url"), page.get("md_url")):
             kept.append(page)
         else:
             logger.error(
                 f"DROPPED disallowed discovery record: url={page.get('url')!r} "
-                f"md_url={page.get('md_url')!r} — scheme must be https and host "
-                f"in ALLOWED_DOMAINS {ALLOWED_DOMAINS}."
+                f"md_url={page.get('md_url')!r} — scheme must be https, exact host "
+                f"in ALLOWED_DOMAINS {ALLOWED_DOMAINS}, and raw.githubusercontent.com "
+                f"pinned to the changelog."
             )
     return kept
 
@@ -85,23 +83,43 @@ def merge_discovery(
 
     for record in llms_records:
         url = _canonical(record["url"])
+        md_url = record.get("md_url") or url + ".md"
+        # Filter before inserting so a poisoned llms.txt record (good url + bad
+        # md_url) cannot shadow and drop a clean sitemap entry for the same url.
+        if not is_allowed_discovery_record(url, md_url):
+            logger.error(
+                f"DROPPED disallowed discovery record: url={url!r} "
+                f"md_url={md_url!r} — scheme must be https, exact host "
+                f"in ALLOWED_DOMAINS {ALLOWED_DOMAINS}, and raw.githubusercontent.com "
+                f"pinned to the changelog."
+            )
+            continue
         # llms.txt is the richer source; if a URL appears twice, keep the first title.
         if url not in pages:
             pages[url] = {
                 "url": url,
-                "md_url": record.get("md_url") or url + ".md",
+                "md_url": md_url,
                 "title": record.get("title"),
                 "lastmod": None,
             }
 
     for entry in sitemap_entries:
         url = _canonical(entry["url"])
+        md_url = url + ".md"
+        if not is_allowed_discovery_record(url, md_url):
+            logger.error(
+                f"DROPPED disallowed discovery record: url={url!r} "
+                f"md_url={md_url!r} — scheme must be https, exact host "
+                f"in ALLOWED_DOMAINS {ALLOWED_DOMAINS}, and raw.githubusercontent.com "
+                f"pinned to the changelog."
+            )
+            continue
         if url in pages:
             pages[url]["lastmod"] = entry.get("lastmod")
         else:
             pages[url] = {
                 "url": url,
-                "md_url": url + ".md",
+                "md_url": md_url,
                 "title": None,
                 "lastmod": entry.get("lastmod"),
             }
