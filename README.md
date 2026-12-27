@@ -1,3 +1,30 @@
+<div align="center">
+
+<p align="center">
+  <a href="https://costiash.github.io/claude-code-docs/">
+    <img src="og-image.png" alt="Live Docs for Claude Code — local documentation index, specialist agents, and install commands" width="820">
+  </a>
+</p>
+
+<p align="center">
+  <a href="https://costiash.github.io/claude-code-docs/">
+    <img src="https://img.shields.io/badge/Live_Docs_Web_Page-Try_Browser_Search_%26_v3.0_Interactive_Lab-f5a623?style=for-the-badge&labelColor=12131b&logo=githubpages&logoColor=f5a623" alt="Live Docs Web Page — Try Browser Search and v3.0 Interactive Lab">
+  </a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/costiash/claude-code-docs/commits/main"><img src="https://img.shields.io/github/last-commit/costiash/claude-code-docs/main.svg?label=last%20commit" alt="Last Update"></a>
+  <a href="https://github.com/costiash/claude-code-docs/actions"><img src="https://github.com/costiash/claude-code-docs/actions/workflows/test.yml/badge.svg" alt="Tests"></a>
+  <a href="https://github.com/costiash/claude-code-docs"><img src="https://img.shields.io/badge/platform-macOS%20%7C%20Linux-lightgrey" alt="Platform"></a>
+  <a href="https://github.com/hesreallyhim/awesome-claude-code"><img src="https://awesome.re/mentioned-badge.svg" alt="Mentioned in Awesome Claude Code"></a>
+  <a href="https://www.claudepluginhub.com/plugins/costiash-claude-docs-plugin?ref=badge"><img src="https://www.claudepluginhub.com/badge/costiash-claude-docs-plugin" alt="Listed on ClaudePluginHub"></a>
+  <a href="https://deepwiki.com/costiash/claude-code-docs"><img src="https://img.shields.io/badge/Ask-DeepWiki-blue" alt="Ask DeepWiki"></a>
+</p>
+
+</div>
+
+---
+
 # Live Docs for Claude Code
 
 Find the official page behind a Claude Code, API or Agent SDK answer. Use `/docs` for a cited lookup, then compare recent documentation changes against the settings and flags your project actually uses.
@@ -255,13 +282,6 @@ Installed it before 3.0, when it was called `claude-docs`, or turned it on in a 
 [Share one sanitized example](https://github.com/costiash/claude-code-docs/issues/new?template=docs-feedback.yml) if a lookup or install went wrong. A question and the source you expected are enough. Leave out transcripts and private configuration.
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for architecture overview, development setup, testing requirements, and PR guidelines.
-
-[![Last Update](https://img.shields.io/github/last-commit/costiash/claude-code-docs/main.svg?label=last%20commit)](https://github.com/costiash/claude-code-docs/commits/main)
-[![Tests](https://github.com/costiash/claude-code-docs/actions/workflows/test.yml/badge.svg)](https://github.com/costiash/claude-code-docs/actions)
-[![Platform](https://img.shields.io/badge/platform-macOS%20%7C%20Linux-lightgrey)](https://github.com/costiash/claude-code-docs)
-[![Mentioned in Awesome Claude Code](https://awesome.re/mentioned-badge.svg)](https://github.com/hesreallyhim/awesome-claude-code)
-[![Listed on ClaudePluginHub](https://www.claudepluginhub.com/badge/costiash-claude-docs-plugin)](https://www.claudepluginhub.com/plugins/costiash-claude-docs-plugin?ref=badge)
-[![Ask DeepWiki](https://img.shields.io/badge/Ask-DeepWiki-blue)](https://deepwiki.com/costiash/claude-code-docs)
 
 ## Acknowledgments
 
