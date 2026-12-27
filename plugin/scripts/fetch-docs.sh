@@ -585,9 +585,9 @@ cmd_get() {
     [ -n "${1:-}" ] || die "usage: get <filename|id>"
     require_manifest
     unset FETCH_DOCS_GEN
-    local key="$1" row filename md_url sha url rc=0
-    row=$(lookup_page "$key")
-    [ -n "$row" ] || die "no manifest entry for '$key'"
+    local page_ref="$1" row filename md_url sha url rc=0
+    row=$(lookup_page "$page_ref")
+    [ -n "$row" ] || die "no manifest entry for '$page_ref'"
     filename=$(printf '%s' "$row" | cut -f1)
     md_url=$(printf '%s' "$row" | cut -f2)
     sha=$(printf '%s' "$row" | cut -f3)
