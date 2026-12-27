@@ -16,17 +16,36 @@ sentences, previews, positions, or n-grams.
 
 ## Data flow
 
-```
-                 CI (every 3h)                          Client (per session)
-  ┌─────────────────────────────────────┐   ┌────────────────────────────────────┐
-  llms.txt ∪ sitemaps                        git reset --hard origin/main
-        │ discover (union by canonical URL)         │ (tiny metadata clone)
-        ▼                                            ▼
-  fetch .md verbatim → .doc_fetch/ (gitignored)   fetch-docs.sh sync
-        │ sha256                                     │ jq-diff manifest sha256 vs sidecars
-        ▼                                            ▼
-  paths_manifest.json  ──────────committed────────▶ fetch changed pages → cache/
-  search_index.json    ──────────committed────────▶ read from cache/ (get on miss)
+```mermaid
+flowchart LR
+    subgraph CI["CI Pipeline — GitHub Actions (every 3h)"]
+        direction TB
+        src["llms.txt + sitemaps"]
+        disc["Discover pages\n(union by canonical URL)"]
+        fetch["Fetch .md verbatim\ninto .doc_fetch/ (gitignored)"]
+        guard["Body rules, SHA-256\n& deletion safeguards"]
+        src --> disc --> fetch --> guard
+    end
+
+    subgraph Repo["Committed Repository (Metadata Only)"]
+        direction TB
+        manifest["paths_manifest.json\n(schema v2 — URLs, sha256, lastmod)"]
+        index["search_index.json\n(lossy stemmed terms, zero prose)"]
+    end
+
+    subgraph Client["Client Runtime (per Claude Code session)"]
+        direction TB
+        pull["sync-docs.sh (SessionStart)\ngit fetch + reset --hard origin/main"]
+        diff["fetch-docs.sh sync\ndiff manifest sha256 vs sidecars + sitemap"]
+        dl["Fetch changed .md directly\nfrom Anthropic into cache/"]
+        read["Local cache/ reads\n(on-demand get on miss)"]
+        pull --> diff --> dl --> read
+    end
+
+    guard -->|committed| manifest
+    guard -->|committed| index
+    manifest --> pull
+    index --> read
 ```
 
 ## Committed data
@@ -172,6 +191,24 @@ manifest/index stay published untouched.
 `fetch-docs.sh` compares every download with the manifest's `sha256` and applies these
 checks in order:
 
+```mermaid
+flowchart TD
+    req["Download request\n(sync or get)"] --> allow{"Safe filename, https://,\nallowlisted host?"}
+    allow -- No --> refuse["Refuse before network\n(no request sent)"]
+    allow -- Yes --> curl{"curl -f --max-redirs 0\n--max-time 30 exits 0?"}
+    curl -- "Redirect (rc 47)" --> redir["Record redirected_sha256\nKeep cached copy (Skipped if entry != ok)"]
+    curl -- "Other error" --> keep["Keep existing cache & sidecar\n(stays Pending)"]
+    curl -- Yes --> hash{"SHA-256 matches\nmanifest?"}
+    hash -- Yes --> match["Atomic write cache + sidecar\nState: Matches manifest"]
+    hash -- No --> hdr{"HTTP 200 & non-HTML/XML/\nJSON/binary Content-Type?"}
+    hdr -- No --> keep
+    hdr -- Yes --> body{"Body rules pass?\n(>=50B, no gzip/HTML/404)"}
+    body -- No --> keep
+    body -- Yes --> dup{"Byte-identical to intact\ncache from another entry?"}
+    dup -- Yes --> stale_edge["Skip write, stays Pending\n(get exits 0 with cached copy)"]
+    dup -- No --> differs["Atomic write cache + sidecar\nState: Differs (stale_manifest: true)"]
+```
+
 | Check | Applies to | Catches | On failure |
 |---|---|---|---|
 | filename without `/` or `..`; `https://` URL; allowlisted host; on `raw.githubusercontent.com`, only the exact changelog URL | every request | a manifest entry that points elsewhere | refused before any request |
@@ -253,12 +290,22 @@ matter:
 - `background: false` makes the turn that invoked the worker wait for its result (skills
   page, frontmatter table), so the visible skill writes the answer in that turn.
 
-```
-/docs <request> ─▶ router ─▶ visible skill (inline) ─Skill tool─▶ run-<agent> (fork) ─▶ agent
-                                   ▲                                                    │
-                                   └──────────── report (working material) ◀────────────┘
-                                   │
-                                   └─▶ answer for the user
+```mermaid
+flowchart LR
+    user(["/docs request"]) --> router["Router skill\n(docs)"]
+    router --> vis["Visible skill\n(inline)"]
+    vis -->|"Skill tool\n(context: fork)"| run["Hidden worker\n(run-agent)"]
+    run --> agent["Read-only specialist agent\n(researcher / auditor / scout / migration)"]
+    agent --> rhook{"report-check.sh\n(SubagentStop)"}
+    rhook -->|"block (once)\nfix quotes/sections"| agent
+    rhook -->|"pass + save\ncited links"| draft["Visible skill drafts answer\nfrom report"]
+    draft -->|"Skill tool\n(context: fork)"| fc["run-fact-checker\n-> fact-checker agent"]
+    fc --> fhook{"report-check.sh\n(SubagentStop)"}
+    fhook -->|"block (once)"| fc
+    fhook -->|"pass + save\nflagged claims"| rev["Visible skill applies\nfact-check edits"]
+    rev --> ahook{"answer-check.sh\n(Stop, once: true)"}
+    ahook -->|"block (once)\nfix citations/claims"| rev
+    ahook -->|pass| out(["Final cited answer\nto user"])
 ```
 
 The visible skill (`claude-docs`, `claude-docs-audit`, `claude-docs-unlock`,
@@ -345,17 +392,31 @@ Both hooks need jq and let the work through on errors of their own. Their state 
 
 ## Client layout
 
-```
-~/.claude-code-docs/            # tiny git clone (metadata + plugin, no prose)
-├── paths_manifest.json
-├── search_index.json
-├── plugin/…
-├── cache/                      # fetched .md pages (gitignored, not in the repo)
-│   ├── .meta/<filename>.json   # per-page sync sidecars
-│   ├── .code-sitemap.tsv       # url and lastmod per code.claude.com page, from the last sitemap check
-│   ├── .code-sitemap.stamp     # time of the last sitemap check attempt
-│   └── .sync.lock/pid          # transient single-flight sync lock (owner PID)
-└── courses/                    # generated HTML (untracked, survives resets)
+```mermaid
+flowchart LR
+    root["~/.claude-code-docs/\n(tiny git clone, zero prose)"]
+
+    subgraph Tracked["Tracked Metadata & Plugin (git reset --hard)"]
+        m["paths_manifest.json"]
+        s["search_index.json"]
+        p["plugin/ (skills, agents, hooks, scripts)"]
+    end
+
+    subgraph Cache["cache/ (gitignored, fetched from Anthropic)"]
+        md["page.md — cached docs pages"]
+        meta[".meta/page.json — per-page sync sidecars"]
+        tsv[".code-sitemap.tsv — url + lastmod table"]
+        stamp[".code-sitemap.stamp — last sitemap check time"]
+        lock[".sync.lock/pid — transient single-flight lock"]
+    end
+
+    subgraph Untracked["User Output (untracked, survives resets)"]
+        courses["courses/ — generated interactive HTML courses"]
+    end
+
+    root --> Tracked
+    root --> Cache
+    root --> Untracked
 ```
 
 ## Contributor rules
