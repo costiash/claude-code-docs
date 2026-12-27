@@ -112,6 +112,9 @@ problems=$(
     case "$first_trimmed" in
         '#'*) echo "The answer starts with a heading. Start with one sentence that answers the question." ;;
         *)
+            if printf '%s\n' "$first_trimmed" | grep -iqE '^(the[[:space:]]+)?fact[- ]?check(er)?([^A-Za-z0-9_]|$)'; then
+                echo "The answer starts with a process note about the fact check. Remove it and open directly with the answer sentence."
+            fi
             # A full stop, ? or ! followed by more text is a second sentence.
             # Inline code, link targets and common abbreviations (case-insensitive) are left out first.
             # shellcheck disable=SC1112
@@ -235,7 +238,13 @@ problems=$(
                 cur != "" { cur = cur "\n" $0 }
                 END { if (on) flush() }' | head -n 3 | sed 's/^/This item needs its setup in a fenced code block and a [title](url) citation: /'
             ;;
-        migration) printf '%s\n' "$answer" | missing_headings '## Checklist' '## Changes considered' '## Sources' ;;
+        migration)
+            printf '%s\n' "$answer" | missing_headings '## Checklist' '## Changes considered' '## Sources'
+            printf '%s\n' "$answer" | awk 'NF { n++ } n == 2 { print; exit }' | grep -q '^Window UTC: ' \
+                || echo "The second line must be the report's Window UTC: line, word for word."
+            printf '%s\n' "$answer" | awk 'NF { n++ } n == 3 { print; exit }' | grep -q '^Snapshot UTC: ' \
+                || echo "The third line must be the report's Snapshot UTC: line, word for word."
+            ;;
     esac
     if ! printf '%s\n' "$answer" | section_body '## Sources' | strip_code_blocks | grep -q -E '\]\(<?https?://'; then
         echo "The Sources list has no [title](url) link."

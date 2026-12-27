@@ -8,5 +8,13 @@
   "homepage": "https://costiash.github.io/claude-code-docs/",
   "repository": "https://github.com/costiash/claude-code-docs",
   "license": "MIT",
-  "keywords": ["documentation", "claude", "claude-code", "api", "agent-sdk", "search", "reference", "live-docs"]
+  "keywords": ["documentation", "claude", "claude-code", "api", "agent-sdk", "search", "reference", "live-docs"],
+  "network": {
+    "hosts": [
+      "github.com",
+      "code.claude.com",
+      "platform.claude.com",
+      "raw.githubusercontent.com"
+    ]
+  }
 }

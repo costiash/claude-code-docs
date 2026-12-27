@@ -360,6 +360,8 @@ class TestAnswerCheck:
          "   ```json\n   {}\n   ```\n## Already using well\nNone.\n"
          f"## Sources\n- [Hooks]({HOOKS_URL})\n"),
         ("claude-docs-upgrade", "migration",
+         "Window UTC: 2026-12-20T00:00:00Z to 2026-12-27T00:00:00Z\n"
+         "Snapshot UTC: 2026-12-27T00:00:00Z (at window end)\n"
          f"## Checklist\nNone.\n## Changes considered\nNone.\n## Sources\n- [Hooks]({HOOKS_URL})\n"),
     ], ids=["lookup", "audit", "unlock", "upgrade"])
     def test_skill_openings_satisfy_the_actual_stop_hook(self, env, skill, kind, body):
@@ -439,8 +441,36 @@ class TestAnswerCheck:
         assert "lists 8 features" in answer_check(env, answer, kind="scout")["reason"]
 
     def test_an_upgrade_answer_needs_its_three_sections(self, env):
-        answer = f"Nothing needs to change.\n\n## Checklist\nNothing.\n\n## Sources\n- [Hooks reference]({HOOKS_URL})\n"
+        answer = (
+            "Nothing needs to change.\n"
+            "Window UTC: 2026-12-20T00:00:00Z to 2026-12-27T00:00:00Z\n"
+            "Snapshot UTC: 2026-12-27T00:00:00Z (at window end)\n\n"
+            f"## Checklist\nNothing.\n\n## Sources\n- [Hooks reference]({HOOKS_URL})\n"
+        )
         assert "`## Changes considered` is missing" in answer_check(env, answer, kind="migration")["reason"]
+
+    def test_an_upgrade_answer_keeps_window_and_snapshot_after_opening(self, env):
+        good = (
+            "This 7-day review found 0 items.\n"
+            "Window UTC: 2026-12-20T00:00:00Z to 2026-12-27T00:00:00Z\n"
+            "Snapshot UTC: 2026-12-27T00:00:00Z (at window end)\n\n"
+            f"## Checklist\nNone.\n\n## Changes considered\nNone.\n\n## Sources\n- [Hooks reference]({HOOKS_URL})\n"
+        )
+        assert answer_check(env, good, kind="migration") is None
+        leaked = "Fact check is done; here is the result.\n\n" + good
+        reason = answer_check(env, leaked, kind="migration")["reason"]
+        assert "process note about the fact check" in reason
+        assert "Window UTC: line" in reason
+        assert "Snapshot UTC: line" in reason
+
+    @pytest.mark.parametrize("preamble", [
+        "Fact check is done; here is the answer.",
+        "The fact-checker found two edits, applied below.",
+    ])
+    def test_a_fact_check_preamble_is_blocked_on_any_specialist_answer(self, env, preamble):
+        answer = preamble + "\n\n" + GOOD_ANSWER
+        reason = answer_check(env, answer, kind="researcher")["reason"]
+        assert "process note about the fact check" in reason
 
 
 class TestDocsFaithfulness:
