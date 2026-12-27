@@ -80,7 +80,7 @@ commits at the comparison instant in the baseline, so compare against the
 preceding second to keep changes at the start of the window.
 
 ```bash
-f=$(mktemp) && printf '%s\n' "$f" &&
+d=${TMPDIR:-/tmp} && f=$(mktemp "${d%/}/claude-docs-diff.XXXXXX") && printf '%s\n' "$f" &&
 bounds=$(jq -ern --arg w '<window>' '
     (now | floor) as $until_ts
     | (($w[:-1] | tonumber) * (if $w[-1:] == "h" then 3600 else 86400 end)) as $duration

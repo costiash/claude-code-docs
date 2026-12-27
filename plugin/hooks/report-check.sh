@@ -313,10 +313,11 @@ if [ "$kind" = factcheck ]; then
     flags=$(printf '%s\n' "$report" | checked_claims) || invalid_check=yes
 fi
 
-problems=$(
+# Bash 3.2 (stock macOS) breaks when `case` appears directly inside `$(...)`.
+collect_problems() {
     if [ -z "$(printf '%s' "$report" | tr -d '[:space:]')" ]; then
         echo "The report is empty."
-        exit 0
+        return 0
     fi
     case $kind in
         researcher)
@@ -383,7 +384,9 @@ problems=$(
         echo "These links are not in paths_manifest.json. Copy each url from the manifest:"
         printf '%s\n' "$bad" | sed 's/^/  /'
     fi
-)
+}
+
+problems=$(collect_problems)
 
 sent_back="$state/sent-back-$agent"
 if [ -n "$problems" ] && [ "$(field stop_hook_active)" != "true" ] && [ ! -e "$sent_back" ]; then

@@ -884,7 +884,7 @@ def _run_pty_script(script: Path, home: Path, send_bytes=None):
         )
         os.close(slave)
         err, deadline = b"", time.monotonic() + 15
-        while b"(y/N)" not in err and proc.poll() is None and time.monotonic() < deadline:
+        while b"(y/N): " not in err and proc.poll() is None and time.monotonic() < deadline:
             if select.select([proc.stderr], [], [], 0.1)[0]:
                 chunk = os.read(proc.stderr.fileno(), 4096)
                 if not chunk:
@@ -895,11 +895,34 @@ def _run_pty_script(script: Path, home: Path, send_bytes=None):
             master = -1
         else:
             os.write(master, send_bytes)
-        out, rest = proc.communicate(timeout=30)
+        # Drain pty master alongside stdout/stderr: on macOS/BSD, bash 3.2's
+        # read -n 1 restore calls tcsetattr(0, TCSADRAIN, ...), which blocks
+        # until echoed bytes are read from the master fd.
+        out = b""
+        master_open = master >= 0
+        drain_deadline = time.monotonic() + 30
+        while proc.poll() is None and time.monotonic() < drain_deadline:
+            fds = [proc.stdout.fileno(), proc.stderr.fileno()]
+            if master_open:
+                fds.append(master)
+            ready, _, _ = select.select(fds, [], [], 0.05)
+            for fd in ready:
+                try:
+                    chunk = os.read(fd, 4096)
+                except OSError:
+                    chunk = b""
+                if fd == master:
+                    if not chunk:
+                        master_open = False
+                elif fd == proc.stdout.fileno():
+                    out += chunk
+                else:
+                    err += chunk
+        rest_out, rest_err = proc.communicate(timeout=30)
     finally:
         if master >= 0:
             os.close(master)
-    return proc.returncode, out.decode(), (err + rest).decode()
+    return proc.returncode, (out + rest_out).decode(), (err + rest_err).decode()
 
 
 class TestInstallerResilience:

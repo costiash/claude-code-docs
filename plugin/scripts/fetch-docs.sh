@@ -144,6 +144,17 @@ release_sync_lock() {
     fi
 }
 
+# True when $1 exists (or is a symlink) and its mtime is strictly older than $2 minutes.
+# Uses stat(1) (lstat) instead of `find "$path" -maxdepth 0 -mmin`, because BSD find
+# fails with EACCES and prints nothing when "$path" is an unreadable (000) directory.
+path_older_than_mins() {
+    local path="$1" mins="$2" mtime now
+    mtime=$(stat -c %Y -- "$path" 2>/dev/null || stat -f %m -- "$path" 2>/dev/null) || return 1
+    case "$mtime" in ''|*[!0-9]*) return 1 ;; esac
+    now=$(date +%s)
+    [ "$((now - mtime))" -gt "$((mins * 60))" ]
+}
+
 # 0 = acquired (release trap installed); 1 = another sync owns the cache;
 # 2 = backout, ownership could not be recorded (disk full?) — an error the
 # caller must not report as contention; 3 = the cache directory is not
@@ -188,14 +199,14 @@ acquire_sync_lock() {
             # sync heartbeats per fetched page (each bounded by curl
             # --max-time, far under 30 min), so 30+ idle minutes means the
             # PID was recycled by an unrelated process (kill -0 lies alive).
-            if [ -z "$(find "$LOCK_DIR" -maxdepth 0 -mmin +30 2>/dev/null)" ]; then
+            if ! path_older_than_mins "$LOCK_DIR" 30; then
                 [ -e "$LOCK_DIR" ] || [ -L "$LOCK_DIR" ] || continue  # vanished mid-check
                 return 1
             fi
         elif [ -z "$pid" ]; then
             # Pidless: the owner may be inside its mkdir->pid-write window.
             # Fresh (<1 min) = treat as live; older = crashed mid-acquire.
-            if [ -z "$(find "$LOCK_DIR" -maxdepth 0 -mmin +1 2>/dev/null)" ]; then
+            if ! path_older_than_mins "$LOCK_DIR" 1; then
                 [ -e "$LOCK_DIR" ] || [ -L "$LOCK_DIR" ] || continue  # vanished mid-check
                 return 1
             fi

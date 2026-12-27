@@ -164,7 +164,18 @@ def test_terms_are_fixed_text_and_never_run(tmp_path):
 def test_long_lines_are_cut(tmp_path):
     put(tmp_path / "a.txt", "oldKey " + "x" * 1000 + "\n")
     line = search(tmp_path, "oldKey")[1][0]
-    assert line.startswith("a.txt:1:oldKey") and len(line) <= 260
+    assert line.startswith("a.txt:1:oldKey") and len(line) == len("a.txt:1:") + 200
+
+
+def test_long_nested_path_keeps_full_path_and_line_number(tmp_path):
+    deep = Path(*("segment_" + str(i).zfill(2) + "_padding" for i in range(16))) / "config.json"
+    assert len(str(deep)) > 260
+    put(tmp_path / deep, "oldKey " + "y" * 500 + "\n")
+    rc, lines = search(tmp_path, "oldKey")
+    assert rc == 0 and len(lines) == 1
+    prefix = f"{deep}:1:"
+    assert lines[0].startswith(prefix + "oldKey ")
+    assert len(lines[0]) == len(prefix) + 200
 
 
 @pytest.mark.parametrize("partial", [False, True])

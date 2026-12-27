@@ -115,8 +115,20 @@ search_files() {
     return 2
 }
 
-# Discard partial results on any pipeline failure.
-out=$(search_files 2>/dev/null | sed 's|^\./||' | cut -c1-260) || exit 2
+# Discard partial results on any pipeline failure. Preserve full <file>:<line>:
+# and truncate only the matched <text> to 200 characters.
+out=$(search_files 2>/dev/null | awk '
+    {
+        sub(/^\.\//, "")
+        if (match($0, /:[0-9]+:/)) {
+            head = substr($0, 1, RSTART + RLENGTH - 1)
+            text = substr($0, RSTART + RLENGTH)
+            if (length(text) > 200) text = substr(text, 1, 200)
+            print head text
+        } else {
+            print substr($0, 1, 260)
+        }
+    }') || exit 2
 [ -n "$out" ] || exit 1
 printf '%s\n' "$out"
 exit 0

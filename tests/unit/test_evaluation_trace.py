@@ -60,6 +60,10 @@ def test_rejects_incomplete_measurements_and_fallbacks():
         assert result.returncode != 0 and not result.stdout
     assert measure([*events, RESULT], "research-full").returncode != 0
     assert measure([*events, RESULT], "upgrade-inline").returncode != 0
+    for event_name in ("Stop", "SubagentStop"):
+        contaminated = [*hook("private-hook", event_name), RESULT]
+        result = measure(contaminated, "upgrade-inline")
+        assert result.returncode != 0 and not result.stdout and "private" not in result.stderr
 
 
 def test_an_extra_background_command_cannot_be_timed_as_a_specialist():

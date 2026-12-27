@@ -158,17 +158,40 @@ def run_install_tty(home: Path, answer: bytes = b"y\n"):
         os.close(slave)
         # read -p writes its prompt to stderr; answer only once it is waiting.
         err, deadline = b"", time.monotonic() + 30
-        while b"(y/N)" not in err and proc.poll() is None and time.monotonic() < deadline:
+        while b"(y/N): " not in err and proc.poll() is None and time.monotonic() < deadline:
             if select.select([proc.stderr], [], [], 0.1)[0]:
                 chunk = os.read(proc.stderr.fileno(), 4096)
                 if not chunk:
                     break
                 err += chunk
         os.write(master, answer)
-        out, rest = proc.communicate(timeout=30)
+        # Drain pty master alongside stdout/stderr: on macOS/BSD, bash 3.2's
+        # read -n 1 restore calls tcsetattr(0, TCSADRAIN, ...), which blocks
+        # until echoed bytes are read from the master fd.
+        out = b""
+        master_open = True
+        drain_deadline = time.monotonic() + 30
+        while proc.poll() is None and time.monotonic() < drain_deadline:
+            fds = [proc.stdout.fileno(), proc.stderr.fileno()]
+            if master_open:
+                fds.append(master)
+            ready, _, _ = select.select(fds, [], [], 0.05)
+            for fd in ready:
+                try:
+                    chunk = os.read(fd, 4096)
+                except OSError:
+                    chunk = b""
+                if fd == master:
+                    if not chunk:
+                        master_open = False
+                elif fd == proc.stdout.fileno():
+                    out += chunk
+                else:
+                    err += chunk
+        rest_out, rest_err = proc.communicate(timeout=30)
     finally:
         os.close(master)
-    return proc.returncode, out.decode(), (err + rest).decode()
+    return proc.returncode, (out + rest_out).decode(), (err + rest_err).decode()
 
 
 def test_cleanup_leaves_settings_alone_when_only_the_docs_command_is_legacy(home):
@@ -399,8 +422,9 @@ def test_missing_git_is_named(tmp_path):
     nogit.mkdir()
     for d in _path().split(os.pathsep):
         for tool in Path(d).iterdir():
-            if not tool.name.startswith("git") and not (nogit / tool.name).exists():
-                (nogit / tool.name).symlink_to(tool)
+            dst = nogit / tool.name
+            if not tool.name.startswith("git") and not os.path.lexists(dst):
+                dst.symlink_to(tool)
     r = subprocess.run(["bash", str(INSTALL)], env={"HOME": str(home), "PATH": str(nogit)},
                        stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=60)
     assert r.returncode == 1

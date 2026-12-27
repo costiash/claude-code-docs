@@ -106,7 +106,8 @@ surviving_claims() {
         }' <(printf '%s\n' "$flagged") -
 }
 
-problems=$(
+# Bash 3.2 (stock macOS) breaks when `case` appears directly inside `$(...)`.
+collect_problems() {
     first=$(printf '%s\n' "$answer" | awk 'NF { print; exit }')
     first_trimmed=$(printf '%s' "$first" | sed -E 's/^[[:space:]]+//')
     case "$first_trimmed" in
@@ -273,7 +274,9 @@ problems=$(
     # Strip code fences BEFORE cutting at ## Sources so a fenced ## Sources cannot bypass the limit.
     body=$(printf '%s\n' "$answer" | strip_code_blocks | awk 'NF && !seen { seen = 1; next } seen' | sed '/^## Sources[[:space:]]*$/,$d' | count_words)
     [ "$body" -le "$WORD_LIMIT" ] || echo "The answer runs to $body words before Sources. Keep it to $WORD_LIMIT: cut background the question did not ask for first."
-)
+}
+
+problems=$(collect_problems)
 
 if [ -n "$problems" ]; then
     jq -n --arg r "Before this answer reaches the user, fix these problems and write the whole answer again, changing nothing else:

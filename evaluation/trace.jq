@@ -74,7 +74,11 @@ def blocks($event; $windows):
 | expected_agents as $agents
 | to_entries | map(.value + {pos: .key})
 | task_windows($agents) as $windows
-| (if $windows == [] then [0, 0]
+| (if $windows == [] then
+     if any(.[]; .type == "system" and (.hook_event == "Stop" or .hook_event == "SubagentStop")
+                 and (.subtype == "hook_started" or .subtype == "hook_response"))
+     then error("unexpected verification hook in inline trial, retain and review separately")
+     else [0, 0] end
    else [blocks("SubagentStop"; $windows), blocks("Stop"; [{start: $windows[-1].end, end: .[-1].pos}])]
    end) as $checks
 | [$trial, $result.duration_ms, payload(false), payload(true), ($result.permission_denials | length),

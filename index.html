@@ -1949,9 +1949,10 @@ No changes confirmed for this window.
         if (paused) return;
         var cfg = SCENES[activeKey];
         if (stepIdx >= cfg.steps.length) { running = false; return; }
-        var pair = cfg.steps[stepIdx++];
+        var pair = cfg.steps[stepIdx];
         timers.push(setTimeout(function () {
           if (paused) return;
+          stepIdx++;
           showStep(pair[0]);
           runNextStep();
         }, pair[1]));

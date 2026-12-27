@@ -91,11 +91,13 @@ run_with_timeout() {
     # SessionStart stdout pipe open for up to $secs after the hook exits.
     "$@" &
     local cmd_pid=$!
-    ( sleep "$secs"; kill "$cmd_pid" 2>/dev/null; sleep 2; kill -9 "$cmd_pid" 2>/dev/null ) &
-    local wd_pid=$!
-    wait "$cmd_pid" 2>/dev/null
-    local rc=$?
-    kill "$wd_pid" 2>/dev/null
+    local wd_pid
+    # Disown the watchdog immediately so Bash 3.2 (macOS) does not print
+    # "Terminated: 15" to stderr when we kill it after fast command completion.
+    { ( sleep "$secs"; kill "$cmd_pid" 2>/dev/null; sleep 2; kill -9 "$cmd_pid" 2>/dev/null ) & wd_pid=$!; disown "$wd_pid"; } 2>/dev/null
+    local rc=0
+    { wait "$cmd_pid"; } 2>/dev/null || rc=$?
+    kill "$wd_pid" 2>/dev/null || true
     return $rc
 }
 
