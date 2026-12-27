@@ -180,6 +180,10 @@ jobs:
       - name: Run shell-script tests (BSD userland)
         run: >-
           python3 -m pytest tests/unit/test_fetch_docs_sh.py tests/unit/test_body_rules_parity.py
+          tests/unit/test_bug_history_python_properties.py
+          tests/unit/test_bug_history_shell_properties.py
+          tests/unit/test_bug_history_hooks_properties.py
+          tests/unit/test_invariant_shell_properties.py
           tests/unit/test_manifest_diff_sh.py tests/unit/test_discover_config_sh.py
           tests/unit/test_uninstall_sh.py tests/unit/test_content_search_sh.py
           tests/unit/test_fuzzy_search_sh.py tests/unit/test_install_sh.py tests/unit/test_sync_docs_sh.py
