@@ -292,7 +292,7 @@ def extract_title(content: Union[str, bytes]) -> str:
     if isinstance(content, bytes):
         content = content.decode('utf-8', errors='replace')
     body = _strip_fenced_code_blocks(content)
-    for match in re.finditer(r'^#[ \t]+([^\r\n]+)$', body, re.MULTILINE):
+    for match in re.finditer(r'^#[ \t]+([^\r\n]+)\r?$', body, re.MULTILINE):
         text = re.sub(r'[ \t]+#+[ \t]*$', '', match.group(1)).strip()
         if text and not re.fullmatch(r'#+', text):
             return text

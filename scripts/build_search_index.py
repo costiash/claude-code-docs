@@ -124,7 +124,7 @@ def extract_headings(content: str) -> List[Dict]:
     """
     body = _strip_code_blocks(content)
     headings = []
-    for match in re.finditer(r"^(#{1,6})[ \t]+([^\r\n]+)$", body, re.MULTILINE):
+    for match in re.finditer(r"^(#{1,6})[ \t]+([^\r\n]+)\r?$", body, re.MULTILINE):
         text = re.sub(r"[ \t]+#+[ \t]*$", "", match.group(2)).strip()
         if not text or re.fullmatch(r"#+", text):
             continue

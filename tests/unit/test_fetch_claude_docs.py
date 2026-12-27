@@ -222,6 +222,9 @@ class TestContentValidation:
 
     def test_extract_title(self):
         assert extract_title("# Hooks\n\nbody") == "Hooks"
+        assert extract_title(b"# Hooks\r\n\r\nBody\r\n") == "Hooks"
+        assert extract_title(b"```bash\r\n# Comment\r\n```\r\n# Real Title ##\r\n") == "Real Title"
+        assert extract_title(b"#\r\nNot a heading\r\n") == "Untitled"
         assert extract_title("no heading here") == "Untitled"
 
     @pytest.mark.parametrize("body,reason", [c[1:] for c in OLD_CHECKS_ACCEPTED],

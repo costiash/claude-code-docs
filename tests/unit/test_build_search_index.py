@@ -74,6 +74,13 @@ class TestHeadings:
         # "# this comment ..." is inside a fenced block and must not appear.
         assert all("this comment" not in h["text"] for h in headings)
 
+    def test_handles_crlf_line_endings(self):
+        crlf_md = "# Hooks\r\n\r\n```bash\r\n# ignored\r\n```\r\n## Matcher ##\r\n"
+        assert bsi.extract_headings(crlf_md) == [
+            {"text": "Hooks", "level": 1},
+            {"text": "Matcher", "level": 2},
+        ]
+
 
 class TestTerms:
     def test_stemmed_bag_of_counts(self):
