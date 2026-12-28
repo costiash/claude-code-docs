@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-27T23:07:34.917863Z",
+  "generated_at": "2026-12-28T06:21:14.789380Z",
   "sources": [
     "https://platform.claude.com/sitemap.xml",
     "https://code.claude.com/docs/sitemap.xml",
@@ -279,8 +279,8 @@
       "md_url": "https://code.claude.com/docs/en/agent-sdk/sessions.md",
       "title": "Work with sessions",
       "category": "agent_sdk",
-      "sha256": "22b6f7de4f6d67d04006248e16f9a5fd7f9e1ba83a40c36d0c2b3222fd799a4a",
-      "lastmod": "2026-12-03T04:02:31.279Z",
+      "sha256": "94417a486e05dc6a6ed8cd7d252fc6eec857db98e09e961bdcfeecfdb998345f",
+      "lastmod": "2026-12-28T03:13:32.167Z",
       "fetch_status": "ok"
     },
     {
@@ -378,8 +378,8 @@
       "md_url": "https://code.claude.com/docs/en/agent-sdk/typescript.md",
       "title": "Agent SDK reference - TypeScript",
       "category": "agent_sdk",
-      "sha256": "0a2488c274a7c7950602fa9c5ae8f6424e203572e99bae8c58e4805ab810ad05",
-      "lastmod": "2026-12-27T18:45:12.551Z",
+      "sha256": "3ff5b23b561ef4ff36f400bee8087eca3a20d13ea175e2a278dbed03b43ba676",
+      "lastmod": "2026-12-28T03:24:09.295Z",
       "fetch_status": "ok"
     },
     {
@@ -411,8 +411,8 @@
       "md_url": "https://code.claude.com/docs/en/agent-teams.md",
       "title": "Orchestrate teams of Claude Code sessions",
       "category": "claude_code",
-      "sha256": "caa0047d10a5a49611ed11df3842c863ec8fd6fe92fa17d2adb61f06d32d02e6",
-      "lastmod": "2026-12-21T23:54:59.391Z",
+      "sha256": "efc422b0055fb3b3353549f6da055ab956ecbcd52307faf17bc67065497627a4",
+      "lastmod": "2026-12-28T03:24:09.295Z",
       "fetch_status": "ok"
     },
     {
@@ -642,8 +642,8 @@
       "md_url": "https://code.claude.com/docs/en/checkpointing.md",
       "title": "Checkpointing",
       "category": "claude_code",
-      "sha256": "cb304f522cce1402a2c49e15e803095d01db0d93c98fda17d1a716ffc1b2ec97",
-      "lastmod": "2026-12-16T20:34:17.225Z",
+      "sha256": "b5ec84262cf60bbb8682eaec4794e3a04dc61a1e2808a722225d471cc03f8353",
+      "lastmod": "2026-12-28T03:13:32.167Z",
       "fetch_status": "ok"
     },
     {
@@ -741,8 +741,8 @@
       "md_url": "https://code.claude.com/docs/en/claude-directory.md",
       "title": "Explore the .claude directory",
       "category": "claude_code",
-      "sha256": "1446ea1ec95ec9083535976e05a2f88aef18fd1c0b9e77374be59dced4b3e866",
-      "lastmod": "2026-12-23T17:56:15.693Z",
+      "sha256": "c845538d48f1260999d116a0dd950e99824fb8fdc4baf47be607c4f076320bfd",
+      "lastmod": "2026-12-28T03:13:32.167Z",
       "fetch_status": "ok"
     },
     {
@@ -818,8 +818,8 @@
       "md_url": "https://code.claude.com/docs/en/cli-reference.md",
       "title": "CLI reference",
       "category": "claude_code",
-      "sha256": "1cd8995f16ff952780c47050d20a242683023ea50a1714f8a871d2901f31ab16",
-      "lastmod": "2026-12-23T17:40:19.380Z",
+      "sha256": "5c5f43c1d50d08eef4ee6cda3f4e3a5979ab95124d9834aed375257033b7af6e",
+      "lastmod": "2026-12-28T03:13:32.167Z",
       "fetch_status": "ok"
     },
     {
@@ -928,8 +928,8 @@
       "md_url": "https://code.claude.com/docs/en/commands.md",
       "title": "Commands",
       "category": "claude_code",
-      "sha256": "6faede42dba22ea15e92641195f193e04591bbea08931893f86dc9afe5f7dfd6",
-      "lastmod": "2026-12-22T00:16:46.469Z",
+      "sha256": "f4678db273bc94fcd34b3c1f172f1d1c21f96dc712483891141784f8fe8305d6",
+      "lastmod": "2026-12-28T03:24:09.295Z",
       "fetch_status": "ok"
     },
     {
@@ -1181,8 +1181,8 @@
       "md_url": "https://code.claude.com/docs/en/fast-mode.md",
       "title": "Speed up responses with fast mode",
       "category": "claude_code",
-      "sha256": "81c8d3e694142b4663c21b05e6aefc2060551b10c2cdaf5a7bf992e0e4430cd9",
-      "lastmod": "2026-12-21T19:26:09.394Z",
+      "sha256": "32c09825ac2d3acfdcd85a3e5095a05e21cd56ff4750308b85550d0072695798",
+      "lastmod": "2026-12-28T03:24:09.295Z",
       "fetch_status": "ok"
     },
     {
@@ -1368,8 +1368,8 @@
       "md_url": "https://code.claude.com/docs/en/interactive-mode.md",
       "title": "Interactive mode",
       "category": "claude_code",
-      "sha256": "0c41097cc1b52bc911b0a4cee8b764276c72b6675966a36a157cffaea8e6803f",
-      "lastmod": "2026-12-22T00:04:10.515Z",
+      "sha256": "e8d0aa3a0bd562ac53331d85eebf61674fdd0f9c74b0c3d89fde4447a44e1c89",
+      "lastmod": "2026-12-28T03:24:09.295Z",
       "fetch_status": "ok"
     },
     {
@@ -1489,8 +1489,8 @@
       "md_url": "https://code.claude.com/docs/en/mcp.md",
       "title": "Connect Claude Code to tools via MCP",
       "category": "claude_code",
-      "sha256": "e869d13dce63974445ddff3eefee2d209be0fddb4ee67c5751669cd93d633af9",
-      "lastmod": "2026-12-26T03:22:09.686Z",
+      "sha256": "2f8d540f8a7874086495043dffa1c41f48f00a5565c92912fc9eb1d9c6b5878a",
+      "lastmod": "2026-12-28T03:13:32.167Z",
       "fetch_status": "ok"
     },
     {
@@ -1665,8 +1665,8 @@
       "md_url": "https://code.claude.com/docs/en/plugins/cli-reference.md",
       "title": "Plugin commands reference",
       "category": "claude_code",
-      "sha256": "142eafaff8514a39c938f81b214092c089cf3a034626287ea3f5a12fccca7d5e",
-      "lastmod": "2026-12-22T23:11:48.393Z",
+      "sha256": "13aa89c9a42a24bce709accbc0b588ba98a984612a3c914992336b175783d100",
+      "lastmod": "2026-12-28T03:13:32.167Z",
       "fetch_status": "ok"
     },
     {
@@ -1951,8 +1951,8 @@
       "md_url": "https://code.claude.com/docs/en/plugins/security.md",
       "title": "Plugin security and trust",
       "category": "claude_code",
-      "sha256": "44d5dacbd0944b49136c0924524c5c6836ce82617871fff037c1bb52e0699bc7",
-      "lastmod": "2026-12-18T20:58:10.854Z",
+      "sha256": "0d40045d2a580e0b6e76c9cbaba07190342b225a01f56a4e6f4553460a4cabc1",
+      "lastmod": "2026-12-28T03:13:32.167Z",
       "fetch_status": "ok"
     },
     {
@@ -2061,8 +2061,8 @@
       "md_url": "https://code.claude.com/docs/en/remote-control.md",
       "title": "Continue local sessions from any device with Remote Control",
       "category": "claude_code",
-      "sha256": "94c130bf641aefdb86e8bbce341f754c5ceefb293a675406bd931678749ffc4e",
-      "lastmod": "2026-12-24T18:15:48.162Z",
+      "sha256": "165c9d1f012339ae029aa82bcb2d88b81aefea7c62911338ee2cd0e2f4e391e8",
+      "lastmod": "2026-12-28T03:22:16.750Z",
       "fetch_status": "ok"
     },
     {
@@ -2358,8 +2358,8 @@
       "md_url": "https://code.claude.com/docs/en/sessions.md",
       "title": "Manage sessions",
       "category": "claude_code",
-      "sha256": "1ec35747015850f94a7361f2efb6bb5f5ce6a098359fe9e5b40c1dab5ad82181",
-      "lastmod": "2026-12-22T23:11:48.393Z",
+      "sha256": "461b7a855e8300f79c0b951d939d6e85f67a3e6f58b8b0cb0cec30a039eda537",
+      "lastmod": "2026-12-28T03:13:32.167Z",
       "fetch_status": "ok"
     },
     {
@@ -2468,8 +2468,8 @@
       "md_url": "https://code.claude.com/docs/en/sub-agents.md",
       "title": "Create custom subagents",
       "category": "claude_code",
-      "sha256": "02a5dfd79e92ad89f6c24b9409ac5580075fe1861dcf4522565e7ee8419e03c5",
-      "lastmod": "2026-12-21T16:15:52.560Z",
+      "sha256": "1e8be2e212f2d347097eeceff6ead19dbca0e4b390939276a1bf35031bee3ad4",
+      "lastmod": "2026-12-28T03:24:09.295Z",
       "fetch_status": "ok"
     },
     {
@@ -2512,8 +2512,8 @@
       "md_url": "https://code.claude.com/docs/en/troubleshoot-install.md",
       "title": "Troubleshoot installation and login",
       "category": "claude_code",
-      "sha256": "4d5eab70637d7cf7a58815c4ef0ef812d4b7399909b6b405f1346b1da84fee0f",
-      "lastmod": "2026-12-22T23:11:48.393Z",
+      "sha256": "10f6c91ab1014f8607393a121d0ed8d229e96e706f0c102549eabd08aa03d7a8",
+      "lastmod": "2026-12-28T03:13:32.167Z",
       "fetch_status": "ok"
     },
     {

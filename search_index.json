@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-27T23:07:43.305830Z",
+  "generated_at": "2026-12-28T06:21:21.228716Z",
   "pages": [
     {
       "filename": "changelog.md",
@@ -5532,14 +5532,14 @@
       ],
       "terms": {
         "session": 74,
-        "agent": 22,
-        "resume": 21,
+        "resume": 22,
+        "agent": 21,
         "sdk": 18,
         "fork": 15,
-        "call": 15,
         "directory": 15,
         "python": 14,
         "typescript": 14,
+        "call": 12,
         "file": 11,
         "original": 10,
         "result": 9,
@@ -5547,42 +5547,42 @@
         "context": 9,
         "pas": 9,
         "resum": 8,
-        "handl": 8,
+        "option": 8,
         "current": 8,
         "first": 8,
         "find": 7,
-        "instead": 7,
         "before": 7,
         "conversation": 7,
         "history": 7,
-        "already": 7,
-        "option": 7,
         "search": 6,
+        "instead": 6,
         "return": 6,
         "code": 6,
         "claude": 6,
         "continue": 6,
         "run": 6,
-        "prompt": 6,
         "full": 6,
+        "fil": 6,
+        "already": 6,
         "follow": 6,
         "track": 6,
         "capture": 6,
         "one": 6,
+        "handl": 6,
         "most": 6,
         "recent": 6,
+        "transcript": 6,
         "set": 6,
         "see": 6,
         "lookup": 6,
         "acros": 5,
         "query": 5,
+        "prompt": 5,
         "every": 5,
-        "fil": 5,
         "analysi": 5,
-        "pick": 5,
-        "host": 5
+        "pick": 5
       },
-      "word_count": 2866
+      "word_count": 2843
     },
     {
       "filename": "claude-code__agent-sdk__skills.md",
@@ -7729,8 +7729,8 @@
         }
       ],
       "terms": {
-        "claude": 492,
-        "code": 422,
+        "claude": 493,
+        "code": 423,
         "tool": 308,
         "session": 305,
         "later": 267,
@@ -7742,7 +7742,7 @@
         "server": 198,
         "call": 178,
         "set": 171,
-        "turn": 154,
+        "turn": 156,
         "return": 149,
         "one": 142,
         "list": 141,
@@ -7780,7 +7780,7 @@
         "background": 65,
         "without": 64
       },
-      "word_count": 44584
+      "word_count": 44612
     },
     {
       "filename": "claude-code__agent-sdk__typescript-v2-preview.md",
@@ -8195,7 +8195,7 @@
         }
       ],
       "terms": {
-        "teammate": 131,
+        "teammate": 130,
         "claude": 99,
         "teammat": 80,
         "agent": 78,
@@ -8246,7 +8246,7 @@
         "permission": 13,
         "before": 12
       },
-      "word_count": 6091
+      "word_count": 6083
     },
     {
       "filename": "claude-code__agent-view.md",
@@ -11208,6 +11208,10 @@
           "level": 3
         },
         {
+          "text": "Delete rewound messages",
+          "level": 4
+        },
+        {
           "text": "Rewound messages can return if you exit before your next prompt",
           "level": 4
         },
@@ -11264,55 +11268,55 @@
         "code": 29,
         "claude": 28,
         "file": 26,
-        "conversation": 24,
+        "session": 25,
         "edit": 23,
-        "session": 23,
+        "conversation": 23,
         "rewind": 22,
         "chang": 18,
         "checkpoint": 17,
         "restore": 14,
-        "prompt": 12,
+        "prompt": 14,
         "message": 12,
         "before": 11,
+        "run": 11,
         "keep": 11,
         "summarize": 10,
-        "run": 10,
         "fil": 10,
         "menu": 9,
+        "select": 9,
         "revert": 9,
+        "messag": 9,
         "restor": 9,
         "track": 8,
-        "select": 8,
+        "after": 7,
         "here": 7,
-        "messag": 7,
+        "option": 7,
+        "stay": 7,
         "point": 6,
         "turn": 6,
         "snapshot": 6,
-        "after": 6,
-        "option": 6,
         "command": 6,
         "work": 5,
         "undo": 5,
         "tool": 5,
         "start": 5,
         "input": 5,
+        "history": 5,
         "list": 5,
         "while": 5,
-        "stay": 5,
+        "rewound": 5,
         "fork": 5,
         "version": 5,
         "control": 5,
         "subagent": 5,
         "instruction": 4,
         "search": 4,
-        "return": 4,
         "open": 4,
         "made": 4,
         "new": 4,
-        "sav": 4,
-        "pres": 4
+        "delet": 4
       },
-      "word_count": 1453
+      "word_count": 1525
     },
     {
       "filename": "claude-code__chrome.md",
@@ -13001,9 +13005,9 @@
       "terms": {
         "claude": 120,
         "project": 85,
-        "session": 77,
+        "session": 80,
         "code": 62,
-        "fil": 55,
+        "fil": 56,
         "load": 50,
         "file": 47,
         "setting": 35,
@@ -13022,14 +13026,14 @@
         "transcript": 21,
         "list": 19,
         "set": 19,
+        "such": 18,
         "auto": 17,
-        "such": 17,
         "only": 17,
+        "sav": 17,
         "sweep": 17,
+        "one": 16,
         "start": 16,
-        "sav": 16,
         "plugin": 16,
-        "one": 15,
         "hold": 15,
         "same": 15,
         "own": 15,
@@ -13050,7 +13054,7 @@
         "data": 12,
         "acros": 11
       },
-      "word_count": 5619
+      "word_count": 5641
     },
     {
       "filename": "claude-code__claude-models-on-google-cloud-anthropic-managed.md",
@@ -13981,58 +13985,58 @@
         }
       ],
       "terms": {
-        "session": 113,
-        "claude": 111,
-        "code": 81,
-        "prompt": 53,
-        "flag": 46,
-        "requir": 44,
-        "later": 41,
-        "see": 38,
-        "run": 36,
-        "start": 35,
-        "mode": 35,
+        "session": 109,
+        "claude": 102,
+        "code": 72,
+        "prompt": 52,
+        "flag": 43,
+        "see": 40,
+        "requir": 37,
+        "run": 35,
+        "later": 34,
+        "start": 33,
+        "mode": 32,
         "tool": 31,
         "default": 29,
         "file": 26,
-        "pas": 26,
-        "only": 25,
-        "print": 24,
-        "command": 23,
+        "only": 24,
+        "pas": 24,
         "server": 23,
-        "background": 23,
+        "print": 23,
         "agent": 22,
+        "background": 22,
+        "command": 21,
         "interactive": 19,
         "set": 19,
         "mcp": 19,
-        "request": 19,
         "conversation": 18,
+        "request": 18,
         "system": 18,
         "text": 17,
-        "name": 16,
         "subagent": 16,
+        "name": 15,
         "still": 15,
         "without": 15,
-        "turn": 15,
         "model": 15,
-        "instead": 14,
-        "directory": 14,
         "setting": 14,
         "output": 14,
-        "one": 14,
-        "permission": 14,
-        "before": 13,
-        "includ": 13,
+        "turn": 14,
+        "instead": 13,
         "json": 13,
-        "also": 13,
-        "add": 13,
-        "list": 13,
-        "terminal": 12,
+        "also": 12,
         "runn": 12,
-        "every": 12,
-        "load": 12
+        "add": 12,
+        "list": 12,
+        "permission": 12,
+        "load": 12,
+        "before": 11,
+        "includ": 11,
+        "directory": 11,
+        "accept": 11,
+        "terminal": 11,
+        "one": 11
       },
-      "word_count": 6318
+      "word_count": 6083
     },
     {
       "filename": "claude-code__cloud-environments.md",
@@ -15305,45 +15309,45 @@
         }
       ],
       "terms": {
-        "claude": 153,
-        "code": 92,
-        "session": 92,
-        "command": 59,
-        "run": 51,
+        "claude": 151,
+        "session": 91,
+        "code": 90,
+        "command": 58,
         "skill": 50,
+        "run": 49,
         "requir": 47,
         "available": 43,
         "see": 43,
         "later": 41,
         "open": 37,
+        "work": 31,
         "conversation": 30,
-        "work": 30,
         "current": 27,
         "review": 26,
-        "turn": 24,
         "one": 23,
         "alia": 23,
         "cloud": 23,
-        "mode": 23,
         "plan": 22,
+        "mode": 22,
         "prompt": 21,
         "pas": 21,
         "agent": 20,
+        "turn": 20,
         "show": 20,
         "name": 19,
-        "without": 19,
         "also": 19,
         "list": 19,
         "only": 18,
         "terminal": 18,
+        "without": 18,
         "set": 18,
         "background": 18,
         "instead": 17,
-        "before": 17,
         "start": 17,
         "subagent": 17,
         "interactive": 17,
         "artifact": 17,
+        "before": 16,
         "menu": 16,
         "project": 16,
         "app": 16,
@@ -15356,7 +15360,7 @@
         "new": 14,
         "branch": 14
       },
-      "word_count": 7215
+      "word_count": 7154
     },
     {
       "filename": "claude-code__common-workflows.md",
@@ -19963,40 +19967,41 @@
         }
       ],
       "terms": {
-        "mode": 155,
-        "fast": 149,
+        "mode": 161,
+        "fast": 155,
         "claude": 56,
         "session": 48,
         "opu": 47,
-        "model": 41,
-        "turn": 37,
+        "turn": 44,
+        "model": 42,
         "organization": 37,
         "code": 33,
-        "run": 31,
         "usage": 30,
-        "spe": 26,
+        "run": 30,
+        "spe": 27,
         "switch": 22,
+        "standard": 22,
         "fable": 21,
         "api": 20,
-        "standard": 20,
         "anthropic": 19,
         "see": 19,
         "credit": 18,
+        "request": 18,
         "check": 18,
         "interactive": 16,
-        "request": 16,
         "setting": 15,
+        "off": 14,
         "cloud": 14,
         "set": 14,
         "manag": 13,
         "agent": 12,
         "cost": 12,
         "work": 12,
-        "off": 12,
         "console": 12,
         "plan": 11,
         "pric": 11,
         "later": 11,
+        "start": 11,
         "show": 11,
         "disabl": 11,
         "available": 10,
@@ -20005,16 +20010,15 @@
         "platform": 10,
         "while": 10,
         "message": 10,
+        "back": 10,
         "where": 10,
         "only": 9,
-        "start": 9,
         "google": 9,
         "user": 9,
         "toggle": 8,
-        "bill": 8,
-        "requir": 8
+        "bill": 8
       },
-      "word_count": 3554
+      "word_count": 3634
     },
     {
       "filename": "claude-code__feature-availability.md",
@@ -23541,9 +23545,9 @@
         }
       ],
       "terms": {
-        "claude": 127,
+        "claude": 126,
         "command": 86,
-        "code": 85,
+        "code": 84,
         "prompt": 74,
         "mode": 51,
         "session": 49,
@@ -23558,7 +23562,7 @@
         "key": 29,
         "run": 29,
         "one": 28,
-        "start": 28,
+        "start": 27,
         "character": 26,
         "cursor": 26,
         "current": 26,
@@ -23568,9 +23572,9 @@
         "after": 24,
         "shell": 24,
         "end": 24,
+        "runn": 23,
         "type": 23,
         "search": 22,
-        "runn": 22,
         "back": 22,
         "while": 22,
         "work": 22,
@@ -23586,13 +23590,13 @@
         "clear": 19,
         "insert": 19,
         "next": 19,
+        "off": 18,
         "move": 18,
         "normal": 18,
         "delete": 18,
-        "first": 17,
-        "off": 17
+        "first": 17
       },
-      "word_count": 11599
+      "word_count": 11594
     },
     {
       "filename": "claude-code__jetbrains.md",
@@ -25474,7 +25478,19 @@
           "level": 2
         },
         {
+          "text": "Sign in to an MCP server from a session",
+          "level": 3
+        },
+        {
           "text": "Authenticate from the command line",
+          "level": 3
+        },
+        {
+          "text": "Sign in again after a server rejects your token",
+          "level": 3
+        },
+        {
+          "text": "Sign out of an MCP server",
           "level": 3
         },
         {
@@ -25739,16 +25755,16 @@
         }
       ],
       "terms": {
-        "mcp": 234,
-        "claude": 211,
+        "mcp": 231,
+        "claude": 208,
         "server": 115,
         "code": 69,
         "tool": 60,
         "json": 60,
         "task": 39,
         "name": 38,
-        "add": 37,
         "http": 36,
+        "add": 36,
         "url": 35,
         "list": 31,
         "plugin": 31,
@@ -25756,7 +25772,7 @@
         "token": 24,
         "command": 23,
         "connect": 20,
-        "header": 20,
+        "header": 19,
         "doc": 18,
         "api": 17,
         "true": 17,
@@ -25785,12 +25801,12 @@
         "stdio": 11,
         "entry": 11,
         "block": 11,
-        "authorization": 11,
         "false": 11,
         "background": 11,
-        "instead": 10
+        "instead": 10,
+        "result": 10
       },
-      "word_count": 26811
+      "word_count": 26766
     },
     {
       "filename": "claude-code__mcp-quickstart.md",
@@ -28883,7 +28899,7 @@
         }
       ],
       "terms": {
-        "plugin": 220,
+        "plugin": 222,
         "claude": 95,
         "command": 69,
         "marketplace": 62,
@@ -28909,11 +28925,11 @@
         "skill": 16,
         "later": 16,
         "dir": 16,
+        "see": 15,
         "source": 15,
         "session": 14,
         "flag": 14,
         "option": 14,
-        "see": 14,
         "path": 14,
         "data": 13,
         "com": 12,
@@ -28934,7 +28950,7 @@
         "same": 10,
         "setting": 10
       },
-      "word_count": 10554
+      "word_count": 10567
     },
     {
       "filename": "claude-code__plugins__code-intelligence.md",
@@ -33003,30 +33019,30 @@
         }
       ],
       "terms": {
-        "plugin": 86,
-        "claude": 38,
+        "plugin": 87,
+        "claude": 39,
         "marketplace": 36,
-        "code": 32,
+        "code": 33,
         "install": 31,
         "run": 24,
         "before": 14,
         "command": 14,
+        "server": 12,
         "trust": 11,
         "each": 11,
         "tool": 11,
         "hook": 11,
-        "server": 11,
         "official": 11,
         "nam": 10,
         "see": 10,
+        "mcp": 10,
         "review": 9,
+        "remove": 9,
         "marketplac": 9,
         "shell": 9,
+        "list": 9,
         "directory": 9,
         "warn": 9,
-        "remove": 8,
-        "list": 8,
-        "mcp": 8,
         "tier": 8,
         "event": 8,
         "anthropic": 7,
@@ -33054,7 +33070,7 @@
         "agent": 5,
         "security": 5
       },
-      "word_count": 1961
+      "word_count": 1996
     },
     {
       "filename": "claude-code__plugins__troubleshooting.md",
@@ -34798,7 +34814,7 @@
         "create": 5,
         "worktree": 5
       },
-      "word_count": 9837
+      "word_count": 9839
     },
     {
       "filename": "claude-code__routines.md",
@@ -38757,7 +38773,7 @@
         }
       ],
       "terms": {
-        "session": 186,
+        "session": 187,
         "claude": 75,
         "code": 69,
         "name": 45,
@@ -38765,8 +38781,8 @@
         "resume": 41,
         "conversation": 41,
         "run": 31,
+        "transcript": 28,
         "start": 28,
-        "transcript": 27,
         "picker": 26,
         "directory": 24,
         "resum": 24,
@@ -38785,8 +38801,8 @@
         "branch": 14,
         "see": 14,
         "pas": 14,
+        "interactive": 14,
         "prompt": 13,
-        "interactive": 13,
         "runn": 12,
         "still": 12,
         "title": 12,
@@ -38798,6 +38814,7 @@
         "show": 11,
         "don": 11,
         "under": 11,
+        "agent": 10,
         "file": 10,
         "sav": 10,
         "non": 10,
@@ -38805,10 +38822,9 @@
         "such": 10,
         "restor": 10,
         "would": 10,
-        "agent": 9,
         "search": 9
       },
-      "word_count": 4671
+      "word_count": 4676
     },
     {
       "filename": "claude-code__settings.md",
@@ -41988,7 +42004,7 @@
         "available": 7,
         "own": 7
       },
-      "word_count": 14992
+      "word_count": 14988
     },
     {
       "filename": "claude-code__terminal-config.md",
@@ -42781,7 +42797,7 @@
         }
       ],
       "terms": {
-        "claude": 176,
+        "claude": 177,
         "install": 59,
         "code": 49,
         "local": 29,
@@ -42793,7 +42809,7 @@
         "npm": 22,
         "version": 21,
         "path": 20,
-        "login": 18,
+        "login": 17,
         "download": 17,
         "fail": 16,
         "anthropic": 15,
@@ -42832,7 +42848,7 @@
         "recogniz": 7,
         "json": 7
       },
-      "word_count": 11941
+      "word_count": 11947
     },
     {
       "filename": "claude-code__troubleshooting.md",
