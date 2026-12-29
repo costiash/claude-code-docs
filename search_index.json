@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-29T06:20:02.459215Z",
+  "generated_at": "2026-12-29T09:19:15.722064Z",
   "pages": [
     {
       "filename": "changelog.md",
@@ -43187,9 +43187,9 @@
         "tap": 28,
         "key": 26,
         "microphone": 26,
-        "mode": 24,
+        "mode": 25,
+        "word": 23,
         "hold": 22,
-        "word": 22,
         "run": 20,
         "terminal": 19,
         "start": 18,
@@ -43202,9 +43202,9 @@
         "language": 12,
         "first": 12,
         "after": 12,
-        "second": 12,
         "enable": 11,
         "while": 11,
+        "second": 11,
         "audio": 10,
         "maco": 10,
         "stop": 10,
@@ -43220,17 +43220,17 @@
         "transcription": 8,
         "text": 8,
         "doe": 8,
+        "see": 8,
         "add": 8,
         "default": 8,
         "warmup": 8,
-        "stopp": 8,
         "instead": 7,
         "example": 7,
-        "see": 7,
         "trigger": 7,
-        "system": 7
+        "system": 7,
+        "permission": 7
       },
-      "word_count": 3444
+      "word_count": 3446
     },
     {
       "filename": "claude-code__vs-code.md",

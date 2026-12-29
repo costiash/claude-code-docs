@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-29T06:19:54.987194Z",
+  "generated_at": "2026-12-29T09:19:10.657310Z",
   "sources": [
     "https://platform.claude.com/sitemap.xml",
     "https://code.claude.com/docs/sitemap.xml",
@@ -2545,8 +2545,8 @@
       "md_url": "https://code.claude.com/docs/en/voice-dictation.md",
       "title": "Voice dictation",
       "category": "claude_code",
-      "sha256": "f8ab9676fc3524a3524ef883c8ae253fa137f97796a87e9783f961798b67a2e8",
-      "lastmod": "2026-12-10T20:56:49.338Z",
+      "sha256": "a91029f6aa5f64c176d3ccb12e102c7aaa6345ec68cbb341ac7f9605e83fb697",
+      "lastmod": "2026-12-29T06:08:53.327Z",
       "fetch_status": "ok"
     },
     {
