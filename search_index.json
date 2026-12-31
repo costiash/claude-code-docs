@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-29T18:20:07.084204Z",
+  "generated_at": "2026-12-31T18:20:14.487247Z",
   "pages": [
     {
       "filename": "changelog.md",
@@ -146352,7 +146352,7 @@
       "terms": {
         "default": 12001,
         "actor": 7938,
-        "organization": 6181,
+        "organization": 6180,
         "activity": 4397,
         "assert": 3553,
         "account": 3102,
@@ -146394,14 +146394,14 @@
         "occurr": 1423,
         "project": 1421,
         "azure": 1421,
-        "request": 1308,
+        "request": 1310,
         "admin": 1141,
         "key": 1061,
         "app": 1016,
         "time": 999,
         "name": 976
       },
-      "word_count": 519609
+      "word_count": 519693
     },
     {
       "filename": "docs__en__api__compliance__activities.md",
@@ -146450,7 +146450,7 @@
       "terms": {
         "default": 23635,
         "actor": 15847,
-        "organization": 11216,
+        "organization": 11214,
         "activity": 8702,
         "assert": 7100,
         "account": 6070,
@@ -146491,7 +146491,7 @@
         "occurr": 2844,
         "azure": 2842,
         "project": 2416,
-        "request": 2044,
+        "request": 2048,
         "claude": 2038,
         "admin": 1908,
         "key": 1874,
@@ -146499,7 +146499,7 @@
         "name": 1824,
         "event": 1670
       },
-      "word_count": 950815
+      "word_count": 950983
     },
     {
       "filename": "docs__en__api__compliance__activities__list.md",
@@ -146536,7 +146536,7 @@
       "terms": {
         "default": 11830,
         "actor": 7938,
-        "organization": 5913,
+        "organization": 5912,
         "activity": 4379,
         "assert": 3550,
         "account": 3072,
@@ -146578,14 +146578,14 @@
         "azure": 1421,
         "project": 1279,
         "claude": 1231,
-        "request": 1086,
+        "request": 1088,
         "admin": 1033,
         "key": 973,
         "app": 955,
         "name": 925,
         "event": 852
       },
-      "word_count": 487915
+      "word_count": 487999
     },
     {
       "filename": "docs__en__api__compliance__apps.md",

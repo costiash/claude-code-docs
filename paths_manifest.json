@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-29T18:20:00.608175Z",
+  "generated_at": "2026-12-31T18:20:08.701101Z",
   "sources": [
     "https://platform.claude.com/sitemap.xml",
     "https://code.claude.com/docs/sitemap.xml",
@@ -9266,7 +9266,7 @@
       "md_url": "https://platform.claude.com/docs/en/api/compliance.md",
       "title": "Compliance API",
       "category": "api_reference",
-      "sha256": "38be76e0eddbdea5d91312d4976edaae41ad91963a8ff0ee0fda854f972f44b5",
+      "sha256": "be11e3eff007755acd576f790df99b62189dfd919532aa7e97074d3823aefbd0",
       "lastmod": null,
       "fetch_status": "ok"
     },
@@ -9277,7 +9277,7 @@
       "md_url": "https://platform.claude.com/docs/en/api/compliance/activities.md",
       "title": "Activities",
       "category": "api_reference",
-      "sha256": "63bfea9d93183e2cdf1ce11ea29aca3faccd67728c2b451570e7097c4528e036",
+      "sha256": "d04addef62af8766700ef81c04dc9a7370256eeb1028c41962c387e9036a2ef7",
       "lastmod": null,
       "fetch_status": "ok"
     },
@@ -9288,7 +9288,7 @@
       "md_url": "https://platform.claude.com/docs/en/api/compliance/activities/list.md",
       "title": "Query compliance activities",
       "category": "api_reference",
-      "sha256": "bfed5748e6fe1db8703fc13335df74b949557a2240874d4165407f365a0fa110",
+      "sha256": "40b95a0ac3e928302fee1908e3ec137fee2d5e42e4b830ae35c2b987bc764a0b",
       "lastmod": null,
       "fetch_status": "ok"
     },
