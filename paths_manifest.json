@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-31T18:20:08.701101Z",
+  "generated_at": "2027-01-01T18:19:37.960620Z",
   "sources": [
     "https://platform.claude.com/sitemap.xml",
     "https://code.claude.com/docs/sitemap.xml",
@@ -543,8 +543,8 @@
       "md_url": "https://code.claude.com/docs/en/artifacts.md",
       "title": "Share session output as artifacts",
       "category": "claude_code",
-      "sha256": "f1809e28a4777639072c76f138bcab54ff33dd31fa99514edbcafab105a2c678",
-      "lastmod": "2026-12-28T15:56:28.643Z",
+      "sha256": "ac83e6e93f49a1d36832f1117d72db3126c7d465f44168a12b783912c85ea8f5",
+      "lastmod": "2027-01-01T16:39:39.174Z",
       "fetch_status": "ok"
     },
     {
@@ -906,8 +906,8 @@
       "md_url": "https://code.claude.com/docs/en/code-review-setup.md",
       "title": "Set up Code Review",
       "category": "claude_code",
-      "sha256": "871a2cdc8f80ed2cc283b26b0db312fa699f9f0cd2cdeb78f98ca2dfb62fe619",
-      "lastmod": "2026-12-18T16:31:06.663Z",
+      "sha256": "bb1a4d4c60507fdc96fa702c686d8d091a238c00593d446e9dbd0887bb295e05",
+      "lastmod": "2027-01-01T16:39:39.174Z",
       "fetch_status": "ok"
     },
     {
@@ -1159,8 +1159,8 @@
       "md_url": "https://code.claude.com/docs/en/errors.md",
       "title": "Error reference",
       "category": "claude_code",
-      "sha256": "e85700eb558414205a416345046b48d1b6fdc56dca02d68ec5544a8f9ca000f8",
-      "lastmod": "2026-12-28T17:56:52.941Z",
+      "sha256": "137c712bef8af309ee5ec1d5961a4be73340feeec9141e2ad96c78117d3e4606",
+      "lastmod": "2027-01-01T16:43:03.277Z",
       "fetch_status": "ok"
     },
     {
@@ -1984,8 +1984,8 @@
       "md_url": "https://code.claude.com/docs/en/pr-steward-pull-requests.md",
       "title": "Work with PR Steward on a pull request",
       "category": "claude_code",
-      "sha256": "e4cbb2067e00a56a37c8e3626b80778784afc68c96079af93bb6de77ffd598f2",
-      "lastmod": "2026-12-23T17:56:15.693Z",
+      "sha256": "dde87d93a7ae5aae89c3973a3381663a62ddcc3f85d09eb9650c783a9f1e020a",
+      "lastmod": "2027-01-01T16:39:39.174Z",
       "fetch_status": "ok"
     },
     {
@@ -2347,8 +2347,8 @@
       "md_url": "https://code.claude.com/docs/en/server-managed-settings.md",
       "title": "Configure server-managed settings",
       "category": "claude_code",
-      "sha256": "f72d748d9453f8321c33418c9e3bacb53fe4a2929e96139e0fa09ac3cacaf52d",
-      "lastmod": "2026-12-26T03:22:09.686Z",
+      "sha256": "39f7df7986d20947b7d158fecb5ae5034ce1799f6d17f3e2736735f36c3ae3c5",
+      "lastmod": "2027-01-01T16:43:03.277Z",
       "fetch_status": "ok"
     },
     {
@@ -2600,8 +2600,8 @@
       "md_url": "https://code.claude.com/docs/en/web-quickstart.md",
       "title": "Get started with Claude Code in the cloud",
       "category": "claude_code",
-      "sha256": "281d7c35a2ec04b79a62de6239b4943a183f6a782be42e9a369c988d2befc0a8",
-      "lastmod": "2026-12-21T16:12:57.320Z",
+      "sha256": "bdf68fd52a54ab57030bab9819d0d05a96407c8f7226a1956a5ca998dc2c2edb",
+      "lastmod": "2027-01-01T16:33:07.068Z",
       "fetch_status": "ok"
     },
     {

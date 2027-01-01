@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-31T18:20:14.487247Z",
+  "generated_at": "2027-01-01T18:19:44.877161Z",
   "pages": [
     {
       "filename": "changelog.md",
@@ -19750,10 +19750,10 @@
         "claude": 720,
         "code": 218,
         "session": 171,
-        "error": 160,
+        "error": 161,
         "mcp": 139,
         "json": 139,
-        "setting": 132,
+        "setting": 133,
         "anthropic": 127,
         "name": 121,
         "model": 116,
@@ -19798,7 +19798,7 @@
         "again": 38,
         "directory": 37
       },
-      "word_count": 94647
+      "word_count": 94677
     },
     {
       "filename": "claude-code__eval-builder.md",
@@ -38562,6 +38562,10 @@
           "level": 2
         },
         {
+          "text": "Managed settings editor shows an error for a valid setting",
+          "level": 3
+        },
+        {
           "text": "Verify settings delivery",
           "level": 3
         },
@@ -38655,29 +38659,29 @@
         }
       ],
       "terms": {
-        "setting": 216,
-        "claude": 140,
-        "manag": 127,
+        "setting": 215,
+        "claude": 141,
+        "manag": 129,
         "code": 107,
         "server": 73,
         "fetch": 67,
         "configuration": 65,
         "session": 64,
         "organization": 58,
-        "key": 52,
+        "key": 51,
         "user": 45,
         "approval": 40,
         "cach": 40,
         "set": 39,
-        "run": 39,
+        "run": 38,
         "group": 37,
         "endpoint": 36,
         "appli": 34,
         "dialog": 31,
         "apply": 30,
-        "doesn": 30,
         "source": 30,
         "deliver": 29,
+        "doesn": 29,
         "policy": 28,
         "such": 28,
         "value": 28,
@@ -38688,14 +38692,14 @@
         "gateway": 24,
         "api": 23,
         "without": 23,
+        "see": 23,
         "variabl": 23,
         "credential": 22,
-        "see": 22,
-        "block": 22,
+        "block": 21,
         "file": 20,
         "list": 20,
+        "show": 20,
         "any": 20,
-        "show": 19,
         "one": 19,
         "member": 19,
         "payload": 19,
@@ -38706,7 +38710,7 @@
         "start": 18,
         "mdm": 17
       },
-      "word_count": 7205
+      "word_count": 7179
     },
     {
       "filename": "claude-code__sessions.md",
@@ -44058,11 +44062,9 @@
         "show": 11,
         "plan": 10,
         "branch": 10,
-        "prompt": 10,
         "command": 10,
         "fail": 10,
         "review": 9,
-        "also": 9,
         "don": 9,
         "permission": 9,
         "owner": 9,
@@ -44070,9 +44072,11 @@
         "available": 8,
         "without": 8,
         "one": 8,
-        "mobile": 8
+        "also": 8,
+        "mobile": 8,
+        "chang": 8
       },
-      "word_count": 3530
+      "word_count": 3497
     },
     {
       "filename": "claude-code__workflows.md",
